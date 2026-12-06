@@ -62,7 +62,7 @@ Le moteur de thème dérive de l'accent quatre tokens de plus que pour une app :
 | Métadonnées | jamais en rangée de cases : une ligne de texte (« Alexis Munch · 30 novembre 2026 · version 1.2 »), ou le pied de page |
 | Chiffres clés | jamais de grands chiffres dans des cases : une ligne sous un filet, « **22** tables protégées · **3** contrôles par requête », le chiffre en gras à l'accent |
 | Page de garde | sobre : marque et type en haut, titre, chapeau, petit filet d'accent, une ligne auteur · date · version ; diffusion et statut en pied de page |
-| Schémas | **S1J** par défaut, partout ; **SJ** pour un schéma à lire de loin ; **Cartes** en HTML pour une idée simple. Hanken Grotesk. Le bloc mis en avant prend `accent-tint` et `accent-line` ; la couleur d'accent se change à la demande |
+| Schémas | **S1J** par défaut, partout ; **SJ** pour un schéma à lire de loin ; **Cartes** en HTML pour une idée simple. Hanken Grotesk. Le bloc mis en avant prend `accent-tint` et `accent-line` ; les natures de bloc ont leurs tons propres, indépendants de l'accent : données `schema-data-*` (vert-sarcelle), modèle d'IA `schema-ai-*` (violet), à compléter `schema-todo-*` (ambre, en pointillé) ; la couleur d'accent se change à la demande |
 | Formules | en ligne, centrées et numérotées (1), ou dans un encadré pour une formule clé ; en **MathML** (affiché par le navigateur, sans script ni police à embarquer) |
 | Graphiques | voir plus bas |
 

@@ -6,6 +6,7 @@ import {
   type ColorTokens,
   NEUTRALS,
   TEXT_GROUNDS,
+  SCHEMA_KINDS,
   TONES,
   type ThemeMode,
   type ThemeSeed,
@@ -51,6 +52,11 @@ function failures(t: ColorTokens): string[] {
   check("accent-ink", ["accent-tint"], CONTRAST.text);
   check("text", ["accent-tint"], CONTRAST.text);
   for (const tone of TONES) check(`${tone}-ink` as keyof ColorTokens, [`${tone}-tint` as keyof ColorTokens], CONTRAST.text);
+  for (const kind of SCHEMA_KINDS) {
+    check(`schema-${kind}-ink` as keyof ColorTokens, [`schema-${kind}-tint` as keyof ColorTokens], CONTRAST.text);
+    check(`schema-${kind}-line` as keyof ColorTokens, [`schema-${kind}-tint` as keyof ColorTokens, "surface"], CONTRAST.ui);
+    check("text", [`schema-${kind}-tint` as keyof ColorTokens], CONTRAST.text);
+  }
   for (const c of ["code-keyword", "code-string", "code-number", "code-function", "code-type", "code-comment", "text"] as const)
     check(c, ["code-bg"], CONTRAST.text);
   check("accent-text", TEXT_GROUNDS, CONTRAST.text);

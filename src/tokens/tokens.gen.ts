@@ -215,6 +215,42 @@ export const color = {
   "series-context": {
     "light": "#cdd1d6",
     "dark": "#43464b"
+  },
+  "schema-data-tint": {
+    "light": "#e4f4ee",
+    "dark": "#0d2420"
+  },
+  "schema-data-line": {
+    "light": "#1e6b5d",
+    "dark": "#3fa58f"
+  },
+  "schema-data-ink": {
+    "light": "#1e6b5d",
+    "dark": "#6ee7c8"
+  },
+  "schema-ai-tint": {
+    "light": "#f3eefe",
+    "dark": "#1e1533"
+  },
+  "schema-ai-line": {
+    "light": "#7c3aed",
+    "dark": "#9f7aea"
+  },
+  "schema-ai-ink": {
+    "light": "#6d28d9",
+    "dark": "#c4a5ff"
+  },
+  "schema-todo-tint": {
+    "light": "#fff6ed",
+    "dark": "#26180b"
+  },
+  "schema-todo-line": {
+    "light": "#b45309",
+    "dark": "#d97706"
+  },
+  "schema-todo-ink": {
+    "light": "#a3480a",
+    "dark": "#f4a35e"
   }
 } as const;
 export type ColorTokenName = keyof typeof color;

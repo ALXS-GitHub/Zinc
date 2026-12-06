@@ -135,6 +135,22 @@ const CODE: Record<ThemeMode, Record<CodeName, string>> = {
 };
 
 /** Séries des graphiques, dans cet ordre (validées pour les daltonismes), et le gris du contexte. */
+/** Natures de bloc d'un schéma (annexe écrite) : données, modèle d'IA, à compléter. Indépendantes de l'accent. */
+export const SCHEMA_KINDS = ["data", "ai", "todo"] as const;
+type SchemaName = `schema-${(typeof SCHEMA_KINDS)[number]}-${"tint" | "line" | "ink"}`;
+const SCHEMA: Record<ThemeMode, Record<SchemaName, string>> = {
+  light: {
+    "schema-data-tint": "#e4f4ee", "schema-data-line": "#1e6b5d", "schema-data-ink": "#1e6b5d",
+    "schema-ai-tint": "#f3eefe", "schema-ai-line": "#7c3aed", "schema-ai-ink": "#6d28d9",
+    "schema-todo-tint": "#fff6ed", "schema-todo-line": "#b45309", "schema-todo-ink": "#a3480a",
+  },
+  dark: {
+    "schema-data-tint": "#0d2420", "schema-data-line": "#3fa58f", "schema-data-ink": "#6ee7c8",
+    "schema-ai-tint": "#1e1533", "schema-ai-line": "#9f7aea", "schema-ai-ink": "#c4a5ff",
+    "schema-todo-tint": "#26180b", "schema-todo-line": "#d97706", "schema-todo-ink": "#f4a35e",
+  },
+};
+
 type SeriesName = "series-1" | "series-2" | "series-3" | "series-4" | "series-5" | "series-context";
 const SERIES: Record<ThemeMode, Record<SeriesName, string>> = {
   light: {
@@ -246,6 +262,7 @@ export function buildTheme(seed: ThemeSeed): ColorTokens {
     ...TONE_VALUES[mode],
     ...CODE[mode],
     ...SERIES[mode],
+    ...SCHEMA[mode],
     "code-bg": light ? n.surface : n["surface-sunken"],
   };
 }
