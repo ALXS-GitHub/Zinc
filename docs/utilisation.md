@@ -13,6 +13,16 @@ bun add @zinc/ui@file:../../../Zinc    # paquet d'un monorepo (Zorg : apps/web)
 
 Ou depuis git, sans clone local : `bun add @zinc/ui@github:ALXS-GitHub/Zinc#<tag>`. Les dépendances de comportement (`radix-ui`, `lucide-react`) et les polices (`@fontsource-variable/*`) viennent avec le paquet.
 
+## Afficher du texte rédigé dans une app
+
+Une page d'aide, un changelog ou une note dans une app prend l'annexe écrite, après `zinc.css` :
+
+```css
+@import "@zinc/ui/ecrit.css";     /* titres numérotés, listes, tableaux, citation, notes, chiffres clés… */
+```
+
+Le texte se place dans un conteneur `.zn-prose`. Badges, encadrés et blocs de code (`Badge`, `Callout`, `CodeBlock`) sont dans le cœur et n'ont pas besoin de l'annexe. Le catalogue des classes est dans `docs/ecrit/catalogue.md`.
+
 ## Brancher les styles
 
 Une seule feuille d'entrée, dans cet ordre :

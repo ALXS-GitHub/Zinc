@@ -1,8 +1,10 @@
 /* Zinc — polices auto-hébergées (@fontsource-variable).
    Une @font-face ne se télécharge que si elle est utilisée : Plus Jakarta Sans
-   et Outfit ne coûtent rien tant qu'aucune zone n'est en variante Tempéré.
+   et Outfit ne coûtent rien tant qu'aucune zone n'est en variante Tempéré, ni Figtree hors
+   du thème Surligneur de l'annexe écrite.
    Secours Windows dans les piles de tokens.json : Segoe UI, Cascadia Mono, Consolas. */
 @import "@fontsource-variable/hanken-grotesk";
 @import "@fontsource-variable/jetbrains-mono";
 @import "@fontsource-variable/plus-jakarta-sans";
 @import "@fontsource-variable/outfit";
+@import "@fontsource-variable/figtree";

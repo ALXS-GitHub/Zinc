@@ -1,0 +1,21 @@
+<!-- @ecrit group="Écrit" columns="zinc,epure,surligneur,sombre" width=1800 height=830 subtitle="Chiffres clés en une ligne (jamais en cases), étapes qui se déplient, onglets de code, schéma en cartes (plusieurs sources vers une cible)." -->
+<div class="zn-prose">
+  <p class="zn-figures"><span><b>22</b>tables protégées</span><span><b>3</b>contrôles par requête</span><span><b>0</b>serveur applicatif</span></p>
+  <div class="zn-steps">
+    <details class="zn-step" open><summary><span class="zn-step-num">1</span>Le client envoie son jeton<span class="zn-step-meta">supabase-js</span></summary><div class="zn-step-body"><p>Chaque requête porte un jeton signé qui identifie l'utilisateur et sa session.</p></div></details>
+    <details class="zn-step"><summary><span class="zn-step-num">2</span>La liste blanche est vérifiée<span class="zn-step-meta">has_app_access()</span></summary><div class="zn-step-body"><p>…</p></div></details>
+    <details class="zn-step"><summary><span class="zn-step-num">3</span>La ligne est renvoyée, ou pas<span class="zn-step-meta">PostgREST</span></summary><div class="zn-step-body"><p>…</p></div></details>
+  </div>
+  <div class="zn-codetabs"><div class="zn-codetabs-list" role="tablist"><button role="tab" aria-selected="true">Règle restrictive</button><button role="tab" aria-selected="false">Liste blanche</button></div><div role="tabpanel"><pre><code><span class="tok-k">create policy</span> require_app_access <span class="tok-k">on</span> public.tickets
+  <span class="tok-k">as restrictive for all to</span> authenticated
+  <span class="tok-k">using</span> ((<span class="tok-k">select</span> public.<span class="tok-f">has_app_access</span>()));</code></pre></div></div>
+  <div class="zn-flow">
+    <div class="zn-flow-sources">
+      <div class="zn-flow-item"><b>Application web</b>React · PWA</div>
+      <div class="zn-flow-item"><b>Bureau</b>Tauri 2</div>
+      <div class="zn-flow-item"><b>CLI zorg</b>session de 30 jours</div>
+      <div class="zn-flow-item"><b>Claude</b>MCP · OAuth</div>
+    </div>
+    <div class="zn-flow-target"><b>Postgres · Row Level Security</b>un seul point de contrôle</div>
+  </div>
+</div>

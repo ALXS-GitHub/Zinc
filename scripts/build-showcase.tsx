@@ -14,6 +14,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { basename, dirname, join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { previews } from "../showcase/previews";
+import { buildTheme } from "../src/theme/engine";
 
 const ROOT = join(import.meta.dir, "..");
 const OUT = join(ROOT, ".showcase/project");
@@ -107,6 +108,60 @@ write("components/Cover/preview.html", read("showcase/cover.html"));
 for (const f of readdirSync(join(ROOT, "showcase/planches"))) {
   write(`components/${basename(f, ".html")}/preview.html`, read(`showcase/planches/${f}`));
 }
+
+// --- Planches de l'annexe écrite : les vraies feuilles du paquet ecrit/ ----------------------
+// Chaque source showcase/ecrit/<Nom>.html commence par <!-- @ecrit columns="…" … --> ; le corps est
+// répété dans une colonne par mode, avec ecrit/theme.css et ecrit/zinc.css en ligne.
+const ECRIT_FONTS =
+  "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400..700&family=Figtree:wght@400..900&display=swap";
+const chaud = (mode: "light" | "dark") =>
+  Object.entries(buildTheme({ neutral: "chaud", accent: { preset: "jaune" }, mode }))
+    .filter(([k]) => !k.startsWith("accent") && !["on-accent", "focus-ring"].includes(k))
+    .map(([k, v]) => `--${k}:${v}`)
+    .join(";");
+const COLUMNS: Record<string, { label: string; attrs: string }> = {
+  zinc: { label: "Zinc · par défaut", attrs: "" },
+  epure: { label: "Zinc épuré · option", attrs: 'data-tone="epure"' },
+  simple: { label: "Numéro simple · option", attrs: 'data-numbering="simple"' },
+  surligneur: { label: "Surligneur · thème annexe", attrs: `data-variant="surligneur" style="${chaud("light")}"` },
+  sombre: { label: "Zinc · sombre", attrs: 'data-theme="dark"' },
+};
+const ecritCss = `${read("ecrit/theme.css")}\n${read("ecrit/zinc.css")}`;
+if (/<\/style/i.test(ecritCss)) throw new Error("ecrit/*.css contient </style");
+for (const f of readdirSync(join(ROOT, "showcase/ecrit")).filter((n) => n.endsWith(".html"))) {
+  const src = read(`showcase/ecrit/${f}`);
+  const head = /^<!-- @ecrit (.*?) -->\r?\n/.exec(src);
+  if (!head) throw new Error(`showcase/ecrit/${f} : première ligne sans <!-- @ecrit … -->`);
+  const attr = (k: string) => new RegExp(`${k}=(?:"([^"]*)"|([^"\\s]+))`).exec(head[1] ?? "")?.slice(1).find(Boolean) ?? "";
+  const body = src.slice(head[0].length);
+  const cols = attr("columns").split(",").map((c) => {
+    const col = COLUMNS[c.trim()];
+    if (!col) throw new Error(`showcase/ecrit/${f} : colonne inconnue ${c}`);
+    return `<section class="ec-col" ${col.attrs}><p class="ec-label">${col.label}</p>${body}</section>`;
+  });
+  const name = basename(f, ".html");
+  const subtitle = attr("subtitle");
+  write(
+    `components/${name}/preview.html`,
+    `${markerFor({ group: attr("group") || "Écrit", height: Number(attr("height")) || 900, width: Number(attr("width")) || undefined, subtitle })}
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>${name}</title>
+<link rel="stylesheet" href="${ECRIT_FONTS}">
+<style>
+${ecritCss}
+body { margin: 0; background: var(--bg); }
+.ec-grid { display: grid; grid-template-columns: repeat(${cols.length}, minmax(0, 1fr)); }
+.ec-col { padding: 22px 28px 30px; background: var(--surface); color: var(--text); border-right: 1px solid var(--border); }
+.ec-label { margin: 0 0 18px; font: 600 11px/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint); }
+</style></head>
+<body><div class="ec-grid">${cols.join("")}</div></body>
+</html>
+`,
+  );
+  write(`components/${name}/README.md`, `${subtitle}\n\nAnnexe écrite de Zinc : voir le guide « Écrit » (ecrit.md) et le catalogue des classes.\n`);
+}
+write("ecrit.md", read("docs/ecrit/guide.md"));
 
 // --- Fiches (README des cartes) ---------------------------------------------------
 for (const dir of ["docs/composants", "docs/planches"]) {

@@ -1,0 +1,15 @@
+<!-- @ecrit group="Écrit" columns="zinc,simple,epure,surligneur" width=1800 height=840 subtitle="Titres : numéro de section dans une étiquette (par défaut) ou numéro simple ; petit titre en capitales. Formules en MathML, centrées et numérotées, ou dans un encadré." -->
+<div class="zn-prose">
+  <p class="zn-kicker"><b>Dossier d'exploitation</b> · Zorg · DOC-EXP-04</p>
+  <h1>Zorg : exploitation, sauvegarde et reprise</h1>
+  <p class="zn-lead">Comment l'application tourne au quotidien, ce qui est sauvegardé, et comment repartir après un incident.</p>
+  <p class="zn-meta"><b>Alexis Munch</b><span>30 novembre 2026</span><span>version 1.2</span></p>
+  <h2><span class="zn-num">4</span>Sauvegarde et restauration</h2>
+  <p>Zorg ne conserve aucune donnée hors de sa base Postgres, hébergée chez Supabase.</p>
+  <h3><span class="zn-num">4.1</span>Ce qui est sauvegardé</h3>
+  <p>Trois ensembles sont copiés, chacun à son rythme.</p>
+  <h4>Pourquoi un export logique</h4>
+  <p>Il se relit avec n'importe quelle version de Postgres. La copie horaire pèse environ <math><msub><mi>s</mi><mi>h</mi></msub><mo>≈</mo><mn>38,2</mn></math> Mo ; on en garde 48, plus 30 copies quotidiennes :</p>
+  <div class="zn-formula"><math display="block"><mi>V</mi><mo>=</mo><mn>48</mn><mspace width="0.2em"/><msub><mi>s</mi><mi>h</mi></msub><mo>+</mo><mn>30</mn><mspace width="0.2em"/><msub><mi>s</mi><mi>j</mi></msub></math><span class="zn-formula-num">(1)</span></div>
+  <div class="zn-formula-box"><p class="zn-formula-title">Taille moyenne d'une copie</p><div class="zn-formula"><math display="block"><mover><mi>s</mi><mo>‾</mo></mover><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><msub><mi>s</mi><mi>k</mi></msub></math><span class="zn-formula-num">(2)</span></div></div>
+</div>

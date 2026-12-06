@@ -1,0 +1,22 @@
+<!-- @ecrit group="Écrit" columns="zinc,epure,surligneur,sombre" width=1800 height=1530 subtitle="Encadrés (note à la couleur de l’accent), code et terminal clairs, badges colorés à côté des chips et des tags, listes, définitions, citation, notes et renvois." -->
+<div class="zn-prose">
+  <div class="zn-callout zn-callout-note"><span class="zn-callout-title">Note</span><p>Les copies horaires ne contiennent pas les pièces jointes : celles-ci partent une fois par jour.</p></div>
+  <div class="zn-callout zn-callout-tip"><span class="zn-callout-title">Conseil</span><p>Testez la restauration sur une base locale avant d'en avoir besoin.</p></div>
+  <div class="zn-callout zn-callout-warning"><span class="zn-callout-title">Attention</span><p>Une restauration remplace la base entière. Passez l'application en maintenance.</p></div>
+  <div class="zn-callout zn-callout-danger zn-callout-band"><span class="zn-callout-title">Important</span><p>Sans la clé privée <code>age</code>, aucune archive ne peut être relue.</p></div>
+  <p>Lancez <code>zorg backup now</code> pour une copie immédiate, ou appuyez sur <kbd>Ctrl</kbd> <kbd>K</kbd> puis tapez « sauvegarde ».</p>
+  <figure class="zn-code"><figcaption class="zn-code-bar"><span>lib/backup.ts</span><span class="zn-code-lang">ts</span></figcaption><pre><code><span class="tok-k">export async function</span> <span class="tok-f">lastBackup</span>(project: <span class="tok-t">string</span>) {
+  <span class="tok-k">const</span> { data } = <span class="tok-k">await</span> db.<span class="tok-f">from</span>(<span class="tok-s">"backups"</span>).<span class="tok-f">limit</span>(<span class="tok-n">1</span>)
+  <span class="tok-k">return</span> data?.[<span class="tok-n">0</span>] ?? <span class="tok-k">null</span>  <span class="tok-c">// aucune copie : null</span>
+}</code></pre></figure>
+  <figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code><span class="tok-prompt">$</span> <span class="tok-cmd">zorg backup list --last 2</span>
+<span class="tok-out">2026-11-30T14:05   38,2 Mo</span>   <span class="tok-ok">ok</span>
+<span class="tok-out">2026-11-30T13:05   38,1 Mo</span>   <span class="tok-ok">ok</span></code></pre></figure>
+  <p>États : <span class="zn-badge zn-badge-success">Stable</span> <span class="zn-badge zn-badge-accent">Bêta</span> <span class="zn-badge zn-badge-warning">Obsolète</span> <span class="zn-badge zn-badge-danger">Retiré</span> <span class="zn-badge">v1.2</span> — chips : <span class="zn-chip zn-chip-done">Terminé</span> <span class="zn-chip zn-chip-progress">En cours</span> — tags : <span class="zn-tag">postgres</span> <span class="zn-tag">sauvegarde</span></p>
+  <ol><li><b>Passer en maintenance.</b> L'application refuse alors toute écriture.</li><li><b>Restaurer l'archive.</b> Choisissez la copie à l'heure voulue.</li></ol>
+  <ul><li>Copies horaires<ul><li>gardées 48 heures ;</li><li>puis une par jour pendant 30 jours.</li></ul></li><li>Pièces jointes : une copie par jour.</li></ul>
+  <dl class="zn-defs"><dt>RPO</dt><dd>perte de données maximale acceptée : une heure.</dd><dt>RTO</dt><dd>durée maximale de la reprise : trente minutes.</dd></dl>
+  <blockquote><p>La restauration a pris douze minutes, dont huit pour télécharger l'archive.</p><footer>Journal d'incident, 12 novembre 2026</footer></blockquote>
+  <p>La copie est chiffrée avant de quitter Supabase<sup class="zn-fnref">1</sup>, puis déposée chez un second hébergeur (voir <a href="#">section 4.2</a>).</p>
+  <ol class="zn-footnotes"><li>Avec age, en chiffrement asymétrique.</li></ol>
+</div>

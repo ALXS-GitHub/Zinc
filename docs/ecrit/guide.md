@@ -1,0 +1,131 @@
+# Écrit — l'annexe de Zinc pour ce qui s'écrit
+
+Zinc est d'abord le design système des **apps**. Cette annexe l'étend à tout ce qui **s'écrit** : documents A4, pages explicatives, petites documentations (doc-site), schémas, lettres, fiches mémo, emails. Elle reprend le langage de Zinc (plans, coins, polices, jaune d'accent) et l'adapte à la lecture.
+
+> **Source de vérité : ce dépôt.** Les tokens sont dans `tokens.json`, les composants communs dans `src/styles/components.css` (badge, encadré, bloc de code, chip, tag, touche), ceux de l'écrit dans `src/ecrit/ecrit.css`, le catalogue des classes dans `docs/ecrit/catalogue.md`. `bun run ecrit` en tire le **paquet** `ecrit/`, que les skills `documents`, `pages`, `doc-site` et `diagrams` reçoivent tel quel : aucun skill n'a sa propre copie modifiée du style.
+
+## Les supports
+
+Tous partagent le même thème et les mêmes composants ; ce qui change, c'est le support.
+
+| Support | Skill | Ce qui lui est propre |
+| --- | --- | --- |
+| **Document** A4 | `documents` | texte plus petit (`print-body`, 14 px), page de garde, sommaire, en-tête et pied de page, sections numérotées, figures et tableaux légendés, notes, annexes. Toujours clair. |
+| **Page** explicative | `pages` | pour l'écran : plus large, texte plus grand (`doc-body`, 15 px), étapes qui se déplient, onglets de code, chiffres clés. Clair ou sombre. |
+| **Doc-site** | `doc-site` | la coquille de Zinc : navigation posée sur `bg`, contenu dans un panneau `surface` à `radius-lg`, séparé par `shell-gap` ; recherche en pilule ; sommaire de page à droite ; sélecteur Auto / Clair / Sombre. Titres de section sans numéro, en-tête de tableau sans teinte. Clair ou sombre. |
+| **Schéma** | `diagrams` | S1J par défaut (traits fins), SJ pour lire de loin (traits marqués, texte plus grand) ; **Hanken Grotesk** dans les deux. Cartes (`zn-flow`) pour une idée simple dans une page. |
+| **Lettre, fiche mémo, email** | `documents`, ou à la main | voir « Autres formats ». |
+
+## Thèmes et options
+
+| | Quand | Polices | Signature |
+| --- | --- | --- | --- |
+| **Zinc** | par défaut | Hanken Grotesk · JetBrains Mono | numéros de section en étiquettes d'accent en mono, petits titres en capitales espacées, cadres à 8 px ; en-têtes de tableau, légendes et numéros à l'accent |
+| **Zinc épuré** (`data-tone="epure"`) | sur demande | idem | les mêmes formes ; numéros, légendes, en-têtes de tableau, puces et guillemet passent au gris. Seule l'étiquette de section garde l'accent |
+| **Numéro simple** (`data-numbering="simple"`) | option | idem | « 4. Sauvegarde » : numéro à l'accent suivi d'un point, sans étiquette |
+| **Surligneur** (`data-variant="surligneur"`, `data-neutral="chaud"`) | sur demande explicite | Figtree · JetBrains Mono | l'accent comme un surligneur : titres surlignés à mi-hauteur, total de tableau surligné, encadrés sans icône |
+
+**L'accent se change** (`<html data-accent="bleu">`, ou n'importe quelle couleur par le moteur de thème) : tout ce qui est « à l'accent » suit, y compris la **note** (fond, filet, titre et icône), les étiquettes de titre, les en-têtes de tableau, les légendes, les puces et les chiffres clés. Le jaune reste l'accent par défaut.
+
+**Mode sombre** (doc-site et pages, à l'écran) : les valeurs sombres de Zinc (`bg` `#0a0c10`, `surface` `#15171b`, cartes `#181b1f`, filets `#292c30`, texte `#edeef0`) ; l'accent passe à `#facc15`, assez clair pour servir de texte. Les encadrés gardent leur couleur sur un fond teinté sombre ; le code est posé sur le plan le plus profond (`code-bg` = `surface-sunken`). Il suit le réglage de l'appareil, ou `<html data-mode="dark|light">`. **L'impression est toujours claire.**
+
+**Écran étroit** (sous 640 px) : la navigation de la doc-site passe dans un tiroir, le sommaire de page se replie sous le titre, le panneau garde ses coins avec une marge de 6 px. Les pages passent sur une colonne, titres plus petits. Rien ne dépasse : le code revient à la ligne, les tableaux défilent dans leur cadre, les onglets passent sur deux lignes, un schéma S1J cède la place à sa version en cartes.
+
+## L'accent à l'écrit
+
+Le moteur de thème dérive de l'accent quatre tokens de plus que pour une app :
+
+| Token | Rôle | Défaut (clair) |
+| --- | --- | --- |
+| `accent` | **aplat** : étiquette de section, étape ouverte, total surligné. Texte posé dessus : `on-accent` | `#f5c518` |
+| `accent-mark` | **marque** vive : numéros de liste et de titre simple, « Tableau 4. », chiffres clés, puces, guillemet. Toujours en gras à côté d'un texte à l'encre : ~2:1 sur blanc, il se voit mais ne se lit pas seul | `#e9ba00` |
+| `accent-text` | l'accent quand il porte un **mot à lire** : surtitre, petit titre, lien survolé | `#856900` |
+| `accent-tint` | **teinte** opaque : fond d'une note, en-tête de tableau, bloc mis en avant d'un schéma, badge accent | `#fff2cf` |
+| `accent-line` | **filet** de la teinte : bordure d'une note, d'un badge, d'un bloc mis en avant | `#f5da8c` |
+| `accent-ink` | **encre** sur la teinte : titre et icône d'une note, texte d'un badge accent (≥ 4,5:1) | `#795f02` |
+
+- **Pas de gros aplats** : un bloc mis en avant prend la teinte avec son filet, jamais l'aplat plein.
+- **États** : une note est à l'accent ; conseil reste vert (`success-*`), attention orange (`warning-*`), important rouge (`danger-*`), pour qu'un état ne se confonde jamais avec l'accent. Chaque ton a sa teinte, son filet et son encre (`*-tint`, `*-line`, `*-ink`), plus foncée que la couleur d'état d'une app pour tenir 4,5:1 sur la teinte.
+
+## Composants et règles
+
+| Sujet | Règle |
+| --- | --- |
+| Titres | numéro de section dans une **étiquette** d'accent (mono), sous-section dans une étiquette teintée ; **numéro simple** en option. Petit titre (h4) en capitales espacées, `accent-text` |
+| Encadrés | **Teinté** (note courte) ou **Bandeau** (encadré long), à la couleur de leur ton, avec icône. Jamais de liseré seul sur le côté |
+| Badges et chips | deux composants différents. Le **badge** (rectangle teinté, `radius-sm`, sans point) colore un mot dans un texte, un tableau, une liste : « Bêta », « fait », « v1.2 ». La **chip** (pilule avec point) donne l'état d'un objet dans une interface. Le **tag** classe, sans couleur |
+| Code | toujours **clair** en clair (`code-bg` = `surface`), cadre à 8 px, barre de titre `surface-subtle` avec icône, nom et langage ; terminal compris ; même bloc dans les apps |
+| Listes | puces et numéros à l'accent (`accent-mark`), numéros en gras suivis d'un point, sans case autour |
+| Légendes | « Tableau 4. », « Figure 3. » en `accent-mark` gras (encre en épuré), sans étiquette ; tableau légendé au-dessus, figure en dessous |
+| Citation | un petit guillemet à l'accent et le texte, sans bloc ni barre |
+| Tableaux | **Panneau** à en-tête teinté (gris en épuré) ; **Filets** pour les comptes et les montants (filets d'accent, ou d'encre en épuré) ; **Surligné** dans le thème Surligneur. Jamais d'en-tête en aplat plein |
+| Métadonnées | jamais en rangée de cases : une ligne de texte (« Alexis Munch · 30 novembre 2026 · version 1.2 »), ou le pied de page |
+| Chiffres clés | jamais de grands chiffres dans des cases : une ligne sous un filet, « **22** tables protégées · **3** contrôles par requête », le chiffre en gras à l'accent |
+| Page de garde | sobre : marque et type en haut, titre, chapeau, petit filet d'accent, une ligne auteur · date · version ; diffusion et statut en pied de page |
+| Schémas | **S1J** par défaut, partout ; **SJ** pour un schéma à lire de loin ; **Cartes** en HTML pour une idée simple. Hanken Grotesk. Le bloc mis en avant prend `accent-tint` et `accent-line` ; la couleur d'accent se change à la demande |
+| Formules | en ligne, centrées et numérotées (1), ou dans un encadré pour une formule clé ; en **MathML** (affiché par le navigateur, sans script ni police à embarquer) |
+| Graphiques | voir plus bas |
+
+## Une base, pas un carcan
+
+Ces composants sont à reprendre tels quels dans la plupart des cas, en respectant leurs standards (coins, couleurs d'état, contrastes, typographie, numérotation). Mais la liste n'est pas fermée.
+
+- **Un composant qui manque se crée**, avec les règles du thème : mêmes coins, mêmes tons, même accent, mêmes polices, uniquement des tokens. On ne force pas une information dans un tableau ou un encadré qui ne lui va pas.
+- **Un composant peut s'adapter** à un document ou à la demande, surtout ses couleurs : un schéma en bleu, un document sans accent (épuré), un tableau plus dense.
+- **Le style évolue** : un composant réussi, ou une adaptation qui revient souvent, rejoint ce dépôt (puis `bun run ecrit` et la synchro des skills).
+
+## Code
+
+Fond `code-bg` dans un cadre `border-strong` à 8 px, barre `surface-subtle` avec une icône (fichier ou terminal), le nom et le langage. Coloration (classes Prism `.token.*`, ou `tok-*` à la main) :
+
+| Élément | Token | Clair |
+| --- | --- | --- |
+| mot-clé | `code-keyword` | violet `#7c3aed` |
+| chaîne | `code-string` | jaune foncé `#8a6d00` |
+| nombre | `code-number` | orange `#b45309` |
+| fonction, option de commande | `code-function` | bleu `#1d4ed8` |
+| clé YAML, type | `code-type` | sarcelle `#0f766e` |
+| commentaire | `code-comment` | gris `#6a6d71`, italique |
+| invite `$` | `accent-text`, gras ; commande en gras, sortie en `text-muted`, « ok » en `success-ink` | |
+
+Toutes dépassent 4,5:1 sur `code-bg`, en clair comme en sombre (vérifié par `bun test`).
+
+## Graphiques
+
+| Rôle | Tokens |
+| --- | --- |
+| Séries, dans cet ordre, sans jamais les faire tourner | `series-1` jaune `#e5ad00`, `series-2` bleu ardoise `#4361a8`, `series-3` sarcelle `#0f9480`, `series-4` terre cuite `#cc5a3a`, `series-5` violet `#8061bd` |
+| Contexte, périodes passées | `series-context` gris `#cdd1d6` |
+| Une grandeur (carte de chaleur) | de `surface-muted` à `series-1`, en paliers de `color-mix` |
+| Au-dessus, au-dessous d'une référence | `series-4` et `series-2`, zéro en gris |
+
+La palette passe le contrôle des daltonismes (écart d'au moins 10,8 entre voisines) ; un nuage de points s'arrête à trois séries. `series-1` est à ~2:1 sur blanc : un graphique jaune a toujours sa légende, ses valeurs ou son tableau. Le gris porte le contexte, le jaune ce qui compte. Barres de 18 px au plus, bout arrondi à 3 px ; barres classées, répartition et jauges sur un rail fin de 6 à 10 px ; traits de 2 px ; points de 8 px cerclés de `surface` ; grille presque invisible (`border`) ; légende dès deux séries ; un chiffre seulement là où il compte ; le texte reste à l'encre, jamais à la couleur de la série. **Pas de camembert** (une répartition ou des barres classées), **pas de double axe**. La palette des séries ne suit pas l'accent : elle est validée telle quelle.
+
+## Les coins, comme Zinc
+
+| Thème | Échelle | Où |
+| --- | --- | --- |
+| Zinc | 4 · 6 · 8 · 12 px | étiquettes, touches, tags 4 ; badges et boutons 6 ; encadrés, code, tableaux, étapes 8 ; panneau de la doc-site 12 |
+| Surligneur | 4 · 6 · 8 px | badges 4, numéros d'étape 6, blocs 8 |
+
+## Autres formats
+
+| Format | Règle |
+| --- | --- |
+| **Lettre** | à gauche, l'expéditeur, l'objet et le texte ; alignés sur la marge de droite, le destinataire à hauteur de fenêtre, le lieu et la date, la signature sous un petit trait d'accent. Objet, référence et pièces jointes avec leur libellé en petites capitales |
+| **Fiche mémo** | une page, deux colonnes, sections numérotées en étiquettes ; commande en mono à gauche, effet à droite ; un filet d'accent sous le titre |
+| **Email** | un message écrit à quelqu'un : objet qui dit la demande, salutation, contexte en une phrase, la demande en gras, les détails en liste, l'échéance, une formule courte, une signature (petit trait d'accent, nom, rôle et téléphone). Police du lecteur (Segoe UI, Arial), aucune autre couleur |
+
+## Principes
+
+- **Simple, classique, moderne**, jamais « généré par IA » : pas de dégradés décoratifs, pas de verre dépoli ni de reflets, pas d'emoji en guise d'icônes, pas de police fantaisie.
+- **De la couleur qui a un sens** : l'accent pour les repères, les tons d'état pour les encadrés et les badges, la coloration du code ; le décor reste neutre.
+- **Ni tout rond, ni tout carré** : l'échelle de coins de Zinc.
+- **Pas d'informations en cases** : métadonnées et chiffres clés s'écrivent en ligne.
+- `text` à 12:1 au moins sur `surface` ; tout texte coloré à 4,5:1 au moins sur son fond. Rien ne dépend de la teinte seule : la légende d'un schéma ou d'un graphique nomme chaque couleur.
+- Typographie française : espaces fines insécables avant `: ; ! ?` et dans les guillemets « », espace insécable dans « tableau 4 » et « 48 h ».
+
+## Historique
+
+- **Explorations 1 à 3** (catalogue « Écrit », validé le 6 décembre 2026) : le style d'alors des skills, puis quatre directions jaunes (Zinc papier, Surligneur, Signal, Carnet). Zinc papier est devenu Zinc, Surligneur le thème annexe ; de Carnet sont venus les encadrés teintés avec icône. Mise au point des encadrés, du code clair, des tableaux, des titres, des formules et des graphiques.
+- **Intégration dans Zinc** (6 décembre 2026) : les valeurs sombres reprennent celles de Zinc ; les jaunes de l'écrit dérivent de l'accent par le moteur de thème ; la recherche de la doc-site redevient une pilule ; les schémas passent en Hanken Grotesk ; badge, encadré et bloc de code rejoignent le cœur de Zinc (le bloc de code clair sert aussi aux apps).

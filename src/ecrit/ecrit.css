@@ -1,0 +1,1047 @@
+/* Zinc · Écrit — l'annexe de Zinc pour tout ce qui s'écrit : documents A4, pages
+   explicatives, petites documentations, schémas, lettres, fiches.
+
+   Elle s'ajoute à zinc.css (tokens, badges, encadrés, blocs de code du cœur)
+   et ne lit que des tokens : aucune couleur, police ou coin en dur. Le contenu
+   se place dans un conteneur `.zn-prose`.
+
+   Options, sur n'importe quel ancêtre :
+   - data-tone="epure"          les touches d'accent (numéros, légendes,
+                                en-têtes de tableau, guillemet) passent au gris ;
+                                seule l'étiquette de section garde l'accent ;
+   - data-numbering="simple"    numéros de titre sans étiquette (« 4. ») ;
+   - data-variant="surligneur"  thème annexe : Figtree, l'accent en surligneur
+                                (à demander explicitement ; neutre « chaud »).
+
+   Les réglages internes (--ze-*) ne sont jamais déclarés par défaut : chaque
+   règle lit `var(--ze-…, <token>)`, pour qu'un bloc en data-theme="dark"
+   garde les bonnes valeurs. */
+
+[data-tone="epure"] {
+  --ze-mark: var(--text);
+  --ze-kicker: var(--text-muted);
+  --ze-sublabel: var(--surface-muted);
+  --ze-subline: var(--border);
+  --ze-on-sublabel: var(--text-muted);
+  --ze-eyebrow: var(--text-muted);
+  --ze-thead: var(--surface-subtle);
+  --ze-thead-line: var(--border);
+  --ze-current: var(--surface-subtle);
+  --ze-total: var(--surface-subtle);
+  --ze-rule: var(--text);
+  --ze-track: var(--surface-muted);
+  --ze-box: var(--surface-subtle);
+  --ze-boxline: var(--border);
+  --ze-step-open: var(--surface-subtle);
+}
+
+@layer components {
+  /* ---- Texte ----------------------------------------------------------- */
+  .zn-prose {
+    font-family: var(--font-sans);
+    font-size: var(--type-doc-body-size);
+    line-height: var(--type-doc-body-line);
+    color: var(--text);
+    font-variant-numeric: proportional-nums;
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+  .zn-prose :where(p, ul, ol, dl, pre, table, figure, blockquote) {
+    margin-top: 0;
+  }
+  .zn-prose :where(p) {
+    margin: 0 0 var(--space-3);
+  }
+  .zn-prose strong,
+  .zn-prose b {
+    font-weight: 650;
+  }
+  .zn-prose a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--ze-mark, var(--accent-mark));
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+  .zn-prose a:hover {
+    color: var(--accent-text);
+  }
+
+  /* Surtitre au-dessus du titre : « EXPLICATION · ZORG · SÉCURITÉ ». */
+  .zn-kicker {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-sans);
+    font-size: var(--type-eyebrow-size);
+    line-height: var(--type-eyebrow-line);
+    font-weight: 700;
+    letter-spacing: var(--type-eyebrow-tracking);
+    text-transform: uppercase;
+    color: var(--ze-kicker, var(--accent-text));
+  }
+  .zn-kicker b {
+    color: var(--accent-text);
+  }
+
+  .zn-prose h1,
+  .zn-title {
+    margin: 0 0 var(--space-3);
+    font-family: var(--type-doc-title-family);
+    font-size: var(--type-doc-title-size);
+    line-height: var(--type-doc-title-line);
+    font-weight: var(--type-doc-title-weight);
+    letter-spacing: var(--type-doc-title-tracking);
+    text-wrap: balance;
+  }
+  .zn-lead {
+    margin: 0 0 var(--space-3);
+    font-size: var(--type-doc-lead-size);
+    line-height: var(--type-doc-lead-line);
+    color: var(--text-soft);
+    text-wrap: pretty;
+  }
+  /* Métadonnées : jamais en cases, une ligne de texte. */
+  .zn-meta {
+    margin: 0 0 var(--space-6);
+    font-size: var(--type-doc-small-size);
+    line-height: var(--type-doc-small-line);
+    color: var(--text-muted);
+  }
+  .zn-meta > b,
+  .zn-meta > strong {
+    color: var(--text);
+    font-weight: 650;
+  }
+  .zn-meta > * + *::before {
+    content: "·";
+    margin: 0 var(--space-2);
+    color: var(--text-faint);
+    font-weight: 400;
+  }
+
+  /* ---- Titres : numéro dans une étiquette (par défaut) ou simple --------- */
+  .zn-prose h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: var(--space-8) 0 10px;
+    font-size: var(--type-doc-section-size);
+    line-height: var(--type-doc-section-line);
+    font-weight: var(--type-doc-section-weight);
+    letter-spacing: var(--type-doc-section-tracking);
+    text-wrap: balance;
+    break-after: avoid;
+  }
+  .zn-prose h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: var(--space-6) 0 var(--space-2);
+    font-size: var(--type-doc-subsection-size);
+    line-height: var(--type-doc-subsection-line);
+    font-weight: var(--type-doc-subsection-weight);
+    break-after: avoid;
+  }
+  .zn-prose h4 {
+    margin: 22px 0 6px;
+    font-size: var(--type-eyebrow-size);
+    line-height: var(--type-eyebrow-line);
+    font-weight: 700;
+    letter-spacing: var(--type-eyebrow-tracking);
+    text-transform: uppercase;
+    color: var(--ze-eyebrow, var(--accent-text));
+    break-after: avoid;
+  }
+  .zn-num {
+    flex: none;
+    position: relative;
+    top: -2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: var(--radius-xs);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    box-sizing: border-box;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-prose h3 .zn-num {
+    top: -1px;
+    min-width: 30px;
+    height: 20px;
+    padding: 0 5px;
+    border: 1px solid var(--ze-subline, var(--accent-line));
+    background: var(--ze-sublabel, var(--accent-tint));
+    color: var(--ze-on-sublabel, var(--accent-ink));
+    font-size: 11.5px;
+  }
+  [data-numbering="simple"] .zn-num,
+  [data-numbering="simple"] .zn-prose h3 .zn-num {
+    top: 0;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ze-mark, var(--accent-mark));
+    font: inherit;
+  }
+  [data-numbering="simple"] h2 > .zn-num::after {
+    content: ".";
+  }
+
+  /* ---- Listes ------------------------------------------------------------ */
+  .zn-prose :where(ul, ol) {
+    margin: 0 0 var(--space-3);
+    padding-left: 22px;
+  }
+  .zn-prose :where(li) {
+    margin: 4px 0;
+    padding-left: 4px;
+  }
+  .zn-prose li > :is(ul, ol) {
+    margin: 4px 0 0;
+  }
+  .zn-prose ul > li::marker {
+    color: var(--ze-mark, var(--accent-mark));
+  }
+  .zn-prose ul ul > li {
+    list-style-type: circle;
+  }
+  .zn-prose ol > li::marker {
+    color: var(--ze-mark, var(--accent-mark));
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Définitions courtes : sigle à gauche, sens à droite. */
+  .zn-defs {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px var(--space-6);
+    margin: 0 0 var(--space-4);
+  }
+  .zn-defs dt {
+    font-weight: 700;
+  }
+  .zn-defs dd {
+    margin: 0;
+    color: var(--text-soft);
+  }
+
+  /* ---- Code en ligne, touches -------------------------------------------- */
+  .zn-prose :not(pre) > code {
+    padding: 1px 5px;
+    border-radius: var(--radius-xs);
+    background: var(--surface-muted);
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    white-space: nowrap;
+    box-decoration-break: clone;
+  }
+  .zn-callout :not(pre) > code {
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+  }
+  .zn-prose kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    border: 1px solid var(--border-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--radius-xs);
+    background: var(--surface);
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+    line-height: 1.3;
+    vertical-align: 1px;
+  }
+  .zn-prose .zn-code,
+  .zn-prose .zn-callout,
+  .zn-prose .zn-codetabs {
+    margin: var(--space-4) 0;
+  }
+  .zn-prose .zn-code pre {
+    font-size: var(--type-doc-code-size);
+    line-height: var(--type-doc-code-line);
+  }
+
+  /* ---- Citation : un guillemet accent, pas de bloc ni de barre ----------- */
+  .zn-prose blockquote {
+    position: relative;
+    margin: var(--space-5) 0;
+    padding: 2px 0 2px 32px;
+  }
+  .zn-prose blockquote::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 20px;
+    height: 20px;
+    background: var(--ze-mark, var(--accent-mark));
+    transform: rotate(180deg);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2zM5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2zM5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-prose blockquote p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.55;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+  .zn-prose blockquote footer {
+    margin-top: 6px;
+    font-size: var(--type-doc-small-size);
+    color: var(--text-muted);
+  }
+  .zn-prose blockquote footer::before {
+    content: "— ";
+  }
+
+  /* ---- Notes de bas de page et renvois ----------------------------------- */
+  .zn-fnref {
+    margin-left: 1px;
+    font-size: 0.7em;
+    font-weight: 700;
+    line-height: 0;
+    color: var(--accent-text);
+    text-decoration: none;
+  }
+  .zn-footnotes {
+    margin: var(--space-6) 0 0;
+    padding: 0 0 0 18px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text-soft);
+  }
+  .zn-footnotes::before {
+    content: "";
+    display: block;
+    width: 180px;
+    margin: 0 0 var(--space-2) -18px;
+    border-top: 1px solid var(--border-strong);
+  }
+  .zn-footnotes li {
+    margin: 2px 0;
+    padding-left: 2px;
+  }
+  .zn-footnotes li::marker {
+    color: var(--ze-mark, var(--accent-mark));
+    font-weight: 700;
+  }
+
+  /* ---- Légendes : « Tableau 4. », « Figure 3. » -------------------------- */
+  .zn-caption,
+  .zn-table > caption {
+    margin: var(--space-2) 0 0;
+    font-size: var(--type-doc-small-size);
+    line-height: var(--type-doc-small-line);
+    color: var(--text-soft);
+    text-align: left;
+  }
+  .zn-table > caption {
+    caption-side: top;
+    margin: 0;
+    padding: 0 0 var(--space-2);
+  }
+  .zn-caption-num {
+    margin-right: 6px;
+    font-weight: 700;
+    color: var(--ze-mark, var(--accent-mark));
+  }
+  .zn-figure {
+    margin: var(--space-5) 0;
+    break-inside: avoid;
+  }
+  .zn-figure > img,
+  .zn-figure > svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* ---- Tableaux : Panneau (par défaut), Filets ---------------------------- */
+  .zn-table-wrap {
+    overflow-x: auto;
+    margin: var(--space-4) 0;
+  }
+  .zn-table {
+    width: 100%;
+    margin: var(--space-4) 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--type-body-size);
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+  }
+  .zn-table-wrap > .zn-table {
+    margin: 0;
+  }
+  .zn-table :is(th, td) {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .zn-table thead th {
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-soft);
+    background: var(--ze-thead, var(--accent-tint));
+    border-bottom-color: var(--ze-thead-line, var(--accent-line));
+    white-space: nowrap;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-table :is(th, td).num {
+    text-align: right;
+  }
+  .zn-table td.ref,
+  .zn-ref {
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    color: var(--text-soft);
+  }
+  /* Panneau : cadre à 8 px. */
+  .zn-table:not(.zn-table-rules) {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .zn-table:not(.zn-table-rules) tr:last-child > :is(td, th) {
+    border-bottom: 0;
+  }
+  .zn-table:not(.zn-table-rules) tbody:not(:last-child) tr:last-child > td {
+    border-bottom: 1px solid var(--border);
+  }
+  .zn-table tr.is-current > td {
+    background: var(--ze-current, color-mix(in srgb, var(--accent-tint) 50%, var(--surface)));
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-table tr.is-current > td:first-child {
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  .zn-table :is(tfoot td, tr.is-total > td) {
+    font-weight: 700;
+    background: var(--ze-total, color-mix(in srgb, var(--accent-tint) 50%, var(--surface)));
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  /* Filets : pour les comptes et les montants. Pas de cadre ; filet épais
+     d'accent sous l'en-tête et en bas, filets fins entre les lignes. */
+  .zn-table-rules thead th {
+    background: none;
+    color: var(--text);
+    font-weight: 700;
+    border-bottom: 2.5px solid var(--ze-rule, var(--accent));
+  }
+  .zn-table-rules :is(tfoot td, tr.is-total > td) {
+    background: none;
+  }
+  .zn-table-rules > :last-child > tr:last-child > td {
+    border-bottom: 2.5px solid var(--ze-rule, var(--accent));
+  }
+  .zn-table-rules tfoot tr:first-child > td {
+    border-top: 1px solid var(--border-strong);
+  }
+
+  /* ---- Chiffres clés : une ligne sous un filet, jamais de cases ----------- */
+  .zn-figures {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px var(--space-6);
+    margin: var(--space-6) 0;
+    padding: var(--space-3) 0 0;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text-soft);
+    list-style: none;
+  }
+  .zn-figures > * {
+    margin: 0;
+    padding: 0;
+  }
+  .zn-figures b {
+    margin-right: 6px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ze-mark, var(--accent-mark));
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- Formules (composées à l'avance, KaTeX) ---------------------------- */
+  .zn-formula {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    margin: var(--space-5) 0;
+    break-inside: avoid;
+  }
+  .zn-formula > :first-child {
+    grid-column: 2;
+    margin: 0;
+  }
+  .zn-prose math {
+    font-size: 1.12em;
+  }
+  .zn-prose math[display="block"] {
+    margin: 0;
+  }
+  .zn-formula-num {
+    grid-column: 3;
+    justify-self: end;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+  .zn-formula-box {
+    margin: var(--space-5) 0;
+    padding: var(--space-4) var(--space-5) var(--space-3);
+    border: 1px solid var(--ze-boxline, var(--accent-line));
+    border-radius: var(--radius-md);
+    background: var(--ze-box, color-mix(in srgb, var(--accent-tint) 45%, var(--surface)));
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-formula-box > .zn-formula {
+    margin: var(--space-2) 0 0;
+  }
+  .zn-formula-title {
+    margin: 0;
+    font-size: var(--type-label-size);
+    font-weight: 650;
+  }
+
+  /* ---- Étapes qui se déplient --------------------------------------------- */
+  .zn-steps {
+    margin: var(--space-4) 0 var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .zn-step + .zn-step {
+    border-top: 1px solid var(--border);
+  }
+  .zn-step > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px var(--space-4) 11px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .zn-step > summary::-webkit-details-marker {
+    display: none;
+  }
+  .zn-step > summary::after {
+    content: "";
+    flex: none;
+    width: 14px;
+    height: 14px;
+    background: var(--text-faint);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  .zn-step[open] > summary::after {
+    transform: rotate(180deg);
+  }
+  .zn-step-num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    background: var(--surface-muted);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    box-sizing: border-box;
+  }
+  .zn-step[open] .zn-step-num {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .zn-step-meta {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-faint);
+  }
+  .zn-step[open] {
+    background: var(--ze-step-open, color-mix(in srgb, var(--accent-tint) 45%, var(--surface)));
+  }
+  .zn-step-body {
+    padding: 0 var(--space-4) 14px 48px;
+    color: var(--text-soft);
+  }
+  .zn-step-body > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* ---- Onglets de code : une piste au-dessus du bloc ----------------------- */
+  .zn-codetabs {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--code-bg);
+    overflow: hidden;
+  }
+  .zn-codetabs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin: 6px 6px 0;
+    padding: 3px;
+    border-radius: var(--radius-sm);
+    background: var(--ze-track, var(--accent-tint));
+  }
+  .zn-codetabs-list > button {
+    all: unset;
+    padding: 3px var(--space-3);
+    border-radius: calc(var(--radius-sm) - 2px);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-soft);
+    cursor: pointer;
+  }
+  .zn-codetabs-list > button[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 650;
+    box-shadow: var(--shadow-sm);
+    outline: 1px solid var(--border);
+  }
+  .zn-codetabs-list > button:focus-visible {
+    outline: 2px solid var(--focus-ring);
+  }
+  .zn-codetabs > [role="tabpanel"] > pre,
+  .zn-codetabs > pre {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: var(--type-doc-code-size);
+    line-height: var(--type-doc-code-line);
+  }
+  .zn-codetabs .zn-code {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* ---- Schéma en cartes : plusieurs sources vers une seule cible ---------- */
+  .zn-flow {
+    margin: var(--space-5) 0;
+  }
+  .zn-flow-sources {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    padding-bottom: 22px;
+  }
+  .zn-flow-sources::after {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: 0;
+    height: 12px;
+    border: 1px solid var(--border-strong);
+    border-top: 0;
+    border-radius: 0 0 var(--radius-xs) var(--radius-xs);
+  }
+  .zn-flow-item,
+  .zn-flow-target {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+  .zn-flow-item b,
+  .zn-flow-target b {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--text);
+  }
+  .zn-flow-item b::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .zn-flow-target {
+    position: relative;
+    width: fit-content;
+    min-width: 40%;
+    margin: 12px auto 0;
+    border-color: var(--ze-boxline, var(--accent-line));
+    background: var(--ze-box, var(--accent-tint));
+    text-align: center;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-flow-target b {
+    justify-content: center;
+  }
+  .zn-flow-target::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -13px;
+    height: 12px;
+    border-left: 1px solid var(--border-strong);
+  }
+
+  /* ---- Graphiques simples en HTML ----------------------------------------
+     Les séries : --series-1 … --series-5 dans cet ordre, --series-context
+     pour le contexte. Le texte reste à l'encre, jamais à la couleur. */
+  .zn-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px var(--space-4);
+    margin: 0 0 var(--space-2);
+    padding: 0;
+    font-size: 12.5px;
+    color: var(--text-soft);
+    list-style: none;
+  }
+  .zn-legend > * {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+  }
+  .zn-legend > *::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--c, var(--series-1));
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  /* Barres classées, jauges : un rail fin et sa part. --v entre 0 et 1. */
+  .zn-bars {
+    display: grid;
+    gap: 14px;
+    margin: var(--space-4) 0;
+  }
+  .zn-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px var(--space-3);
+    align-items: baseline;
+    font-size: 13px;
+  }
+  .zn-bar > :nth-child(2) {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .zn-bar-rail {
+    grid-column: 1 / -1;
+    position: relative;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--surface-muted);
+    overflow: hidden;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-bar-rail::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--v, 0) * 100%);
+    border-radius: inherit;
+    background: var(--c, var(--series-1));
+  }
+  .zn-bar.is-over .zn-bar-rail {
+    --c: var(--series-4);
+  }
+  .zn-bar.is-over > :nth-child(2) {
+    color: var(--warning-ink);
+  }
+  /* Répartition : une barre fine découpée en parts (remplace le camembert). */
+  .zn-split {
+    display: flex;
+    gap: 3px;
+    height: 10px;
+    margin: var(--space-2) 0 var(--space-3);
+  }
+  .zn-split > i {
+    flex: var(--v, 1) 1 0;
+    border-radius: 3px;
+    background: var(--c, var(--series-1));
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  /* Un graphique en SVG : texte des axes en text-muted, grille en border. */
+  .zn-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-family: var(--font-sans);
+    font-size: 11px;
+  }
+  .zn-chart text {
+    fill: var(--text-muted);
+  }
+  .zn-chart .grid {
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+  .zn-chart .axis {
+    stroke: var(--border-strong);
+  }
+
+  /* ---- Impression ---------------------------------------------------------- */
+  @media print {
+    .zn-prose :is(.zn-code, .zn-callout, .zn-figure, .zn-formula-box, .zn-flow, .zn-bars, blockquote, tr) {
+      break-inside: avoid;
+    }
+    .zn-step-body {
+      display: block;
+    }
+  }
+
+  /* ---- Écran étroit : rien ne dépasse --------------------------------------- */
+  @media (max-width: 640px) {
+    .zn-prose h1,
+    .zn-title {
+      font-size: calc(var(--type-doc-title-size) * 0.72);
+    }
+    .zn-prose h2 {
+      font-size: calc(var(--type-doc-section-size) * 0.9);
+    }
+    .zn-prose .zn-code pre,
+    .zn-codetabs pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .zn-prose :not(pre) > code {
+      white-space: normal;
+    }
+    .zn-flow-sources {
+      grid-template-columns: 1fr 1fr;
+    }
+    .zn-step-meta {
+      display: none;
+    }
+  }
+}
+
+/* ---- Thème annexe Surligneur ------------------------------------------------
+   Figtree, coins 4 · 6 · 8 (tokens de la variante), l'accent en surligneur.
+   Avec le neutre « chaud ». Seulement sur demande explicite. */
+[data-variant="surligneur"] {
+  --ze-hl: color-mix(in srgb, var(--accent) 52%, var(--surface));
+  --ze-hl-soft: color-mix(in srgb, var(--accent) 22%, var(--surface));
+}
+@layer components {
+  [data-variant="surligneur"] .zn-prose {
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+  [data-variant="surligneur"] :is(.zn-prose h1, .zn-title) {
+    font-weight: 850;
+    letter-spacing: -0.03em;
+  }
+  [data-variant="surligneur"] .zn-kicker {
+    font-size: 12.5px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  [data-variant="surligneur"] .zn-kicker b {
+    padding: 0 4px;
+    background: var(--ze-hl);
+    color: var(--text);
+    font-weight: 750;
+  }
+  [data-variant="surligneur"] .zn-prose :is(h2, h3) {
+    display: block;
+    width: fit-content;
+    padding: 0 3px;
+    margin-left: -3px;
+    background: linear-gradient(transparent 58%, var(--ze-hl) 58%);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  [data-variant="surligneur"] .zn-prose h2 {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.022em;
+  }
+  [data-variant="surligneur"] .zn-prose h3 {
+    font-size: 18.5px;
+    font-weight: 750;
+    background: linear-gradient(transparent 62%, var(--ze-hl-soft) 62%);
+  }
+  [data-variant="surligneur"] .zn-num,
+  [data-variant="surligneur"] .zn-prose h3 .zn-num {
+    top: 0;
+    min-width: 0;
+    height: auto;
+    margin-right: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+  [data-variant="surligneur"] .zn-prose h4 {
+    color: var(--text);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  [data-variant="surligneur"] .zn-prose ol > li::marker {
+    color: var(--text);
+    font-weight: 800;
+  }
+  [data-variant="surligneur"] .zn-callout {
+    padding: 13px var(--space-4) 14px;
+    border: 0;
+  }
+  [data-variant="surligneur"] .zn-callout::before {
+    content: none;
+  }
+  [data-variant="surligneur"] .zn-callout-title {
+    display: inline;
+    margin-right: 6px;
+    padding: 0 4px;
+    background: var(--zn-callout-line, var(--ze-hl));
+    color: var(--text);
+    font-weight: 800;
+  }
+  [data-variant="surligneur"] .zn-callout-title + p {
+    display: inline;
+  }
+  [data-variant="surligneur"] .zn-callout-band {
+    background: var(--zn-callout-tint, var(--surface-subtle));
+  }
+  [data-variant="surligneur"] .zn-callout-band > .zn-callout-title {
+    padding: 0 4px;
+    border: 0;
+    font-size: inherit;
+  }
+  [data-variant="surligneur"] .zn-callout-band > :not(.zn-callout-title) {
+    padding: 0;
+  }
+  [data-variant="surligneur"] .zn-callout-note {
+    --zn-callout-line: var(--ze-hl);
+  }
+  [data-variant="surligneur"] .zn-badge {
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: var(--zn-badge-line, var(--surface-muted));
+    color: var(--text);
+    font-weight: 750;
+  }
+  [data-variant="surligneur"] .zn-badge-accent {
+    --zn-badge-line: var(--ze-hl);
+  }
+  [data-variant="surligneur"] .zn-prose blockquote {
+    padding-left: 18px;
+  }
+  [data-variant="surligneur"] .zn-prose blockquote::before {
+    top: 4px;
+    bottom: 4px;
+    width: 6px;
+    height: auto;
+    border-radius: 3px;
+    background: var(--ze-hl);
+    transform: none;
+    -webkit-mask: none;
+    mask: none;
+  }
+  [data-variant="surligneur"] .zn-prose blockquote p {
+    font-size: 17px;
+  }
+  [data-variant="surligneur"] .zn-caption-num {
+    padding: 0 4px;
+    background: var(--ze-hl);
+    color: var(--text);
+  }
+  [data-variant="surligneur"] .zn-figures b {
+    padding: 0 3px;
+    background: linear-gradient(transparent 55%, var(--ze-hl) 55%);
+    color: var(--text);
+  }
+  /* Tableau Surligné : trait épais sous l'en-tête, total surligné. */
+  [data-variant="surligneur"] .zn-table {
+    border: 0;
+    border-radius: 0;
+  }
+  [data-variant="surligneur"] .zn-table thead th {
+    background: none;
+    color: var(--text);
+    font-weight: 750;
+    border-bottom: 2.5px solid var(--accent);
+  }
+  [data-variant="surligneur"] .zn-table :is(tfoot td, tr.is-total > td) {
+    background: var(--ze-hl);
+  }
+  [data-variant="surligneur"] .zn-table tr:last-child > td {
+    border-bottom: 1px solid var(--border);
+  }
+  [data-variant="surligneur"] .zn-table :is(tfoot tr:last-child > td, tr.is-total:last-child > td) {
+    border-bottom: 0;
+  }
+  [data-variant="surligneur"] .zn-step[open] .zn-step-num,
+  [data-variant="surligneur"] .zn-step-num {
+    border: 0;
+    background: var(--ze-hl-soft);
+    color: var(--text);
+  }
+  [data-variant="surligneur"] .zn-step[open] .zn-step-num {
+    background: var(--ze-hl);
+  }
+  [data-variant="surligneur"] .zn-step[open] {
+    background: none;
+  }
+  [data-variant="surligneur"] .zn-steps {
+    border-width: 1px 0;
+    border-radius: 0;
+  }
+  [data-variant="surligneur"] .zn-codetabs-list {
+    background: var(--surface-muted);
+  }
+}
