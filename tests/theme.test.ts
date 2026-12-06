@@ -6,6 +6,7 @@ import {
   type ColorTokens,
   NEUTRALS,
   TEXT_GROUNDS,
+  TONES,
   type ThemeMode,
   type ThemeSeed,
   buildTheme,
@@ -45,6 +46,13 @@ function failures(t: ColorTokens): string[] {
   check("text", TEXT_GROUNDS, CONTRAST.text);
   check("text-muted", TEXT_GROUNDS, CONTRAST.text);
   check("text-faint", TEXT_GROUNDS, CONTRAST.text);
+  check("text-soft", TEXT_GROUNDS, CONTRAST.text);
+  // L'écrit : encre sur teinte (note, badges), texte courant sur la teinte, coloration du code.
+  check("accent-ink", ["accent-tint"], CONTRAST.text);
+  check("text", ["accent-tint"], CONTRAST.text);
+  for (const tone of TONES) check(`${tone}-ink` as keyof ColorTokens, [`${tone}-tint` as keyof ColorTokens], CONTRAST.text);
+  for (const c of ["code-keyword", "code-string", "code-number", "code-function", "code-type", "code-comment", "text"] as const)
+    check(c, ["code-bg"], CONTRAST.text);
   check("accent-text", TEXT_GROUNDS, CONTRAST.text);
   check("border-control", TEXT_GROUNDS, CONTRAST.ui);
   check("focus-ring", TEXT_GROUNDS, CONTRAST.ui);

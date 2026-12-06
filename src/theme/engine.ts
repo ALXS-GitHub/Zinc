@@ -59,6 +59,7 @@ type NeutralName =
   | "border-strong"
   | "border-control"
   | "text"
+  | "text-soft"
   | "text-muted"
   | "text-faint";
 
@@ -74,6 +75,7 @@ const NEUTRAL_STEPS: Record<ThemeMode, Record<NeutralName, readonly [number, num
     "border-strong": [0.86, 1],
     "border-control": [0.635, 1],
     text: [0.235, 1.8],
+    "text-soft": [0.362, 1.95],
     "text-muted": [0.475, 1.5],
     "text-faint": [0.535, 1.2],
   },
@@ -87,6 +89,7 @@ const NEUTRAL_STEPS: Record<ThemeMode, Record<NeutralName, readonly [number, num
     "border-strong": [0.355, 1.4],
     "border-control": [0.53, 1.2],
     text: [0.95, 0.5],
+    "text-soft": [0.842, 0.8],
     "text-muted": [0.75, 1],
     "text-faint": [0.645, 1],
   },
@@ -96,6 +99,52 @@ const NEUTRAL_STEPS: Record<ThemeMode, Record<NeutralName, readonly [number, num
 const STATES: Record<ThemeMode, Record<"danger" | "on-danger" | "success" | "warning" | "info", string>> = {
   light: { danger: "#dc2626", "on-danger": "#ffffff", success: "#15803d", warning: "#c2410c", info: "#2563eb" },
   dark: { danger: "#f87171", "on-danger": "#1f0707", success: "#4ade80", warning: "#fb923c", info: "#60a5fa" },
+};
+
+/** Tons des encadrés et des badges colorés : un fond teinté opaque, son filet, et l'encre posée dessus. */
+export const TONES = ["success", "warning", "danger", "info"] as const;
+export type Tone = (typeof TONES)[number];
+type ToneName = `${Tone}-${"tint" | "line" | "ink"}`;
+
+const TONE_VALUES: Record<ThemeMode, Record<ToneName, string>> = {
+  light: {
+    "success-tint": "#eaf6ee", "success-line": "#bfdfc9", "success-ink": "#166534",
+    "warning-tint": "#fdeee5", "warning-line": "#f3c9ae", "warning-ink": "#9a3412",
+    "danger-tint": "#fdecec", "danger-line": "#f2c0c0", "danger-ink": "#b91c1c",
+    "info-tint": "#eaf1fd", "info-line": "#c3d4f5", "info-ink": "#1d4ed8",
+  },
+  dark: {
+    "success-tint": "#0f2117", "success-line": "#1f4a31", "success-ink": "#4ade80",
+    "warning-tint": "#26170c", "warning-line": "#5a3218", "warning-ink": "#fb923c",
+    "danger-tint": "#261111", "danger-line": "#5c2626", "danger-ink": "#f87171",
+    "info-tint": "#0f1a2b", "info-line": "#1e3a5f", "info-ink": "#60a5fa",
+  },
+};
+
+/** Coloration du code (clair : sur surface, sombre : sur surface-sunken). Indépendante de l'accent. */
+type CodeName = "code-keyword" | "code-string" | "code-number" | "code-function" | "code-type" | "code-comment";
+const CODE: Record<ThemeMode, Record<CodeName, string>> = {
+  light: {
+    "code-keyword": "#7c3aed", "code-string": "#8a6d00", "code-number": "#b45309",
+    "code-function": "#1d4ed8", "code-type": "#0f766e", "code-comment": "#6a6d71",
+  },
+  dark: {
+    "code-keyword": "#c4a5ff", "code-string": "#f2cf63", "code-number": "#f4a35e",
+    "code-function": "#7fb0ff", "code-type": "#5eead4", "code-comment": "#8b8e91",
+  },
+};
+
+/** Séries des graphiques, dans cet ordre (validées pour les daltonismes), et le gris du contexte. */
+type SeriesName = "series-1" | "series-2" | "series-3" | "series-4" | "series-5" | "series-context";
+const SERIES: Record<ThemeMode, Record<SeriesName, string>> = {
+  light: {
+    "series-1": "#e5ad00", "series-2": "#4361a8", "series-3": "#0f9480",
+    "series-4": "#cc5a3a", "series-5": "#8061bd", "series-context": "#cdd1d6",
+  },
+  dark: {
+    "series-1": "#facc15", "series-2": "#7b97d6", "series-3": "#2fbfa6",
+    "series-4": "#e0795a", "series-5": "#a58ae0", "series-context": "#43464b",
+  },
 };
 
 /** Seuils de contraste du système (WCAG 2.x AA). */
@@ -165,6 +214,22 @@ export function buildTheme(seed: ThemeSeed): ColorTokens {
   // focus-ring : l'aplat s'il tient 3:1 sur les plans, sinon accent-text.
   const focus = minContrast(fill, grounds) >= CONTRAST.ui ? fill : text;
 
+  // L'accent à l'écrit : la marque vive (numéros, légendes, chiffres clés, toujours en gras à côté
+  // de l'encre), la teinte opaque (fond d'une note, en-tête de tableau, bloc mis en avant), son filet,
+  // et l'encre posée sur la teinte (titre et icône d'une note), ≥ 4,5:1.
+  const light = mode === "light";
+  const mark = light && L > 0.7 ? oklchToHex(L - 0.035, C, H) : fill;
+  const tint = oklchToHex(light ? 0.963 : 0.23, C * (light ? 0.33 : 0.18), H);
+  const line = oklchToHex(light ? 0.893 : 0.37, C * (light ? 0.6 : 0.36), H);
+  const [tl] = rgbToOklch(hexToRgb(text));
+  let inkL = light ? Math.min(tl, L) - 0.035 : Math.max(0.88, textL);
+  const inkC = C * (light ? 0.6 : 0.9);
+  let tintInk = oklchToHex(inkL, inkC, H);
+  for (let guard = 0; contrast(tintInk, tint) < CONTRAST.text && guard < 100; guard++) {
+    inkL += light ? -0.01 : 0.01;
+    tintInk = oklchToHex(inkL, inkC, H);
+  }
+
   return {
     ...n,
     accent: fill,
@@ -173,7 +238,15 @@ export function buildTheme(seed: ThemeSeed): ColorTokens {
     "accent-text": text,
     "on-accent": onAccent,
     "focus-ring": focus,
+    "accent-mark": mark,
+    "accent-tint": tint,
+    "accent-line": line,
+    "accent-ink": tintInk,
     ...STATES[mode],
+    ...TONE_VALUES[mode],
+    ...CODE[mode],
+    ...SERIES[mode],
+    "code-bg": light ? n.surface : n["surface-sunken"],
   };
 }
 

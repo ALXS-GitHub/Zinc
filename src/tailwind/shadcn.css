@@ -38,11 +38,11 @@
   /* --border : même nom, même sens. */
   --input: var(--border-control);
   --ring: var(--focus-ring);
-  --chart-1: var(--accent);
-  --chart-2: var(--info);
-  --chart-3: var(--success);
-  --chart-4: var(--warning);
-  --chart-5: var(--text-muted);
+  --chart-1: var(--series-1);
+  --chart-2: var(--series-2);
+  --chart-3: var(--series-3);
+  --chart-4: var(--series-4);
+  --chart-5: var(--series-5);
   --sidebar: var(--bg);
   --sidebar-foreground: var(--text);
   --sidebar-primary: var(--accent);

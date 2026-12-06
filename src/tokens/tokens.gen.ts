@@ -44,6 +44,10 @@ export const color = {
     "light": "#1b1e23",
     "dark": "#edeef0"
   },
+  "text-soft": {
+    "light": "#3a3e44",
+    "dark": "#c9cbce"
+  },
   "text-muted": {
     "light": "#595d61",
     "dark": "#abaeb2"
@@ -76,6 +80,22 @@ export const color = {
     "light": "{accent-text}",
     "dark": "{accent}"
   },
+  "accent-mark": {
+    "light": "#e9ba00",
+    "dark": "#facc15"
+  },
+  "accent-tint": {
+    "light": "#fff2cf",
+    "dark": "#221c0b"
+  },
+  "accent-line": {
+    "light": "#f5da8c",
+    "dark": "#4c3e13"
+  },
+  "accent-ink": {
+    "light": "#795f02",
+    "dark": "#fcd34a"
+  },
   "danger": {
     "light": "#dc2626",
     "dark": "#f87171"
@@ -95,6 +115,106 @@ export const color = {
   "info": {
     "light": "#2563eb",
     "dark": "#60a5fa"
+  },
+  "success-tint": {
+    "light": "#eaf6ee",
+    "dark": "#0f2117"
+  },
+  "success-line": {
+    "light": "#bfdfc9",
+    "dark": "#1f4a31"
+  },
+  "success-ink": {
+    "light": "#166534",
+    "dark": "#4ade80"
+  },
+  "warning-tint": {
+    "light": "#fdeee5",
+    "dark": "#26170c"
+  },
+  "warning-line": {
+    "light": "#f3c9ae",
+    "dark": "#5a3218"
+  },
+  "warning-ink": {
+    "light": "#9a3412",
+    "dark": "#fb923c"
+  },
+  "danger-tint": {
+    "light": "#fdecec",
+    "dark": "#261111"
+  },
+  "danger-line": {
+    "light": "#f2c0c0",
+    "dark": "#5c2626"
+  },
+  "danger-ink": {
+    "light": "#b91c1c",
+    "dark": "#f87171"
+  },
+  "info-tint": {
+    "light": "#eaf1fd",
+    "dark": "#0f1a2b"
+  },
+  "info-line": {
+    "light": "#c3d4f5",
+    "dark": "#1e3a5f"
+  },
+  "info-ink": {
+    "light": "#1d4ed8",
+    "dark": "#60a5fa"
+  },
+  "code-bg": {
+    "light": "{surface}",
+    "dark": "{surface-sunken}"
+  },
+  "code-keyword": {
+    "light": "#7c3aed",
+    "dark": "#c4a5ff"
+  },
+  "code-string": {
+    "light": "#8a6d00",
+    "dark": "#f2cf63"
+  },
+  "code-number": {
+    "light": "#b45309",
+    "dark": "#f4a35e"
+  },
+  "code-function": {
+    "light": "#1d4ed8",
+    "dark": "#7fb0ff"
+  },
+  "code-type": {
+    "light": "#0f766e",
+    "dark": "#5eead4"
+  },
+  "code-comment": {
+    "light": "#6a6d71",
+    "dark": "#8b8e91"
+  },
+  "series-1": {
+    "light": "#e5ad00",
+    "dark": "#facc15"
+  },
+  "series-2": {
+    "light": "#4361a8",
+    "dark": "#7b97d6"
+  },
+  "series-3": {
+    "light": "#0f9480",
+    "dark": "#2fbfa6"
+  },
+  "series-4": {
+    "light": "#cc5a3a",
+    "dark": "#e0795a"
+  },
+  "series-5": {
+    "light": "#8061bd",
+    "dark": "#a58ae0"
+  },
+  "series-context": {
+    "light": "#cdd1d6",
+    "dark": "#43464b"
   }
 } as const;
 export type ColorTokenName = keyof typeof color;
@@ -161,7 +281,8 @@ export const fontFamilies = {
   "display": "\"Hanken Grotesk Variable\", \"Hanken Grotesk\", \"Segoe UI\", ui-sans-serif, system-ui, sans-serif",
   "mono": "\"JetBrains Mono Variable\", \"JetBrains Mono\", \"Cascadia Mono\", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace",
   "sans-tempere": "\"Plus Jakarta Sans Variable\", \"Plus Jakarta Sans\", \"Segoe UI\", ui-sans-serif, system-ui, sans-serif",
-  "display-tempere": "\"Outfit Variable\", Outfit, \"Segoe UI\", ui-sans-serif, system-ui, sans-serif"
+  "display-tempere": "\"Outfit Variable\", Outfit, \"Segoe UI\", ui-sans-serif, system-ui, sans-serif",
+  "surligneur": "\"Figtree Variable\", Figtree, \"Segoe UI\", ui-sans-serif, system-ui, sans-serif"
 } as const;
 export type FontFamilyName = keyof typeof fontFamilies;
 
@@ -214,6 +335,69 @@ export const typeStyles = {
     "lineHeight": "18px",
     "fontWeight": 400,
     "letterSpacing": "0"
+  },
+  "doc-title": {
+    "family": "display",
+    "fontSize": "40px",
+    "lineHeight": "1.1",
+    "fontWeight": 750,
+    "letterSpacing": "-0.025em"
+  },
+  "doc-section": {
+    "family": "sans",
+    "fontSize": "22px",
+    "lineHeight": "1.25",
+    "fontWeight": 700,
+    "letterSpacing": "-0.015em"
+  },
+  "doc-subsection": {
+    "family": "sans",
+    "fontSize": "16.5px",
+    "lineHeight": "1.3",
+    "fontWeight": 700,
+    "letterSpacing": "0"
+  },
+  "doc-lead": {
+    "family": "sans",
+    "fontSize": "18px",
+    "lineHeight": "1.5",
+    "fontWeight": 400,
+    "letterSpacing": "0"
+  },
+  "doc-body": {
+    "family": "sans",
+    "fontSize": "15px",
+    "lineHeight": "1.62",
+    "fontWeight": 400,
+    "letterSpacing": "0"
+  },
+  "doc-small": {
+    "family": "sans",
+    "fontSize": "13px",
+    "lineHeight": "1.5",
+    "fontWeight": 400,
+    "letterSpacing": "0"
+  },
+  "doc-code": {
+    "family": "mono",
+    "fontSize": "13px",
+    "lineHeight": "1.65",
+    "fontWeight": 400,
+    "letterSpacing": "0"
+  },
+  "print-body": {
+    "family": "sans",
+    "fontSize": "14px",
+    "lineHeight": "1.5",
+    "fontWeight": 400,
+    "letterSpacing": "0"
+  },
+  "print-section": {
+    "family": "sans",
+    "fontSize": "21px",
+    "lineHeight": "1.25",
+    "fontWeight": 700,
+    "letterSpacing": "-0.015em"
   }
 } as const;
 export type TypeStyleName = keyof typeof typeStyles;
@@ -235,6 +419,14 @@ export const variants = {
       "radius-lg": "14px",
       "font-sans": "{sans-tempere}",
       "font-display": "{display-tempere}"
+    }
+  },
+  "surligneur": {
+    "name": "Surligneur",
+    "tokens": {
+      "radius-lg": "8px",
+      "font-sans": "{surligneur}",
+      "font-display": "{surligneur}"
     }
   }
 } as const;
