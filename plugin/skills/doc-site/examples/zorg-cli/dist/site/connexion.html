@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr" data-ds-version="0.2.0" data-site-mode="multi" data-page="connexion">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion · Zorg CLI</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-bar">
+<button type="button" class="site-icon-btn site-bar-menu" aria-label="Ouvrir la navigation"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">Z</span><b>Zorg CLI</b></a>
+<button type="button" class="site-icon-btn site-bar-search" aria-label="Rechercher"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+</header>
+<div class="site">
+<aside class="site-nav">
+<a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">Z</span><b>Zorg CLI</b><small>Piloter Zorg depuis le terminal</small></a>
+<button type="button" class="site-icon-btn site-nav-close" aria-label="Fermer la navigation"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+<div class="site-search"><label class="site-search-field"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Rechercher" aria-label="Rechercher"><kbd class="zn-kbd">/</kbd></label><div class="search-results"></div></div>
+<nav aria-label="Navigation">
+<div class="nav-group"><p class="nav-label">Démarrer</p><ul><li><a class="nav-item" href="index.html" data-page="index">Zorg CLI</a></li><li><a class="nav-item active" href="connexion.html" data-page="connexion" aria-current="page">Connexion</a></li><li><a class="nav-item" href="conventions.html" data-page="conventions">Conventions</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Tickets</p><ul><li><a class="nav-item" href="tickets.html" data-page="tickets">Tickets</a></li><li><a class="nav-item" href="contexte.html" data-page="contexte">Contexte d&#x27;un ticket</a></li><li><a class="nav-item" href="pieces-jointes.html" data-page="pieces-jointes">Pièces jointes</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Organisation</p><ul><li><a class="nav-item" href="projets.html" data-page="projets">Projets et sous-projets</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Pour les agents</p><ul><li><a class="nav-item" href="agents.html" data-page="agents">Pour les agents</a></li></ul></div>
+</nav>
+<div class="site-nav-foot"><span>Thème</span><div class="mode-seg" role="radiogroup" aria-label="Thème"><button type="button" role="radio" data-mode="auto" aria-checked="true">Auto</button><button type="button" role="radio" data-mode="light" aria-checked="false">Clair</button><button type="button" role="radio" data-mode="dark" aria-checked="false">Sombre</button></div></div>
+</aside>
+<div class="site-panel">
+<main class="site-main">
+<section class="site-page zn-prose" data-page="connexion">
+<p class="site-crumb">Démarrer</p>
+<h1>Connexion</h1>
+<p class="zn-lead">Le CLI possède sa propre session, distincte de celle des autres appareils, et l'obtient par le navigateur.</p>
+
+<p>Plutôt que de demander un mot de passe dans le terminal, le CLI délègue la connexion au navigateur, où l'utilisateur est généralement déjà connecté à Zorg. La page de connexion lui transmet un lien à usage unique, qu'il échange aussitôt contre une session qui lui est propre. Cette session apparaît dans l'application, dans la section « Appareils », au même titre qu'un téléphone ou un ordinateur.</p>
+
+<h2 id="se-connecter">Se connecter<a class="anchor" href="connexion.html#se-connecter" aria-hidden="true">#</a></h2>
+<p>La commande <code>zorg login</code> ouvre le navigateur et attend la fin de l'autorisation. Une variante accepte une adresse et un mot de passe en arguments ; elle n'existe que pour les environnements sans navigateur et ne devrait pas servir au quotidien.</p>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg login                         # ouvre le navigateur pour autoriser le CLI (recommandé)
+$ zorg login &lt;email&gt; &lt;mot-de-passe&gt;  # sans navigateur, en dernier recours
+$ zorg whoami                        # qui est connecté
+$ zorg logout                        # ferme la session de CE CLI seulement</code></pre></figure>
+
+<h2 id="la-duree-de-la-session">La durée de la session<a class="anchor" href="connexion.html#la-duree-de-la-session" aria-hidden="true">#</a></h2>
+<p>La session est enregistrée dans le dossier <code>~/.zorg</code>, dans un fichier lisible par le seul utilisateur. Elle expire au bout de trente jours : il faut alors relancer <code>zorg login</code>. Cette limite est volontaire. Un CLI connecté est un accès complet aux données, et une session qui ne s'éteindrait jamais finirait par être oubliée sur une machine.</p>
+<p>Se déconnecter avec <code>zorg logout</code> ne ferme que la session du CLI ; l'application reste connectée partout ailleurs. À l'inverse, révoquer la session du CLI depuis l'application lui coupe l'accès immédiatement.</p>
+
+<div class="zn-callout zn-callout-warning"><span class="zn-callout-title">Session expirée</span>
+  <p>Si <code>whoami</code> répond « Session expirée », seul un humain peut relancer <code>zorg login</code> : un agent doit le lui demander.</p>
+</div>
+
+<nav class="site-pager" aria-label="Pages voisines"><a class="prev" href="index.html"><small>Précédent</small>Zorg CLI</a><a class="next" href="conventions.html"><small>Suivant</small>Conventions</a></nav>
+</section>
+<footer class="site-footer">Zorg CLI 0.8.0 · d&#x27;après « zorg ai »</footer>
+</main>
+<aside class="site-toc"><p class="site-toc-title">Sur cette page</p><nav aria-label="Sur cette page"></nav></aside>
+</div>
+</div>
+<div class="site-scrim"></div>
+<script src="assets/site-data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

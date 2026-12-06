@@ -35,7 +35,11 @@ import { Shell, Sidebar, NavItem, Panel, PageHeader, Button, useZincTheme } from
 | `src/components/` | composants React (Radix pour le comportement, tokens pour le style) |
 | `src/ecrit/ecrit.css` | annexe écrite : titres numérotés, listes, citation, notes, légendes, tableaux, chiffres clés, formules, étapes, graphiques simples ; options épuré et Surligneur |
 | `scripts/build-ecrit.ts` | génère le paquet `ecrit/` (thème autonome, composants, polices, catalogue) que reçoivent les skills |
-| `ecrit/` | **généré** : le paquet Écrit, copié tel quel dans `~/.claude/skills/_design/zinc/` |
+| `ecrit/` | **généré** : le paquet Écrit (aussi exporté par le paquet npm, `@zinc/ui/ecrit/*`) |
+| `plugin/` | le **plugin Claude `zinc`** : les skills `documents`, `pages`, `doc-site`, `diagrams` (`plugin/skills/`) |
+| `.claude-plugin/marketplace.json` | fait de ce dépôt une marketplace : claude.ai et Claude Code y installent le plugin |
+| `scripts/skills/` | outils communs aux skills (`dstools.py`, coloration Prism, `ecrit.js`), recopiés dans chacun |
+| `scripts/build-plugin.ts` | recopie le paquet Écrit et les outils dans chaque skill du plugin ; refuse toute couleur en dur dans leurs mises en page |
 | `docs/` | le guide, l'usage, les fiches de composants et de planches |
 | `demo/` | page de démo et test visuel |
 | `showcase/` | couverture, planches et aperçus de la vitrine ; `showcase/ecrit/` : planches de l'écrit, rendues avec le vrai paquet |
@@ -51,15 +55,26 @@ import { Shell, Sidebar, NavItem, Panel, PageHeader, Button, useZincTheme } from
 | `bun run ecrit` | régénère le paquet `ecrit/` après une modification des tokens, des composants ou de l'écrit |
 | `bun run demo` | démo en local |
 | `bun run shots` | captures de la démo (après `build:demo`) dans `.showcase/shots/` |
-| `bun run build` | tokens et paquet Écrit à jour, typecheck, tests, build de la démo, vitrine |
+| `bun run plugin` | recopie le paquet Écrit et les outils communs dans les skills du plugin |
+| `bun run build` | tokens, paquet Écrit et plugin à jour, typecheck, tests, build de la démo, vitrine |
 
-## Synchroniser les skills d'écriture
+## Le plugin des skills d'écriture
 
-Les skills `documents`, `pages`, `doc-site` et `diagrams` (dans `~/.claude/skills`) reçoivent le paquet `ecrit/` par leur source commune `_design/` :
+Les skills `documents`, `pages`, `doc-site` et `diagrams` vivent dans `plugin/skills/` : style et skills changent dans le même commit. Ce dépôt est aussi la marketplace du plugin.
 
-1. Modifier le dépôt, `bun run ecrit`, commiter.
-2. `python ~/.claude/skills/_design/scripts/build.py` : copie `ecrit/` dans `_design/zinc/`, vérifie, redistribue aux quatre skills.
-3. `build.py --check` signale un `_design` en retard sur le dépôt.
+Installer (une fois) :
+
+- **claude.ai** : Customize › Plugins › Add marketplace › `ALXS-GitHub/Zinc` (donner accès au dépôt à la Claude GitHub App), activer **Sync automatically**, installer `zinc`. Claude Code reçoit ensuite le plugin tout seul au démarrage (`zinc@synced`).
+- **Claude Code sans claude.ai** : `/plugin install zinc --marketplace ALXS-GitHub/Zinc`.
+
+Modifier un skill ou le style :
+
+1. Changer le dépôt (`plugin/skills/<skill>/`, ou le style : `tokens.json`, `src/`, `scripts/skills/`).
+2. `bun run ecrit && bun run plugin` si le style a changé ; relancer les rendus des exemples concernés et relire.
+3. Tester avant de publier : `claude --plugin-dir ./plugin` charge le plugin depuis ce dossier, le temps d'une session.
+4. Monter `version` dans `plugin/.claude-plugin/plugin.json`, `bun run build`, commiter, pousser : claude.ai se met à jour, Claude Code à la session suivante.
+
+Ne jamais modifier les copies (`plugin/skills/*/assets/design/`, `scripts/dstools.py`, `references/catalogue.md`) : `bun run plugin` les réécrit, `bun run build` signale une copie périmée.
 
 ## Synchroniser la vitrine
 

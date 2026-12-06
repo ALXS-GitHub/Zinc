@@ -1,0 +1,17 @@
+<h1>Conventions</h1>
+<p class="zn-lead">Les règles communes à toutes les commandes : désigner un élément, choisir un projet, passer des valeurs, lire le résultat.</p>
+
+<p>Le CLI suit quelques conventions partout, si bien qu'on les apprend une fois pour toutes. Elles ont été choisies pour un double usage : rester agréables à taper pour un humain, et rester sans ambiguïté pour un script ou un agent.</p>
+
+<h2>Désigner un élément</h2>
+<p>Partout où une commande attend un élément, on peut lui donner son identifiant ou simplement son nom, sans tenir compte des majuscules. Taper <code>zorg ticket show "Appeler le dentiste"</code> est donc équivalent à fournir l'identifiant du ticket. Un projet peut en plus être désigné par sa clé courte, comme <code>DISC</code> pour le projet Discord.</p>
+<p>Par défaut, une commande travaille dans l'espace personnel, qui n'appartient à aucun projet. L'option <code>--project</code>, ou sa forme courte <code>-p</code>, la limite à un projet.</p>
+
+<h2>Passer des valeurs</h2>
+<p>Les commandes de création et de modification reçoivent leurs champs par l'option <code>--set</code>, qu'on répète autant que nécessaire. Le CLI devine le type de chaque valeur : un nombre reste un nombre, <code>true</code> et <code>false</code> deviennent des booléens, un texte entre crochets ou accolades est lu comme du JSON, et tout le reste est du texte.</p>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg ticket update "Revoir le budget" --set priority=3 --set title="Revoir le budget 2027"
+$ zorg project update Discord --set own_workflow=true</code></pre></figure>
+
+<h2>Lire le résultat</h2>
+<p>Sans option, le CLI affiche des tableaux colorés, pensés pour un humain. Avec <code>--json</code>, n'importe quelle commande produit à la place une sortie stable, à utiliser dès qu'un script ou un agent doit lire le résultat. La commande se termine avec le code <code>0</code> si tout s'est bien passé, et <code>1</code> en cas d'erreur.</p>
+<p>Enfin, les suppressions demandent une confirmation. Dans un script, l'option <code>--yes</code> la donne d'avance ; sans elle, la commande attendrait une réponse qui ne viendra jamais.</p>

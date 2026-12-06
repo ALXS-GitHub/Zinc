@@ -1,0 +1,21 @@
+<h1>Garde-fou anti-fuite</h1>
+<p class="zn-lead">Un hook git qui bloque tout commit susceptible de faire sortir un secret ou une donnée personnelle.</p>
+
+<p>Le dossier <code>~/.claude</code> contient des identifiants, des transcriptions de conversations et des mémoires : autant de choses qui ne doivent jamais quitter la machine. Le <code>.gitignore</code> du dépôt fonctionne déjà en liste blanche, mais il ne protège que contre les fichiers ajoutés par erreur. Il ne voit pas un secret collé dans un fichier autorisé, ni une adresse email glissée dans un exemple. C'est le rôle du hook <code>.githooks/pre-commit</code>, qui inspecte chaque fichier indexé avant d'accepter un commit.</p>
+
+<h2>Ce qui est bloqué</h2>
+<p>Le hook applique quatre familles de contrôles. Les deux premières visent les secrets classiques ; les deux suivantes, des fuites plus subtiles propres à cette configuration.</p>
+<ul>
+  <li><strong>Les noms de fichiers sensibles</strong> : fichiers d'identifiants, configuration MCP, fichiers <code>.env</code> ou de clés, et tout nom contenant <em>secret</em>, <em>token</em> ou <em>password</em>, ainsi que les dossiers d'état local de Claude Code.</li>
+  <li><strong>Les motifs de secrets</strong> : clés d'API connues (Anthropic, OpenAI, GitHub, Slack, AWS, Google), jetons JWT, clés privées, webhooks, chaînes de connexion contenant un mot de passe.</li>
+  <li><strong>Les adresses email</strong> autres que mon adresse personnelle et quelques adresses techniques.</li>
+  <li><strong>Les clés de réglages</strong> faites pour porter des secrets dans <code>settings.json</code>.</li>
+</ul>
+
+<div class="zn-callout zn-callout-warning"><span class="zn-callout-title">Effet de bord</span>
+  <p>Le <code>.gitignore</code> ignore aussi tout fichier dont le nom contient « token ». Un fichier <code>tokens.json</code> ne pourrait donc pas y être versionné : c'est pour cela que les tokens du design vivent dans le dépôt Zinc, et que <code>~/.claude</code> n'en reçoit qu'un paquet déjà généré.</p>
+</div>
+
+<h2>Quand il bloque</h2>
+<p>Le message du hook nomme le fichier et, pour un contenu suspect, la ligne en cause. Dans la grande majorité des cas, il s'agit d'une vraie erreur : on retire la valeur, ou on la déplace dans une variable d'environnement Windows, puis on recommence le commit.</p>
+<p>Il peut arriver que le hook se trompe, par exemple sur une chaîne qui ressemble à une clé sans en être une. On peut alors contourner le contrôle avec <code>git commit --no-verify</code>, mais seulement après avoir relu le diff à la main : c'est précisément le moment où une vraie fuite passerait inaperçue.</p>

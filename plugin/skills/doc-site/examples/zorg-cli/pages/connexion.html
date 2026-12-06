@@ -1,0 +1,19 @@
+<h1>Connexion</h1>
+<p class="zn-lead">Le CLI possède sa propre session, distincte de celle des autres appareils, et l'obtient par le navigateur.</p>
+
+<p>Plutôt que de demander un mot de passe dans le terminal, le CLI délègue la connexion au navigateur, où l'utilisateur est généralement déjà connecté à Zorg. La page de connexion lui transmet un lien à usage unique, qu'il échange aussitôt contre une session qui lui est propre. Cette session apparaît dans l'application, dans la section « Appareils », au même titre qu'un téléphone ou un ordinateur.</p>
+
+<h2>Se connecter</h2>
+<p>La commande <code>zorg login</code> ouvre le navigateur et attend la fin de l'autorisation. Une variante accepte une adresse et un mot de passe en arguments ; elle n'existe que pour les environnements sans navigateur et ne devrait pas servir au quotidien.</p>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg login                         # ouvre le navigateur pour autoriser le CLI (recommandé)
+$ zorg login &lt;email&gt; &lt;mot-de-passe&gt;  # sans navigateur, en dernier recours
+$ zorg whoami                        # qui est connecté
+$ zorg logout                        # ferme la session de CE CLI seulement</code></pre></figure>
+
+<h2>La durée de la session</h2>
+<p>La session est enregistrée dans le dossier <code>~/.zorg</code>, dans un fichier lisible par le seul utilisateur. Elle expire au bout de trente jours : il faut alors relancer <code>zorg login</code>. Cette limite est volontaire. Un CLI connecté est un accès complet aux données, et une session qui ne s'éteindrait jamais finirait par être oubliée sur une machine.</p>
+<p>Se déconnecter avec <code>zorg logout</code> ne ferme que la session du CLI ; l'application reste connectée partout ailleurs. À l'inverse, révoquer la session du CLI depuis l'application lui coupe l'accès immédiatement.</p>
+
+<div class="zn-callout zn-callout-warning"><span class="zn-callout-title">Session expirée</span>
+  <p>Si <code>whoami</code> répond « Session expirée », seul un humain peut relancer <code>zorg login</code> : un agent doit le lui demander.</p>
+</div>

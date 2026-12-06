@@ -1,0 +1,25 @@
+<h1>Skills</h1>
+<p class="zn-lead">Les skills perso : ce que chacun apporte, et lesquels sont disponibles en dehors du terminal.</p>
+
+<p>Un skill est un dossier qui contient des instructions et, souvent, des scripts. Claude le charge lorsqu'une demande correspond à sa description : demander un schéma active <code>diagrams</code>, demander un rapport active <code>documents</code>. Les skills vivent dans <code>~/.claude/skills</code>, chacun dans son dossier, avec un fichier <code>SKILL.md</code> qui porte son nom et sa description.</p>
+
+<h2>La liste</h2>
+<p>Certains skills fonctionnent partout, y compris dans une conversation sur claude.ai, parce que leurs scripts n'ont besoin que de Python et d'un navigateur. D'autres dépendent d'un outil installé sur la machine et restent volontairement locaux.</p>
+<table class="zn-table">
+  <thead><tr><th>Skill</th><th>Rôle</th><th>Disponible</th></tr></thead>
+  <tbody>
+    <tr><td><code>diagrams</code></td><td>Schémas d'architecture et de process.</td><td><span class="zn-badge zn-badge-success">partout</span></td></tr>
+    <tr><td><code>documents</code></td><td>Documents rédigés, façon Word.</td><td><span class="zn-badge zn-badge-success">partout</span></td></tr>
+    <tr><td><code>pages</code></td><td>Pages visuelles à parcourir.</td><td><span class="zn-badge zn-badge-success">partout</span></td></tr>
+    <tr><td><code>doc-site</code></td><td>Documentations de plusieurs pages, comme celle-ci.</td><td><span class="zn-badge zn-badge-success">partout</span></td></tr>
+    <tr><td><code>zorg-tickets</code></td><td>Traiter un ticket Zorg avec le CLI.</td><td><span class="zn-badge">local</span></td></tr>
+    <tr><td><code>dev-browser</code></td><td>Piloter Chrome par son port de debug.</td><td><span class="zn-badge">local</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Documents, pages ou doc-site</h2>
+<p>Trois skills produisent des documents, et leur frontière tient à la façon dont on les lit. Un <strong>document</strong> se lit du début à la fin : c'est un texte rédigé, comme un dossier d'architecture ou un rapport, quelle que soit sa longueur. Une <strong>page</strong> se parcourt à l'écran : elle mise sur le visuel pour un comparatif ou une explication rapide. Une <strong>doc-site</strong> se consulte par morceaux : on y revient pour chercher une information précise.</p>
+<p>Quand une demande pourrait relever de deux d'entre eux, Claude doit demander avant de commencer, plutôt que de choisir au hasard.</p>
+
+<h2>Ajouter un skill</h2>
+<p>Il suffit de créer le dossier <code>skills/&lt;nom&gt;</code> avec son <code>SKILL.md</code>, en frontmatter <code>name</code> et <code>description</code>, puis de le commiter. La description est essentielle : c'est elle qui décide quand Claude chargera le skill. Pour le rendre disponible sur claude.ai, il faut ensuite l'y envoyer, comme décrit dans <a href="@synchro">Synchro avec claude.ai</a>.</p>

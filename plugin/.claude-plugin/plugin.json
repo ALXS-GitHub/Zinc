@@ -1,0 +1,17 @@
+{
+  "name": "zinc",
+  "version": "1.0.0",
+  "description": "Le style Zinc pour tout ce qui s'écrit : documents A4 et PDF (documents), pages explicatives (pages), petites documentations (doc-site), schémas (diagrams). Même style, même source que le design système Zinc.",
+  "author": {
+    "name": "Alexis Munch"
+  },
+  "repository": "https://github.com/ALXS-GitHub/Zinc",
+  "keywords": [
+    "zinc",
+    "documents",
+    "pdf",
+    "documentation",
+    "schémas",
+    "design-system"
+  ]
+}

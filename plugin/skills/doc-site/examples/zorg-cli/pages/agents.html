@@ -1,0 +1,13 @@
+<h1>Pour les agents</h1>
+<p class="zn-lead">Ce qu'un agent IA doit savoir avant d'utiliser <code>zorg</code> à ma place.</p>
+
+<p>Un agent qui utilise le CLI agit avec mes droits, sur mes vraies données. Il dispose pour cela d'un guide complet, imprimé par <code>zorg ai</code>, qu'il devrait lire avant toute première utilisation. Cette page en reprend l'essentiel, et y ajoute les règles de conduite que j'attends d'un agent : ce qu'il peut faire seul, et ce qu'il doit me laisser décider.</p>
+
+<h2>Lire avant d'agir</h2>
+<p>La règle la plus importante tient en une phrase : un ticket se lit en entier, avec <code>ticket show</code>, avant qu'on y touche. Les commentaires portent les décisions et les contraintes apparues depuis la création du ticket ; un agent qui ne lirait que son titre et sa description risquerait de refaire un travail déjà tranché, ou de contredire une décision.</p>
+
+<h2>Les réflexes techniques</h2>
+<p>Quelques habitudes évitent la plupart des erreurs. Un agent lit toujours les résultats en JSON, avec <code>--json</code>, plutôt que de déchiffrer les tableaux colorés. Il passe toujours <code>--yes</code> à une suppression, faute de quoi la commande attendrait une confirmation. Il peut désigner un ticket ou un label par son nom, et un projet par sa clé. Enfin, il ne devine jamais un statut : il récupère les statuts du projet avec <code>zorg status list -p &lt;projet&gt; --json</code>, puisque chaque projet a les siens.</p>
+
+<h2>Ce qu'un agent ne fait pas seul</h2>
+<p>Certaines actions me reviennent, même lorsqu'elles semblent évidentes. Un agent ne passe jamais un ticket dans un statut terminé : c'est moi qui valide qu'un travail est fini. Il ne crée pas de ticket et ne réécrit ni titre ni description sans qu'on le lui demande ; il peut en revanche le suggérer, ou laisser un commentaire de suivi. Et lorsque la session a expiré, il me demande de me reconnecter plutôt que de chercher un contournement.</p>

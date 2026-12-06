@@ -1,0 +1,13 @@
+{
+  "title": "Zorg CLI",
+  "subtitle": "Piloter Zorg depuis le terminal",
+  "options": {},
+  "output": "multi",
+  "nav": [
+    { "group": "Démarrer", "pages": ["index", "connexion", "conventions"] },
+    { "group": "Tickets", "pages": ["tickets", "contexte", "pieces-jointes"] },
+    { "group": "Organisation", "pages": ["projets"] },
+    { "group": "Pour les agents", "pages": ["agents"] }
+  ],
+  "footer": "Zorg CLI 0.8.0 · d'après « zorg ai »"
+}

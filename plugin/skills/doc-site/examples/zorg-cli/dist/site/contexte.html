@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr" data-ds-version="0.2.0" data-site-mode="multi" data-page="contexte">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contexte d&#x27;un ticket · Zorg CLI</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-bar">
+<button type="button" class="site-icon-btn site-bar-menu" aria-label="Ouvrir la navigation"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">Z</span><b>Zorg CLI</b></a>
+<button type="button" class="site-icon-btn site-bar-search" aria-label="Rechercher"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+</header>
+<div class="site">
+<aside class="site-nav">
+<a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">Z</span><b>Zorg CLI</b><small>Piloter Zorg depuis le terminal</small></a>
+<button type="button" class="site-icon-btn site-nav-close" aria-label="Fermer la navigation"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+<div class="site-search"><label class="site-search-field"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Rechercher" aria-label="Rechercher"><kbd class="zn-kbd">/</kbd></label><div class="search-results"></div></div>
+<nav aria-label="Navigation">
+<div class="nav-group"><p class="nav-label">Démarrer</p><ul><li><a class="nav-item" href="index.html" data-page="index">Zorg CLI</a></li><li><a class="nav-item" href="connexion.html" data-page="connexion">Connexion</a></li><li><a class="nav-item" href="conventions.html" data-page="conventions">Conventions</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Tickets</p><ul><li><a class="nav-item" href="tickets.html" data-page="tickets">Tickets</a></li><li><a class="nav-item active" href="contexte.html" data-page="contexte" aria-current="page">Contexte d&#x27;un ticket</a></li><li><a class="nav-item" href="pieces-jointes.html" data-page="pieces-jointes">Pièces jointes</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Organisation</p><ul><li><a class="nav-item" href="projets.html" data-page="projets">Projets et sous-projets</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Pour les agents</p><ul><li><a class="nav-item" href="agents.html" data-page="agents">Pour les agents</a></li></ul></div>
+</nav>
+<div class="site-nav-foot"><span>Thème</span><div class="mode-seg" role="radiogroup" aria-label="Thème"><button type="button" role="radio" data-mode="auto" aria-checked="true">Auto</button><button type="button" role="radio" data-mode="light" aria-checked="false">Clair</button><button type="button" role="radio" data-mode="dark" aria-checked="false">Sombre</button></div></div>
+</aside>
+<div class="site-panel">
+<main class="site-main">
+<section class="site-page zn-prose" data-page="contexte">
+<p class="site-crumb">Tickets</p>
+<h1>Contexte d'un ticket</h1>
+<p class="zn-lead">Commentaires, labels, relations et sous-tickets : tout ce qui entoure un ticket et que <code>ticket get</code> ne montre pas.</p>
+
+<p>Un ticket isolé dit rarement tout. Les décisions prises en cours de route se trouvent dans ses commentaires, ses liens avec d'autres tickets expliquent pourquoi il attend, et ses sous-tickets découpent le travail. Le CLI gère chacun de ces éléments avec des commandes dédiées, toutes rattachées au ticket concerné.</p>
+
+<h2 id="commentaires">Commentaires<a class="anchor" href="contexte.html#commentaires" aria-hidden="true">#</a></h2>
+<p>Les commentaires se lisent dans l'ordre chronologique, avec leur auteur. On les écrit en Markdown, comme dans l'application. Pour modifier ou supprimer un commentaire, il faut son identifiant, qu'on obtient avec <code>comment list --json</code>.</p>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg comment list &lt;ticket&gt;          # chronologique, avec l'auteur
+$ zorg comment add &lt;ticket&gt; &lt;texte…&gt;  # Markdown accepté
+$ zorg comment edit &lt;commentId&gt; &lt;texte…&gt;
+$ zorg comment rm &lt;commentId&gt; --yes</code></pre></figure>
+
+<h2 id="labels-et-relations">Labels et relations<a class="anchor" href="contexte.html#labels-et-relations" aria-hidden="true">#</a></h2>
+<p>Un label se pose ou se retire d'un ticket par son nom. Les relations, elles, relient deux tickets et ont un sens : un ticket peut simplement être lié à un autre, en bloquer un autre, ou en être le doublon. Préciser la nature du lien évite d'avoir à l'expliquer dans un commentaire.</p>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg ticket label &lt;ticket&gt; &lt;label&gt;
+$ zorg ticket link &lt;de&gt; &lt;vers&gt; [-t relates|blocks|duplicates]
+$ zorg ticket unlink &lt;de&gt; &lt;vers&gt;</code></pre></figure>
+
+<h2 id="sous-tickets">Sous-tickets<a class="anchor" href="contexte.html#sous-tickets" aria-hidden="true">#</a></h2>
+<p>Un gros ticket se découpe en sous-tickets. On peut en créer un directement sous un parent — il hérite alors de son projet — ou rattacher un ticket existant. Détacher un sous-ticket en refait un ticket ordinaire, sans rien perdre de son contenu.</p>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg ticket sub &lt;parent&gt; &lt;texte…&gt;        # crée un nouveau sous-ticket
+$ zorg ticket setparent &lt;ticket&gt; &lt;parent&gt;  # rattache un ticket existant
+$ zorg ticket setparent &lt;ticket&gt; none      # le détache</code></pre></figure>
+
+<nav class="site-pager" aria-label="Pages voisines"><a class="prev" href="tickets.html"><small>Précédent</small>Tickets</a><a class="next" href="pieces-jointes.html"><small>Suivant</small>Pièces jointes</a></nav>
+</section>
+<footer class="site-footer">Zorg CLI 0.8.0 · d&#x27;après « zorg ai »</footer>
+</main>
+<aside class="site-toc"><p class="site-toc-title">Sur cette page</p><nav aria-label="Sur cette page"></nav></aside>
+</div>
+</div>
+<div class="site-scrim"></div>
+<script src="assets/site-data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

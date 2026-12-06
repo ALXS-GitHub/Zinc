@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr" data-ds-version="0.2.0" data-site-mode="multi" data-page="conventions">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conventions · Zorg CLI</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-bar">
+<button type="button" class="site-icon-btn site-bar-menu" aria-label="Ouvrir la navigation"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">Z</span><b>Zorg CLI</b></a>
+<button type="button" class="site-icon-btn site-bar-search" aria-label="Rechercher"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+</header>
+<div class="site">
+<aside class="site-nav">
+<a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">Z</span><b>Zorg CLI</b><small>Piloter Zorg depuis le terminal</small></a>
+<button type="button" class="site-icon-btn site-nav-close" aria-label="Fermer la navigation"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+<div class="site-search"><label class="site-search-field"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Rechercher" aria-label="Rechercher"><kbd class="zn-kbd">/</kbd></label><div class="search-results"></div></div>
+<nav aria-label="Navigation">
+<div class="nav-group"><p class="nav-label">Démarrer</p><ul><li><a class="nav-item" href="index.html" data-page="index">Zorg CLI</a></li><li><a class="nav-item" href="connexion.html" data-page="connexion">Connexion</a></li><li><a class="nav-item active" href="conventions.html" data-page="conventions" aria-current="page">Conventions</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Tickets</p><ul><li><a class="nav-item" href="tickets.html" data-page="tickets">Tickets</a></li><li><a class="nav-item" href="contexte.html" data-page="contexte">Contexte d&#x27;un ticket</a></li><li><a class="nav-item" href="pieces-jointes.html" data-page="pieces-jointes">Pièces jointes</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Organisation</p><ul><li><a class="nav-item" href="projets.html" data-page="projets">Projets et sous-projets</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Pour les agents</p><ul><li><a class="nav-item" href="agents.html" data-page="agents">Pour les agents</a></li></ul></div>
+</nav>
+<div class="site-nav-foot"><span>Thème</span><div class="mode-seg" role="radiogroup" aria-label="Thème"><button type="button" role="radio" data-mode="auto" aria-checked="true">Auto</button><button type="button" role="radio" data-mode="light" aria-checked="false">Clair</button><button type="button" role="radio" data-mode="dark" aria-checked="false">Sombre</button></div></div>
+</aside>
+<div class="site-panel">
+<main class="site-main">
+<section class="site-page zn-prose" data-page="conventions">
+<p class="site-crumb">Démarrer</p>
+<h1>Conventions</h1>
+<p class="zn-lead">Les règles communes à toutes les commandes : désigner un élément, choisir un projet, passer des valeurs, lire le résultat.</p>
+
+<p>Le CLI suit quelques conventions partout, si bien qu'on les apprend une fois pour toutes. Elles ont été choisies pour un double usage : rester agréables à taper pour un humain, et rester sans ambiguïté pour un script ou un agent.</p>
+
+<h2 id="designer-un-element">Désigner un élément<a class="anchor" href="conventions.html#designer-un-element" aria-hidden="true">#</a></h2>
+<p>Partout où une commande attend un élément, on peut lui donner son identifiant ou simplement son nom, sans tenir compte des majuscules. Taper <code>zorg ticket show "Appeler le dentiste"</code> est donc équivalent à fournir l'identifiant du ticket. Un projet peut en plus être désigné par sa clé courte, comme <code>DISC</code> pour le projet Discord.</p>
+<p>Par défaut, une commande travaille dans l'espace personnel, qui n'appartient à aucun projet. L'option <code>--project</code>, ou sa forme courte <code>-p</code>, la limite à un projet.</p>
+
+<h2 id="passer-des-valeurs">Passer des valeurs<a class="anchor" href="conventions.html#passer-des-valeurs" aria-hidden="true">#</a></h2>
+<p>Les commandes de création et de modification reçoivent leurs champs par l'option <code>--set</code>, qu'on répète autant que nécessaire. Le CLI devine le type de chaque valeur : un nombre reste un nombre, <code>true</code> et <code>false</code> deviennent des booléens, un texte entre crochets ou accolades est lu comme du JSON, et tout le reste est du texte.</p>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg ticket update "Revoir le budget" --set priority=3 --set title="Revoir le budget 2027"
+$ zorg project update Discord --set own_workflow=true</code></pre></figure>
+
+<h2 id="lire-le-resultat">Lire le résultat<a class="anchor" href="conventions.html#lire-le-resultat" aria-hidden="true">#</a></h2>
+<p>Sans option, le CLI affiche des tableaux colorés, pensés pour un humain. Avec <code>--json</code>, n'importe quelle commande produit à la place une sortie stable, à utiliser dès qu'un script ou un agent doit lire le résultat. La commande se termine avec le code <code>0</code> si tout s'est bien passé, et <code>1</code> en cas d'erreur.</p>
+<p>Enfin, les suppressions demandent une confirmation. Dans un script, l'option <code>--yes</code> la donne d'avance ; sans elle, la commande attendrait une réponse qui ne viendra jamais.</p>
+
+<nav class="site-pager" aria-label="Pages voisines"><a class="prev" href="connexion.html"><small>Précédent</small>Connexion</a><a class="next" href="tickets.html"><small>Suivant</small>Tickets</a></nav>
+</section>
+<footer class="site-footer">Zorg CLI 0.8.0 · d&#x27;après « zorg ai »</footer>
+</main>
+<aside class="site-toc"><p class="site-toc-title">Sur cette page</p><nav aria-label="Sur cette page"></nav></aside>
+</div>
+</div>
+<div class="site-scrim"></div>
+<script src="assets/site-data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

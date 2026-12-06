@@ -1,0 +1,23 @@
+<h1>Projets et sous-projets</h1>
+<p class="zn-lead">Ranger un projet sous un autre, et comprendre ce qu'il hérite de son parent.</p>
+
+<p>Un projet peut être rangé sous un projet principal, sur un seul niveau. C'est utile quand un grand projet se divise en parties qui ont leur propre suivi : le projet « Pack a Kpop Idol » peut ainsi avoir un sous-projet « Discord », avec ses propres tickets numérotés <code>DISC-1</code>, <code>DISC-2</code>… Le sous-projet reste un projet à part entière, mais partage le cadre de son parent.</p>
+
+<h2>Ce qu'un sous-projet hérite</h2>
+<p>L'héritage porte sur ce qui organise le travail, pas sur le travail lui-même. Les tickets restent propres à chaque projet ; en revanche, les personnes, les statuts, les labels et les jalons sont partagés, pour qu'un même vocabulaire s'applique à tout le projet.</p>
+<table class="zn-table">
+  <thead><tr><th>Élément</th><th>Comportement</th></tr></thead>
+  <tbody>
+    <tr><td>Membres</td><td>Hérités du parent ; un invité du seul sous-projet ne voit pas le parent.</td></tr>
+    <tr><td>Statuts</td><td>Ceux du parent, sauf si le sous-projet a ses propres statuts.</td></tr>
+    <tr><td>Labels et jalons</td><td>Ceux du parent, en plus des siens.</td></tr>
+  </tbody>
+</table>
+<p>Un sous-projet qui a besoin d'un circuit de travail différent peut recevoir ses propres statuts avec <code>own_workflow=true</code> : il part alors d'une copie de ceux du parent, qu'il peut modifier librement.</p>
+
+<h2>Ranger, détacher, déplacer</h2>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg project tree                                     # l'arbre des projets
+$ zorg project setparent Discord "Pack a Kpop Idol"     # ranger un projet existant
+$ zorg project setparent Discord none                   # le détacher
+$ zorg ticket update &lt;ticket&gt; --set project_id=Discord  # déplacer un ticket</code></pre></figure>
+<p>Détacher un sous-projet lui laisse une copie des statuts qu'il utilisait, pour que ses tickets ne perdent pas le leur. Déplacer un ticket d'un projet à un autre le renumérote dans son nouveau projet et recale son statut, ses labels et son jalon sur ceux du projet d'arrivée.</p>

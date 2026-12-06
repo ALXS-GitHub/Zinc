@@ -1,0 +1,17 @@
+{
+  "name": "zinc",
+  "owner": {
+    "name": "Alexis Munch"
+  },
+  "metadata": {
+    "description": "Marketplace du dépôt Zinc : le plugin des skills d'écriture."
+  },
+  "plugins": [
+    {
+      "name": "zinc",
+      "source": "./plugin",
+      "description": "Le style Zinc pour tout ce qui s'écrit : documents A4 et PDF (documents), pages explicatives (pages), petites documentations (doc-site), schémas (diagrams). Même style, même source que le design système Zinc.",
+      "category": "productivity"
+    }
+  ]
+}

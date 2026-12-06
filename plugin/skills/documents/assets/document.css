@@ -1,0 +1,227 @@
+/* ── documents · mise en page d'un document A4, en Zinc · Écrit ──────────────────────
+   Source : skills/documents/assets/document.css, réinjecté par scripts/render.py (bloc doc-layout).
+   Le style (tokens, composants, titres, tableaux…) vient du paquet Zinc · Écrit (ds-theme, ds-components) ;
+   ce fichier ne pose que le support : les feuilles, la page de garde, le sommaire, l'en-tête et le pied,
+   l'échelle d'impression, et les formats lettre, fiche mémo, email.
+   Uniquement des tokens var(--…) : skills/bun run plugin (dépôt Zinc) refuse toute couleur écrite en dur. */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0; padding: 28px 0 56px; background: var(--bg); color: var(--text);
+  font-family: var(--font-sans); font-size: var(--type-print-body-size); line-height: var(--type-print-body-line);
+  -webkit-font-smoothing: antialiased; font-synthesis: none;
+}
+
+/* ── Les feuilles : à l'écran, la garde, le sommaire et le corps sont trois feuilles A4 ── */
+.document { width: 210mm; max-width: calc(100% - 24px); margin: 0 auto; }
+.cover, .toc-page, .doc-main, .document.letter, .document.memo {
+  background: var(--surface);
+  box-shadow: var(--shadow-sm), 0 6px 24px color-mix(in srgb, var(--text) 8%, transparent);
+}
+.cover, .toc-page { min-height: 297mm; margin-bottom: 28px; }
+.doc-main { padding: 13mm 18mm 12mm; min-height: 297mm; }
+.document .zn-prose { font-size: var(--type-print-body-size); line-height: var(--type-print-body-line); hyphens: auto; -webkit-hyphens: auto; }
+.document .zn-prose :where(h1, h2, h3, h4) { hyphens: manual; scroll-margin-top: 20px; }
+
+/* ── Page de garde : marque et type en haut, titre au tiers, diffusion et statut en pied ── */
+.cover { display: grid; grid-template-rows: auto 2fr auto 3fr auto; align-items: start; padding: 15mm 18mm 13mm; }
+.cover-top { grid-row: 1; display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
+.cover-brand { display: flex; align-items: center; gap: 9px; font-size: 12.5px; font-weight: 700; line-height: 1.3; color: var(--text); }
+.cover-brand > i {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: var(--radius-sm);
+  background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 800; font-style: normal;
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+.cover-brand > span { font-weight: 500; color: var(--text-faint); }
+.cover-tag { padding: 0 8px; border: 1px solid var(--border); border-radius: var(--radius-xs); font-size: 11px; font-weight: 600; line-height: 21px; color: var(--text-soft); }
+.cover-title { grid-row: 3; }
+.cover-title .zn-kicker { margin: 0; font-size: 11.5px; letter-spacing: .08em; }
+.cover-title h1 {
+  max-width: 580px; margin: 14px 0 0; font-family: var(--type-doc-title-family); font-size: 44px; line-height: 1.08;
+  font-weight: var(--type-doc-title-weight); letter-spacing: var(--type-doc-title-tracking); color: var(--text); text-wrap: balance;
+}
+.cover-title .zn-lead { max-width: 540px; margin: 16px 0 0; font-size: 17px; }
+.cover-title .zn-meta { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-soft); }
+.cover-title .zn-meta::before {
+  content: ""; display: block; width: 56px; height: 6px; margin: 26px 0 22px; border-radius: 3px; background: var(--accent);
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+.cover-foot {
+  grid-row: 5; align-self: end; display: flex; justify-content: space-between; align-items: center; gap: var(--space-4);
+  padding-top: 7px; border-top: 1px solid var(--border); font-size: 10.5px; font-weight: 500; line-height: 1.4; color: var(--text-faint);
+}
+.cover-foot .zn-badge { margin-left: 8px; }
+
+/* ── Sommaire (rempli par le moteur) et historique des versions ── */
+.toc-page { padding: 15mm 20mm 13mm; }
+nav.toc > h2 { margin: 0 0 6mm; font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -.015em; color: var(--text); }
+nav.toc ol { list-style: none; margin: 0; padding: 0; }
+nav.toc li { margin: 0; padding: 0; }
+nav.toc a { display: flex; align-items: baseline; gap: 10px; padding: 4px 0; color: var(--text); text-decoration: none; }
+nav.toc a:hover > .t { color: var(--accent-text); }
+nav.toc li.l2 > a { margin-top: 9px; font-size: 14.5px; font-weight: 700; }
+nav.toc li.l2 > a > .n { min-width: 22px; font-weight: 800; color: var(--ze-mark, var(--accent-mark)); }
+nav.toc li.l2 > a > .n::after { content: "."; }
+nav.toc li.l3 > a { padding-left: 32px; font-size: 13.5px; color: var(--text-soft); }
+nav.toc li.l3 > a > .n { min-width: 30px; font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--text-muted); }
+nav.toc .toc-group { margin: 9mm 0 2px; font-size: var(--type-eyebrow-size); font-weight: 700; line-height: 1.4; letter-spacing: .07em; text-transform: uppercase; color: var(--text-faint); }
+nav.toc ol.toc-lists a { font-size: 13.5px; color: var(--text-soft); }
+nav.toc ol.toc-lists a > .n { min-width: 76px; font-size: 13px; font-weight: 800; color: var(--ze-mark, var(--accent-mark)); }
+.history { margin-top: 12mm; }
+.history > h2 { margin: 0 0 8px; font-size: var(--type-eyebrow-size); font-weight: 700; line-height: 1.4; letter-spacing: .07em; text-transform: uppercase; color: var(--text-faint); }
+.history .zn-table { margin: 0; font-size: 12.5px; }
+
+/* ── En-tête et pied du corps (à l'écran ; à l'impression, les marges de page les remplacent) ── */
+.doc-run {
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4);
+  margin-bottom: 7mm; padding-bottom: 8px; border-bottom: 2px solid var(--accent);
+  font-size: 10.5px; font-weight: 600; line-height: 1.4; color: var(--text-faint);
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+.doc-run > b { display: inline-flex; align-items: center; gap: 7px; color: var(--text); }
+.doc-run > b::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--accent); }
+.doc-end {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin-top: 12mm; padding-top: 7px;
+  border-top: 1px solid var(--border); font-size: 10.5px; font-weight: 500; line-height: 1.4; color: var(--text-faint);
+}
+
+/* ── Corps : l'échelle d'impression ── */
+.doc-body > section:first-child > h2:first-child { margin-top: 0; }
+.document .zn-prose h2 { margin: 30px 0 10px; font-size: var(--type-print-section-size); line-height: var(--type-print-section-line); }
+.document .zn-prose h3 { margin: 18px 0 6px; font-size: 16px; }
+.document .zn-prose h4 { margin: 16px 0 4px; }
+.document .zn-prose :where(p) { margin-bottom: 9px; }
+.document .zn-prose .zn-table { margin: 14px 0; font-size: 13px; }
+.document .zn-prose .zn-table :is(th, td) { padding: 6px 10px; }
+.document .zn-prose :is(.zn-callout, .zn-code, .zn-codetabs) { margin: 12px 0; }
+.document .zn-prose .zn-callout { padding: 10px 14px 11px 42px; }
+.document .zn-prose .zn-callout::before { top: 12px; left: 14px; }
+.document .zn-prose .zn-callout-band { padding: 0; }
+.document .zn-prose .zn-figure { margin: 14px 0; }
+.document .zn-prose .zn-figure > img { margin: 0 auto; }
+.document .zn-prose .zn-figure.wide { margin-left: -10mm; margin-right: -10mm; }
+.document .zn-prose .zn-figure.wide > figcaption { padding: 0 10mm; }
+.document .zn-prose .zn-footnotes { margin-top: 10mm; }
+.annexes { margin-top: 14mm; }
+.annexes > h2.annexes-title { margin-top: 0; font-size: 26px; letter-spacing: -.02em; }
+dl.glossary { display: grid; grid-template-columns: max-content 1fr; gap: 6px var(--space-6); margin: 0 0 var(--space-4); }
+dl.glossary dt { font-weight: 700; }
+dl.glossary dd { margin: 0; color: var(--text-soft); }
+a.ref { white-space: nowrap; }
+.unnumbered > .zn-num { display: none; }
+
+/* ── Lettre : à gauche l'expéditeur, l'objet et le texte ; à droite le destinataire (fenêtre), la date, la signature ── */
+.document.letter { min-height: 297mm; padding: 18mm 20mm 14mm; font-size: 13.5px; line-height: 1.55; }
+.letter-from { font-size: 13px; line-height: 1.5; color: var(--text-soft); }
+.letter-from > b { display: block; margin-bottom: 2px; font-size: 15px; font-weight: 700; color: var(--text); }
+.letter-from > .letter-contact { margin-top: 4px; color: var(--text-muted); }
+.letter-to, .letter-date, .letter-sig { width: fit-content; margin-left: auto; text-align: right; }
+.letter-to { margin-top: 14mm; line-height: 1.5; }
+.letter-to > b { font-weight: 650; }
+.letter-date { margin: 12mm 0 0 auto; color: var(--text-soft); }
+.letter-obj { display: grid; grid-template-columns: 14mm 1fr; gap: 3px 0; align-items: baseline; margin: 9mm 0 0; }
+.letter-obj dt, .letter-pj > b { font-size: 10.5px; font-weight: 700; line-height: 1.5; letter-spacing: .07em; text-transform: uppercase; color: var(--text-faint); }
+.letter-obj dd { margin: 0; font-weight: 650; color: var(--text); }
+.letter-obj dd.ref { font-weight: 400; color: var(--text-soft); }
+.letter-body { margin-top: 9mm; }
+.letter-body p { margin: 0 0 10px; }
+.letter-sig { margin-top: 10mm; }
+.letter-sig::before { content: ""; display: block; width: 40px; height: 3px; margin: 0 0 8px auto; border-radius: 2px; background: var(--accent); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.letter-sig > b { display: block; font-weight: 650; }
+.letter-pj { display: grid; grid-template-columns: 14mm 1fr; margin-top: 14mm; padding-top: 8px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); }
+
+/* ── Fiche mémo : une page, deux colonnes, sections en étiquettes ── */
+.document.memo { min-height: 297mm; padding: 12mm 13mm 10mm; font-size: 12.5px; line-height: 1.45; }
+.memo-top { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); margin-bottom: 7mm; padding-bottom: 9px; border-bottom: 2px solid var(--accent); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.memo-top .zn-kicker { margin: 0 0 3px; font-size: 10.5px; letter-spacing: .08em; }
+.memo-top h1 { margin: 0; font-size: 24px; font-weight: 750; line-height: 1.15; letter-spacing: -.02em; }
+.memo-top .memo-version { font-size: 11.5px; color: var(--text-muted); text-align: right; }
+.memo-cols { column-count: 2; column-gap: 9mm; }
+.memo-cols > section { break-inside: avoid; margin: 0 0 6mm; }
+.memo-cols h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+.memo-cols h3 > .zn-num { top: 0; min-width: 22px; height: 20px; padding: 0 5px; font-size: 11px; font-weight: 700; }
+.memo-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+.memo-row:last-child { border-bottom: 0; }
+.memo-row > code { padding: 0; background: none; font-family: var(--font-mono); font-size: 11.5px; color: var(--text); white-space: nowrap; overflow-wrap: anywhere; }
+.memo-row > span { color: var(--text-soft); }
+.memo-row kbd { display: inline-block; padding: 1px 5px; border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: var(--radius-xs); background: var(--surface); color: var(--text-soft); font-family: var(--font-mono); font-size: 10.5px; line-height: 1.3; }
+.memo-cols .zn-callout { margin: 4px 0 0; padding: 9px 12px 10px 38px; font-size: 12px; }
+.memo-cols .zn-callout::before { left: 12px; top: 11px; width: 15px; height: 15px; }
+.memo-foot { display: flex; justify-content: space-between; gap: var(--space-4); margin-top: 2mm; padding-top: 7px; border-top: 1px solid var(--border); font-size: 10.5px; color: var(--text-faint); }
+
+/* ── Email : un message à quelqu'un, dans la police du lecteur, presque sans couleur ── */
+.document.email {
+  width: 720px; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface);
+  box-shadow: var(--shadow-sm); font-family: "Segoe UI", Arial, sans-serif;
+}
+.email-head { padding: 18px 26px 14px; border-bottom: 1px solid var(--border); font-size: 13px; line-height: 1.55; color: var(--text-muted); }
+.email-head > .email-subject { margin: 0 0 8px; font-size: 19px; font-weight: 650; line-height: 1.35; color: var(--text); }
+.email-head b { font-weight: 600; color: var(--text); }
+.email-body { padding: 20px 26px 26px; font-size: 14.5px; line-height: 1.6; color: var(--text); }
+.email-body p { margin: 0 0 12px; }
+.email-body ul { margin: 0 0 12px; padding-left: 22px; }
+.email-body li { margin: 2px 0; }
+.email-body li::marker { color: var(--accent-mark); }
+.email-sig { margin-top: 20px; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+.email-sig::before { content: ""; display: block; width: 28px; height: 3px; margin-bottom: 8px; border-radius: 2px; background: var(--accent); }
+.email-sig > b { display: block; font-size: 14px; font-weight: 600; color: var(--text); }
+
+/* ── Thème annexe Surligneur : marque surlignée, pas de carré d'accent ── */
+[data-variant="surligneur"] .doc-run { border-bottom: 1px solid var(--border); }
+[data-variant="surligneur"] .doc-run > b { padding: 0 4px; background: var(--ze-hl); }
+[data-variant="surligneur"] .doc-run > b::before { content: none; }
+[data-variant="surligneur"] .cover-brand > i { border-radius: var(--radius-xs); }
+[data-variant="surligneur"] nav.toc li.l2 > a > .n { color: var(--text); }
+
+/* ── Petits écrans : la feuille prend toute la largeur ── */
+@media screen and (max-width: 840px) {
+  body { padding: 0; background: var(--surface); }
+  .document { width: auto; max-width: none; }
+  .cover, .toc-page, .doc-main, .document.letter, .document.memo { min-height: 0; margin: 0; padding: 28px 18px 36px; box-shadow: none; border-bottom: 1px solid var(--border); }
+  .cover { grid-template-rows: auto 24px auto 32px auto; }
+  .cover-title h1 { font-size: 30px; }
+  .memo-cols { column-count: 1; }
+  .document.email { width: auto; border-radius: 0; }
+  .document .zn-prose .zn-figure.wide { margin-left: 0; margin-right: 0; }
+}
+
+/* ── Impression / PDF : A4, en-tête et pied de page, toujours en clair ──
+   render.py ajoute le contenu des marges (titre courant, type, version · date) propre à chaque document. */
+@page {
+  size: A4; margin: 21mm 18mm 19mm;
+  @top-left {
+    vertical-align: bottom; padding: 0 0 6px 14px; border-bottom: 2px solid var(--accent);
+    background: linear-gradient(var(--accent), var(--accent)) 0 calc(100% - 9px) / 8px 8px no-repeat;
+    font: 600 8pt var(--font-sans); color: var(--text);
+  }
+  @top-center { content: ""; border-bottom: 2px solid var(--accent); }
+  @top-right { vertical-align: bottom; padding-bottom: 6px; border-bottom: 2px solid var(--accent); font: 600 8pt var(--font-sans); color: var(--text-faint); }
+  @bottom-left { vertical-align: top; padding-top: 6px; border-top: 1px solid var(--border); font: 500 8pt var(--font-sans); color: var(--text-faint); }
+  @bottom-center { content: ""; border-top: 1px solid var(--border); }
+  @bottom-right {
+    content: counter(page) " / " counter(pages); vertical-align: top; padding-top: 6px; border-top: 1px solid var(--border);
+    font: 700 8pt var(--font-mono); color: var(--accent-ink);
+  }
+}
+@page :first { @top-left { content: none; } @top-center { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-center { content: none; } @bottom-right { content: none; } }
+@page plain { margin: 0; @top-left { content: none; } @top-center { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-center { content: none; } @bottom-right { content: none; } }
+@media print {
+  html, body { padding: 0; background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .document { width: auto; max-width: none; }
+  .cover, .toc-page, .doc-main { min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  .cover { height: 256mm; padding: 0 0 2mm; break-after: page; }
+  .toc-page { break-after: page; }
+  .doc-run, .doc-end { display: none; }
+  .document .zn-prose .zn-figure.wide { margin-left: 0; margin-right: 0; }
+  .annexes { break-before: page; margin-top: 0; }
+  .document .zn-prose :where(h2, h3, h4) { break-after: avoid; }
+  .document :where(.zn-callout, .zn-code, .zn-figure, .zn-formula-box, .zn-table, tr, .zn-step, .memo-cols > section) { break-inside: avoid; }
+  .document :where(figure img, table, pre) { max-width: 100%; }
+  .document .zn-prose p { orphans: 3; widows: 3; }
+  .document .zn-prose a { color: inherit; }
+  .document.letter, .document.memo, .document.email { page: plain; min-height: 0; box-shadow: none; }
+  .document.letter { padding: 18mm 20mm 14mm; }
+  .document.memo { padding: 12mm 13mm 10mm; }
+  .document.email { width: auto; margin: 12mm; }
+  .no-print { display: none !important; }
+}

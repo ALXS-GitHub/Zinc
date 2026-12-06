@@ -2,7 +2,7 @@
 
 Zinc est d'abord le design système des **apps**. Cette annexe l'étend à tout ce qui **s'écrit** : documents A4, pages explicatives, petites documentations (doc-site), schémas, lettres, fiches mémo, emails. Elle reprend le langage de Zinc (plans, coins, polices, jaune d'accent) et l'adapte à la lecture.
 
-> **Source de vérité : ce dépôt.** Les tokens sont dans `tokens.json`, les composants communs dans `src/styles/components.css` (badge, encadré, bloc de code, chip, tag, touche), ceux de l'écrit dans `src/ecrit/ecrit.css`, le catalogue des classes dans `docs/ecrit/catalogue.md`. `bun run ecrit` en tire le **paquet** `ecrit/`, que les skills `documents`, `pages`, `doc-site` et `diagrams` reçoivent tel quel : aucun skill n'a sa propre copie modifiée du style.
+> **Source de vérité : ce dépôt.** Les tokens sont dans `tokens.json`, les composants communs dans `src/styles/components.css` (badge, encadré, bloc de code, chip, tag, touche), ceux de l'écrit dans `src/ecrit/ecrit.css`, le catalogue des classes dans `docs/ecrit/catalogue.md`. `bun run ecrit` en tire le **paquet** `ecrit/`, que `bun run plugin` recopie tel quel dans les skills `documents`, `pages`, `doc-site` et `diagrams` du plugin Claude `zinc` (`plugin/`, dans ce dépôt) : aucun skill n'a sa propre copie modifiée du style.
 
 ## Les supports
 

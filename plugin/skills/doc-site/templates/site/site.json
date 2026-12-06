@@ -1,0 +1,11 @@
+{
+  "title": "Nom de la doc",
+  "subtitle": "Une ligne : de quoi parle cette documentation",
+  "options": {},
+  "output": "auto",
+  "nav": [
+    { "group": "Démarrer", "pages": ["index"] },
+    { "group": "Guides", "pages": ["page"] }
+  ],
+  "footer": "Nom de la doc · mise à jour le JJ mois AAAA"
+}

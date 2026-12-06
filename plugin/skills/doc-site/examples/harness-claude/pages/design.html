@@ -1,0 +1,30 @@
+<h1>Design commun</h1>
+<p class="zn-lead">Un seul style pour les documents, les pages, les documentations et les schémas : Zinc · Écrit, l'annexe écrite du design système Zinc, livrée avec les quatre skills qui l'utilisent par le dépôt Zinc lui-même, sous forme d'un plugin.</p>
+
+<p>Quatre skills produisent des fichiers visuels, et ils doivent avoir le même aspect : une couleur, une police ou un coin ne doit être défini qu'à un seul endroit. Cet endroit, c'est le dépôt <strong>Zinc</strong>, le design système de mes apps, dont l'annexe « Écrit » couvre tout ce qui s'écrit. Mais un skill envoyé sur claude.ai est un paquet isolé, qui ne peut lire ni le dépôt ni les fichiers d'un autre skill. Les quatre skills vivent donc dans le dépôt Zinc, dans le plugin <code>zinc</code>, et un script y <strong>recopie</strong> le paquet de style dans chacun. Chaque skill reste autonome, et pourtant aucun ne définit son propre style.</p>
+
+<h2>Comment c'est organisé</h2>
+<p>Le dépôt Zinc génère un paquet, le dossier <code>ecrit/</code>, qui contient tout ce qu'un document autonome doit embarquer. Ses fichiers portent une empreinte dans un manifeste, ce qui permet de vérifier qu'une copie n'a pas été retouchée en chemin. Les composants n'utilisent que des tokens, jamais de valeur écrite en dur : c'est ce qui garantit qu'ils suivent l'accent choisi, le mode sombre et l'impression.</p>
+<table class="zn-table">
+  <thead><tr><th>Fichier</th><th>Contenu</th></tr></thead>
+  <tbody>
+    <tr><td><code>theme.css</code></td><td>Les tokens de Zinc en clair et en sombre, les accents et les neutres.</td></tr>
+    <tr><td><code>zinc.css</code></td><td>Les composants : encadrés, badges, code, tableaux, titres numérotés…</td></tr>
+    <tr><td><code>catalogue.md</code></td><td>Le HTML exact de chaque composant, lu par Claude avant d'écrire.</td></tr>
+    <tr><td><code>fonts/</code></td><td>Hanken Grotesk, JetBrains Mono et Figtree, embarquées dans chaque fichier.</td></tr>
+  </tbody>
+</table>
+
+<h2>Modifier le design</h2>
+<p>Toute modification suit le même circuit. On change le style dans le dépôt Zinc et on régénère le paquet ; <code>bun run plugin</code> vérifie les empreintes et l'absence de couleurs en dur dans les mises en page des skills, puis le recopie dans chaque skill. Il reste ensuite à réappliquer le style aux fichiers déjà produits, à monter la version du plugin et à pousser : claude.ai et Claude Code suivent.</p>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ bun run ecrit                                                 # dans le dépôt Zinc
+$ bun run plugin                                                  # recopie dans les skills
+$ python plugin/skills/documents/scripts/render.py "dossier/*.html"     # réapplique aux documents
+$ python plugin/skills/doc-site/scripts/build.py ma-doc/         # reconstruit une doc</code></pre></figure>
+<p>Réappliquer le style ne touche jamais au contenu : seuls les blocs de style et le moteur sont remplacés. Un document produit il y a six mois peut ainsi adopter un composant retravaillé.</p>
+
+<h2>Les options</h2>
+<p>Le style par défaut est <strong>Zinc</strong>, avec le jaune comme accent. Quelques options le font varier sans rien redéfinir : un autre accent, qui entraîne avec lui les notes, les numéros et les légendes ; le ton <strong>épuré</strong>, qui passe ces repères au gris ; et le thème annexe <strong>Surligneur</strong>, réservé aux demandes explicites. N'importe quel bloc peut aussi passer dans l'autre mode avec <code>data-theme="dark"</code> ou <code>"light"</code>.</p>
+
+<h2>Les règles d'entretien</h2>
+<p>Quelques règles suffisent à garder l'ensemble cohérent dans le temps. On ne modifie jamais une copie, puisqu'elle serait écrasée au prochain build : le style se change dans le dépôt Zinc. Une mise en page de skill ne décrit que son support — la feuille A4, la coquille d'une doc, les zones d'un schéma — et lit les tokens de Zinc. Enfin, <code>bun run build</code>, lancé avant un commit, signale une copie qui ne serait plus à jour.</p>

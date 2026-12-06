@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr" data-ds-version="0.2.0" data-site-mode="multi" data-page="pieces-jointes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pièces jointes · Zorg CLI</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-bar">
+<button type="button" class="site-icon-btn site-bar-menu" aria-label="Ouvrir la navigation"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">Z</span><b>Zorg CLI</b></a>
+<button type="button" class="site-icon-btn site-bar-search" aria-label="Rechercher"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+</header>
+<div class="site">
+<aside class="site-nav">
+<a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">Z</span><b>Zorg CLI</b><small>Piloter Zorg depuis le terminal</small></a>
+<button type="button" class="site-icon-btn site-nav-close" aria-label="Fermer la navigation"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+<div class="site-search"><label class="site-search-field"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Rechercher" aria-label="Rechercher"><kbd class="zn-kbd">/</kbd></label><div class="search-results"></div></div>
+<nav aria-label="Navigation">
+<div class="nav-group"><p class="nav-label">Démarrer</p><ul><li><a class="nav-item" href="index.html" data-page="index">Zorg CLI</a></li><li><a class="nav-item" href="connexion.html" data-page="connexion">Connexion</a></li><li><a class="nav-item" href="conventions.html" data-page="conventions">Conventions</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Tickets</p><ul><li><a class="nav-item" href="tickets.html" data-page="tickets">Tickets</a></li><li><a class="nav-item" href="contexte.html" data-page="contexte">Contexte d&#x27;un ticket</a></li><li><a class="nav-item active" href="pieces-jointes.html" data-page="pieces-jointes" aria-current="page">Pièces jointes</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Organisation</p><ul><li><a class="nav-item" href="projets.html" data-page="projets">Projets et sous-projets</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Pour les agents</p><ul><li><a class="nav-item" href="agents.html" data-page="agents">Pour les agents</a></li></ul></div>
+</nav>
+<div class="site-nav-foot"><span>Thème</span><div class="mode-seg" role="radiogroup" aria-label="Thème"><button type="button" role="radio" data-mode="auto" aria-checked="true">Auto</button><button type="button" role="radio" data-mode="light" aria-checked="false">Clair</button><button type="button" role="radio" data-mode="dark" aria-checked="false">Sombre</button></div></div>
+</aside>
+<div class="site-panel">
+<main class="site-main">
+<section class="site-page zn-prose" data-page="pieces-jointes">
+<p class="site-crumb">Tickets</p>
+<h1>Pièces jointes</h1>
+<p class="zn-lead">Joindre des images, des PDF et des fichiers texte à un ticket, et les récupérer.</p>
+
+<p>Une capture d'écran, un devis ou un extrait de log sont souvent plus parlants qu'une description. Le CLI permet de les joindre directement à un ticket depuis le terminal, ce qui est particulièrement utile à un agent qui vient de produire un fichier et veut le rattacher au ticket qu'il traite. Le fichier est stocké dans un espace privé, et seule sa fiche figure dans la base.</p>
+
+<h2 id="les-commandes">Les commandes<a class="anchor" href="pieces-jointes.html#les-commandes" aria-hidden="true">#</a></h2>
+<p>On liste d'abord les pièces jointes d'un ticket pour connaître leur nom ou leur identifiant. L'ajout déduit le type du fichier de son extension. Le téléchargement enregistre le fichier sous son nom d'origine, sauf si l'option <code>-o</code> précise un autre chemin.</p>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg attach list &lt;ticket&gt;                        # id, nom, type, taille
+$ zorg attach add &lt;ticket&gt; &lt;fichier&gt;               # type déduit de l'extension
+$ zorg attach get &lt;ticket&gt; &lt;nom|id&gt; [-o &lt;chemin&gt;]  # télécharge
+$ zorg attach rm &lt;id&gt; --yes                        # supprime le fichier et sa fiche</code></pre></figure>
+
+<h2 id="limites">Limites<a class="anchor" href="pieces-jointes.html#limites" aria-hidden="true">#</a></h2>
+<p>Un fichier ne peut pas dépasser dix mégaoctets. Contrairement à l'application, qui réduit les images avant de les envoyer, le CLI transmet les fichiers tels quels : une photo prise avec un téléphone récent peut donc dépasser la limite, et il faut alors la réduire avant de la joindre.</p>
+
+<nav class="site-pager" aria-label="Pages voisines"><a class="prev" href="contexte.html"><small>Précédent</small>Contexte d&#x27;un ticket</a><a class="next" href="projets.html"><small>Suivant</small>Projets et sous-projets</a></nav>
+</section>
+<footer class="site-footer">Zorg CLI 0.8.0 · d&#x27;après « zorg ai »</footer>
+</main>
+<aside class="site-toc"><p class="site-toc-title">Sur cette page</p><nav aria-label="Sur cette page"></nav></aside>
+</div>
+</div>
+<div class="site-scrim"></div>
+<script src="assets/site-data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

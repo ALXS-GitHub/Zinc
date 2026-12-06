@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr" data-ds-version="0.2.0" data-site-mode="multi" data-page="projets">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projets et sous-projets · Zorg CLI</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-bar">
+<button type="button" class="site-icon-btn site-bar-menu" aria-label="Ouvrir la navigation"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">Z</span><b>Zorg CLI</b></a>
+<button type="button" class="site-icon-btn site-bar-search" aria-label="Rechercher"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+</header>
+<div class="site">
+<aside class="site-nav">
+<a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">Z</span><b>Zorg CLI</b><small>Piloter Zorg depuis le terminal</small></a>
+<button type="button" class="site-icon-btn site-nav-close" aria-label="Fermer la navigation"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+<div class="site-search"><label class="site-search-field"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Rechercher" aria-label="Rechercher"><kbd class="zn-kbd">/</kbd></label><div class="search-results"></div></div>
+<nav aria-label="Navigation">
+<div class="nav-group"><p class="nav-label">Démarrer</p><ul><li><a class="nav-item" href="index.html" data-page="index">Zorg CLI</a></li><li><a class="nav-item" href="connexion.html" data-page="connexion">Connexion</a></li><li><a class="nav-item" href="conventions.html" data-page="conventions">Conventions</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Tickets</p><ul><li><a class="nav-item" href="tickets.html" data-page="tickets">Tickets</a></li><li><a class="nav-item" href="contexte.html" data-page="contexte">Contexte d&#x27;un ticket</a></li><li><a class="nav-item" href="pieces-jointes.html" data-page="pieces-jointes">Pièces jointes</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Organisation</p><ul><li><a class="nav-item active" href="projets.html" data-page="projets" aria-current="page">Projets et sous-projets</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Pour les agents</p><ul><li><a class="nav-item" href="agents.html" data-page="agents">Pour les agents</a></li></ul></div>
+</nav>
+<div class="site-nav-foot"><span>Thème</span><div class="mode-seg" role="radiogroup" aria-label="Thème"><button type="button" role="radio" data-mode="auto" aria-checked="true">Auto</button><button type="button" role="radio" data-mode="light" aria-checked="false">Clair</button><button type="button" role="radio" data-mode="dark" aria-checked="false">Sombre</button></div></div>
+</aside>
+<div class="site-panel">
+<main class="site-main">
+<section class="site-page zn-prose" data-page="projets">
+<p class="site-crumb">Organisation</p>
+<h1>Projets et sous-projets</h1>
+<p class="zn-lead">Ranger un projet sous un autre, et comprendre ce qu'il hérite de son parent.</p>
+
+<p>Un projet peut être rangé sous un projet principal, sur un seul niveau. C'est utile quand un grand projet se divise en parties qui ont leur propre suivi : le projet « Pack a Kpop Idol » peut ainsi avoir un sous-projet « Discord », avec ses propres tickets numérotés <code>DISC-1</code>, <code>DISC-2</code>… Le sous-projet reste un projet à part entière, mais partage le cadre de son parent.</p>
+
+<h2 id="ce-qu-un-sous-projet-herite">Ce qu'un sous-projet hérite<a class="anchor" href="projets.html#ce-qu-un-sous-projet-herite" aria-hidden="true">#</a></h2>
+<p>L'héritage porte sur ce qui organise le travail, pas sur le travail lui-même. Les tickets restent propres à chaque projet ; en revanche, les personnes, les statuts, les labels et les jalons sont partagés, pour qu'un même vocabulaire s'applique à tout le projet.</p>
+<table class="zn-table">
+  <thead><tr><th>Élément</th><th>Comportement</th></tr></thead>
+  <tbody>
+    <tr><td>Membres</td><td>Hérités du parent ; un invité du seul sous-projet ne voit pas le parent.</td></tr>
+    <tr><td>Statuts</td><td>Ceux du parent, sauf si le sous-projet a ses propres statuts.</td></tr>
+    <tr><td>Labels et jalons</td><td>Ceux du parent, en plus des siens.</td></tr>
+  </tbody>
+</table>
+<p>Un sous-projet qui a besoin d'un circuit de travail différent peut recevoir ses propres statuts avec <code>own_workflow=true</code> : il part alors d'une copie de ceux du parent, qu'il peut modifier librement.</p>
+
+<h2 id="ranger-detacher-deplacer">Ranger, détacher, déplacer<a class="anchor" href="projets.html#ranger-detacher-deplacer" aria-hidden="true">#</a></h2>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg project tree                                     # l'arbre des projets
+$ zorg project setparent Discord "Pack a Kpop Idol"     # ranger un projet existant
+$ zorg project setparent Discord none                   # le détacher
+$ zorg ticket update &lt;ticket&gt; --set project_id=Discord  # déplacer un ticket</code></pre></figure>
+<p>Détacher un sous-projet lui laisse une copie des statuts qu'il utilisait, pour que ses tickets ne perdent pas le leur. Déplacer un ticket d'un projet à un autre le renumérote dans son nouveau projet et recale son statut, ses labels et son jalon sur ceux du projet d'arrivée.</p>
+
+<nav class="site-pager" aria-label="Pages voisines"><a class="prev" href="pieces-jointes.html"><small>Précédent</small>Pièces jointes</a><a class="next" href="agents.html"><small>Suivant</small>Pour les agents</a></nav>
+</section>
+<footer class="site-footer">Zorg CLI 0.8.0 · d&#x27;après « zorg ai »</footer>
+</main>
+<aside class="site-toc"><p class="site-toc-title">Sur cette page</p><nav aria-label="Sur cette page"></nav></aside>
+</div>
+</div>
+<div class="site-scrim"></div>
+<script src="assets/site-data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

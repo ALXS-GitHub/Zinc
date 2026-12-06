@@ -1,0 +1,197 @@
+/* ── diagrams · composants ───────────────────────────────────────────────────────
+   Source unique : assets/diagram.css. Réinjecté dans le modèle et les exemples par scripts/sync.py.
+   Les couleurs, polices, coins et ombres sont les tokens de Zinc · Écrit (bloc diagram-theme, copié dans
+   assets/design/ par bun run plugin, dans le dépôt Zinc) : ici, uniquement des var(--…), aucune valeur en dur.
+   Deux styles : S1J par défaut (traits fins, sobre, pour l'écrit) ; SJ avec <html data-schema="sj"> (traits
+   marqués, texte plus grand, pour lire de loin ou projeter). Police : Hanken Grotesk dans les deux.
+   Dans un schéma, ne modifie pas ce bloc : mets tes réglages dans le <style> « réglages ». */
+:root, [data-theme] {
+  /* S1J : les mesures et couleurs de trait du style par défaut */
+  --dg-ink: var(--text-soft);              /* contour d'un bloc, liens */
+  --dg-node-bw: 1.1px;                     /* épaisseur du contour d'un bloc */
+  --dg-fill-bw: 1.25px;                    /* contour d'un bloc teinté */
+  --dg-node-r: var(--radius-sm);
+  --dg-zone-r: var(--radius-md);
+  --dg-zone-bg: var(--surface-muted);
+  --dg-zone-bd: transparent;
+  --dg-ext-bd: color-mix(in srgb, var(--border-control) 45%, var(--border-strong));
+  --dg-shadow: none;
+  --dg-wire: 1.1px;
+  --dg-title-size: 10.5px; --dg-title-weight: 650; --dg-title-track: .07em; --dg-title-ico: 16px;
+  --dg-name-size: 12.5px; --dg-name-weight: 650;
+  --dg-small-size: 11px;
+  --dg-label-size: 10.5px;
+  --dg-ico: 18px; --dg-ico-stroke: 1.7;
+  /* Couleurs des liens et des légendes : color: "green" dans LINKS → --dg-green */
+  --dg-edge: var(--dg-ink);
+  --dg-accent: var(--accent-ink);
+  --dg-blue: var(--info-ink);
+  --dg-green: var(--success-ink);
+  --dg-teal: var(--series-3);
+  --dg-violet: var(--code-keyword);
+  --dg-amber: var(--warning-ink);
+  --dg-rose: var(--danger-ink);
+  --dg-gray: var(--text-muted);
+  --dg-black: var(--text);
+}
+[data-schema="sj"] {
+  --dg-ink: var(--text);
+  --dg-node-bw: 1.5px;
+  --dg-fill-bw: 1.5px;
+  --dg-node-r: var(--radius-md);
+  --dg-zone-r: var(--radius-lg);
+  --dg-zone-bd: var(--border-strong);
+  --dg-shadow: var(--shadow-sm);
+  --dg-wire: 1.3px;
+  --dg-title-size: 13px; --dg-title-weight: 700; --dg-title-track: .04em; --dg-title-ico: 18px;
+  --dg-name-size: 14px; --dg-name-weight: 700;
+  --dg-small-size: 12px;
+  --dg-label-size: 11.5px;
+  --dg-ico: 24px; --dg-ico-stroke: 1.7;
+}
+
+/* Tons d'un bloc, d'une zone, d'un lien : --fg (icône, encre), --bg (teinte), --bd (contour teinté) */
+.k-accent { --fg: var(--accent-ink);   --bg: var(--accent-tint);   --bd: var(--accent-ink); }
+.k-green  { --fg: var(--success-ink);  --bg: var(--success-tint);  --bd: var(--success-ink); }
+.k-blue   { --fg: var(--info-ink);     --bg: var(--info-tint);     --bd: var(--info-ink); }
+.k-amber  { --fg: var(--warning-ink);  --bg: var(--warning-tint);  --bd: var(--warning-ink); }
+.k-rose   { --fg: var(--danger-ink);   --bg: var(--danger-tint);   --bd: var(--danger-ink); }
+.k-violet { --fg: var(--code-keyword); --bg: color-mix(in srgb, var(--code-keyword) 9%, var(--surface)); --bd: color-mix(in srgb, var(--code-keyword) 75%, var(--text)); }
+.k-teal   { --fg: var(--series-3);     --bg: color-mix(in srgb, var(--series-3) 10%, var(--surface));     --bd: color-mix(in srgb, var(--series-3) 70%, var(--text)); }
+.k-gray   { --fg: var(--text-muted);   --bg: var(--surface-muted); --bd: var(--dg-ink); }
+.k-black  { --fg: var(--text);         --bg: var(--surface-muted); --bd: var(--text); }
+
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--text); font: 14px/1.45 var(--font-sans); -webkit-font-smoothing: antialiased; }
+/* La page épouse la largeur du schéma : c'est la largeur de .diagram qui commande. */
+.page { width: fit-content; max-width: 100%; margin: 0 auto; padding: 26px 22px; }
+h1 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; margin: 0 0 6px 18px; contain: inline-size; }
+.sub { margin: 0 0 6px 18px; color: var(--text-muted); font-size: 12px; contain: inline-size; }
+.canvas { padding: 20px 18px; overflow-x: auto; }
+
+/* ── Mise en page : grille (défaut) ou position libre ── */
+.diagram { position: relative; display: grid; column-gap: var(--gap-x, 18px); row-gap: var(--gap-y, 18px); }
+.diagram > .free { position: absolute; left: var(--x, 0px); top: var(--y, 0px); width: var(--w, auto); height: var(--h, auto); margin: 0; }
+.diagram[data-layout="free"] { display: block; }   /* donner width et height en style sur .diagram */
+.diagram[data-layout="free"] > :not(svg) { position: absolute; left: var(--x, 0px); top: var(--y, 0px); width: var(--w, auto); height: var(--h, auto); margin: 0; }
+
+/* ── Zones : .group = fond posé sur des cellules (déborde de 16px) ; .box = conteneur avec sa propre grille ── */
+.group, .box { border: 1px solid var(--dg-zone-bd); background: var(--dg-zone-bg); border-radius: var(--dg-zone-r); }
+.group:is(.k-accent, .k-green, .k-blue, .k-amber, .k-rose, .k-violet, .k-teal, .k-gray, .k-black),
+.box:is(.k-accent, .k-green, .k-blue, .k-amber, .k-rose, .k-violet, .k-teal, .k-gray, .k-black) {
+  background: color-mix(in srgb, var(--fg) 7%, var(--surface)); border-color: color-mix(in srgb, var(--fg) 30%, var(--surface));
+}
+.group { position: relative; z-index: 0; margin: -14px -16px; }
+.group.main, .box.main { background: var(--surface); border-color: var(--border); }
+.group.ext, .box.ext { border: 1px dashed var(--dg-ext-bd); background: none; }
+.group.outer { margin: -14px -34px -30px; background: var(--surface-subtle); border-color: var(--border); }
+.group.lane { margin: -7px -16px; border-radius: var(--radius-md); }
+.box { position: relative; display: grid; align-content: start; column-gap: var(--gap-x, 18px); row-gap: var(--gap-y, 18px); min-width: 0; padding: 14px 16px 16px; }
+.box .box { background: var(--surface); border-color: var(--border); }
+.box.main .box { background: var(--surface-subtle); }
+.stack { display: grid; align-content: start; column-gap: var(--gap-x, 18px); row-gap: var(--gap-y, 18px); min-width: 0; }
+.diagram > .box, .diagram > .stack { margin: -14px -16px; }          /* même emprise qu'un .group sur les mêmes cellules */
+.diagram > .box { padding: 13px 15px 15px; }
+.box > .group-label { grid-column: 1 / -1; justify-self: stretch; min-height: 22px; }
+.box > .note { align-self: start; }
+.group-label { z-index: 1; align-self: center; justify-self: start; display: flex; align-items: center; gap: 7px; white-space: nowrap; font-size: var(--dg-title-size); font-weight: var(--dg-title-weight); letter-spacing: var(--dg-title-track); text-transform: uppercase; color: var(--fg, var(--text-muted)); }
+.group-label svg, .group-label img { width: var(--dg-title-ico); height: var(--dg-title-ico); flex: none; stroke-width: 1.8; }
+.group-label small { display: block; margin-top: 1px; font-size: 11px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+.pill { z-index: 2; align-self: center; justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 1px 8px; border-radius: var(--radius-xs); border: 1px solid var(--bd, var(--border-strong)); background: var(--bg, var(--surface)); color: var(--fg, var(--text-soft)); font-size: 10.5px; font-weight: 600; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.pill.dashed { border-style: dashed; }
+.group-label .pill { margin-left: auto; }
+.lane-label { z-index: 1; align-self: stretch; display: flex; align-items: center; padding-left: 10px; border-left: 3px solid var(--fg, var(--border-strong)); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--fg, var(--text-muted)); line-height: 1.3; }
+.phase { z-index: 1; align-self: center; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg, var(--text-muted)); padding: 4px 8px; border-bottom: 2px solid var(--bd, var(--border-strong)); }
+
+/* ── Blocs ── */
+.node {
+  z-index: 2; align-self: center; position: relative; min-width: 0; min-height: 66px;
+  display: flex; align-items: center; gap: 10px; padding: 12px;
+  background: var(--fill, var(--surface)); border: var(--node-bw, var(--dg-node-bw)) solid var(--stroke, var(--dg-ink)); border-radius: var(--dg-node-r);
+  box-shadow: var(--dg-shadow); translate: var(--dx, 0px) var(--dy, 0px);
+}
+.node .ico { flex: none; width: calc(var(--dg-ico) + 4px); height: calc(var(--dg-ico) + 4px); display: grid; place-items: center; color: var(--fg, var(--text-muted)); }
+.node .ico svg { width: var(--dg-ico); height: var(--dg-ico); stroke-width: var(--dg-ico-stroke); }
+.node .ico img { width: calc(var(--dg-ico) + 2px); height: calc(var(--dg-ico) + 2px); }
+.node > div:not(.ico) { flex: 1; min-width: 0; text-align: center; }
+.node b { display: block; font-size: var(--dg-name-size); font-weight: var(--dg-name-weight); line-height: 1.3; color: var(--text); }
+.node small { display: block; color: var(--text-muted); font-size: var(--dg-small-size); line-height: 1.4; }
+.node code { display: block; color: var(--text-muted); font: 10.5px/1.5 var(--font-mono); }
+.node p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--dg-small-size); line-height: 1.35; }
+/* .fill : tout le bloc prend la teinte de son ton k-* (sinon fond blanc, contour sombre, icône au ton) */
+.node.fill { --fill: var(--bg, var(--surface-muted)); --stroke: var(--bd, var(--dg-ink)); --node-bw: var(--dg-fill-bw); }
+.node.dashed { border-style: dashed; }
+.node.ext { border: var(--dg-node-bw) dashed var(--dg-ext-bd); }
+.node.hl { border-color: var(--accent-ink); box-shadow: 0 0 0 3px var(--accent-tint); }
+.node.tall { align-self: stretch; }
+
+.node.person { flex-direction: column; gap: 6px; min-height: 0; padding: 4px; border: none; box-shadow: none; background: none; }
+.node.person .ico { width: 42px; height: 42px; border-radius: 50%; background: var(--bg, var(--surface-muted)); }
+.node.person .ico svg { width: 22px; height: 22px; }
+
+.node.tile { flex-direction: column; gap: 6px; min-height: 0; padding: 0; border: none; box-shadow: none; background: none; }
+.node.tile .ico { width: 52px; height: 52px; border-radius: var(--radius-lg); background: var(--surface); border: var(--dg-node-bw) solid var(--dg-ink); }
+
+.node.decision { justify-self: center; flex-direction: column; justify-content: center; gap: 0; min-width: 156px; min-height: 92px; padding: 18px 40px; background: none; border: none; box-shadow: none; isolation: isolate;
+  --fill: var(--bg, var(--surface-muted)); --stroke: var(--bd, var(--dg-ink)); }
+.node.decision::before, .node.decision::after { content: ""; position: absolute; z-index: -1; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.node.decision::before { inset: 0; background: var(--stroke); }
+.node.decision::after  { inset: 1.5px 2.5px; background: var(--fill); }
+.node.decision b { font-size: 12.5px; line-height: 1.25; }
+
+.node.terminal { justify-self: center; min-height: 0; border-radius: var(--radius-full); padding: 7px 18px; background: var(--text); border-color: var(--text); }
+.node.terminal b { font-size: 12.5px; color: var(--surface); }
+.node.terminal.start { background: var(--surface); }
+.node.terminal.start b { color: var(--text); }
+
+/* Statut posé sur le bord d'un bloc : gris foncé par défaut (« nouveau »), au ton du bloc avec .tone, clair avec .soft */
+.badge { position: absolute; top: -9px; right: 10px; z-index: 3; padding: 3px 7px; border-radius: var(--radius-xs); background: var(--text-soft); color: var(--surface); font: 600 9.5px/1.2 var(--font-sans); font-style: normal; letter-spacing: .02em; white-space: nowrap; }
+.badge.tone { background: var(--fg, var(--text-soft)); }
+.badge.center { right: auto; left: 50%; translate: -50% 0; }
+.badge.left { right: auto; left: 10px; }
+.badge.soft { background: var(--surface); color: var(--fg, var(--text-soft)); box-shadow: inset 0 0 0 1px var(--bd, var(--border-strong)); }
+.stepno { position: absolute; top: -10px; left: -10px; z-index: 3; width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; background: var(--text); color: var(--surface); font: 600 11px/1 var(--font-sans); box-shadow: 0 0 0 2px var(--surface); }
+.node.decision .stepno { top: 8px; left: 22px; }
+.chip { display: inline-block; margin: 4px 4px 0 0; padding: 1px 6px; border-radius: var(--radius-xs); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--text-muted); font-size: 10.5px; font-weight: 500; }
+
+/* ── Annotations ── */
+.note { z-index: 3; align-self: center; position: relative; padding: 7px 10px; border: 1px solid var(--accent-line); border-radius: var(--radius-sm); background: var(--accent-tint); color: var(--text); font-size: 11.5px; line-height: 1.4; translate: var(--dx, 0px) var(--dy, 0px); }
+.note b { font-weight: 650; color: var(--accent-ink); }
+.note.plain { padding: 0; border: none; background: none; color: var(--text-muted); font-style: italic; font-size: 11px; }
+.code { z-index: 3; align-self: center; position: relative; margin: 0; padding: 9px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--code-bg); color: var(--text); font: 11px/1.55 var(--font-mono); white-space: pre; overflow: hidden; translate: var(--dx, 0px) var(--dy, 0px); }
+.code[data-title]::before { content: attr(data-title); display: block; margin-bottom: 4px; color: var(--text-muted); font: 600 10.5px/1.4 var(--font-sans); letter-spacing: .02em; }
+.code .c { color: var(--code-comment); font-style: italic; }  .code .k { color: var(--code-keyword); }  .code .s { color: var(--code-string); }
+
+/* Logo presque noir (GitHub, Vercel…) : inversé en mode sombre */
+@media screen and (prefers-color-scheme: dark) { :root:not([data-mode="light"]) img.logo-dark { filter: invert(1) brightness(1.6); } }
+@media screen { :root[data-mode="dark"] img.logo-dark, [data-theme="dark"] img.logo-dark { filter: invert(1) brightness(1.6); } }
+
+/* ── Liens (dessinés par le moteur) ── */
+svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+.wire { fill: none; stroke: var(--dg-edge); stroke-width: var(--dg-wire); }
+.wire.dash { stroke-dasharray: 3.5 3; }
+[data-schema="sj"] .wire.dash { stroke-dasharray: 5 4; }
+.wire.dot { stroke-dasharray: 1 4; stroke-linecap: round; }
+.lbl text { font: 500 var(--dg-label-size) var(--font-sans); fill: var(--text-muted); dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.lbl text.n { font-weight: 700; fill: var(--surface); stroke: none; }
+.gridline { stroke: var(--danger-ink); stroke-width: .5; opacity: .35; }
+.gridtxt { font: 9px var(--font-mono); fill: var(--danger-ink); }
+.diagram-error { position: absolute; z-index: 9; top: 0; left: 0; right: 0; padding: 8px 12px; background: var(--danger-tint); color: var(--danger-ink); border: 1px solid var(--danger-line); border-radius: var(--radius-md); font: 600 13px var(--font-sans); }
+
+/* ── Légende : elle nomme chaque couleur et chaque trait utilisés ── */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; padding-left: 18px; color: var(--text-muted); font-size: 11px; contain: inline-size; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 18px; height: 12px; border-radius: 3px; border: var(--dg-fill-bw) solid var(--bd, var(--dg-ink)); background: var(--bg, var(--surface)); }
+.legend .k-gray i { background: var(--surface); border-color: var(--dg-ink); border-width: var(--dg-node-bw); }
+.legend .dashed i { border-style: dashed; }
+.legend .diamond i { width: 12px; transform: rotate(45deg) scale(.85); border-radius: 1px; }
+.legend i.l { width: 22px; height: 0; border: none; border-top: 1.2px solid var(--c, var(--dg-edge)); border-radius: 0; background: none; }
+.legend i.l.d { border-top-style: dashed; }
+.legend i.l.a { border-top-width: 2px; }
+
+/* ── Mode figure (#figure) : uniquement le schéma et sa légende, pour un document ── */
+html.figure .page { padding: 0; }
+html.figure h1, html.figure .sub { display: none; }
+html.figure .canvas { padding: 30px 28px 22px; }
+html.figure .legend { margin: 0; padding: 0 28px 22px; }

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr" data-ds-version="0.2.0" data-site-mode="multi" data-page="agents">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pour les agents · Zorg CLI</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-bar">
+<button type="button" class="site-icon-btn site-bar-menu" aria-label="Ouvrir la navigation"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">Z</span><b>Zorg CLI</b></a>
+<button type="button" class="site-icon-btn site-bar-search" aria-label="Rechercher"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+</header>
+<div class="site">
+<aside class="site-nav">
+<a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">Z</span><b>Zorg CLI</b><small>Piloter Zorg depuis le terminal</small></a>
+<button type="button" class="site-icon-btn site-nav-close" aria-label="Fermer la navigation"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+<div class="site-search"><label class="site-search-field"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Rechercher" aria-label="Rechercher"><kbd class="zn-kbd">/</kbd></label><div class="search-results"></div></div>
+<nav aria-label="Navigation">
+<div class="nav-group"><p class="nav-label">Démarrer</p><ul><li><a class="nav-item" href="index.html" data-page="index">Zorg CLI</a></li><li><a class="nav-item" href="connexion.html" data-page="connexion">Connexion</a></li><li><a class="nav-item" href="conventions.html" data-page="conventions">Conventions</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Tickets</p><ul><li><a class="nav-item" href="tickets.html" data-page="tickets">Tickets</a></li><li><a class="nav-item" href="contexte.html" data-page="contexte">Contexte d&#x27;un ticket</a></li><li><a class="nav-item" href="pieces-jointes.html" data-page="pieces-jointes">Pièces jointes</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Organisation</p><ul><li><a class="nav-item" href="projets.html" data-page="projets">Projets et sous-projets</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Pour les agents</p><ul><li><a class="nav-item active" href="agents.html" data-page="agents" aria-current="page">Pour les agents</a></li></ul></div>
+</nav>
+<div class="site-nav-foot"><span>Thème</span><div class="mode-seg" role="radiogroup" aria-label="Thème"><button type="button" role="radio" data-mode="auto" aria-checked="true">Auto</button><button type="button" role="radio" data-mode="light" aria-checked="false">Clair</button><button type="button" role="radio" data-mode="dark" aria-checked="false">Sombre</button></div></div>
+</aside>
+<div class="site-panel">
+<main class="site-main">
+<section class="site-page zn-prose" data-page="agents">
+<p class="site-crumb">Pour les agents</p>
+<h1>Pour les agents</h1>
+<p class="zn-lead">Ce qu'un agent IA doit savoir avant d'utiliser <code>zorg</code> à ma place.</p>
+
+<p>Un agent qui utilise le CLI agit avec mes droits, sur mes vraies données. Il dispose pour cela d'un guide complet, imprimé par <code>zorg ai</code>, qu'il devrait lire avant toute première utilisation. Cette page en reprend l'essentiel, et y ajoute les règles de conduite que j'attends d'un agent : ce qu'il peut faire seul, et ce qu'il doit me laisser décider.</p>
+
+<h2 id="lire-avant-d-agir">Lire avant d'agir<a class="anchor" href="agents.html#lire-avant-d-agir" aria-hidden="true">#</a></h2>
+<p>La règle la plus importante tient en une phrase : un ticket se lit en entier, avec <code>ticket show</code>, avant qu'on y touche. Les commentaires portent les décisions et les contraintes apparues depuis la création du ticket ; un agent qui ne lirait que son titre et sa description risquerait de refaire un travail déjà tranché, ou de contredire une décision.</p>
+
+<h2 id="les-reflexes-techniques">Les réflexes techniques<a class="anchor" href="agents.html#les-reflexes-techniques" aria-hidden="true">#</a></h2>
+<p>Quelques habitudes évitent la plupart des erreurs. Un agent lit toujours les résultats en JSON, avec <code>--json</code>, plutôt que de déchiffrer les tableaux colorés. Il passe toujours <code>--yes</code> à une suppression, faute de quoi la commande attendrait une confirmation. Il peut désigner un ticket ou un label par son nom, et un projet par sa clé. Enfin, il ne devine jamais un statut : il récupère les statuts du projet avec <code>zorg status list -p &lt;projet&gt; --json</code>, puisque chaque projet a les siens.</p>
+
+<h2 id="ce-qu-un-agent-ne-fait-pas-seul">Ce qu'un agent ne fait pas seul<a class="anchor" href="agents.html#ce-qu-un-agent-ne-fait-pas-seul" aria-hidden="true">#</a></h2>
+<p>Certaines actions me reviennent, même lorsqu'elles semblent évidentes. Un agent ne passe jamais un ticket dans un statut terminé : c'est moi qui valide qu'un travail est fini. Il ne crée pas de ticket et ne réécrit ni titre ni description sans qu'on le lui demande ; il peut en revanche le suggérer, ou laisser un commentaire de suivi. Et lorsque la session a expiré, il me demande de me reconnecter plutôt que de chercher un contournement.</p>
+
+<nav class="site-pager" aria-label="Pages voisines"><a class="prev" href="projets.html"><small>Précédent</small>Projets et sous-projets</a></nav>
+</section>
+<footer class="site-footer">Zorg CLI 0.8.0 · d&#x27;après « zorg ai »</footer>
+</main>
+<aside class="site-toc"><p class="site-toc-title">Sur cette page</p><nav aria-label="Sur cette page"></nav></aside>
+</div>
+</div>
+<div class="site-scrim"></div>
+<script src="assets/site-data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

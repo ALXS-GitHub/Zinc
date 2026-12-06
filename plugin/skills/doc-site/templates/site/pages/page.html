@@ -1,0 +1,25 @@
+<!-- PAGE : un sujet qu'on vient consulter seul. Une page EXPLIQUE : du texte rédigé d'abord, le code et les
+     tableaux en appui (annoncés, commentés). Un h1, un chapeau (p.zn-lead), puis des h2 sans numéro qui
+     découpent la page (ils forment « Sur cette page »). Renommer le fichier avec l'identifiant de la page et
+     l'ajouter à site.json. Liens entre pages : href="@autre-page" ou "@autre-page#section".
+     Classes : references/catalogue.md (Zinc · Écrit) et references/reference.md. -->
+<h1>Titre de la page</h1>
+<p class="zn-lead">Ce que la page permet de faire ou de comprendre.</p>
+
+<p>…</p>
+
+<h2>Première section</h2>
+<p>Ce que la section explique, avant le code. La commande suivante … :</p>
+<figure class="zn-code zn-code-term">
+  <figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption>
+  <pre><code data-lang="bash">$ commande --option valeur   # ce qu'elle fait</code></pre>
+</figure>
+
+<h2>Deuxième section</h2>
+<p>…</p>
+<table class="zn-table">
+  <thead><tr><th>Champ</th><th>Contenu</th></tr></thead>
+  <tbody><tr><td><code>nom</code></td><td>…</td></tr></tbody>
+</table>
+
+<div class="zn-callout zn-callout-note"><span class="zn-callout-title">Note</span><p>…</p></div>

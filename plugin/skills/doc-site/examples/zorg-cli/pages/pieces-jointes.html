@@ -1,0 +1,14 @@
+<h1>Pièces jointes</h1>
+<p class="zn-lead">Joindre des images, des PDF et des fichiers texte à un ticket, et les récupérer.</p>
+
+<p>Une capture d'écran, un devis ou un extrait de log sont souvent plus parlants qu'une description. Le CLI permet de les joindre directement à un ticket depuis le terminal, ce qui est particulièrement utile à un agent qui vient de produire un fichier et veut le rattacher au ticket qu'il traite. Le fichier est stocké dans un espace privé, et seule sa fiche figure dans la base.</p>
+
+<h2>Les commandes</h2>
+<p>On liste d'abord les pièces jointes d'un ticket pour connaître leur nom ou leur identifiant. L'ajout déduit le type du fichier de son extension. Le téléchargement enregistre le fichier sous son nom d'origine, sauf si l'option <code>-o</code> précise un autre chemin.</p>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg attach list &lt;ticket&gt;                        # id, nom, type, taille
+$ zorg attach add &lt;ticket&gt; &lt;fichier&gt;               # type déduit de l'extension
+$ zorg attach get &lt;ticket&gt; &lt;nom|id&gt; [-o &lt;chemin&gt;]  # télécharge
+$ zorg attach rm &lt;id&gt; --yes                        # supprime le fichier et sa fiche</code></pre></figure>
+
+<h2>Limites</h2>
+<p>Un fichier ne peut pas dépasser dix mégaoctets. Contrairement à l'application, qui réduit les images avant de les envoyer, le CLI transmet les fichiers tels quels : une photo prise avec un téléphone récent peut donc dépasser la limite, et il faut alors la réduire avant de la joindre.</p>

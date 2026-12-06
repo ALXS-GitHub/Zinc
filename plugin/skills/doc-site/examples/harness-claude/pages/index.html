@@ -1,0 +1,28 @@
+<h1>Vue d'ensemble</h1>
+<p class="zn-lead">Toute ma configuration de Claude Code vit dans <code>~/.claude</code> et se versionne dans un dépôt privé, Config-Claude. Cette documentation explique ce que contient ce dépôt, comment il est protégé, et comment le faire évoluer sans rien casser.</p>
+
+<p>Claude Code range dans <code>~/.claude</code> à la fois des réglages que je choisis — mes préférences, mes skills, ma barre d'état — et une grande quantité d'état qu'il gère seul : l'historique des conversations, les identifiants de connexion, les mémoires, les caches. Versionner ce dossier tel quel serait dangereux, puisque des secrets finiraient sur GitHub. Le dépôt adopte donc l'approche inverse : il ignore tout par défaut et n'autorise que ce qui a été choisi explicitement.</p>
+
+<figure class="zn-figure">
+  <img src="img/config-claude-figure.png" alt="Le dépôt ~/.claude part sur GitHub par git ; les skills partent sur claude.ai en zip importé à la main.">
+  <figcaption class="zn-caption"><span class="zn-caption-num">Figure 1.</span>Le dépôt est la seule source : GitHub en garde l'historique, claude.ai n'en reçoit que des copies.</figcaption>
+</figure>
+
+<p>Le schéma ci-dessus résume les trajets. Tout part du dépôt local : les modifications sont commitées puis poussées sur GitHub, qui en conserve l'historique. Les skills suivent en plus un second chemin vers claude.ai, où ils sont importés à la main sous forme d'archive, faute d'API pour les y envoyer. Claude.ai n'est jamais une source : ce qu'on y trouve est toujours une copie de ce que contient le dépôt.</p>
+
+<h2>Ce qui est versionné</h2>
+<p>Le dépôt ne contient qu'une poignée de fichiers, chacun avec un rôle précis. Les préférences globales de <code>CLAUDE.md</code> s'appliquent à toutes mes sessions ; <code>settings.json</code> règle le comportement de Claude Code lui-même ; les skills ajoutent des savoir-faire, comme dessiner un schéma ou rédiger un document.</p>
+<table class="zn-table">
+  <thead><tr><th>Fichier</th><th>Rôle</th></tr></thead>
+  <tbody>
+    <tr><td><code>CLAUDE.md</code></td><td>Préférences globales : contexte personnel, pas d'artefacts sans demande.</td></tr>
+    <tr><td><code>settings.json</code></td><td>Réglages de Claude Code (<a href="@reglages">détail</a>).</td></tr>
+    <tr><td><code>statusline.ps1</code></td><td>Barre d'état : dossier, git, modèle, contexte, quotas, coût.</td></tr>
+    <tr><td><code>skills/</code></td><td>Mes skills et le design commun des documents (<a href="@skills">détail</a>).</td></tr>
+    <tr><td><code>skills.ps1</code></td><td>Envoi des skills vers claude.ai (<a href="@synchro">détail</a>).</td></tr>
+    <tr><td><code>setup.ps1</code></td><td>Branchement sur une nouvelle machine (<a href="@nouvelle-machine">détail</a>).</td></tr>
+  </tbody>
+</table>
+
+<h2>Par où commencer</h2>
+<p>Pour installer cette configuration sur un nouvel ordinateur, commencez par <a href="@nouvelle-machine">Nouvelle machine</a>. Pour modifier un skill et le rendre disponible partout, la page <a href="@synchro">Synchro avec claude.ai</a> décrit le trajet complet. Et pour changer l'apparence des documents, des pages et des schémas produits par Claude, tout se passe dans le <a href="@design">design commun</a>.</p>

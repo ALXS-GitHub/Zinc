@@ -1,0 +1,125 @@
+/**
+ * Plugin « zinc » : les skills d'écriture (documents, pages, doc-site, diagrams) reçoivent le style Zinc · Écrit.
+ *
+ *   bun scripts/build-plugin.ts           copie dans chaque skill le paquet ecrit/ et les outils communs
+ *   bun scripts/build-plugin.ts --check   échoue si une copie est périmée ou si une mise en page a une couleur en dur
+ *
+ * Sources (rien n'est écrit à la main dans les copies) :
+ *   ecrit/                  le paquet Écrit (bun run ecrit) : theme.css, zinc.css, fonts/, catalogue.md
+ *   scripts/skills/         outils communs aux skills : dstools.py, highlight.js (colle de Prism), ecrit.js,
+ *                           vendor/prism.js
+ * Copies, dans plugin/skills/<skill>/ :
+ *   assets/design/          theme.css, zinc.css, fonts/, highlight.js, ecrit.js, VERSION
+ *   scripts/dstools.py, references/catalogue.md
+ *
+ * Chaque skill garde sa propre copie : sur claude.ai, rien ne garantit qu'un skill puisse lire les fichiers d'un autre.
+ */
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+
+const ROOT = join(import.meta.dir, "..");
+const SKILLS = join(ROOT, "plugin/skills");
+const TOOLS = join(ROOT, "scripts/skills");
+const BUNDLE = join(ROOT, "ecrit");
+const check = process.argv.includes("--check");
+
+type Want = { assets: string[]; scripts?: string[]; references?: string[] };
+const CONSUMERS: Record<string, Want> = {
+  documents: { assets: ["theme.css", "zinc.css", "fonts", "ecrit.js", "highlight.js"], scripts: ["dstools.py"], references: ["catalogue.md"] },
+  pages: { assets: ["theme.css", "zinc.css", "fonts", "ecrit.js", "highlight.js"], scripts: ["dstools.py"], references: ["catalogue.md"] },
+  "doc-site": { assets: ["theme.css", "zinc.css", "fonts", "ecrit.js", "highlight.js"], scripts: ["dstools.py"], references: ["catalogue.md"] },
+  diagrams: { assets: ["theme.css", "fonts"], scripts: ["dstools.py"] },
+};
+// Copies laissées par les versions précédentes, à retirer.
+const OBSOLETE = ["assets/design/components.css", "assets/design/fonts/inter-latin-var.woff2", "references/components.md"];
+
+// --- Le paquet, vérifié par son manifeste ---------------------------------------------------
+const manifest = JSON.parse(readFileSync(join(BUNDLE, "manifest.json"), "utf8")) as { version: string; files: Record<string, string> };
+const digest = (b: Buffer) => createHash("sha256").update(b).digest("hex").slice(0, 16);
+const bundle = new Map<string, Buffer>();
+for (const [rel, h] of Object.entries(manifest.files)) {
+  const data = readFileSync(join(BUNDLE, rel));
+  if (digest(data) !== h) throw new Error(`ecrit/${rel} : empreinte différente du manifeste. Lancer : bun run ecrit`);
+  bundle.set(rel, data);
+}
+const version = manifest.version;
+const plugin = JSON.parse(readFileSync(join(ROOT, "plugin/.claude-plugin/plugin.json"), "utf8")) as { version?: string };
+if (!plugin.version) throw new Error("plugin/.claude-plugin/plugin.json : champ version absent");
+
+// --- Les copies -----------------------------------------------------------------------------------
+const head = (open: string, close: string) =>
+  `${open} Zinc · Écrit ${version} — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin ${close}\n`;
+const text = (p: string) => readFileSync(p, "utf8");
+const generated: Record<string, Buffer> = {
+  "theme.css": Buffer.from(head("/*", "*/") + bundle.get("theme.css")!.toString("utf8")),
+  "zinc.css": Buffer.from(head("/*", "*/") + bundle.get("zinc.css")!.toString("utf8")),
+  "catalogue.md": Buffer.from(`${head("<!--", "-->")}\n${bundle.get("catalogue.md")!.toString("utf8")}`),
+  "ecrit.js": Buffer.from(head("/*", "*/") + text(join(TOOLS, "ecrit.js"))),
+  "highlight.js": Buffer.from(
+    `${head("/*", "*/")}window.Prism=window.Prism||{};window.Prism.manual=true;\n${text(join(TOOLS, "vendor/prism.js"))}\n${text(join(TOOLS, "highlight.js"))}`,
+  ),
+  "dstools.py": Buffer.from(`# ${head("", "").trim()}\n${text(join(TOOLS, "dstools.py"))}`),
+  VERSION: Buffer.from(`${version}\n`),
+};
+const fonts = [...bundle].filter(([rel]) => rel.startsWith("fonts/"));
+
+// --- Garde-fou : les mises en page des skills ne lisent que des tokens ---------------------------
+const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(/i;
+const NAMED = /:\s*(?:white|black|red|blue|green|gray|grey|yellow|orange|purple)\b/i;
+const errors: string[] = [];
+for (const skill of Object.keys(CONSUMERS)) {
+  const dir = join(SKILLS, skill, "assets");
+  for (const f of readdirSync(dir).filter((n) => n.endsWith(".css"))) {
+    text(join(dir, f))
+      .split("\n")
+      .forEach((line, i) => {
+        if (line.includes("ds-allow")) return;
+        const code = line.replace(/\/\*.*?\*\//g, "").replace(/url\("data:[^"]*"\)/g, "");
+        if (COLOR.test(code) || NAMED.test(code)) errors.push(`${skill}/assets/${f}:${i + 1} : couleur en dur (utiliser un token var(--…)) : ${line.trim().slice(0, 90)}`);
+      });
+  }
+}
+if (errors.length) {
+  console.error(`Erreurs :\n${errors.map((e) => `  - ${e}`).join("\n")}`);
+  process.exit(1);
+}
+
+// --- Écriture ou vérification -------------------------------------------------------------------------
+const stale: string[] = [];
+for (const [skill, want] of Object.entries(CONSUMERS)) {
+  const root = join(SKILLS, skill);
+  const targets: [string, Buffer][] = [];
+  for (const a of want.assets) {
+    if (a === "fonts") for (const [rel, data] of fonts) targets.push([join(root, "assets/design", rel), data]);
+    else targets.push([join(root, "assets/design", a), generated[a]!]);
+  }
+  for (const s of want.scripts ?? []) targets.push([join(root, "scripts", s), generated[s]!]);
+  for (const r of want.references ?? []) targets.push([join(root, "references", r), generated[r]!]);
+  targets.push([join(root, "assets/design/VERSION"), generated.VERSION!]);
+  for (const [path, data] of targets) {
+    if (existsSync(path) && readFileSync(path).equals(data)) continue;
+    stale.push(path.replace(`${ROOT}\\`, "").replace(`${ROOT}/`, ""));
+    if (!check) {
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, data);
+    }
+  }
+  for (const rel of OBSOLETE) {
+    const old = join(root, rel);
+    if (!existsSync(old)) continue;
+    stale.push(`${skill}/${rel} (ancienne copie)`);
+    if (!check) rmSync(old);
+  }
+}
+
+if (check) {
+  if (stale.length) {
+    console.error(`Copies du plugin périmées :\n${stale.map((s) => `  - ${s}`).join("\n")}\nLancer : bun run plugin`);
+    process.exit(1);
+  }
+  console.log(`Plugin à jour (Zinc · Écrit ${version}, plugin ${plugin.version}).`);
+} else {
+  console.log(stale.length ? `Plugin : ${stale.length} copie(s) mise(s) à jour.` : "Plugin : rien à mettre à jour.");
+  if (stale.length) console.log("Ensuite : relancer les rendus des exemples, monter la version de plugin/.claude-plugin/plugin.json, commiter, pousser.");
+}

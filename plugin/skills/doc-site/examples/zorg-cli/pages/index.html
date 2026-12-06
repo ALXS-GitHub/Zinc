@@ -1,0 +1,22 @@
+<h1>Zorg CLI</h1>
+<p class="zn-lead"><code>zorg</code> donne accès, depuis un terminal, aux mêmes données que l'application : projets, tickets, notes, rappels et agenda, avec les mêmes droits.</p>
+
+<p>Le CLI n'est pas une version réduite de l'application, mais une autre porte d'entrée sur les mêmes données. Il parle directement à la base de Zorg, avec l'identité de l'utilisateur connecté, et il est donc soumis exactement aux mêmes règles d'accès que l'interface. Tout ce qui y est créé apparaît aussitôt dans l'application, et inversement.</p>
+<p>Il a été pensé pour deux publics. Pour un humain, il permet de capturer une idée ou de consulter un ticket sans quitter le terminal. Pour un agent IA, il offre une interface stable et documentée : chaque commande sait produire une sortie JSON, et la commande <code>zorg ai</code> imprime un guide complet destiné aux agents.</p>
+
+<h2>Premiers pas</h2>
+<p>Après l'installation — le CLI est livré avec l'application de bureau, qui l'ajoute au PATH sous Windows — il suffit de se connecter une fois. Les commandes suivantes couvrent l'usage le plus courant : lister les tickets d'un projet, en lire un en entier, et en créer un à partir d'une simple phrase.</p>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg login                              # autorise le CLI dans le navigateur
+$ zorg ticket list -p Zorg                # les tickets d'un projet
+$ zorg ticket show "Appeler le dentiste"  # un ticket en entier, commentaires compris
+$ zorg add "Payer le loyer vendredi"      # capture rapide : crée un ticket</code></pre></figure>
+
+<h2>Les éléments</h2>
+<p>Zorg manipule douze types d'éléments, regroupés ici par usage. Tous se gèrent avec les mêmes verbes — <code>list</code>, <code>get</code>, <code>create</code>, <code>update</code> et <code>delete</code> — ce qui rend le CLI prévisible : une fois qu'on sait gérer un ticket, on sait gérer un rappel.</p>
+<ul>
+  <li><strong>Le travail</strong> : <code>project</code>, <code>ticket</code>, <code>status</code>, <code>label</code>, <code>milestone</code> et <code>view</code>.</li>
+  <li><strong>Les écrits</strong> : <code>note</code> et <code>folder</code>.</li>
+  <li><strong>Le temps</strong> : <code>reminder</code>, <code>event</code> et <code>calendar</code>.</li>
+  <li><strong>Les préférences</strong> : <code>setting</code>.</li>
+</ul>
+<p>Les options communes à toutes ces commandes sont décrites dans <a href="@conventions">Conventions</a>, et les tickets, qui ont le plus de subtilités, dans <a href="@tickets">Tickets</a>.</p>

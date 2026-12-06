@@ -1,0 +1,34 @@
+<h1>Tickets</h1>
+<p class="zn-lead">Créer, lire, modifier et ranger des tickets, sur le modèle des issues de GitHub.</p>
+
+<p>Le ticket est l'élément central de Zorg. Chacun appartient à un projet — ou à l'espace personnel —, porte un numéro propre à ce projet, et peut avoir un statut, une priorité, une échéance, un jalon, des labels, des commentaires et des sous-tickets. Les commandes de base suivent les conventions communes ; ce qui fait la particularité des tickets, c'est la richesse de leur contexte.</p>
+
+<h2>Les commandes</h2>
+<p>La liste des tickets peut se limiter à un projet, ou inclure ses sous-projets avec <code>--subs</code>. La création accepte tous les champs par <code>--set</code>, mais la capture rapide, <code>zorg add</code>, est souvent plus pratique : elle crée un ticket à partir d'une simple phrase.</p>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg ticket list [-p &lt;projet&gt;] [--subs]  # --subs : inclut les sous-projets
+$ zorg ticket show &lt;ticket&gt;                # vue complète
+$ zorg ticket create "Titre" --set priority=2
+$ zorg ticket update &lt;ticket&gt; --set status_id=&lt;id&gt;
+$ zorg ticket delete &lt;ticket&gt; --yes
+$ zorg add "Texte libre"                   # capture rapide</code></pre></figure>
+
+<h2>Les champs</h2>
+<p>Seul le titre est obligatoire. La priorité va de 0, pour « aucune », à 4, pour « urgente ». Le statut est le seul champ qui demande un peu d'attention : ce n'est pas un nom mais l'identifiant d'un statut du projet, car chaque projet définit ses propres statuts. On les obtient avec <code>zorg status list -p &lt;projet&gt;</code>.</p>
+<table class="zn-table">
+  <thead><tr><th>Champ</th><th>Contenu</th></tr></thead>
+  <tbody>
+    <tr><td><code>title</code></td><td>Le titre, obligatoire.</td></tr>
+    <tr><td><code>body_md</code></td><td>La description, en Markdown.</td></tr>
+    <tr><td><code>priority</code></td><td>De 0 (aucune) à 4 (urgente).</td></tr>
+    <tr><td><code>status_id</code></td><td>Un statut du projet.</td></tr>
+    <tr><td><code>due_at</code>, <code>milestone_id</code>, <code>parent_id</code></td><td>Échéance, jalon, ticket parent.</td></tr>
+  </tbody>
+</table>
+<p>Modifier le statut, la priorité, l'assignation, le jalon ou l'archivage d'un ticket laisse une trace dans son activité, visible dans <code>ticket show</code>.</p>
+
+<h2>Lire un ticket en entier</h2>
+<p>Deux commandes lisent un ticket, et la différence compte. <code>ticket get</code> ne renvoie que ses champs, sans rien de ce qui l'entoure. <code>ticket show</code> renvoie au contraire tout son contexte : labels, relations, sous-tickets et surtout commentaires, qui portent souvent les décisions prises en cours de route. C'est presque toujours <code>show</code> qu'il faut utiliser ; le contexte d'un ticket est détaillé dans <a href="@contexte">Contexte d'un ticket</a>.</p>
+
+<div class="zn-callout zn-callout-warning"><span class="zn-callout-title">Limite connue</span>
+  <p>La version 0.8.0 ne reconnaît pas encore les références affichées comme <code>DEV-30</code>. En attendant, on retrouve le ticket avec <code>zorg --json ticket list -p Dev</code> et son champ <code>number</code>.</p>
+</div>

@@ -1,0 +1,23 @@
+<h1>Contexte d'un ticket</h1>
+<p class="zn-lead">Commentaires, labels, relations et sous-tickets : tout ce qui entoure un ticket et que <code>ticket get</code> ne montre pas.</p>
+
+<p>Un ticket isolé dit rarement tout. Les décisions prises en cours de route se trouvent dans ses commentaires, ses liens avec d'autres tickets expliquent pourquoi il attend, et ses sous-tickets découpent le travail. Le CLI gère chacun de ces éléments avec des commandes dédiées, toutes rattachées au ticket concerné.</p>
+
+<h2>Commentaires</h2>
+<p>Les commentaires se lisent dans l'ordre chronologique, avec leur auteur. On les écrit en Markdown, comme dans l'application. Pour modifier ou supprimer un commentaire, il faut son identifiant, qu'on obtient avec <code>comment list --json</code>.</p>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg comment list &lt;ticket&gt;          # chronologique, avec l'auteur
+$ zorg comment add &lt;ticket&gt; &lt;texte…&gt;  # Markdown accepté
+$ zorg comment edit &lt;commentId&gt; &lt;texte…&gt;
+$ zorg comment rm &lt;commentId&gt; --yes</code></pre></figure>
+
+<h2>Labels et relations</h2>
+<p>Un label se pose ou se retire d'un ticket par son nom. Les relations, elles, relient deux tickets et ont un sens : un ticket peut simplement être lié à un autre, en bloquer un autre, ou en être le doublon. Préciser la nature du lien évite d'avoir à l'expliquer dans un commentaire.</p>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg ticket label &lt;ticket&gt; &lt;label&gt;
+$ zorg ticket link &lt;de&gt; &lt;vers&gt; [-t relates|blocks|duplicates]
+$ zorg ticket unlink &lt;de&gt; &lt;vers&gt;</code></pre></figure>
+
+<h2>Sous-tickets</h2>
+<p>Un gros ticket se découpe en sous-tickets. On peut en créer un directement sous un parent — il hérite alors de son projet — ou rattacher un ticket existant. Détacher un sous-ticket en refait un ticket ordinaire, sans rien perdre de son contenu.</p>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg ticket sub &lt;parent&gt; &lt;texte…&gt;        # crée un nouveau sous-ticket
+$ zorg ticket setparent &lt;ticket&gt; &lt;parent&gt;  # rattache un ticket existant
+$ zorg ticket setparent &lt;ticket&gt; none      # le détache</code></pre></figure>

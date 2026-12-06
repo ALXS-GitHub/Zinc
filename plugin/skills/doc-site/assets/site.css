@@ -1,0 +1,215 @@
+/* ── doc-site · coquille d'une documentation, en Zinc ──────────────────────────────
+   Source unique : skills/doc-site/assets/site.css, injecté par scripts/build.py après theme.css et zinc.css.
+   La coquille de Zinc telle quelle : navigation posée sur bg, contenu dans un panneau surface (border,
+   shadow-sm, radius-lg, marge shell-gap), recherche en pilule, sélecteur de mode comme les onglets de Zinc.
+   Uniquement des tokens var(--…) : bun run plugin (dépôt Zinc) refuse toute valeur de couleur écrite en dur. */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--space-6); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+svg.ico { width: var(--icon-md); height: var(--icon-md); flex: none; }
+
+.site { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); min-height: 100vh; }
+
+/* ── Navigation, posée sur le fond ── */
+.site-nav {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  display: flex; flex-direction: column;
+  padding: 18px var(--space-2) 14px 14px;
+}
+.site-brand { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-2); align-items: center; padding: 0 var(--space-1); color: var(--text); text-decoration: none; }
+.site-mark {
+  display: inline-grid; place-items: center; width: 22px; height: 22px;
+  border-radius: var(--radius-sm); background: var(--accent); color: var(--on-accent);
+  font-size: 13px; font-weight: 800; line-height: 1;
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+.site-brand > b { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+.site-brand > small { grid-column: 2; margin-top: 1px; font-size: var(--type-caption-size); line-height: var(--type-caption-line); color: var(--text-muted); }
+
+/* Recherche : pilule (exception assumée de Zinc), control-lg, raccourci « / » à droite. */
+.site-search { position: relative; margin: var(--space-4) 0 var(--space-2); }
+.site-search-field {
+  display: flex; align-items: center; gap: var(--space-2);
+  height: var(--control-lg); padding: 0 var(--space-3);
+  border: 1px solid var(--border); border-radius: var(--radius-full); background: var(--surface);
+  color: var(--text-faint);
+}
+.site-search-field:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.site-search input {
+  flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; outline: none;
+  color: var(--text); font: inherit; font-size: var(--type-body-size);
+}
+.site-search input::placeholder { color: var(--text-faint); }
+.site-search input::-webkit-search-cancel-button { display: none; }
+.site-search .zn-kbd { flex: none; }
+.search-results {
+  position: absolute; z-index: 40; left: 0; right: -64px; top: calc(100% + 6px);
+  max-height: 60vh; overflow-y: auto; padding: var(--space-1);
+  border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-pop);
+}
+.search-results:empty { display: none; }
+.search-results a { display: block; padding: 7px 10px; border-radius: var(--radius-sm); color: var(--text); text-decoration: none; font-size: var(--type-body-size); line-height: 1.35; }
+.search-results a:hover, .search-results a.active { background: var(--surface-muted); }
+.search-results a > small { display: block; color: var(--text-muted); font-size: var(--type-caption-size); }
+.search-results .none { padding: 7px 10px; color: var(--text-muted); font-size: var(--type-label-size); }
+
+/* Groupes : petits titres en eyebrow de Zinc. */
+.nav-group { margin-top: var(--space-4); }
+.nav-label {
+  margin: 0 0 var(--space-1); padding: 0 10px;
+  font-size: var(--type-eyebrow-size); line-height: var(--type-eyebrow-line); font-weight: var(--type-eyebrow-weight);
+  letter-spacing: var(--type-eyebrow-tracking); text-transform: uppercase; color: var(--text-faint);
+}
+.nav-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.nav-item {
+  display: flex; align-items: center; gap: var(--space-2);
+  min-height: var(--control-md); padding: 5px 10px;
+  border-radius: var(--radius-md); color: var(--text-muted); text-decoration: none;
+  font-size: var(--type-label-size); font-weight: var(--type-label-weight); line-height: 1.35;
+}
+.nav-item:hover { background: var(--surface-subtle); color: var(--text); }
+.nav-item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+/* Item actif : une petite carte surface, avec border, shadow-sm et le point d'accent. */
+.nav-item.active {
+  background: var(--surface); color: var(--text); font-weight: 600;
+  box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--border);
+}
+.nav-item.active::before {
+  content: ""; flex: none; width: 6px; height: 6px; margin-left: -2px;
+  border-radius: var(--radius-full); background: var(--accent);
+}
+
+/* Sélecteur Auto / Clair / Sombre : les onglets segmentés de Zinc. */
+.site-nav-foot { margin-top: auto; padding-top: var(--space-4); display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--type-caption-size); color: var(--text-muted); }
+.mode-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--radius-md); background: var(--surface-muted); }
+.mode-seg button {
+  all: unset; padding: 2px var(--space-2); border-radius: calc(var(--radius-md) - 3px);
+  font-size: var(--type-caption-size); font-weight: 500; line-height: 18px; color: var(--text-muted); cursor: pointer;
+}
+.mode-seg button:hover { color: var(--text); }
+.mode-seg button[aria-checked="true"] { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--border); }
+.mode-seg button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+
+/* ── Le panneau de contenu ── */
+.site-panel {
+  display: grid; grid-template-columns: minmax(0, 1fr) 210px;
+  min-height: calc(100vh - 2 * var(--shell-gap));
+  margin: var(--shell-gap) var(--shell-gap) var(--shell-gap) 0;
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--surface); box-shadow: var(--shadow-sm);
+}
+.site-main { min-width: 0; padding: 40px 48px 56px; }
+.site-page { max-width: 720px; }
+.site-page[hidden] { display: none; }
+.site-crumb { margin: 0 0 var(--space-2); font-size: var(--type-label-size); font-weight: 600; color: var(--accent-text); }
+.site-page > h1 { margin-top: 0; font-size: 34px; }
+.site-page > .zn-lead { font-size: var(--type-doc-lead-size); }
+.site-page :where(h2, h3) { scroll-margin-top: var(--space-6); }
+.site-page :where(h2, h3) > a.anchor { margin-left: var(--space-2); color: var(--text-faint); text-decoration: none; font-weight: 400; opacity: 0; }
+.site-page :where(h2, h3):hover > a.anchor { opacity: 1; }
+.site-page :where(h2, h3) > a.anchor:hover { color: var(--accent-text); }
+.site-page.zn-prose :where(p, ul, ol, dl) { max-width: 66ch; }
+/* Dans une doc, les titres de section n'ont pas de numéro et l'en-tête de tableau reste neutre. */
+.site-page.zn-prose { --ze-thead: var(--surface-subtle); --ze-thead-line: var(--border); }
+.site-page.zn-prose h2 { margin-top: var(--space-8); }
+/* Un dépliable sans méta : le chevron va à droite (à remonter dans Zinc). */
+
+/* Précédent / suivant : deux cartes surface-subtle. */
+.site-pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-8); }
+.site-pager a {
+  display: block; padding: 10px 14px;
+  border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-subtle);
+  color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; line-height: 1.35;
+}
+.site-pager a:hover { border-color: var(--border-strong); background: var(--surface); }
+.site-pager a > small { display: block; margin-bottom: 2px; font-size: var(--type-caption-size); font-weight: 400; color: var(--text-muted); }
+.site-pager a.next { grid-column: 2; text-align: right; }
+.site-footer { max-width: 720px; margin-top: var(--space-6); padding-top: var(--space-3); border-top: 1px solid var(--border); font-size: var(--type-caption-size); color: var(--text-muted); }
+
+/* ── Sur cette page : à droite, point d'accent sur la section lue ── */
+.site-toc { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 44px var(--space-5) var(--space-5) 0; }
+.site-toc-title, .site-toc-fold > summary {
+  margin: 0 0 var(--space-2);
+  font-size: var(--type-eyebrow-size); line-height: var(--type-eyebrow-line); font-weight: var(--type-eyebrow-weight);
+  letter-spacing: var(--type-eyebrow-tracking); text-transform: uppercase; color: var(--text-faint);
+}
+.site-toc:not(:has(a)) { visibility: hidden; }
+.site-toc a, .site-toc-fold a {
+  position: relative; display: block; padding: 4px 0 4px 14px;
+  color: var(--text-muted); text-decoration: none; font-size: var(--type-label-size); line-height: 1.4;
+}
+.site-toc a:hover, .site-toc-fold a:hover { color: var(--text); }
+.site-toc a.active { color: var(--text); font-weight: 600; }
+.site-toc a.active::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--accent); }
+/* Sommaire replié sous le titre, quand la colonne de droite manque. */
+.site-toc-fold { display: none; margin: var(--space-4) 0 var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-subtle); }
+.site-toc-fold > summary { display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 10px var(--space-3); cursor: pointer; list-style: none; }
+.site-toc-fold > summary::-webkit-details-marker { display: none; }
+.site-toc-fold > summary::after {
+  content: ""; width: 14px; height: 14px; background: var(--text-faint);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.site-toc-fold[open] > summary::after { transform: rotate(180deg); }
+.site-toc-fold > nav { padding: 0 var(--space-3) var(--space-2); }
+
+/* ── Barre du haut (écran étroit) ── */
+.site-bar, .site-scrim { display: none; }
+.site-icon-btn {
+  all: unset; box-sizing: border-box; display: inline-grid; place-items: center; flex: none;
+  width: var(--control-md); height: var(--control-md);
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); cursor: pointer;
+}
+.site-icon-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.site-nav .site-nav-close { display: none; }
+
+@media (max-width: 1100px) {
+  .site-panel { grid-template-columns: minmax(0, 1fr); }
+  .site-toc { display: none; }
+  .site-toc-fold { display: block; }
+  .site-toc-fold:not(:has(a)) { display: none; }
+}
+@media (max-width: 640px) {
+  .site { display: block; }
+  .site-bar {
+    position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 10px;
+    padding: var(--shell-gap) 10px; background: var(--bg);
+  }
+  .site-bar .site-brand { flex: 1; min-width: 0; padding: 0; }
+  .site-bar .site-brand > b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .site-nav {
+    position: fixed; z-index: 30; inset: 0 auto 0 0; width: min(330px, 86vw); height: auto;
+    padding: 14px 10px 14px 12px; background: var(--bg); box-shadow: var(--shadow-pop);
+    transform: translateX(-104%); visibility: hidden; transition: transform .2s, visibility .2s;
+  }
+  html.nav-open .site-nav { transform: none; visibility: visible; }
+  .site-nav .site-nav-close { display: inline-grid; position: absolute; top: 12px; right: 10px; }
+  .site-nav > .site-brand { padding-right: 44px; }
+  .site-scrim { position: fixed; inset: 0; z-index: 25; background: color-mix(in srgb, var(--text) 35%, transparent); }
+  html.nav-open .site-scrim { display: block; }
+  .site-panel { margin: 0 var(--shell-gap) var(--shell-gap); min-height: calc(100vh - 56px); }
+  .site-main { padding: 26px 18px 36px; }
+  .site-page > h1 { font-size: 27px; }
+  .site-page > .zn-lead { font-size: 16.5px; }
+  .site-pager { grid-template-columns: 1fr; }
+  .site-pager a.next { grid-column: 1; }
+  .search-results { right: 0; }
+}
+
+/* ── Impression : la page courante, en clair, sans la coquille ── */
+@media print {
+  body { background: none; }
+  .site { display: block; }
+  .site-nav, .site-toc, .site-toc-fold, .site-bar, .site-scrim, .site-pager, a.anchor { display: none !important; }
+  .site-panel { display: block; margin: 0; border: 0; box-shadow: none; min-height: 0; }
+  .site-main { padding: 0; }
+}

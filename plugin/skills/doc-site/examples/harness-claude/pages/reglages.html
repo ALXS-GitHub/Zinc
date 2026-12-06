@@ -1,0 +1,26 @@
+<h1>Réglages</h1>
+<p class="zn-lead">Ce que contient <code>settings.json</code>, et la raison de chaque réglage.</p>
+
+<p>Le fichier <code>settings.json</code> est lu par Claude Code au démarrage de chaque session. Il règle des choses très diverses — la langue des réponses, le niveau de réflexion par défaut, la barre d'état — mais aussi ce que Claude Code charge depuis mon compte claude.ai. Ces derniers réglages sont les plus importants à comprendre, car ils changent les outils dont Claude dispose dans le terminal.</p>
+
+<h2>Les réglages en place</h2>
+<p>Le tableau suivant reprend chaque réglage. La plupart sont des préférences de confort ; deux d'entre eux, en revanche, coupent volontairement des fonctionnalités venues de claude.ai.</p>
+<table class="zn-table">
+  <thead><tr><th>Réglage</th><th>Valeur</th><th>Pourquoi</th></tr></thead>
+  <tbody>
+    <tr><td><code>language</code></td><td>French</td><td>Claude répond en français.</td></tr>
+    <tr><td><code>modelSettings</code></td><td>effort <code>high</code></td><td>Plus de réflexion par défaut.</td></tr>
+    <tr><td><code>statusLine</code></td><td><code>statusline.ps1</code></td><td>Barre d'état maison.</td></tr>
+    <tr><td><code>voice</code></td><td>activée, maintien</td><td>Dictée en maintenant la touche.</td></tr>
+    <tr><td><code>deniedMcpServers</code></td><td>liste</td><td>Les connecteurs claude.ai qui doublonnent un CLI sont refusés dans le terminal.</td></tr>
+    <tr><td><code>syncClaudeAiSkills</code></td><td><code>false</code></td><td>Pas de doublons des skills locaux.</td></tr>
+  </tbody>
+</table>
+
+<h2>Les connecteurs de claude.ai</h2>
+<p>Les connecteurs ajoutés sur claude.ai — Gmail, Notion, Supabase, Zorg… — sont par défaut disponibles aussi dans Claude Code. Dans le terminal, ils font double emploi avec les outils en ligne de commande, que Claude utilise mieux et plus directement : le CLI <code>zorg</code> plutôt que le connecteur Zorg, le CLI <code>supabase</code> plutôt que le connecteur Supabase. Le réglage <code>deniedMcpServers</code> retire donc du terminal ceux qui font doublon (Zorg, Supabase, Vercel, Claude Docs…), en gardant ceux qui n'ont pas d'équivalent local, comme Gmail ou l'agenda, et sans rien changer sur claude.ai.</p>
+<p>Le même raisonnement vaut pour les skills : Claude Code peut télécharger ceux de claude.ai, mais comme ce sont des copies de mes skills locaux, ils apparaissaient en double et Claude choisissait l'un ou l'autre au hasard. <code>syncClaudeAiSkills: false</code> met fin à ce téléchargement ; ses conséquences sont détaillées dans <a href="@synchro#ce-qui-a-change">Synchro avec claude.ai</a>.</p>
+
+<h2>Ce qui n'y va jamais</h2>
+<p>Certaines clés de <code>settings.json</code> sont faites pour porter des secrets : des variables d'environnement, une commande qui fournit une clé d'API, la définition de serveurs MCP. Le garde-fou de commit les refuse, parce que ce fichier est versionné. Une variable d'environnement se définit dans Windows, pas ici.</p>
+<div class="zn-callout zn-callout-tip"><span class="zn-callout-title">Astuce</span><p>Une option absente de la documentation officielle figure parfois dans le binaire de Claude Code, avec sa description. C'est ainsi qu'ont été trouvés les deux réglages ci-dessus.</p></div>

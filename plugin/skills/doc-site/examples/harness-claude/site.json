@@ -1,0 +1,12 @@
+{
+  "title": "Config Claude",
+  "subtitle": "Mon harness Claude Code, versionné dans ~/.claude",
+  "options": {},
+  "output": "auto",
+  "nav": [
+    { "group": "Démarrer", "pages": ["index", "nouvelle-machine"] },
+    { "group": "Configuration", "pages": ["reglages", "garde-fou"] },
+    { "group": "Skills et design", "pages": ["skills", "synchro", "design"] }
+  ],
+  "footer": "Config-Claude · dépôt privé · mis à jour le 6 décembre 2026"
+}

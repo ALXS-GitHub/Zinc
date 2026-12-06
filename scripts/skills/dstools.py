@@ -1,0 +1,170 @@
+"""Outils communs aux skills du plugin zinc (documents, pages, doc-site, diagrams).
+
+Source : scripts/skills/dstools.py du dépôt Zinc, copié dans le dossier scripts/ de chaque skill par
+scripts/build-plugin.ts (bun run plugin) : on ne le modifie que dans le dépôt, jamais dans une copie.
+"""
+import base64
+import json
+import mimetypes
+import os
+import platform
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+# Langages reconnus par la coloration syntaxique (data-lang) — Prism embarqué dans highlight.js.
+LANGS = {"bash", "sh", "shell", "zsh", "console", "powershell", "ps", "ps1", "pwsh", "javascript", "js", "jsx", "typescript",
+         "ts", "tsx", "json", "python", "py", "sql", "yaml", "yml", "toml", "ini", "diff", "markdown", "md", "markup", "html",
+         "xml", "svg", "css", "rust", "rs", "go", "golang", "docker", "dockerfile", "text", "txt"}
+COLOR_LITERAL = re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(")
+
+
+def inject(html: str, marker: str, content: str) -> tuple[str, bool]:
+    """Remplace le contenu de <style id="marker"> ou <script id="marker">. Renvoie (html, trouvé)."""
+    pattern = re.compile(r'(<(style|script) id="' + re.escape(marker) + r'">).*?(</\2>)', re.S)
+    html, n = pattern.subn(lambda m: m.group(1) + "\n" + content.strip() + "\n" + m.group(3), html, count=1)
+    return html, bool(n)
+
+
+FONT_FAMILIES = {"hanken-grotesk": "Hanken Grotesk", "jetbrains-mono": "JetBrains Mono", "figtree": "Figtree"}
+
+
+def font_faces(fonts_dir: Path, families: tuple[str, ...] = ("hanken-grotesk", "jetbrains-mono", "figtree")) -> str:
+    """@font-face embarquées (base64) des polices de Zinc présentes dans fonts_dir : Hanken Grotesk (droit et
+    italique), JetBrains Mono, Figtree (thème Surligneur). Une police inutilisée ne coûte que son poids dans le fichier."""
+    out = []
+    for f in sorted(fonts_dir.glob("*.woff2")):
+        key = next((k for k in families if f.name.startswith(k)), None)
+        if not key:
+            continue
+        style = "italic" if "-italic" in f.name else "normal"
+        data = base64.b64encode(f.read_bytes()).decode()
+        out.append(f'@font-face{{font-family:"{FONT_FAMILIES[key]}";font-style:{style};font-weight:100 900;font-display:block;'
+                   f'src:url(data:font/woff2;base64,{data}) format("woff2")}}')
+    return "\n".join(out)
+
+
+def font_face(path: Path, family: str = "Inter") -> str:
+    data = base64.b64encode(path.read_bytes()).decode()
+    return (f'@font-face{{font-family:{family};font-style:normal;font-weight:100 900;font-display:block;'
+            f'src:url(data:font/woff2;base64,{data}) format("woff2")}}')
+
+
+def inline_images(html: str, base: Path) -> tuple[str, list[str]]:
+    """Embarque les images locales (<img src="fichier.png">) en data: URI. Renvoie (html, avertissements)."""
+    warn = []
+
+    def repl(m):
+        src = m.group(2)
+        if src.startswith(("data:", "http:", "https:", "#")):
+            if src.startswith("http"):
+                warn.append(f"image distante (le document ne sera pas autonome) : {src}")
+            return m.group(0)
+        f = (base / src).resolve()
+        if not f.exists():
+            warn.append(f"image introuvable : {src}")
+            return m.group(0)
+        mime = mimetypes.guess_type(f.name)[0] or "application/octet-stream"
+        return m.group(1) + "data:" + mime + ";base64," + base64.b64encode(f.read_bytes()).decode() + m.group(3)
+
+    html = re.sub(r'(<img\b[^>]*?\bsrc=")([^"]+)(")', repl, html)
+    return html, warn
+
+
+def theme_names(theme_css: str) -> list[str]:
+    """Valeurs reconnues de data-theme sur un bloc : light, dark."""
+    return sorted(set(re.findall(r'\[data-theme="([a-z0-9-]+)"\]', theme_css)))
+
+
+def accent_names(theme_css: str) -> list[str]:
+    """Accents reconnus (data-accent sur <html>) ; « jaune » est celui par défaut."""
+    return ["jaune"] + sorted(set(re.findall(r'\[data-accent="([a-z0-9-]+)"\]', theme_css)))
+
+
+# Options du style Zinc · Écrit (voir catalogue.md) : valeurs reconnues des attributs, pour les contrôles.
+OPTIONS = {"data-tone": {"epure"}, "data-numbering": {"simple"}, "data-variant": {"surligneur"},
+           "data-mode": {"light", "dark"}, "data-neutral": {"ardoise", "pur", "chaud"}}
+
+
+def css_classes(*css: str) -> set[str]:
+    """Classes déclarées dans des feuilles de style (pour repérer les classes inconnues d'un document)."""
+    out = set()
+    for c in css:
+        c = re.sub(r"/\*.*?\*/", "", c, flags=re.S)
+        c = re.sub(r"url\([^)]*\)", "", c)
+        for sel in re.findall(r"([^{}]+)\{", c):
+            out.update(re.findall(r"\.(-?[A-Za-z_][\w-]*)", sel))
+    return out
+
+
+def find_browser() -> str | None:
+    env = os.environ.get("CHROME_PATH")
+    if env and Path(env).exists():
+        return env
+    system, candidates = platform.system(), []
+    if system == "Windows":
+        for base in filter(None, [os.environ.get("PROGRAMFILES"), os.environ.get("PROGRAMFILES(X86)"), os.environ.get("LOCALAPPDATA")]):
+            candidates += [Path(base) / "Google/Chrome/Application/chrome.exe", Path(base) / "Microsoft/Edge/Application/msedge.exe"]
+    elif system == "Darwin":
+        candidates += [Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
+                       Path("/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"),
+                       Path("/Applications/Chromium.app/Contents/MacOS/Chromium")]
+    else:
+        candidates += [Path("/opt/google/chrome/chrome")]
+        for base in [os.environ.get("PLAYWRIGHT_BROWSERS_PATH"), "/opt/pw-browsers", str(Path.home() / ".cache/ms-playwright")]:
+            if base and Path(base).exists():
+                candidates += sorted(Path(base).glob("chromium-*/chrome-linux*/chrome"), reverse=True)
+    for c in candidates:
+        if c.exists():
+            return str(c)
+    for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "microsoft-edge", "chrome", "msedge"):
+        found = shutil.which(name)
+        if found:
+            return found
+    return None
+
+
+def chrome(browser: str, url: str, *args: str, budget: int = 4000) -> str:
+    with tempfile.TemporaryDirectory() as profile:
+        cmd = [browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
+               "--no-default-browser-check", f"--user-data-dir={profile}", f"--virtual-time-budget={budget}", *args, url]
+        if platform.system() == "Linux" and hasattr(os, "geteuid") and os.geteuid() == 0:
+            cmd.insert(1, "--no-sandbox")
+        try:
+            return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180).stdout
+        except subprocess.TimeoutExpired:
+            return ""   # page bloquée (boucle, ressource injoignable) : l'appelant signale l'absence de rapport
+
+
+def report(dom: str, marker: str) -> dict | None:
+    m = re.search(r'<script type="application/json" id="' + re.escape(marker) + r'">(.*?)</script>', dom, flags=re.S)
+    return json.loads(m.group(1)) if m else None
+
+
+def crop_png(path: Path, rows: int) -> None:
+    """Garde les `rows` premières lignes d'un PNG non entrelacé (zlib seulement, sans dépendance).
+
+    Chrome headless capture toute la fenêtre, barre d'outils simulée comprise : la bande du bas est à retirer.
+    """
+    import struct
+    import zlib
+    data = path.read_bytes()
+    pos, chunks = 8, []
+    while pos < len(data):
+        n, kind = struct.unpack(">I4s", data[pos:pos + 8])
+        chunks.append((kind, data[pos + 8:pos + 8 + n]))
+        pos += 12 + n
+    w, h, depth, ctype, _, _, interlace = struct.unpack(">IIBBBBB", chunks[0][1])
+    if interlace or rows >= h:
+        return
+    stride = 1 + (w * {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}[ctype] * depth + 7) // 8
+    raw = zlib.decompress(b"".join(c for k, c in chunks if k == b"IDAT"))[:stride * rows]
+
+    def chunk(kind: bytes, body: bytes) -> bytes:
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body) & 0xFFFFFFFF)
+
+    out = data[:8] + chunk(b"IHDR", struct.pack(">IIBBBBB", w, rows, depth, ctype, 0, 0, 0))
+    out += b"".join(chunk(k, c) for k, c in chunks[1:] if k not in (b"IDAT", b"IEND"))
+    path.write_bytes(out + chunk(b"IDAT", zlib.compress(raw, 6)) + chunk(b"IEND", b""))

@@ -31,10 +31,12 @@
     "demo": "vite --config demo/vite.config.ts",
     "build:demo": "vite build --config demo/vite.config.ts",
     "build:showcase": "bun scripts/build-showcase.tsx",
-    "build": "bun run tokens:check && bun run ecrit:check && bun run typecheck && bun test && bun run build:demo && bun run build:showcase",
+    "build": "bun run tokens:check && bun run ecrit:check && bun run plugin:check && bun run typecheck && bun test && bun run build:demo && bun run build:showcase",
     "shots": "bun scripts/screenshots.ts",
     "ecrit": "bun scripts/build-ecrit.ts",
-    "ecrit:check": "bun scripts/build-ecrit.ts --check"
+    "ecrit:check": "bun scripts/build-ecrit.ts --check",
+    "plugin": "bun scripts/build-plugin.ts",
+    "plugin:check": "bun scripts/build-plugin.ts --check"
   },
   "peerDependencies": {
     "react": "^19.2.0",

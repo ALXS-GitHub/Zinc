@@ -1,0 +1,19 @@
+<h1>Synchro avec claude.ai</h1>
+<p class="zn-lead">Comment un skill passe du dépôt à claude.ai, et pourquoi le chemin inverse a été coupé.</p>
+<div class="zn-callout zn-callout-note"><span class="zn-callout-title">Les skills d'écriture</span><p><code>documents</code>, <code>pages</code>, <code>doc-site</code> et <code>diagrams</code> ne passent plus par ce trajet : ils vivent dans le dépôt Zinc, sous forme d'un plugin que claude.ai suit tout seul depuis GitHub. Ce qui suit vaut pour les autres skills.</p></div>
+
+<p>Le principe est simple : le dépôt git est la seule source de vérité, et claude.ai n'en reçoit que des copies. Il n'existe pas d'API pour envoyer un skill vers claude.ai ; l'envoi se fait donc à la main, en important une archive zip dans les réglages du compte. Le script <code>skills.ps1</code> prépare cette archive et vérifie au passage que le skill sera accepté.</p>
+
+<h2>Envoyer un skill</h2>
+<p>Le trajet complet compte trois étapes. La deuxième est la plus importante : claude.ai refuse un skill dont le dossier racine ne porte pas exactement le nom déclaré, ou dont le frontmatter contient un champ qu'il ne connaît pas, et <code>pack</code> détecte ces erreurs avant l'import.</p>
+<ol>
+  <li><b>Commiter la modification</b> dans <code>skills/&lt;nom&gt;</code>.</li>
+  <li><b>Préparer l'archive.</b> <figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">powershell</span></figcaption><pre><code data-lang="powershell">PS> &amp; ~/.claude/skills.ps1 pack &lt;nom&gt;</code></pre></figure>
+    Le zip est créé dans <code>dist/</code>, hors du dépôt.</li>
+  <li><b>L'importer sur claude.ai</b>, dans les réglages des skills, en remplaçant l'ancienne version.</li>
+</ol>
+
+<h2>Ce qui a changé</h2>
+<p>Jusqu'au 3 octobre 2026, Claude Code téléchargeait aussi les skills de claude.ai dans <code>skills/synced/</code>. Comme ces skills étaient des copies des miens, chacun apparaissait en double — <code>diagrams</code> et <code>anthropic-skills:diagrams</code> — et Claude choisissait l'un ou l'autre sans distinction. Si la copie de claude.ai était en retard, c'était une ancienne version qui s'exécutait.</p>
+<p>Le réglage <code>syncClaudeAiSkills: false</code> a mis fin à ce téléchargement. Les commandes <code>status</code> et <code>pull</code> de <code>skills.ps1</code>, qui comparaient le dépôt avec cette copie téléchargée, n'avaient donc plus d'objet et ont été retirées : le script se limite à <code>list</code> et <code>pack</code>.</p>
+<div class="zn-steps"><details class="zn-step"><summary>Revenir en arrière</summary><div class="zn-step-body"><p>Retirer <code>syncClaudeAiSkills</code> de <code>settings.json</code> et relancer Claude Code : les skills sont téléchargés à nouveau. Pour éviter les doublons, il faudra alors masquer les copies avec <code>skillOverrides</code> ou depuis <kbd>/skills</kbd>.</p></div></details></div>

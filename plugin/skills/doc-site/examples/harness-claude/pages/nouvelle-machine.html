@@ -1,0 +1,17 @@
+<h1>Nouvelle machine</h1>
+<p class="zn-lead">Brancher <code>~/.claude</code> sur le dépôt sans écraser ce que Claude Code y a déjà créé, et activer le garde-fou contre les fuites.</p>
+
+<p>Sur une nouvelle machine, Claude Code a généralement déjà été lancé une fois : le dossier <code>~/.claude</code> existe et contient des fichiers que le dépôt ne doit surtout pas remplacer, comme les identifiants de connexion. On ne peut donc pas simplement cloner le dépôt à cet endroit. Le script <code>setup.ps1</code> s'en charge : il transforme le dossier existant en dépôt git relié à Config-Claude, sans toucher aux fichiers locaux, puis affiche les différences pour qu'on décide soi-même quoi garder.</p>
+
+<h2>Installation</h2>
+<p>L'installation se fait en trois commandes, depuis PowerShell. Le dépôt est d'abord cloné dans un dossier temporaire, uniquement pour récupérer le script de setup ; c'est ce script qui branche ensuite <code>~/.claude</code>.</p>
+<ol>
+  <li><b>Cloner le dépôt à côté.</b> <figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">powershell</span></figcaption><pre><code data-lang="powershell">PS> git clone git@github.com:ALXS-GitHub/Config-Claude.git "$HOME\Config-Claude-tmp"</code></pre></figure></li>
+  <li><b>Lancer le setup.</b> <figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">powershell</span></figcaption><pre><code data-lang="powershell">PS> &amp; "$HOME\Config-Claude-tmp\setup.ps1"</code></pre></figure></li>
+  <li><b>Supprimer le clone temporaire.</b> <figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">powershell</span></figcaption><pre><code data-lang="powershell">PS> Remove-Item -Recurse -Force "$HOME\Config-Claude-tmp"</code></pre></figure></li>
+</ol>
+<p>Le setup active aussi le garde-fou décrit dans <a href="@garde-fou">Garde-fou anti-fuite</a>, en pointant git vers le dossier <code>.githooks</code> du dépôt. Sans cette étape, rien n'empêcherait un secret d'être commité par erreur.</p>
+
+<h2>Après l'installation</h2>
+<p>Le fichier <code>settings.json</code> contient des chemins Windows absolus, notamment vers PowerShell installé par scoop et vers le script de barre d'état. Sur une machine où ces chemins diffèrent, il faut les adapter avant de relancer Claude Code, sans quoi la barre d'état restera vide.</p>
+<p>Le setup peut être relancé à tout moment sans risque : il ne remplace jamais un fichier local, il se contente d'afficher ce qui diffère du dépôt. C'est aussi un moyen simple de vérifier qu'une machine est à jour.</p>

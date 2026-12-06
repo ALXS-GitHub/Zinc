@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr" data-ds-version="0.2.0" data-site-mode="multi" data-page="tickets">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tickets · Zorg CLI</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-bar">
+<button type="button" class="site-icon-btn site-bar-menu" aria-label="Ouvrir la navigation"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">Z</span><b>Zorg CLI</b></a>
+<button type="button" class="site-icon-btn site-bar-search" aria-label="Rechercher"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+</header>
+<div class="site">
+<aside class="site-nav">
+<a class="site-brand" href="index.html"><span class="site-mark" aria-hidden="true">Z</span><b>Zorg CLI</b><small>Piloter Zorg depuis le terminal</small></a>
+<button type="button" class="site-icon-btn site-nav-close" aria-label="Fermer la navigation"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+<div class="site-search"><label class="site-search-field"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input type="search" placeholder="Rechercher" aria-label="Rechercher"><kbd class="zn-kbd">/</kbd></label><div class="search-results"></div></div>
+<nav aria-label="Navigation">
+<div class="nav-group"><p class="nav-label">Démarrer</p><ul><li><a class="nav-item" href="index.html" data-page="index">Zorg CLI</a></li><li><a class="nav-item" href="connexion.html" data-page="connexion">Connexion</a></li><li><a class="nav-item" href="conventions.html" data-page="conventions">Conventions</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Tickets</p><ul><li><a class="nav-item active" href="tickets.html" data-page="tickets" aria-current="page">Tickets</a></li><li><a class="nav-item" href="contexte.html" data-page="contexte">Contexte d&#x27;un ticket</a></li><li><a class="nav-item" href="pieces-jointes.html" data-page="pieces-jointes">Pièces jointes</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Organisation</p><ul><li><a class="nav-item" href="projets.html" data-page="projets">Projets et sous-projets</a></li></ul></div>
+<div class="nav-group"><p class="nav-label">Pour les agents</p><ul><li><a class="nav-item" href="agents.html" data-page="agents">Pour les agents</a></li></ul></div>
+</nav>
+<div class="site-nav-foot"><span>Thème</span><div class="mode-seg" role="radiogroup" aria-label="Thème"><button type="button" role="radio" data-mode="auto" aria-checked="true">Auto</button><button type="button" role="radio" data-mode="light" aria-checked="false">Clair</button><button type="button" role="radio" data-mode="dark" aria-checked="false">Sombre</button></div></div>
+</aside>
+<div class="site-panel">
+<main class="site-main">
+<section class="site-page zn-prose" data-page="tickets">
+<p class="site-crumb">Tickets</p>
+<h1>Tickets</h1>
+<p class="zn-lead">Créer, lire, modifier et ranger des tickets, sur le modèle des issues de GitHub.</p>
+
+<p>Le ticket est l'élément central de Zorg. Chacun appartient à un projet — ou à l'espace personnel —, porte un numéro propre à ce projet, et peut avoir un statut, une priorité, une échéance, un jalon, des labels, des commentaires et des sous-tickets. Les commandes de base suivent les conventions communes ; ce qui fait la particularité des tickets, c'est la richesse de leur contexte.</p>
+
+<h2 id="les-commandes">Les commandes<a class="anchor" href="tickets.html#les-commandes" aria-hidden="true">#</a></h2>
+<p>La liste des tickets peut se limiter à un projet, ou inclure ses sous-projets avec <code>--subs</code>. La création accepte tous les champs par <code>--set</code>, mais la capture rapide, <code>zorg add</code>, est souvent plus pratique : elle crée un ticket à partir d'une simple phrase.</p>
+<figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ zorg ticket list [-p &lt;projet&gt;] [--subs]  # --subs : inclut les sous-projets
+$ zorg ticket show &lt;ticket&gt;                # vue complète
+$ zorg ticket create "Titre" --set priority=2
+$ zorg ticket update &lt;ticket&gt; --set status_id=&lt;id&gt;
+$ zorg ticket delete &lt;ticket&gt; --yes
+$ zorg add "Texte libre"                   # capture rapide</code></pre></figure>
+
+<h2 id="les-champs">Les champs<a class="anchor" href="tickets.html#les-champs" aria-hidden="true">#</a></h2>
+<p>Seul le titre est obligatoire. La priorité va de 0, pour « aucune », à 4, pour « urgente ». Le statut est le seul champ qui demande un peu d'attention : ce n'est pas un nom mais l'identifiant d'un statut du projet, car chaque projet définit ses propres statuts. On les obtient avec <code>zorg status list -p &lt;projet&gt;</code>.</p>
+<table class="zn-table">
+  <thead><tr><th>Champ</th><th>Contenu</th></tr></thead>
+  <tbody>
+    <tr><td><code>title</code></td><td>Le titre, obligatoire.</td></tr>
+    <tr><td><code>body_md</code></td><td>La description, en Markdown.</td></tr>
+    <tr><td><code>priority</code></td><td>De 0 (aucune) à 4 (urgente).</td></tr>
+    <tr><td><code>status_id</code></td><td>Un statut du projet.</td></tr>
+    <tr><td><code>due_at</code>, <code>milestone_id</code>, <code>parent_id</code></td><td>Échéance, jalon, ticket parent.</td></tr>
+  </tbody>
+</table>
+<p>Modifier le statut, la priorité, l'assignation, le jalon ou l'archivage d'un ticket laisse une trace dans son activité, visible dans <code>ticket show</code>.</p>
+
+<h2 id="lire-un-ticket-en-entier">Lire un ticket en entier<a class="anchor" href="tickets.html#lire-un-ticket-en-entier" aria-hidden="true">#</a></h2>
+<p>Deux commandes lisent un ticket, et la différence compte. <code>ticket get</code> ne renvoie que ses champs, sans rien de ce qui l'entoure. <code>ticket show</code> renvoie au contraire tout son contexte : labels, relations, sous-tickets et surtout commentaires, qui portent souvent les décisions prises en cours de route. C'est presque toujours <code>show</code> qu'il faut utiliser ; le contexte d'un ticket est détaillé dans <a href="contexte.html">Contexte d'un ticket</a>.</p>
+
+<div class="zn-callout zn-callout-warning"><span class="zn-callout-title">Limite connue</span>
+  <p>La version 0.8.0 ne reconnaît pas encore les références affichées comme <code>DEV-30</code>. En attendant, on retrouve le ticket avec <code>zorg --json ticket list -p Dev</code> et son champ <code>number</code>.</p>
+</div>
+
+<nav class="site-pager" aria-label="Pages voisines"><a class="prev" href="conventions.html"><small>Précédent</small>Conventions</a><a class="next" href="contexte.html"><small>Suivant</small>Contexte d&#x27;un ticket</a></nav>
+</section>
+<footer class="site-footer">Zorg CLI 0.8.0 · d&#x27;après « zorg ai »</footer>
+</main>
+<aside class="site-toc"><p class="site-toc-title">Sur cette page</p><nav aria-label="Sur cette page"></nav></aside>
+</div>
+</div>
+<div class="site-scrim"></div>
+<script src="assets/site-data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
