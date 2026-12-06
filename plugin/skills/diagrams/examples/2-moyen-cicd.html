@@ -1,12 +1,12 @@
 <!doctype html>
-<html data-ds-version="0.2.0" lang="fr">
+<html data-ds-version="0.3.0" lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chaîne de déploiement continu · Schéma</title>
 <style id="diagram-theme">
-/* Zinc · Écrit 0.2.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin */
-/* Zinc · Écrit 0.2.0 — thème des documents autonomes. Généré par scripts/build-ecrit.ts depuis tokens.json
+/* Zinc · Écrit 0.3.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin */
+/* Zinc · Écrit 0.3.0 — thème des documents autonomes. Généré par scripts/build-ecrit.ts depuis tokens.json
    et le moteur de thème. Ne pas modifier : modifier le dépôt Zinc. */
 
 /* Clair : neutre ardoise, accent jaune. */
@@ -64,6 +64,15 @@
   --series-4: #cc5a3a;
   --series-5: #8061bd;
   --series-context: #cdd1d6;
+  --schema-data-tint: #e4f4ee;
+  --schema-data-line: #1e6b5d;
+  --schema-data-ink: #1e6b5d;
+  --schema-ai-tint: #f3eefe;
+  --schema-ai-line: #7c3aed;
+  --schema-ai-ink: #6d28d9;
+  --schema-todo-tint: #fff6ed;
+  --schema-todo-line: #b45309;
+  --schema-todo-ink: #a3480a;
   --code-bg: #ffffff;
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
   --shadow-pop: 0 8px 24px -8px rgba(16, 24, 40, 0.18), 0 2px 6px -2px rgba(16, 24, 40, 0.08);
@@ -236,6 +245,15 @@
     --series-4: #e0795a;
     --series-5: #a58ae0;
     --series-context: #43464b;
+    --schema-data-tint: #0d2420;
+    --schema-data-line: #3fa58f;
+    --schema-data-ink: #6ee7c8;
+    --schema-ai-tint: #1e1533;
+    --schema-ai-line: #9f7aea;
+    --schema-ai-ink: #c4a5ff;
+    --schema-todo-tint: #26180b;
+    --schema-todo-line: #d97706;
+    --schema-todo-ink: #f4a35e;
     --code-bg: #090b0e;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-pop: 0 12px 32px -8px rgba(0, 0, 0, 0.6), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
@@ -398,6 +416,15 @@
     --series-4: #e0795a;
     --series-5: #a58ae0;
     --series-context: #43464b;
+    --schema-data-tint: #0d2420;
+    --schema-data-line: #3fa58f;
+    --schema-data-ink: #6ee7c8;
+    --schema-ai-tint: #1e1533;
+    --schema-ai-line: #9f7aea;
+    --schema-ai-ink: #c4a5ff;
+    --schema-todo-tint: #26180b;
+    --schema-todo-line: #d97706;
+    --schema-todo-ink: #f4a35e;
     --code-bg: #090b0e;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-pop: 0 12px 32px -8px rgba(0, 0, 0, 0.6), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
@@ -746,11 +773,11 @@
 
 /* Tons d'un bloc, d'une zone, d'un lien : --fg (icône, encre), --bg (teinte), --bd (contour teinté) */
 .k-accent { --fg: var(--accent-ink);   --bg: var(--accent-tint);   --bd: var(--accent-ink); }
-.k-green  { --fg: var(--success-ink);  --bg: var(--success-tint);  --bd: var(--success-ink); }
+.k-green  { --fg: var(--schema-data-ink); --bg: var(--schema-data-tint); --bd: var(--schema-data-line); }   /* données */
 .k-blue   { --fg: var(--info-ink);     --bg: var(--info-tint);     --bd: var(--info-ink); }
-.k-amber  { --fg: var(--warning-ink);  --bg: var(--warning-tint);  --bd: var(--warning-ink); }
+.k-amber  { --fg: var(--schema-todo-ink); --bg: var(--schema-todo-tint); --bd: var(--schema-todo-line); }   /* à compléter */
 .k-rose   { --fg: var(--danger-ink);   --bg: var(--danger-tint);   --bd: var(--danger-ink); }
-.k-violet { --fg: var(--code-keyword); --bg: color-mix(in srgb, var(--code-keyword) 9%, var(--surface)); --bd: color-mix(in srgb, var(--code-keyword) 75%, var(--text)); }
+.k-violet { --fg: var(--schema-ai-ink);   --bg: var(--schema-ai-tint);   --bd: var(--schema-ai-line); }     /* modèle d'IA */
 .k-teal   { --fg: var(--series-3);     --bg: color-mix(in srgb, var(--series-3) 10%, var(--surface));     --bd: color-mix(in srgb, var(--series-3) 70%, var(--text)); }
 .k-gray   { --fg: var(--text-muted);   --bg: var(--surface-muted); --bd: var(--dg-ink); }
 .k-black  { --fg: var(--text);         --bg: var(--surface-muted); --bd: var(--text); }

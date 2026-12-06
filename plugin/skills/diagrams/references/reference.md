@@ -54,9 +54,9 @@ nature, et la légende le nomme. Convention, à reprendre sauf raison contraire 
 | Ton | Classe | Sert à | Tokens |
 |---|---|---|---|
 | accent (jaune par défaut) | `k-accent` | ce que le schéma met en avant : nouveauté, apport, étape automatisée | `accent-tint`, `accent-ink` |
-| vert | `k-green` | données (base, stockage, artefacts) | `success-tint`, `success-ink` |
-| violet | `k-violet` | modèle d'IA, agent | `code-keyword` (teinte dérivée) |
-| ambre, en pointillé | `k-amber` + `dashed` | à compléter, à décider | `warning-tint`, `warning-ink` |
+| vert-sarcelle | `k-green` | données (base, stockage, artefacts) | `schema-data-tint`, `-line`, `-ink` |
+| violet | `k-violet` | modèle d'IA, agent | `schema-ai-tint`, `-line`, `-ink` |
+| ambre, en pointillé | `k-amber` + `dashed` | à compléter, à décider | `schema-todo-tint`, `-line`, `-ink` |
 | bleu · rose · sarcelle | `k-blue` · `k-rose` · `k-teal` | information · risque, retour · autre nature (rare) | `info-*` · `danger-*` · `series-3` |
 | gris · noir | `k-gray` · `k-black` | neutre (couloir, légende « Composant ») | `text-muted`, `text` |
 

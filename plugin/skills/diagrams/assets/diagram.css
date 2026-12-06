@@ -52,11 +52,11 @@
 
 /* Tons d'un bloc, d'une zone, d'un lien : --fg (icône, encre), --bg (teinte), --bd (contour teinté) */
 .k-accent { --fg: var(--accent-ink);   --bg: var(--accent-tint);   --bd: var(--accent-ink); }
-.k-green  { --fg: var(--success-ink);  --bg: var(--success-tint);  --bd: var(--success-ink); }
+.k-green  { --fg: var(--schema-data-ink); --bg: var(--schema-data-tint); --bd: var(--schema-data-line); }   /* données */
 .k-blue   { --fg: var(--info-ink);     --bg: var(--info-tint);     --bd: var(--info-ink); }
-.k-amber  { --fg: var(--warning-ink);  --bg: var(--warning-tint);  --bd: var(--warning-ink); }
+.k-amber  { --fg: var(--schema-todo-ink); --bg: var(--schema-todo-tint); --bd: var(--schema-todo-line); }   /* à compléter */
 .k-rose   { --fg: var(--danger-ink);   --bg: var(--danger-tint);   --bd: var(--danger-ink); }
-.k-violet { --fg: var(--code-keyword); --bg: color-mix(in srgb, var(--code-keyword) 9%, var(--surface)); --bd: color-mix(in srgb, var(--code-keyword) 75%, var(--text)); }
+.k-violet { --fg: var(--schema-ai-ink);   --bg: var(--schema-ai-tint);   --bd: var(--schema-ai-line); }     /* modèle d'IA */
 .k-teal   { --fg: var(--series-3);     --bg: color-mix(in srgb, var(--series-3) 10%, var(--surface));     --bd: color-mix(in srgb, var(--series-3) 70%, var(--text)); }
 .k-gray   { --fg: var(--text-muted);   --bg: var(--surface-muted); --bd: var(--dg-ink); }
 .k-black  { --fg: var(--text);         --bg: var(--surface-muted); --bd: var(--text); }

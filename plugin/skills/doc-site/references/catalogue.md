@@ -1,4 +1,4 @@
-<!-- Zinc · Écrit 0.2.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin -->
+<!-- Zinc · Écrit 0.3.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin -->
 
 # Catalogue des classes — Zinc · Écrit
 
@@ -94,7 +94,7 @@ Un ton : `zn-callout-note` (l'accent), `-tip` (conseil, vert), `-warning` (atten
 </figure>
 ```
 
-Coloration à la main : `tok-k` mot-clé, `tok-s` chaîne, `tok-n` nombre, `tok-f` fonction ou option, `tok-t` type ou clé, `tok-c` commentaire ; terminal : `tok-prompt`, `tok-cmd`, `tok-out`, `tok-ok`. Les classes Prism (`.token.keyword`…) sont aussi colorées. Échapper `<` et `>`.
+Coloration à la main : `tok-k` mot-clé, `tok-s` chaîne, `tok-n` nombre, `tok-f` fonction ou option, `tok-t` type ou clé, `tok-c` commentaire ; terminal : `tok-prompt`, `tok-cmd`, `tok-out`, `tok-ok`. Les classes Prism (`.token.keyword`…) sont aussi colorées. Échapper `<` et `>`. Les skills découpent ensuite chaque ligne dans un `<span class="zn-line">` : sur écran étroit et à l'impression, une ligne trop longue revient à la ligne avec un retrait.
 
 Plusieurs variantes d'un même code, en onglets (le changement d'onglet est fourni par le skill) :
 
