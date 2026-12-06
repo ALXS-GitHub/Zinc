@@ -1,4 +1,4 @@
-/* Zinc · Écrit 0.2.0 — composants. Généré par scripts/build-ecrit.ts depuis src/styles/components.css
+/* Zinc · Écrit 0.3.0 — composants. Généré par scripts/build-ecrit.ts depuis src/styles/components.css
    (cœur de Zinc) et src/ecrit/ecrit.css (annexe écrite). Ne pas modifier : modifier le dépôt Zinc. */
 /* Zinc — composants, style « Panneau » (défaut).
    Aucune valeur en dur : couleurs = tokens color, formes = radius / space /
@@ -1901,6 +1901,12 @@
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
+    /* Une ligne coupée garde un retrait (lignes posées par la colle de coloration des skills). */
+    :is(.zn-code, .zn-codetabs) .zn-line {
+      display: block;
+      padding-left: 2ch;
+      text-indent: -2ch;
+    }
   }
 
   /* ---- Écran étroit : rien ne dépasse (écran seulement : l'impression a ses règles) --- */
@@ -1912,10 +1918,15 @@
     .zn-prose h2 {
       font-size: calc(var(--type-doc-section-size) * 0.9);
     }
-    .zn-prose .zn-code pre,
+    .zn-code pre,
     .zn-codetabs pre {
       white-space: pre-wrap;
       overflow-wrap: anywhere;
+    }
+    :is(.zn-code, .zn-codetabs) .zn-line {
+      display: block;
+      padding-left: 2ch;
+      text-indent: -2ch;
     }
     .zn-prose :not(pre) > code {
       white-space: normal;
