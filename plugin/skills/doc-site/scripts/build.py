@@ -340,14 +340,14 @@ def main():
         sections = "\n".join(page_section(p, i, pages, mode, hidden=bool(i)) for i, p in enumerate(pages))
         tail = f'<script id="site-data">{data_js}</script>\n<script id="site-engine">\n{engine}\n</script>'
         out = dist / f"{name}.html"
-        out.write_text(shell(site, version, head, nav_html(site, pages, mode), sections, footer, tail, mode), encoding="utf-8")
+        out.write_text(shell(site, version, head, nav_html(site, pages, mode), sections, footer, tail, mode), encoding="utf-8", newline="\n")
         targets = [(out, p["slug"]) for p in pages]
     else:
         root = dist / "site"
         (root / "assets").mkdir(parents=True)
-        (root / "assets" / "site.css").write_text("\n".join([fonts, theme_css, comps, layout]), encoding="utf-8")
-        (root / "assets" / "site-data.js").write_text(data_js, encoding="utf-8")
-        (root / "assets" / "site.js").write_text(engine, encoding="utf-8")
+        (root / "assets" / "site.css").write_text("\n".join([fonts, theme_css, comps, layout]), encoding="utf-8", newline="\n")
+        (root / "assets" / "site-data.js").write_text(data_js, encoding="utf-8", newline="\n")
+        (root / "assets" / "site.js").write_text(engine, encoding="utf-8", newline="\n")
         head = '<link rel="stylesheet" href="assets/site.css">'
         tail = '<script src="assets/site-data.js"></script>\n<script src="assets/site.js"></script>'
         for i, p in enumerate(pages):
@@ -355,19 +355,19 @@ def main():
             f = root / f'{p["slug"]}.html'
             html = shell(site, version, head, nav_html(site, pages, mode, p["slug"]), section, footer, tail, mode, p["slug"])
             html = html.replace(f"<title>{htmlmod.escape(site['title'])}</title>", f"<title>{htmlmod.escape(p['title'])} · {htmlmod.escape(site['title'])}</title>", 1)
-            f.write_text(html, encoding="utf-8")
+            f.write_text(html, encoding="utf-8", newline="\n")
             targets.append((f, p["slug"]))
         if pages[0]["slug"] != "index":   # sinon la première page est déjà index.html
             (root / "index.html").write_text(
                 f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={pages[0]["slug"]}.html">'
-                f'<a href="{pages[0]["slug"]}.html">{htmlmod.escape(site["title"])}</a>', encoding="utf-8")
+                f'<a href="{pages[0]["slug"]}.html">{htmlmod.escape(site["title"])}</a>', encoding="utf-8", newline="\n")
 
     # Raccourci à la racine du dossier : ouvrir ma-doc/index.html mène toujours à la doc construite (et pas à une
     # page source de pages/, qui n'est qu'un fragment sans style).
     entry = f"dist/{name}.html" if mode == "single" else "dist/site/index.html"
     (src / "index.html").write_text(
         f'<!doctype html><meta charset="utf-8"><title>{htmlmod.escape(site["title"])}</title>'
-        f'<meta http-equiv="refresh" content="0; url={entry}"><a href="{entry}">Ouvrir la documentation</a>', encoding="utf-8")
+        f'<meta http-equiv="refresh" content="0; url={entry}"><a href="{entry}">Ouvrir la documentation</a>', encoding="utf-8", newline="\n")
 
     print(f"── {name} : {len(pages)} page(s), sortie {'un seul fichier' if mode == 'single' else 'un fichier par page'}"
           f"{'' if wanted == mode else ' (auto)'}")
