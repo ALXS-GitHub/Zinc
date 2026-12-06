@@ -5,3 +5,6 @@ demo/dist/
 *.tmp.ts
 *.log
 .DS_Store
+__pycache__/
+*.pyc
+!plugin/skills/doc-site/examples/*/dist/
