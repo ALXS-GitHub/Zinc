@@ -1343,6 +1343,11 @@
     color: var(--accent-text);
     text-decoration: none;
   }
+  .zn-prose .zn-fnref a,
+  .zn-prose a.zn-fnref {
+    color: inherit;
+    text-decoration: none;
+  }
   .zn-footnotes {
     margin: var(--space-6) 0 0;
     padding: 0 0 0 18px;
@@ -1623,6 +1628,13 @@
     padding: 0 var(--space-4) 14px 48px;
     color: var(--text-soft);
   }
+  /* Sans méta, le chevron reste à droite ; sans numéro, le corps n'a pas de retrait. */
+  .zn-step > summary:not(:has(.zn-step-meta))::after {
+    margin-left: auto;
+  }
+  .zn-step > summary:not(:has(.zn-step-num)) + .zn-step-body {
+    padding-left: var(--space-4);
+  }
   .zn-step-body > :last-child {
     margin-bottom: 0;
   }
@@ -1882,10 +1894,17 @@
     .zn-codetabs > [role="tabpanel"] + [role="tabpanel"] {
       border-top: 1px solid var(--border);
     }
+    /* Sur papier, le code ne défile pas : il revient à la ligne. */
+    .zn-code pre,
+    .zn-codetabs pre {
+      overflow: visible;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
   }
 
-  /* ---- Écran étroit : rien ne dépasse --------------------------------------- */
-  @media (max-width: 640px) {
+  /* ---- Écran étroit : rien ne dépasse (écran seulement : l'impression a ses règles) --- */
+  @media screen and (max-width: 640px) {
     .zn-prose h1,
     .zn-title {
       font-size: calc(var(--type-doc-title-size) * 0.72);
