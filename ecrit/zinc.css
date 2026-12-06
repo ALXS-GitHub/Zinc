@@ -1861,6 +1861,27 @@
     .zn-step-body {
       display: block;
     }
+    /* Onglets de code : toutes les variantes à la suite, chacune sous son nom (data-tab, posé par le skill). */
+    .zn-codetabs-list {
+      display: none;
+    }
+    .zn-codetabs > [role="tabpanel"][hidden] {
+      display: block;
+    }
+    .zn-codetabs > [role="tabpanel"][data-tab]::before {
+      content: attr(data-tab);
+      display: block;
+      padding: var(--space-2) var(--space-4) 0;
+      font-family: var(--font-mono);
+      font-size: var(--type-eyebrow-size);
+      font-weight: 600;
+      letter-spacing: var(--type-eyebrow-tracking);
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .zn-codetabs > [role="tabpanel"] + [role="tabpanel"] {
+      border-top: 1px solid var(--border);
+    }
   }
 
   /* ---- Écran étroit : rien ne dépasse --------------------------------------- */
