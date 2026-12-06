@@ -1,4 +1,4 @@
-Zinc est le design système des apps perso d'Alexis. Il ne couvre que les **interfaces d'app** : pas les documents, les présentations ni les visuels. Les composants sont des composants React (`@zinc/ui`) stylés par des classes préfixées `zn-` ; les valeurs viennent toutes de `tokens.json`.
+Zinc est le design système des apps perso d'Alexis. Il couvre d'abord les **interfaces d'app** ; son **annexe écrite** (« Écrit », `docs/ecrit/guide.md`) l'étend aux documents, pages explicatives, petites documentations et schémas. Les présentations et les visuels restent hors de Zinc. Les composants sont des composants React (`@zinc/ui`) stylés par des classes préfixées `zn-` ; les valeurs viennent toutes de `tokens.json`.
 
 > **Source de vérité : le dépôt `zinc`.** Ce guide, les tokens, le moteur de thème, les variantes et les composants vivent dans le dépôt. L'artefact Design System en est la vitrine, générée par `/design-sync` : il est en lecture seule. Pour changer quoi que ce soit, modifier le dépôt puis relancer la synchro. Installation et usage dans une app : section « Utiliser Zinc dans une app ».
 
@@ -9,7 +9,7 @@ Zinc est le design système des apps perso d'Alexis. Il ne couvre que les **inte
 - **Simple, classique, moderne.** Une interface qui se fait oublier : pas de reflets, pas de verre dépoli, pas de dégradés décoratifs, pas d'emoji en guise d'icônes, pas de cartes à bordure gauche colorée.
 - **L'entre-deux, partout.** Ni tout rond ni tout carré ; ni aéré ni compact. Coins de 6 px (`radius-sm`) et 8 px (`radius-md`), 12 px (`radius-lg`) pour le panneau ; contrôles de 32 px (`control-md`) ; grille de 4 px.
 - **Des plans lisibles.** L'app se lit en trois plans : la coquille `bg`, le panneau `surface`, les cartes `surface-subtle`. C'est le changement de fond, plus que les ombres, qui sépare les zones.
-- **Des exceptions assumées, pas du hasard.** La recherche et les chips de statut sont des pilules (`radius-full`). Il n'y en a pas d'autres.
+- **Des exceptions assumées, pas du hasard.** La recherche, les chips de statut et les interrupteurs sont des pilules (`radius-full`). Il n'y en a pas d'autres.
 - **Une seule couleur d'accent.** `accent` porte l'action principale et l'état actif. Tout le reste est neutre ; les couleurs d'état (`success`, `warning`, `danger`, `info`) ne servent qu'aux états.
 
 ## Les trois couches
@@ -35,9 +35,10 @@ Plans :
 - Coquille de l'app, derrière la nav et autour du panneau : `bg`.
 - Panneau de contenu, menus, dialogues, champs : `surface`.
 - Cartes et lignes posées dans le panneau : `surface-subtle`, avec `border`.
-- Survol dans le panneau, piste des tabs, tags : `surface-muted`. Terminal et code : `surface-sunken`.
+- Survol dans le panneau, piste des tabs, tags : `surface-muted`. Plan le plus profond : `surface-sunken`.
+- Code et terminal : `code-bg`, **clair en clair** (`surface`, avec cadre `border-strong` et barre `surface-subtle`), `surface-sunken` en sombre. Le même bloc sert aux apps et à l'écrit.
 
-Texte : `text` ; secondaire `text-muted` ; placeholders, eyebrows, compteurs `text-faint`. Tous trois tiennent ≥ 4,5:1 sur les quatre plans, dans les deux modes.
+Texte : `text` ; encre secondaire `text-soft` (légendes, titre d'un bloc de code) ; secondaire `text-muted` ; placeholders, eyebrows, compteurs `text-faint`. Tous trois tiennent ≥ 4,5:1 sur les quatre plans, dans les deux modes.
 
 Accent :
 
@@ -45,6 +46,8 @@ Accent :
 - Quand l'accent devient **texte ou icône** (lien, icône de l'item de nav actif), on utilise `accent-text`, sa version lisible. Un jaune clair n'est pas lisible en texte sur blanc ; `accent-text` le fonce juste assez.
 - `on-accent` est calculé pour le meilleur contraste : encre foncée sur un accent clair (le jaune), blanc sur un accent foncé.
 - Focus et champ actif : `focus-ring`.
+
+Tons d'état pour les fonds teintés (encadré, badge) : `success-*`, `warning-*`, `danger-*`, `info-*` (`tint` le fond, `line` le filet, `ink` l'encre ≥ 4,5:1), et pour l'accent `accent-tint`, `accent-line`, `accent-ink`, plus `accent-mark` (marque vive de l'écrit). Séries des graphiques : `series-1` à `series-5` et `series-context` (aussi branchées sur `--chart-*` de shadcn). Coloration du code : `code-*`.
 
 Contour d'un contrôle : `border-control` (≥ 3:1 sur les quatre plans, une case pouvant être posée dans une carte). Contour d'une carte ou du panneau : `border` (décoratif). Chaque état porte un **mot ou une icône** en plus de sa couleur ; `warning` est orange pour ne pas se confondre avec l'accent jaune.
 
@@ -109,7 +112,10 @@ Règles :
 | Barre de recherche | **exception** : pilule `radius-full`, `control-lg` ; le raccourci garde à droite la même marge que l'icône à gauche |
 | Interrupteur, case | `switch-width` × `switch-height`, pilule ; case `checkbox-size`, `radius-xs` ; éteints en `border-control`, cochés en aplat `accent` |
 | Menu, liste déroulante | `surface`, `border`, `radius-md`, `shadow-pop` ; items `control-md`, `radius-sm`, survol `surface-muted` |
-| Chips de statut | **exception** : pilule `radius-full`, avec point de couleur |
+| Chips de statut | **exception** : pilule `radius-full`, avec point de couleur : l'état d'un objet dans l'interface |
+| Badges | rectangle teinté `radius-sm`, filet et encre du ton, sans point : un mot coloré dans un texte, un tableau, une liste. Ni une chip, ni un tag |
+| Encadrés | fond teinté, filet et icône du ton, `radius-md` ; la note suit l'accent ; jamais de liseré seul |
+| Bloc de code, terminal | `code-bg`, cadre `border-strong`, `radius-md`, barre `surface-subtle` avec icône, nom et langage |
 | Tags | `radius-xs`, fond `surface-muted`, sans point : ils classent, ils ne signalent rien |
 
 ## Disposition

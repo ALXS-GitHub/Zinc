@@ -15,6 +15,9 @@ import {
   CardTitle,
   Checkbox,
   Chip,
+  Badge,
+  Callout,
+  CodeBlock,
   Field,
   Input,
   Kbd,
@@ -271,6 +274,48 @@ export const previews: Record<string, Preview> = {
           <Tag>web</Tag>
           <Kbd>Ctrl K</Kbd>
         </Row>
+      </>
+    ),
+  },
+
+  Badge: {
+    group: "Composants",
+    height: 470,
+    subtitle: "Badge coloré (un mot dans un texte ou un tableau), encadré à quatre tons (la note suit l'accent), bloc de code clair.",
+    element: (
+      <>
+        <Row label="Badges">
+          <Badge tone="success">Stable</Badge>
+          <Badge tone="accent">Bêta</Badge>
+          <Badge tone="warning">Obsolète</Badge>
+          <Badge tone="danger">Retiré</Badge>
+          <Badge tone="info">Ouvert</Badge>
+          <Badge>v1.2</Badge>
+          <span style={{ color: "var(--text-faint)" }}>à côté des chips :</span>
+          <Chip status="done">Terminé</Chip>
+          <Chip status="progress">En cours</Chip>
+        </Row>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "var(--space-3)", maxWidth: 820 }}>
+          <Callout kind="note" title="Note">Chaque projet définit ses propres statuts.</Callout>
+          <Callout kind="tip" title="Conseil">Testez la restauration sur une base locale.</Callout>
+          <Callout kind="warning" title="Attention">Une restauration remplace la base entière.</Callout>
+          <Callout kind="danger" title="Important" band>
+            <p>Sans la clé privée, aucune archive ne peut être relue.</p>
+          </Callout>
+        </div>
+        <div style={{ maxWidth: 820, marginTop: "var(--space-3)" }}>
+          <CodeBlock
+            terminal
+            lang="bash"
+            code={
+              <>
+                <span className="tok-prompt">$</span> <span className="tok-cmd">zorg ticket list -p ZORG</span>
+                {"\n"}
+                <span className="tok-out">ZORG-26  Tester la reprise    en cours</span>
+              </>
+            }
+          />
+        </div>
       </>
     ),
   },

@@ -27,6 +27,16 @@ export {
   type CardProps,
 } from "./components/Card";
 export { Chip, Tag, type ChipProps, type ChipStatus } from "./components/Chip";
+export {
+  Badge,
+  Callout,
+  CodeBlock,
+  type BadgeProps,
+  type CalloutKind,
+  type CalloutProps,
+  type CodeBlockProps,
+  type Tone,
+} from "./components/Badge";
 export { Checkbox, Switch, type CheckboxProps, type SwitchProps } from "./components/Switch";
 export {
   Menu,

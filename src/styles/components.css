@@ -391,6 +391,255 @@
     white-space: nowrap;
   }
 
+  /* ---- Badge coloré — un rectangle teinté, sans point ------------------
+     Deux formes pour deux usages : la chip (pilule avec point) donne l'état
+     d'un objet dans une interface ; le badge colore un mot dans un texte, un
+     tableau, une liste (« Bêta », « fait », « v1.2 »). */
+  .zn-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    height: var(--tag-height);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--zn-badge-line, var(--border));
+    background: var(--zn-badge-tint, var(--surface-muted));
+    color: var(--zn-badge-ink, var(--text-muted));
+    font-size: var(--type-caption-size);
+    font-weight: var(--type-title-weight);
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: 1px;
+    box-sizing: border-box;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-badge svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+  }
+  .zn-badge-accent {
+    --zn-badge-tint: var(--accent-tint);
+    --zn-badge-line: var(--accent-line);
+    --zn-badge-ink: var(--accent-ink);
+  }
+  .zn-badge-success {
+    --zn-badge-tint: var(--success-tint);
+    --zn-badge-line: var(--success-line);
+    --zn-badge-ink: var(--success-ink);
+  }
+  .zn-badge-warning {
+    --zn-badge-tint: var(--warning-tint);
+    --zn-badge-line: var(--warning-line);
+    --zn-badge-ink: var(--warning-ink);
+  }
+  .zn-badge-danger {
+    --zn-badge-tint: var(--danger-tint);
+    --zn-badge-line: var(--danger-line);
+    --zn-badge-ink: var(--danger-ink);
+  }
+  .zn-badge-info {
+    --zn-badge-tint: var(--info-tint);
+    --zn-badge-line: var(--info-line);
+    --zn-badge-ink: var(--info-ink);
+  }
+
+  /* ---- Encadré — fond teinté, filet et icône à la couleur de son ton ----
+     note = l'accent (suit le thème), conseil = success, attention = warning,
+     important = danger, info = info. L'icône est un masque peint en
+     currentColor : elle prend l'encre du ton. Jamais de liseré seul. */
+  .zn-callout {
+    --zn-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
+    position: relative;
+    margin: 0;
+    padding: var(--space-3) var(--space-4) calc(var(--space-3) + 1px) 44px;
+    border: 1px solid var(--zn-callout-line, var(--border));
+    border-radius: var(--radius-md);
+    background: var(--zn-callout-tint, var(--surface-subtle));
+    color: var(--text);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    break-inside: avoid;
+  }
+  .zn-callout::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: calc(var(--space-3) + 2px);
+    width: 17px;
+    height: 17px;
+    background: var(--zn-callout-ink, var(--text-muted));
+    -webkit-mask: var(--zn-callout-icon) center / contain no-repeat;
+    mask: var(--zn-callout-icon) center / contain no-repeat;
+  }
+  .zn-callout > :first-child {
+    margin-top: 0;
+  }
+  .zn-callout > :last-child {
+    margin-bottom: 0;
+  }
+  .zn-callout-title {
+    display: block;
+    margin: 0 0 2px;
+    font-weight: var(--type-title-weight);
+    color: var(--zn-callout-ink, var(--text));
+  }
+  .zn-callout-note {
+    --zn-callout-tint: var(--accent-tint);
+    --zn-callout-line: var(--accent-line);
+    --zn-callout-ink: var(--accent-ink);
+  }
+  .zn-callout-info {
+    --zn-callout-tint: var(--info-tint);
+    --zn-callout-line: var(--info-line);
+    --zn-callout-ink: var(--info-ink);
+  }
+  .zn-callout-tip {
+    --zn-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E");
+    --zn-callout-tint: var(--success-tint);
+    --zn-callout-line: var(--success-line);
+    --zn-callout-ink: var(--success-ink);
+  }
+  .zn-callout-warning {
+    --zn-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+    --zn-callout-tint: var(--warning-tint);
+    --zn-callout-line: var(--warning-line);
+    --zn-callout-ink: var(--warning-ink);
+  }
+  .zn-callout-danger {
+    --zn-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16h.01'/%3E%3Cpath d='M12 8v4'/%3E%3Cpath d='M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z'/%3E%3C/svg%3E");
+    --zn-callout-tint: var(--danger-tint);
+    --zn-callout-line: var(--danger-line);
+    --zn-callout-ink: var(--danger-ink);
+  }
+  /* Bandeau : le titre et l'icône dans une bande teintée, le texte sur surface. Pour un encadré long. */
+  .zn-callout-band {
+    padding: 0;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .zn-callout-band::before {
+    left: 14px;
+    top: 8px;
+    width: 15px;
+    height: 15px;
+  }
+  .zn-callout-band > .zn-callout-title {
+    margin: 0;
+    padding: 5px var(--space-4) 5px 37px;
+    background: var(--zn-callout-tint, var(--surface-subtle));
+    border-bottom: 1px solid var(--zn-callout-line, var(--border));
+    font-size: var(--type-label-size);
+  }
+  .zn-callout-band > :not(.zn-callout-title) {
+    margin: 0;
+    padding: 10px var(--space-4) var(--space-3);
+  }
+  .zn-callout-band > :not(.zn-callout-title) + :not(.zn-callout-title) {
+    padding-top: 0;
+  }
+
+  /* ---- Bloc de code et terminal — clairs : fond blanc (code-bg), barre de
+     titre surface-subtle avec icône, nom et langage. En sombre, code-bg est
+     le plan le plus profond. Coloration : classes Prism (.token.*) ou tok-*. */
+  .zn-code {
+    --zn-code-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 12.5 8 15l2 2.5'/%3E%3Cpath d='m14 12.5 2 2.5-2 2.5'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z'/%3E%3C/svg%3E");
+    margin: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--code-bg);
+    overflow: hidden;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-code-term {
+    --zn-code-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 11 2-2-2-2'/%3E%3Cpath d='M11 13h4'/%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3C/svg%3E");
+  }
+  .zn-code-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 30px;
+    padding: 0 var(--space-3);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-subtle);
+    font-family: var(--font-mono);
+    font-size: var(--type-caption-size);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text-soft);
+    box-sizing: border-box;
+  }
+  .zn-code-bar::before {
+    content: "";
+    flex: none;
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+    background: var(--text-faint);
+    -webkit-mask: var(--zn-code-icon) center / contain no-repeat;
+    mask: var(--zn-code-icon) center / contain no-repeat;
+  }
+  .zn-code-lang {
+    margin-left: auto;
+    font-family: var(--font-sans);
+    color: var(--text-faint);
+  }
+  .zn-code pre {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: var(--type-code-size);
+    line-height: 1.65;
+    color: var(--text);
+    background: none;
+    tab-size: 2;
+  }
+  .zn-code code {
+    font: inherit;
+    background: none;
+    padding: 0;
+    border: 0;
+    color: inherit;
+  }
+  :is(.zn-code, .zn-codetabs) :is(.token.keyword, .token.boolean, .token.important, .token.atrule, .token.builtin, .tok-k) {
+    color: var(--code-keyword);
+  }
+  :is(.zn-code, .zn-codetabs) :is(.token.string, .token.char, .token.attr-value, .token.regex, .token.url, .tok-s) {
+    color: var(--code-string);
+  }
+  :is(.zn-code, .zn-codetabs) :is(.token.number, .token.constant, .token.symbol, .tok-n) {
+    color: var(--code-number);
+  }
+  :is(.zn-code, .zn-codetabs) :is(.token.function, .token.function-name, .token.parameter, .token.selector, .tok-f) {
+    color: var(--code-function);
+  }
+  :is(.zn-code, .zn-codetabs) :is(.token.property, .token.key, .token.class-name, .token.tag, .token.attr-name, .token.namespace, .tok-t) {
+    color: var(--code-type);
+  }
+  :is(.zn-code, .zn-codetabs) :is(.token.comment, .token.prolog, .token.doctype, .token.cdata, .tok-c) {
+    color: var(--code-comment);
+    font-style: italic;
+  }
+  :is(.zn-code, .zn-codetabs) :is(.token.punctuation, .token.operator) {
+    color: var(--text-soft);
+  }
+  /* Terminal : invite en accent, commande en gras, sortie en gris, « ok » en vert. */
+  :is(.zn-code, .zn-codetabs) .tok-prompt {
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+  :is(.zn-code, .zn-codetabs) .tok-cmd {
+    font-weight: 600;
+  }
+  :is(.zn-code, .zn-codetabs) .tok-out {
+    color: var(--text-muted);
+  }
+  :is(.zn-code, .zn-codetabs) .tok-ok {
+    color: var(--success-ink);
+    font-weight: 600;
+  }
+
   /* ---- Switch (Radix) -------------------------------------------------- */
   .zn-switch {
     all: unset;
