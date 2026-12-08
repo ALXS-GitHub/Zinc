@@ -1,4 +1,4 @@
-/* Zinc · Écrit 0.3.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin */
+/* Zinc · Écrit 0.3.1 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin */
 /* ── Comportements communs des composants Zinc · Écrit ───────────────────────────────
    Embarqué par les skills documents, pages et doc-site (avec highlight.js), avant le moteur propre au skill.
    - Onglets de code (.zn-codetabs) : un clic ou les flèches changent de panneau ; à l'impression, tous les

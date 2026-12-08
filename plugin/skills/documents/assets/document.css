@@ -87,17 +87,17 @@ nav.toc ol.toc-lists a > .n { min-width: 76px; font-size: 13px; font-weight: 800
 
 /* ── Corps : l'échelle d'impression ── */
 .doc-body > section:first-child > h2:first-child { margin-top: 0; }
-.document .zn-prose h2 { margin: 30px 0 10px; font-size: var(--type-print-section-size); line-height: var(--type-print-section-line); }
-.document .zn-prose h3 { margin: 18px 0 6px; font-size: 16px; }
-.document .zn-prose h4 { margin: 16px 0 4px; }
-.document .zn-prose :where(p) { margin-bottom: 9px; }
-.document .zn-prose .zn-table { margin: 14px 0; font-size: 13px; }
+.document .zn-prose h2 { margin: 38px 0 14px; font-size: var(--type-print-section-size); line-height: var(--type-print-section-line); }
+.document .zn-prose h3 { margin: 24px 0 9px; font-size: 16px; }
+.document .zn-prose h4 { margin: 20px 0 6px; }
+.document .zn-prose :where(p, ul, ol) { margin-bottom: 12px; }
+.document .zn-prose .zn-table { margin: 16px 0; font-size: 13px; }
 .document .zn-prose .zn-table :is(th, td) { padding: 6px 10px; }
-.document .zn-prose :is(.zn-callout, .zn-code, .zn-codetabs) { margin: 12px 0; }
+.document .zn-prose :is(.zn-callout, .zn-code, .zn-codetabs) { margin: 16px 0; }
 .document .zn-prose .zn-callout { padding: 10px 14px 11px 42px; }
 .document .zn-prose .zn-callout::before { top: 12px; left: 14px; }
 .document .zn-prose .zn-callout-band { padding: 0; }
-.document .zn-prose .zn-figure { margin: 14px 0; }
+.document .zn-prose .zn-figure { margin: 18px 0; }
 .document .zn-prose .zn-figure > img { margin: 0 auto; }
 .document .zn-prose .zn-figure.wide { margin-left: -10mm; margin-right: -10mm; }
 .document .zn-prose .zn-figure.wide > figcaption { padding: 0 10mm; }
@@ -186,16 +186,17 @@ a.ref { white-space: nowrap; }
 }
 
 /* ── Impression / PDF : A4, en-tête et pied de page, toujours en clair ──
+   L'en-tête garde 6 mm d'air sous son filet (margin-bottom des boîtes du haut) : le texte ne colle pas à la barre.
    render.py ajoute le contenu des marges (titre courant, type, version · date) propre à chaque document. */
 @page {
-  size: A4; margin: 21mm 18mm 19mm;
+  size: A4; margin: 25mm 18mm 19mm;
   @top-left {
-    vertical-align: bottom; padding: 0 0 6px 14px; border-bottom: 2px solid var(--accent);
+    vertical-align: bottom; margin-bottom: 6mm; padding: 0 0 6px 14px; border-bottom: 2px solid var(--accent);
     background: linear-gradient(var(--accent), var(--accent)) 0 calc(100% - 9px) / 8px 8px no-repeat;
     font: 600 8pt var(--font-sans); color: var(--text);
   }
-  @top-center { content: ""; border-bottom: 2px solid var(--accent); }
-  @top-right { vertical-align: bottom; padding-bottom: 6px; border-bottom: 2px solid var(--accent); font: 600 8pt var(--font-sans); color: var(--text-faint); }
+  @top-center { content: ""; margin-bottom: 6mm; border-bottom: 2px solid var(--accent); }
+  @top-right { vertical-align: bottom; margin-bottom: 6mm; padding-bottom: 6px; border-bottom: 2px solid var(--accent); font: 600 8pt var(--font-sans); color: var(--text-faint); }
   @bottom-left { vertical-align: top; padding-top: 6px; border-top: 1px solid var(--border); font: 500 8pt var(--font-sans); color: var(--text-faint); }
   @bottom-center { content: ""; border-top: 1px solid var(--border); }
   @bottom-right {
@@ -203,7 +204,7 @@ a.ref { white-space: nowrap; }
     font: 700 8pt var(--font-mono); color: var(--accent-ink);
   }
 }
-@page :first { @top-left { content: none; } @top-center { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-center { content: none; } @bottom-right { content: none; } }
+@page :first { margin-top: 21mm; @top-left { content: none; } @top-center { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-center { content: none; } @bottom-right { content: none; } }
 @page plain { margin: 0; @top-left { content: none; } @top-center { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-center { content: none; } @bottom-right { content: none; } }
 @media print {
   html, body { padding: 0; background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }

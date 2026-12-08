@@ -50,7 +50,7 @@
     margin-top: 0;
   }
   .zn-prose :where(p) {
-    margin: 0 0 var(--space-3);
+    margin: 0 0 var(--space-4);
   }
   .zn-prose strong,
   .zn-prose b {
@@ -123,7 +123,7 @@
     display: flex;
     align-items: baseline;
     gap: 10px;
-    margin: var(--space-8) 0 10px;
+    margin: 40px 0 14px;
     font-size: var(--type-doc-section-size);
     line-height: var(--type-doc-section-line);
     font-weight: var(--type-doc-section-weight);
@@ -135,14 +135,14 @@
     display: flex;
     align-items: baseline;
     gap: 8px;
-    margin: var(--space-6) 0 var(--space-2);
+    margin: 28px 0 10px;
     font-size: var(--type-doc-subsection-size);
     line-height: var(--type-doc-subsection-line);
     font-weight: var(--type-doc-subsection-weight);
     break-after: avoid;
   }
   .zn-prose h4 {
-    margin: 22px 0 6px;
+    margin: 24px 0 8px;
     font-size: var(--type-eyebrow-size);
     line-height: var(--type-eyebrow-line);
     font-weight: 700;
@@ -199,7 +199,7 @@
 
   /* ---- Listes ------------------------------------------------------------ */
   .zn-prose :where(ul, ol) {
-    margin: 0 0 var(--space-3);
+    margin: 0 0 var(--space-4);
     padding-left: 22px;
   }
   .zn-prose :where(li) {
@@ -265,7 +265,7 @@
   .zn-prose .zn-code,
   .zn-prose .zn-callout,
   .zn-prose .zn-codetabs {
-    margin: var(--space-4) 0;
+    margin: var(--space-5) 0;
   }
   .zn-prose .zn-code pre {
     font-size: var(--type-doc-code-size);
@@ -275,7 +275,7 @@
   /* ---- Citation : un guillemet accent, pas de bloc ni de barre ----------- */
   .zn-prose blockquote {
     position: relative;
-    margin: var(--space-5) 0;
+    margin: var(--space-6) 0;
     padding: 2px 0 2px 32px;
   }
   .zn-prose blockquote::before {
@@ -380,11 +380,11 @@
   /* ---- Tableaux : Panneau (par défaut), Filets ---------------------------- */
   .zn-table-wrap {
     overflow-x: auto;
-    margin: var(--space-4) 0;
+    margin: var(--space-5) 0;
   }
   .zn-table {
     width: 100%;
-    margin: var(--space-4) 0;
+    margin: var(--space-5) 0;
     border-collapse: separate;
     border-spacing: 0;
     font-size: var(--type-body-size);

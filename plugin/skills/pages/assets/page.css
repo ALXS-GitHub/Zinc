@@ -31,7 +31,7 @@ body {
 .page:not(.with-toc) .page-main { margin: 0 auto; }
 .page.wide { max-width: 1400px; }
 .page.wide .page-main { max-width: none; }
-.page-main > section { margin-top: 48px; }
+.page-main > section { margin-top: 56px; }
 .page-main > section > h2:first-child { margin-top: 0; }
 .page-main :is(h2, h3) { scroll-margin-top: 24px; }
 .page-main > :is(.zn-callout, .zn-flow, .zn-figure, .zn-figures) { margin-top: 28px; }

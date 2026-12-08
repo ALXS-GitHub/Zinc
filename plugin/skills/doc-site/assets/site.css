@@ -120,7 +120,7 @@ svg.ico { width: var(--icon-md); height: var(--icon-md); flex: none; }
 .site-page.zn-prose :where(p, ul, ol, dl) { max-width: 66ch; }
 /* Dans une doc, les titres de section n'ont pas de numéro et l'en-tête de tableau reste neutre. */
 .site-page.zn-prose { --ze-thead: var(--surface-subtle); --ze-thead-line: var(--border); }
-.site-page.zn-prose h2 { margin-top: var(--space-8); }
+.site-page.zn-prose h2 { margin-top: 40px; }
 /* Un dépliable sans méta : le chevron va à droite (à remonter dans Zinc). */
 
 /* Précédent / suivant : deux cartes surface-subtle. */
