@@ -1,8 +1,8 @@
 # Écrit — l'annexe de Zinc pour ce qui s'écrit
 
-Zinc est d'abord le design système des **apps**. Cette annexe l'étend à tout ce qui **s'écrit** : documents A4, pages explicatives, petites documentations (doc-site), schémas, lettres, fiches mémo, emails. Elle reprend le langage de Zinc (plans, coins, polices, jaune d'accent) et l'adapte à la lecture.
+Zinc est d'abord le design système des **apps**. Cette annexe l'étend à tout ce qui **s'écrit** : documents A4, pages explicatives, petites documentations (doc-site), schémas, présentations, lettres, fiches mémo, emails. Elle reprend le langage de Zinc (plans, coins, polices, jaune d'accent) et l'adapte à la lecture.
 
-> **Source de vérité : ce dépôt.** Les tokens sont dans `tokens.json`, les composants communs dans `src/styles/components.css` (badge, encadré, bloc de code, chip, tag, touche), ceux de l'écrit dans `src/ecrit/ecrit.css`, le catalogue des classes dans `docs/ecrit/catalogue.md`. `bun run ecrit` en tire le **paquet** `ecrit/`, que `bun run plugin` recopie tel quel dans les skills `documents`, `pages`, `doc-site` et `diagrams` du plugin Claude `zinc` (`plugin/`, dans ce dépôt) : aucun skill n'a sa propre copie modifiée du style.
+> **Source de vérité : ce dépôt.** Les tokens sont dans `tokens.json`, les composants communs dans `src/styles/components.css` (badge, encadré, bloc de code, chip, tag, touche), ceux de l'écrit dans `src/ecrit/ecrit.css`, le catalogue des classes dans `docs/ecrit/catalogue.md`. `bun run ecrit` en tire le **paquet** `ecrit/` (thème, composants, polices, catalogue et ce guide), que `bun run plugin` recopie tel quel dans les skills `documents`, `pages`, `doc-site`, `diagrams` et `slides` du plugin Claude `zinc` (`plugin/`, dans ce dépôt) ; ce guide y devient `references/ecrit.md`, la référence commune de ces skills. Aucun skill n'a sa propre copie modifiée du style. Il n'y a qu'un design système, celui de ce dépôt, et une seule vitrine, l'artefact « Zinc ».
 
 ## Les supports
 
@@ -14,6 +14,7 @@ Tous partagent le même thème et les mêmes composants ; ce qui change, c'est l
 | **Page** explicative | `pages` | pour l'écran : plus large, texte plus grand (`doc-body`, 15 px), étapes qui se déplient, onglets de code, chiffres clés. Clair ou sombre. |
 | **Doc-site** | `doc-site` | la coquille de Zinc : navigation posée sur `bg`, contenu dans un panneau `surface` à `radius-lg`, séparé par `shell-gap` ; recherche en pilule ; sommaire de page à droite ; sélecteur Auto / Clair / Sombre. Titres de section sans numéro, en-tête de tableau sans teinte. Clair ou sombre. |
 | **Schéma** | `diagrams` | S1J par défaut (traits fins), SJ pour lire de loin (traits marqués, texte plus grand) ; **Hanken Grotesk** dans les deux. Cartes (`zn-flow`) pour une idée simple dans une page. |
+| **Présentation** 16:9 | `slides` | la page à l'échelle 2 : slides de 1920 × 1080, panneau à coins de 24 px sur le fond, rien sous 24 px ; intercalaires sombres ; mode présentation, PDF une slide par page. Voir « Présentations ». Sur claude.ai, le type Slides suit les mêmes règles. |
 | **Lettre, fiche mémo, email** | `documents`, ou à la main | voir « Autres formats ». |
 
 ## Thèmes et options
@@ -108,6 +109,27 @@ La palette passe le contrôle des daltonismes (écart d'au moins 10,8 entre vois
 | Zinc | 4 · 6 · 8 · 12 px | étiquettes, touches, tags 4 ; badges et boutons 6 ; encadrés, code, tableaux, étapes 8 ; panneau de la doc-site 12 |
 | Surligneur | 4 · 6 · 8 px | badges 4, numéros d'étape 6, blocs 8 |
 
+## Présentations
+
+Une présentation est la page d'un document **à l'échelle 2**, projetée : chaque slide fait 16:9 (1920 × 1080), un panneau `surface` à coins de 24 px (`radius-lg` × 2) posé sur le fond `bg` avec 24 px de marge. Elle se fait avec le skill `slides` (fichier HTML et PDF) ; sur claude.ai, le type Slides suit les mêmes règles.
+
+| Élément | Règle |
+| --- | --- |
+| En-tête | en haut, l'**étiquette** de la partie (`accent`, numéro en mono) et le petit titre en capitales (`text-muted`) ; le titre à 68 px, l'idée en une phrase à 32 px (`text-soft`) |
+| Pied | discret, en mono `text-faint` : le titre du deck et la partie à gauche, le numéro « **07** / 92 » à droite |
+| Taille | **rien sous 24 px**, pour être lu du fond de la salle ; les composants de l'écrit entrent agrandis ×2 |
+| Couverture et fin | petit titre en `accent-text`, titre à 112 px, chapeau, **trait d'accent**, une ligne auteur · date en bas |
+| Intercalaire de partie | **en sombre** (bloc `data-theme="dark"`, aux valeurs de Zinc, à l'écran comme dans le PDF) : grande étiquette, titre, « au programme » en une ligne sous un filet d'accent |
+| Notion | une idée par slide : titre qui la dit, deux à quatre points numérotés (numéros en `accent-mark`), un encadré « À retenir » en bas |
+| Grand énoncé | une phrase à 76 px, la fin soulignée d'un trait d'accent |
+| Chiffres clés | sur une ligne sous un filet d'accent, chiffres en `accent-mark`, sans case |
+| Citation | un guillemet d'accent et la phrase à 60 px, sans bloc ni barre |
+| Schéma, graphique, tableau, code, comparaison | les composants de l'écrit, agrandis : S1J légendé, graphiques de l'écrit, tableau Panneau, code clair, deux encadrés Bandeau |
+
+- **Une idée par slide.** Ce que l'orateur dit en plus va dans les notes, pas sur la slide.
+- Pas de cartes pour présenter une liste, pas de gros chiffres dans des cases, pas de blocs colorés pleins.
+- Le deck reste clair, même sur un appareil en mode sombre ; seuls les intercalaires sont sombres. Pas de thème Surligneur.
+
 ## Autres formats
 
 | Format | Règle |
@@ -129,3 +151,4 @@ La palette passe le contrôle des daltonismes (écart d'au moins 10,8 entre vois
 
 - **Explorations 1 à 3** (catalogue « Écrit », validé le 6 décembre 2026) : le style d'alors des skills, puis quatre directions jaunes (Zinc papier, Surligneur, Signal, Carnet). Zinc papier est devenu Zinc, Surligneur le thème annexe ; de Carnet sont venus les encadrés teintés avec icône. Mise au point des encadrés, du code clair, des tableaux, des titres, des formules et des graphiques.
 - **Intégration dans Zinc** (6 décembre 2026) : les valeurs sombres reprennent celles de Zinc ; les jaunes de l'écrit dérivent de l'accent par le moteur de thème ; la recherche de la doc-site redevient une pilule ; les schémas passent en Hanken Grotesk ; badge, encadré et bloc de code rejoignent le cœur de Zinc (le bloc de code clair sert aussi aux apps).
+- **Présentations** (10 décembre 2026) : la planche Slides du catalogue « Écrit » rejoint Zinc, avec le skill `slides` ; le catalogue « Écrit » est retiré, il n'y a plus qu'un design système.

@@ -12,6 +12,10 @@ page, des sections numérotées en étiquettes, des figures et tableaux légend�
 dont ce skill fait partie), la mise en page `assets/document.css` et le moteur (numérotation, sommaire, renvois, notes),
 puis contrôle le tout — y compris la part de texte rédigé.
 
+> **Le style commun.** `references/ecrit.md` est le guide de Zinc · Écrit, le même dans les skills d'écriture
+> (`documents`, `pages`, `doc-site`, `diagrams`, `slides`) : thèmes et options, accent, mode sombre, écran étroit, règles des
+> composants, graphiques, principes. Le lire avant de choisir un thème ou une option, ou de créer un composant qui manque ; les classes exactes sont dans `references/catalogue.md`.
+
 ## 1. Documents, pages ou doc-site ?
 
 | | **documents** (ce skill) | **pages** (sur demande) | **doc-site** |
@@ -146,7 +150,7 @@ conservé.
 À lire seulement pour modifier le skill.
 
 - **Le style** (tokens, composants, catalogue, polices, coloration) vient du **dépôt Zinc** (annexe « Écrit ») :
-  `assets/design/`, `scripts/dstools.py` et `references/catalogue.md` sont des copies posées par
+  `assets/design/`, `scripts/dstools.py`, `references/catalogue.md` et `references/ecrit.md` sont des copies posées par
   `bun run plugin` dans le dépôt Zinc (plugin `zinc`). Ne jamais les modifier : le style se change dans le dépôt.
 - **La mise en page et le moteur** propres aux documents : `assets/document.css` (tokens `var(--…)` seulement :
   `bun run plugin` refuse toute couleur en dur) et `assets/document.js`. Un composant utile à d'autres supports va dans

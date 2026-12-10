@@ -15,6 +15,10 @@ pages.
 > versionnée avec le code, relue en PR, publique ou destinée à d'autres contributeurs —, passer par un vrai
 > outil de documentation (Starlight, Docusaurus, VitePress…) et le proposer à l'utilisateur plutôt que ce skill.
 
+> **Le style commun.** `references/ecrit.md` est le guide de Zinc · Écrit, le même dans les skills d'écriture
+> (`documents`, `pages`, `doc-site`, `diagrams`, `slides`) : thèmes et options, accent, mode sombre, écran étroit, règles des
+> composants, graphiques, principes. Le lire avant de choisir un thème ou une option, ou de créer un composant qui manque ; les classes exactes sont dans `references/catalogue.md`.
+
 ## 1. Doc-site, documents ou pages ?
 
 | | **documents** | **pages** (sur demande) | **doc-site** (ce skill) |
@@ -125,8 +129,8 @@ reconstruit plus telle quelle : `build.py` signale ses anciennes classes ; les r
 À lire seulement pour modifier le skill, pas pour écrire une doc.
 
 - **Le style** (tokens, composants communs et leur catalogue, polices, coloration, comportements communs, outils
-  Python) vient du dépôt **Zinc**, dont ce skill fait partie : `assets/design/`, `scripts/dstools.py` et
-  `references/catalogue.md` sont des copies générées par `bun run plugin`. Ne jamais les modifier.
+  Python) vient du dépôt **Zinc**, dont ce skill fait partie : `assets/design/`, `scripts/dstools.py`,
+  `references/catalogue.md` et `references/ecrit.md` sont des copies générées par `bun run plugin`. Ne jamais les modifier.
 - **La coquille et le moteur** propres aux docs : `assets/site.css` (tokens `var(--…)` seulement, contrôlé par
   `bun run plugin`) et `assets/site.js`. Un composant utile à d'autres supports va dans Zinc, pas ici.
 - Après toute modification : reconstruire les exemples (`python scripts/build.py examples/<doc> --png`, puis

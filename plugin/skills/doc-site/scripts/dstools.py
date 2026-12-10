@@ -1,5 +1,5 @@
-# Zinc · Écrit 0.3.1 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin
-"""Outils communs aux skills du plugin zinc (documents, pages, doc-site, diagrams).
+# Zinc · Écrit 0.3.2 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin
+"""Outils communs aux skills du plugin zinc (documents, pages, doc-site, diagrams, slides).
 
 Source : scripts/skills/dstools.py du dépôt Zinc, copié dans le dossier scripts/ de chaque skill par
 scripts/build-plugin.ts (bun run plugin) : on ne le modifie que dans le dépôt, jamais dans une copie.

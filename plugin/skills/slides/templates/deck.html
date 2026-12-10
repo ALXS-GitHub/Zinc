@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TITRE DU DECK</title>
+<!-- Blocs remplis par scripts/render.py : ne jamais les éditer à la main. -->
+<style id="ds-fonts"></style>
+<style id="ds-theme"></style>
+<style id="ds-components"></style>
+<style id="deck-layout"></style>
+<style id="deck-dark"></style>
+<!-- CSS propre à ce deck (facultatif) : classes libres, couleurs UNIQUEMENT en tokens var(--…). -->
+<style id="deck-custom">
+</style>
+</head>
+<body>
+<!-- PRÉSENTATION 16:9 (style Zinc · Écrit). Chaque slide est une <section class="sl"> de 1920 × 1080 qui contient
+     un .sl-panel. Mises en page : references/reference.md ; composants agrandis (encadrés, code, tableaux, graphiques,
+     schéma en cartes) dans un bloc .sl-zn : references/catalogue.md. Le pied (titre du deck, partie, numéro) est posé
+     tout seul. Rien sous 24 px. Options sur <html> : data-accent="bleu"…, data-tone="epure".
+     Exemple : examples/kit-demarrage.html (regarde examples/kit-demarrage.png). -->
+<main class="deck" data-title="Titre court du deck">
+
+  <section class="sl sl-cover">
+    <div class="sl-panel">
+      <p class="sl-kicker">Type de présentation</p>
+      <h1>Titre de la présentation</h1>
+      <p class="sl-sub">Ce que l'auditoire saura ou décidera à la fin, en une ou deux phrases.</p>
+      <div class="sl-bar"></div>
+      <p class="sl-by"><span><b>Prénom Nom</b></span><span>mois AAAA</span></p>
+    </div>
+  </section>
+
+  <section class="sl sl-part" data-theme="dark">
+    <div class="sl-panel">
+      <span class="sl-tag">01</span>
+      <h1>Titre de la partie</h1>
+      <p class="sl-sub">Ce que la partie apporte, en une phrase.</p>
+      <div class="sl-program"><small>Au programme</small><p><span>Notion</span><span>Notion</span><span>Notion</span></p></div>
+    </div>
+  </section>
+
+  <section class="sl">
+    <div class="sl-panel">
+      <p class="sl-eyebrow"><span class="sl-tag">01</span>Titre de la partie</p>
+      <h2>Une notion, en une phrase</h2>
+      <p class="sl-lead">L'idée à retenir, développée en une phrase.</p>
+      <div class="sl-body">
+        <ol class="sl-points">
+          <li><div><h3>Premier point</h3><p>Une phrase d'explication.</p></div></li>
+          <li><div><h3>Deuxième point</h3><p>Une phrase d'explication.</p></div></li>
+        </ol>
+      </div>
+      <div class="sl-bottom sl-zn zn-prose" style="--sl-zoom:1.9">
+        <div class="zn-callout zn-callout-note"><span class="zn-callout-title">À retenir</span><p>La phrase qu'on veut voir notée.</p></div>
+      </div>
+    </div>
+    <aside class="sl-notes">Ce que l'orateur dit sur cette slide.</aside>
+  </section>
+
+</main>
+<script id="deck-engine"></script>
+<!-- JS propre à ce deck (facultatif), dans une fonction immédiate : -->
+<script id="deck-script">
+</script>
+</body>
+</html>

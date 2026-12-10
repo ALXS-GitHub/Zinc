@@ -1,6 +1,6 @@
 /**
  * Paquet « Écrit » : tout ce qu'un document autonome (sans build, sans JS de thème) doit embarquer
- * pour être en Zinc. Les skills `documents`, `pages`, `doc-site` et `diagrams` le reçoivent tel quel.
+ * pour être en Zinc. Les skills `documents`, `pages`, `doc-site`, `diagrams` et `slides` le reçoivent tel quel.
  *
  *   bun scripts/build-ecrit.ts           écrit ecrit/
  *   bun scripts/build-ecrit.ts --check   échoue si ecrit/ n'est pas à jour
@@ -12,10 +12,11 @@
  *   zinc.css         composants du cœur (classes zn-) puis l'annexe écrite (src/ecrit/ecrit.css).
  *   fonts/           Hanken Grotesk (droit, italique), JetBrains Mono, Figtree : latin, variables.
  *   catalogue.md     le catalogue exact des classes, pour l'agent qui écrit (docs/ecrit/catalogue.md).
+ *   guide.md         le guide de l'écrit : thèmes, options, accent, sombre, écran étroit, règles (docs/ecrit/guide.md).
  *   manifest.json    version, empreintes.
  *
  * Tout vient du dépôt : tokens.json (par le moteur de thème), src/styles/components.css,
- * src/ecrit/ecrit.css, docs/ecrit/catalogue.md. Rien n'est recopié à la main.
+ * src/ecrit/ecrit.css, docs/ecrit/catalogue.md, docs/ecrit/guide.md. Rien n'est recopié à la main.
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -128,6 +129,7 @@ const outputs = new Map<string, Buffer>();
 outputs.set("theme.css", Buffer.from(themeCss));
 outputs.set("zinc.css", Buffer.from(zincCss));
 outputs.set("catalogue.md", Buffer.from(read("docs/ecrit/catalogue.md")));
+outputs.set("guide.md", Buffer.from(read("docs/ecrit/guide.md")));
 for (const [src, name] of FONTS) outputs.set(`fonts/${name}`, readFileSync(join(ROOT, "node_modules", src)));
 
 // Garde-fou : l'annexe ne lit que des tokens.

@@ -1,4 +1,4 @@
-"""Outils communs aux skills du plugin zinc (documents, pages, doc-site, diagrams).
+"""Outils communs aux skills du plugin zinc (documents, pages, doc-site, diagrams, slides).
 
 Source : scripts/skills/dstools.py du dépôt Zinc, copié dans le dossier scripts/ de chaque skill par
 scripts/build-plugin.ts (bun run plugin) : on ne le modifie que dans le dépôt, jamais dans une copie.

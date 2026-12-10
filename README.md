@@ -1,6 +1,6 @@
 # Zinc
 
-Le design système des interfaces d'app, et son **annexe écrite** pour les documents, pages, petites docs et schémas (pas les présentations). Ce dépôt en est la **source de vérité** : tokens, moteur de thème, variantes de style, composants React, styles de l'écrit et guides. La vitrine (artefact Design System sur claude.ai) est générée depuis ce dépôt par `/design-sync` et ne se modifie pas à la main.
+Le design système des interfaces d'app, et son **annexe écrite** pour les documents, pages, petites docs, schémas et présentations. Ce dépôt en est la **source de vérité** : tokens, moteur de thème, variantes de style, composants React, styles de l'écrit et guides. La vitrine (artefact Design System sur claude.ai) est générée depuis ce dépôt par `/design-sync` et ne se modifie pas à la main.
 
 - **Guide** : [docs/guide.md](docs/guide.md) (principes, couleur, typographie, coquille, variantes, identité d'une app).
 - **Utiliser Zinc dans une app** : [docs/utilisation.md](docs/utilisation.md) (installation, styles, thème, couche shadcn, profil d'app).
@@ -35,8 +35,8 @@ import { Shell, Sidebar, NavItem, Panel, PageHeader, Button, useZincTheme } from
 | `src/components/` | composants React (Radix pour le comportement, tokens pour le style) |
 | `src/ecrit/ecrit.css` | annexe écrite : titres numérotés, listes, citation, notes, légendes, tableaux, chiffres clés, formules, étapes, graphiques simples ; options épuré et Surligneur |
 | `scripts/build-ecrit.ts` | génère le paquet `ecrit/` (thème autonome, composants, polices, catalogue) que reçoivent les skills |
-| `ecrit/` | **généré** : le paquet Écrit (aussi exporté par le paquet npm, `@zinc/ui/ecrit/*`) |
-| `plugin/` | le **plugin Claude `zinc`** : les skills d'écriture `documents`, `pages`, `doc-site`, `diagrams`, et `app-ui` pour les apps, sur demande (`plugin/skills/`) |
+| `ecrit/` | **généré** : le paquet Écrit, la référence commune des skills d'écriture (thème, composants, polices, catalogue, guide) ; aussi exporté par le paquet npm, `@zinc/ui/ecrit/*` |
+| `plugin/` | le **plugin Claude `zinc`** : les skills d'écriture `documents`, `pages`, `doc-site`, `diagrams`, `slides`, et `app-ui` pour les apps, sur demande (`plugin/skills/`) |
 | `.claude-plugin/marketplace.json` | fait de ce dépôt une marketplace : claude.ai et Claude Code y installent le plugin |
 | `scripts/skills/` | outils communs aux skills (`dstools.py`, coloration Prism, `ecrit.js`), recopiés dans chacun |
 | `scripts/build-plugin.ts` | recopie le paquet Écrit et les outils dans chaque skill d'écriture, le guide et les fiches (`docs/`) dans `app-ui` ; refuse toute couleur en dur dans leurs mises en page |
@@ -60,7 +60,9 @@ import { Shell, Sidebar, NavItem, Panel, PageHeader, Button, useZincTheme } from
 
 ## Le plugin des skills
 
-Les skills d'écriture `documents`, `pages`, `doc-site` et `diagrams`, et le skill `app-ui`, vivent dans `plugin/skills/` : style et skills changent dans le même commit. Ce dépôt est aussi la marketplace du plugin.
+Les skills d'écriture `documents`, `pages`, `doc-site`, `diagrams` et `slides`, et le skill `app-ui`, vivent dans `plugin/skills/` : style et skills changent dans le même commit. Ce dépôt est aussi la marketplace du plugin.
+
+**Une seule référence pour les skills d'écriture : le paquet `ecrit/`**, versionné ici. `bun run plugin` en pose une copie identique dans chacun : le style dans `assets/design/`, le catalogue des classes dans `references/catalogue.md`, le guide de l'écrit dans `references/ecrit.md`. Une copie par skill plutôt qu'un dossier partagé : sur claude.ai, rien ne garantit qu'un skill puisse lire les fichiers d'un autre. `bun run build` échoue si une copie diffère de la source.
 
 `app-ui` ne sert que sur demande : quand on parle de Zinc pour une app (« utilise Zinc », « passe l'app sur Zinc », ou `/zinc:app-ui`). Il branche `@zinc/ui` sur l'app, puis écrit dans le `CLAUDE.md` de l'app qu'elle utilise Zinc : les sessions suivantes le savent sans lui. Ses références sont des copies de `docs/` (guide, utilisation, fiches, planches), refaites par `bun run plugin`.
 
@@ -76,7 +78,7 @@ Modifier un skill ou le style :
 3. Tester avant de publier : `claude --plugin-dir ./plugin` charge le plugin depuis ce dossier, le temps d'une session.
 4. Monter `version` dans `plugin/.claude-plugin/plugin.json`, `bun run build`, commiter, pousser : claude.ai se met à jour, Claude Code à la session suivante.
 
-Ne jamais modifier les copies (`plugin/skills/*/assets/design/`, `scripts/dstools.py`, `references/catalogue.md`, `plugin/skills/app-ui/references/`) : `bun run plugin` les réécrit, `bun run build` signale une copie périmée.
+Ne jamais modifier les copies (`plugin/skills/*/assets/design/`, `scripts/dstools.py`, `references/catalogue.md`, `references/ecrit.md`, `plugin/skills/app-ui/references/`) : `bun run plugin` les réécrit, `bun run build` signale une copie périmée.
 
 ## Synchroniser la vitrine
 

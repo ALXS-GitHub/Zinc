@@ -162,6 +162,39 @@ body { margin: 0; background: var(--bg); }
   );
   write(`components/${name}/README.md`, `${subtitle}\n\nAnnexe écrite de Zinc : voir le guide « Écrit » (ecrit.md) et le catalogue des classes.\n`);
 }
+// --- Planche Slides : l'exemple du skill slides, en vue d'ensemble, avec ses vraies feuilles ---------------
+{
+  const deck = read("plugin/skills/slides/examples/kit-demarrage.html");
+  const main = /<main class="deck"[\s\S]*?<\/main>/.exec(deck)?.[0];
+  if (!main) throw new Error("plugin/skills/slides/examples/kit-demarrage.html : pas de <main class=\"deck\">");
+  const css = `${ecritCss}\n${read("plugin/skills/slides/assets/slides.css")}`;
+  const js = read("plugin/skills/slides/assets/slides.js");
+  if (/<\/style/i.test(css) || /<\/script|<!--/i.test(js)) throw new Error("slides.css ou slides.js contient </style, </script ou <!--");
+  const subtitle = "La présentation 16:9 : treize mises en page, de la couverture à la fin (exemple du skill slides).";
+  write(
+    "components/Slides/preview.html",
+    `${markerFor({ group: "Écrit", height: 1700, width: 1708, subtitle })}
+<!doctype html>
+<html lang="fr" data-mode="light" data-deck-view="overview">
+<head><meta charset="utf-8"><title>Slides</title>
+<link rel="stylesheet" href="${ECRIT_FONTS}">
+<style>
+${css}
+</style></head>
+<body>
+${main}
+<script>
+${js}
+</script>
+</body>
+</html>
+`,
+  );
+  write(
+    "components/Slides/README.md",
+    `${subtitle}\n\nUne slide est la page d'un document à l'échelle 2 : 1920 × 1080, panneau à coins de 24 px sur le fond, rien sous 24 px, intercalaires sombres. Règles : section « Présentations » du guide de l'écrit (ecrit.md). Fabrication : skill \`slides\` du plugin zinc ; sur claude.ai, le type Slides suit ces règles.\n`,
+  );
+}
 write("ecrit.md", read("docs/ecrit/guide.md"));
 write("ecrit-catalogue.md", read("docs/ecrit/catalogue.md"));
 

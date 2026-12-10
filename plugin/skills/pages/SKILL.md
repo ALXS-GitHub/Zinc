@@ -18,6 +18,10 @@ style commun (`assets/design/`, copié depuis le dépôt Zinc, dont ce skill fai
 > un document → `documents` ; une documentation → `doc-site`. En cas de doute, ne pas l'utiliser ; au plus, le
 > proposer en une phrase (« Je peux aussi en faire une page visuelle avec le skill pages, si tu veux. »).
 
+> **Le style commun.** `references/ecrit.md` est le guide de Zinc · Écrit, le même dans les skills d'écriture
+> (`documents`, `pages`, `doc-site`, `diagrams`, `slides`) : thèmes et options, accent, mode sombre, écran étroit, règles des
+> composants, graphiques, principes. Le lire avant de choisir un thème ou une option, ou de créer un composant qui manque ; les classes exactes sont dans `references/catalogue.md`.
+
 ## 1. Pages, documents ou doc-site ?
 
 | | **documents** | **pages** (ce skill) | **doc-site** |
@@ -81,7 +85,7 @@ voit la liberté attendue.
 
 ## 4. Le style
 
-Le style est **Zinc · Écrit**, commun à `documents`, `pages`, `doc-site` et `diagrams` : on ne le redéfinit pas, on
+Le style est **Zinc · Écrit**, commun à `documents`, `pages`, `doc-site`, `diagrams` et `slides` : on ne le redéfinit pas, on
 l'utilise. Les règles qui comptent le plus pour une page :
 
 - **Aéré et net.** Une colonne de lecture dans le panneau, de l'espace entre les sections, des filets fins, des
@@ -189,7 +193,7 @@ quelle, ou la migrer vers les classes du catalogue.
 
 - **Le style** (tokens, composants communs, polices, coloration, comportements communs, outils Python) ne se
   modifie **que dans le dépôt Zinc** (annexe « Écrit »), puis `bun run plugin` le
-  redistribue : `assets/design/`, `scripts/dstools.py` et `references/catalogue.md` sont des copies générées, à ne
+  redistribue : `assets/design/`, `scripts/dstools.py`, `references/catalogue.md` et `references/ecrit.md` sont des copies générées, à ne
   jamais modifier.
 - **La mise en page et le moteur des pages** : `assets/page.css` (uniquement des tokens `var(--…)` : `bun run plugin`
   refuse toute couleur en dur) et `assets/page.js`. Un nouvel outil propre aux pages s'y ajoute, se documente dans

@@ -1,0 +1,2123 @@
+/* Zinc · Écrit 0.3.2 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin */
+/* Zinc · Écrit 0.3.2 — composants. Généré par scripts/build-ecrit.ts depuis src/styles/components.css
+   (cœur de Zinc) et src/ecrit/ecrit.css (annexe écrite). Ne pas modifier : modifier le dépôt Zinc. */
+/* Zinc — composants, style « Panneau » (défaut).
+   Aucune valeur en dur : couleurs = tokens color, formes = radius / space /
+   size / type. Seuls restent en px les détails optiques sous la grille (filet
+   de 1 px, anneau de focus de 2 px, retrait de 2–3 px d'une piste).
+   Dans la couche `components` : les utilitaires Tailwind passent devant. */
+@layer components {
+  .zn-icon,
+  .zn-btn svg,
+  .zn-nav svg,
+  .zn-search svg,
+  .zn-menu-item svg,
+  .zn-select-trigger svg {
+    width: var(--icon-md);
+    height: var(--icon-md);
+    flex: none;
+  }
+
+  /* ---- Button ---------------------------------------------------------- */
+  .zn-btn {
+    font: inherit;
+    font-size: var(--type-label-size);
+    line-height: var(--type-label-line);
+    font-weight: var(--type-label-weight);
+    height: var(--control-md);
+    padding: 0 var(--space-3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition:
+      background-color 0.12s,
+      border-color 0.12s,
+      color 0.12s;
+  }
+  .zn-btn:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .zn-btn:disabled,
+  .zn-btn[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .zn-btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .zn-btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+  .zn-btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+  .zn-btn-secondary:hover:not(:disabled) {
+    background: var(--surface-muted);
+  }
+  .zn-btn-ghost {
+    background: transparent;
+    color: var(--text-muted);
+  }
+  .zn-btn-ghost:hover:not(:disabled) {
+    background: var(--surface-muted);
+    color: var(--text);
+  }
+  .zn-btn-danger {
+    background: var(--danger);
+    color: var(--on-danger);
+  }
+  .zn-btn-sm {
+    height: var(--control-sm);
+    padding: 0 var(--space-2);
+  }
+  .zn-btn-lg {
+    height: var(--control-lg);
+    padding: 0 var(--space-4);
+  }
+  .zn-btn-icon {
+    width: var(--control-md);
+    padding: 0;
+  }
+  .zn-btn-sm.zn-btn-icon {
+    width: var(--control-sm);
+  }
+  .zn-btn-lg.zn-btn-icon {
+    width: var(--control-lg);
+  }
+
+  /* ---- Field ----------------------------------------------------------- */
+  .zn-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+  .zn-field-label {
+    font-size: var(--type-label-size);
+    line-height: var(--type-label-line);
+    font-weight: var(--type-label-weight);
+    color: var(--text);
+  }
+  .zn-field-help,
+  .zn-field-error {
+    font-size: var(--type-caption-size);
+    line-height: var(--type-caption-line);
+    color: var(--text-muted);
+  }
+  .zn-field-error {
+    color: var(--danger);
+  }
+
+  .zn-input {
+    font: inherit;
+    font-family: var(--font-sans);
+    font-size: var(--type-body-size);
+    height: var(--control-md);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-control);
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+  }
+  textarea.zn-input {
+    height: auto;
+    min-height: calc(var(--control-md) * 2);
+    padding: var(--space-2) var(--space-3);
+    resize: vertical;
+  }
+  .zn-input::placeholder {
+    color: var(--text-faint);
+  }
+  .zn-input:focus-visible,
+  .zn-input:focus,
+  .zn-input[data-state="open"],
+  .zn-input.is-focus {
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 0 1px var(--focus-ring);
+  }
+  .zn-input[aria-invalid="true"],
+  .zn-input.is-invalid {
+    border-color: var(--danger);
+  }
+  .zn-input:disabled,
+  .zn-input[data-disabled] {
+    opacity: 0.5;
+  }
+
+  /* Select (Radix) : déclencheur au gabarit d'un champ. */
+  .zn-select-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    text-align: left;
+    cursor: pointer;
+  }
+  .zn-select-trigger > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .zn-select-trigger[data-placeholder] > span {
+    color: var(--text-faint);
+  }
+  .zn-select-trigger svg {
+    color: var(--text-muted);
+  }
+
+  /* Search — exception assumée : pilule, control-lg. Même marge à gauche
+     (icône) et à droite (raccourci). */
+  .zn-search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: var(--control-lg);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-control);
+    background: var(--surface);
+    color: var(--text-faint);
+    box-sizing: border-box;
+    width: 100%;
+    max-width: calc(var(--list-pane-width) + var(--space-8) * 2);
+    cursor: text;
+  }
+  .zn-search:focus-within {
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 0 1px var(--focus-ring);
+  }
+  .zn-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+    font-family: var(--font-sans);
+    font-size: var(--type-body-size);
+    color: var(--text);
+  }
+  .zn-search input::placeholder {
+    color: var(--text-faint);
+  }
+  .zn-search input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .zn-kbd {
+    font-family: var(--font-mono);
+    font-size: var(--type-eyebrow-size);
+    line-height: var(--type-caption-line);
+    padding: 1px var(--space-1);
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* ---- Tabs : piste segmentée, onglet actif posé en surface ------------ */
+  .zn-tabs-list {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--radius-md);
+    background: var(--surface-muted);
+  }
+  .zn-tab {
+    font: inherit;
+    font-size: var(--type-label-size);
+    line-height: var(--type-label-line);
+    font-weight: var(--type-label-weight);
+    height: calc(var(--control-md) - 6px);
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: calc(var(--radius-md) - 3px);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  .zn-tab:hover {
+    color: var(--text);
+  }
+  .zn-tab[data-state="active"],
+  .zn-tab[data-state="on"],
+  .zn-tab[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow:
+      0 0 0 1px var(--border),
+      var(--shadow-sm);
+  }
+  .zn-tab:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+  .zn-tab:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .zn-count {
+    font-size: var(--type-caption-size);
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- Card ------------------------------------------------------------ */
+  .zn-card {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+    text-align: left;
+    font: inherit;
+  }
+  .zn-card.is-clickable {
+    cursor: pointer;
+    transition:
+      border-color 0.12s,
+      background-color 0.12s;
+  }
+  .zn-card.is-clickable:hover {
+    border-color: var(--border-strong);
+    background: var(--surface);
+  }
+  .zn-card.is-clickable:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .zn-card-head,
+  .zn-card-foot {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .zn-card-foot {
+    margin-top: var(--space-1);
+  }
+  .zn-card-title {
+    margin: 0;
+    font-size: var(--type-title-size);
+    line-height: var(--type-title-line);
+    font-weight: var(--type-title-weight);
+  }
+  .zn-card-meta {
+    font-family: var(--font-mono);
+    font-size: var(--type-code-size);
+    line-height: var(--type-code-line);
+    color: var(--text-muted);
+  }
+  .zn-card-desc {
+    margin: 0;
+    color: var(--text-muted);
+  }
+  .zn-spacer {
+    flex: 1;
+  }
+
+  /* ---- Chip de statut — exception assumée : pilule avec point ---------- */
+  .zn-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    height: var(--chip-height);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-full);
+    font-size: var(--type-caption-size);
+    font-weight: var(--type-label-weight);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    white-space: nowrap;
+    box-sizing: border-box;
+  }
+  .zn-chip::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--zn-chip-dot, var(--text-faint));
+  }
+  .zn-chip svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+  }
+  .zn-chip-open {
+    --zn-chip-dot: var(--info);
+  }
+  .zn-chip-progress {
+    --zn-chip-dot: var(--warning);
+  }
+  .zn-chip-done {
+    --zn-chip-dot: var(--success);
+  }
+  .zn-chip-blocked {
+    --zn-chip-dot: var(--danger);
+  }
+
+  /* ---- Tag (classement) ----------------------------------------------- */
+  .zn-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    height: var(--tag-height);
+    padding: 0 var(--space-1);
+    border-radius: var(--radius-xs);
+    font-size: var(--type-caption-size);
+    background: var(--surface-muted);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* ---- Badge coloré — un rectangle teinté, sans point ------------------
+     Deux formes pour deux usages : la chip (pilule avec point) donne l'état
+     d'un objet dans une interface ; le badge colore un mot dans un texte, un
+     tableau, une liste (« Bêta », « fait », « v1.2 »). */
+  .zn-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    height: var(--tag-height);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--zn-badge-line, var(--border));
+    background: var(--zn-badge-tint, var(--surface-muted));
+    color: var(--zn-badge-ink, var(--text-muted));
+    font-size: var(--type-caption-size);
+    font-weight: var(--type-title-weight);
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: 1px;
+    box-sizing: border-box;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-badge svg {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+  }
+  .zn-badge-accent {
+    --zn-badge-tint: var(--accent-tint);
+    --zn-badge-line: var(--accent-line);
+    --zn-badge-ink: var(--accent-ink);
+  }
+  .zn-badge-success {
+    --zn-badge-tint: var(--success-tint);
+    --zn-badge-line: var(--success-line);
+    --zn-badge-ink: var(--success-ink);
+  }
+  .zn-badge-warning {
+    --zn-badge-tint: var(--warning-tint);
+    --zn-badge-line: var(--warning-line);
+    --zn-badge-ink: var(--warning-ink);
+  }
+  .zn-badge-danger {
+    --zn-badge-tint: var(--danger-tint);
+    --zn-badge-line: var(--danger-line);
+    --zn-badge-ink: var(--danger-ink);
+  }
+  .zn-badge-info {
+    --zn-badge-tint: var(--info-tint);
+    --zn-badge-line: var(--info-line);
+    --zn-badge-ink: var(--info-ink);
+  }
+
+  /* ---- Encadré — fond teinté, filet et icône à la couleur de son ton ----
+     note = l'accent (suit le thème), conseil = success, attention = warning,
+     important = danger, info = info. L'icône est un masque peint en
+     currentColor : elle prend l'encre du ton. Jamais de liseré seul. */
+  .zn-callout {
+    --zn-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4'/%3E%3Cpath d='M12 8h.01'/%3E%3C/svg%3E");
+    position: relative;
+    margin: 0;
+    padding: var(--space-3) var(--space-4) calc(var(--space-3) + 1px) 44px;
+    border: 1px solid var(--zn-callout-line, var(--border));
+    border-radius: var(--radius-md);
+    background: var(--zn-callout-tint, var(--surface-subtle));
+    color: var(--text);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    break-inside: avoid;
+  }
+  .zn-callout::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: calc(var(--space-3) + 2px);
+    width: 17px;
+    height: 17px;
+    background: var(--zn-callout-ink, var(--text-muted));
+    -webkit-mask: var(--zn-callout-icon) center / contain no-repeat;
+    mask: var(--zn-callout-icon) center / contain no-repeat;
+  }
+  .zn-callout > :first-child {
+    margin-top: 0;
+  }
+  .zn-callout > :last-child {
+    margin-bottom: 0;
+  }
+  .zn-callout-title {
+    display: block;
+    margin: 0 0 2px;
+    font-weight: var(--type-title-weight);
+    color: var(--zn-callout-ink, var(--text));
+  }
+  .zn-callout-note {
+    --zn-callout-tint: var(--accent-tint);
+    --zn-callout-line: var(--accent-line);
+    --zn-callout-ink: var(--accent-ink);
+  }
+  .zn-callout-info {
+    --zn-callout-tint: var(--info-tint);
+    --zn-callout-line: var(--info-line);
+    --zn-callout-ink: var(--info-ink);
+  }
+  .zn-callout-tip {
+    --zn-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5'/%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3C/svg%3E");
+    --zn-callout-tint: var(--success-tint);
+    --zn-callout-line: var(--success-line);
+    --zn-callout-ink: var(--success-ink);
+  }
+  .zn-callout-warning {
+    --zn-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+    --zn-callout-tint: var(--warning-tint);
+    --zn-callout-line: var(--warning-line);
+    --zn-callout-ink: var(--warning-ink);
+  }
+  .zn-callout-danger {
+    --zn-callout-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16h.01'/%3E%3Cpath d='M12 8v4'/%3E%3Cpath d='M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z'/%3E%3C/svg%3E");
+    --zn-callout-tint: var(--danger-tint);
+    --zn-callout-line: var(--danger-line);
+    --zn-callout-ink: var(--danger-ink);
+  }
+  /* Bandeau : le titre et l'icône dans une bande teintée, le texte sur surface. Pour un encadré long. */
+  .zn-callout-band {
+    padding: 0;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .zn-callout-band::before {
+    left: 14px;
+    top: 8px;
+    width: 15px;
+    height: 15px;
+  }
+  .zn-callout-band > .zn-callout-title {
+    margin: 0;
+    padding: 5px var(--space-4) 5px 37px;
+    background: var(--zn-callout-tint, var(--surface-subtle));
+    border-bottom: 1px solid var(--zn-callout-line, var(--border));
+    font-size: var(--type-label-size);
+  }
+  .zn-callout-band > :not(.zn-callout-title) {
+    margin: 0;
+    padding: 10px var(--space-4) var(--space-3);
+  }
+  .zn-callout-band > :not(.zn-callout-title) + :not(.zn-callout-title) {
+    padding-top: 0;
+  }
+
+  /* ---- Bloc de code et terminal — clairs : fond blanc (code-bg), barre de
+     titre surface-subtle avec icône, nom et langage. En sombre, code-bg est
+     le plan le plus profond. Coloration : classes Prism (.token.*) ou tok-*. */
+  .zn-code {
+    --zn-code-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 12.5 8 15l2 2.5'/%3E%3Cpath d='m14 12.5 2 2.5-2 2.5'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4'/%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z'/%3E%3C/svg%3E");
+    margin: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--code-bg);
+    overflow: hidden;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-code-term {
+    --zn-code-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 11 2-2-2-2'/%3E%3Cpath d='M11 13h4'/%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3C/svg%3E");
+  }
+  .zn-code-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 30px;
+    padding: 0 var(--space-3);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-subtle);
+    font-family: var(--font-mono);
+    font-size: var(--type-caption-size);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text-soft);
+    box-sizing: border-box;
+  }
+  .zn-code-bar::before {
+    content: "";
+    flex: none;
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+    background: var(--text-faint);
+    -webkit-mask: var(--zn-code-icon) center / contain no-repeat;
+    mask: var(--zn-code-icon) center / contain no-repeat;
+  }
+  .zn-code-lang {
+    margin-left: auto;
+    font-family: var(--font-sans);
+    color: var(--text-faint);
+  }
+  .zn-code pre {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: var(--type-code-size);
+    line-height: 1.65;
+    color: var(--text);
+    background: none;
+    tab-size: 2;
+  }
+  .zn-code code {
+    font: inherit;
+    background: none;
+    padding: 0;
+    border: 0;
+    color: inherit;
+  }
+  :is(.zn-code, .zn-codetabs) :is(.token.keyword, .token.boolean, .token.important, .token.atrule, .token.builtin, .tok-k) {
+    color: var(--code-keyword);
+  }
+  :is(.zn-code, .zn-codetabs) :is(.token.string, .token.char, .token.attr-value, .token.regex, .token.url, .tok-s) {
+    color: var(--code-string);
+  }
+  :is(.zn-code, .zn-codetabs) :is(.token.number, .token.constant, .token.symbol, .tok-n) {
+    color: var(--code-number);
+  }
+  :is(.zn-code, .zn-codetabs) :is(.token.function, .token.function-name, .token.parameter, .token.selector, .tok-f) {
+    color: var(--code-function);
+  }
+  :is(.zn-code, .zn-codetabs) :is(.token.property, .token.key, .token.class-name, .token.tag, .token.attr-name, .token.namespace, .tok-t) {
+    color: var(--code-type);
+  }
+  :is(.zn-code, .zn-codetabs) :is(.token.comment, .token.prolog, .token.doctype, .token.cdata, .tok-c) {
+    color: var(--code-comment);
+    font-style: italic;
+  }
+  :is(.zn-code, .zn-codetabs) :is(.token.punctuation, .token.operator) {
+    color: var(--text-soft);
+  }
+  /* Terminal : invite en accent, commande en gras, sortie en gris, « ok » en vert. */
+  :is(.zn-code, .zn-codetabs) .tok-prompt {
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+  :is(.zn-code, .zn-codetabs) .tok-cmd {
+    font-weight: 600;
+  }
+  :is(.zn-code, .zn-codetabs) .tok-out {
+    color: var(--text-muted);
+  }
+  :is(.zn-code, .zn-codetabs) .tok-ok {
+    color: var(--success-ink);
+    font-weight: 600;
+  }
+
+  /* ---- Switch (Radix) -------------------------------------------------- */
+  .zn-switch {
+    all: unset;
+    box-sizing: border-box;
+    position: relative;
+    flex: none;
+    width: var(--switch-width);
+    height: var(--switch-height);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-control);
+    background: var(--surface-muted);
+    cursor: pointer;
+    transition:
+      background-color 0.12s,
+      border-color 0.12s;
+  }
+  .zn-switch-thumb {
+    display: block;
+    width: calc(var(--switch-height) - 6px);
+    height: calc(var(--switch-height) - 6px);
+    border-radius: var(--radius-full);
+    background: var(--border-control);
+    transform: translateX(2px);
+    transition:
+      transform 0.12s,
+      background-color 0.12s;
+  }
+  .zn-switch[data-state="checked"] {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .zn-switch[data-state="checked"] .zn-switch-thumb {
+    background: var(--on-accent);
+    transform: translateX(calc(var(--switch-width) - var(--switch-height) + 2px));
+  }
+  .zn-switch:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .zn-switch[data-disabled] {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  /* ---- Checkbox (Radix) ------------------------------------------------ */
+  .zn-checkbox {
+    all: unset;
+    box-sizing: border-box;
+    flex: none;
+    width: var(--checkbox-size);
+    height: var(--checkbox-size);
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-control);
+    background: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--on-accent);
+    cursor: pointer;
+  }
+  .zn-checkbox[data-state="checked"],
+  .zn-checkbox[data-state="indeterminate"] {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .zn-checkbox svg {
+    width: calc(var(--checkbox-size) - 4px);
+    height: calc(var(--checkbox-size) - 4px);
+  }
+  .zn-checkbox:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .zn-checkbox[data-disabled] {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  /* Libellé cliquable à côté d'une case ou d'un interrupteur. */
+  .zn-check {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--type-body-size);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  /* ---- Menu et liste déroulante (Radix) -------------------------------- */
+  .zn-menu {
+    min-width: calc(var(--sidebar-width) - var(--space-8));
+    max-height: var(--radix-dropdown-menu-content-available-height, var(--radix-select-content-available-height, none));
+    overflow: auto;
+    box-sizing: border-box;
+    padding: var(--space-1);
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-pop);
+    font-family: var(--font-sans);
+    font-size: var(--type-body-size);
+    z-index: 50;
+  }
+  .zn-select-content {
+    min-width: var(--radix-select-trigger-width);
+  }
+  .zn-menu-item {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    height: var(--control-md);
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+  }
+  .zn-menu-item svg {
+    color: var(--text-muted);
+  }
+  .zn-menu-item[data-highlighted] {
+    background: var(--surface-muted);
+  }
+  .zn-menu-item[data-disabled] {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .zn-menu-item.is-danger,
+  .zn-menu-item.is-danger svg {
+    color: var(--danger);
+  }
+  .zn-menu-item-indicator {
+    margin-left: auto;
+    display: inline-flex;
+    color: var(--accent-text);
+  }
+  .zn-menu-item-indicator svg {
+    color: inherit;
+  }
+  .zn-menu-shortcut {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: var(--type-eyebrow-size);
+    color: var(--text-faint);
+  }
+  .zn-menu-label {
+    padding: var(--space-2) var(--space-2) var(--space-1);
+    font-size: var(--type-eyebrow-size);
+    line-height: var(--type-eyebrow-line);
+    font-weight: var(--type-eyebrow-weight);
+    letter-spacing: var(--type-eyebrow-tracking);
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .zn-menu-separator {
+    height: 1px;
+    margin: var(--space-1) calc(var(--space-1) * -1);
+    background: var(--border);
+  }
+
+  /* ---- Coquille (signature du style Panneau) --------------------------- */
+  .zn-shell {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+  }
+  /* Coquille encadrée (planche, aperçu) plutôt que plein écran. */
+  .zn-shell.is-framed {
+    height: auto;
+    border: 1px solid var(--border-strong);
+    border-radius: calc(var(--radius-lg) + var(--shell-gap));
+  }
+  .zn-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--space-3) var(--space-2);
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .zn-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 2px var(--space-2) var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--type-title-size);
+    line-height: var(--type-title-line);
+    font-weight: var(--type-title-weight);
+    color: var(--text);
+  }
+  .zn-brand-mark {
+    width: calc(var(--icon-md) + 2px);
+    height: calc(var(--icon-md) + 2px);
+    border-radius: var(--radius-xs);
+    background: var(--accent);
+    color: var(--on-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .zn-eyebrow {
+    padding: var(--space-2) var(--space-2) var(--space-1);
+    font-size: var(--type-eyebrow-size);
+    line-height: var(--type-eyebrow-line);
+    font-weight: var(--type-eyebrow-weight);
+    letter-spacing: var(--type-eyebrow-tracking);
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .zn-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: var(--control-md);
+    padding: 0 var(--space-2);
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: var(--type-label-size);
+    font-weight: var(--type-label-weight);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .zn-nav:hover {
+    background: var(--surface-subtle);
+    color: var(--text);
+  }
+  .zn-nav[aria-current="page"],
+  .zn-nav[aria-current="true"] {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow:
+      0 0 0 1px var(--border),
+      var(--shadow-sm);
+  }
+  .zn-nav[aria-current="page"] svg,
+  .zn-nav[aria-current="true"] svg {
+    color: var(--accent-text);
+  }
+  .zn-nav:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+  .zn-nav .zn-count {
+    margin-left: auto;
+  }
+  .zn-sidebar-foot {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .zn-panel {
+    margin: var(--shell-gap) var(--shell-gap) var(--shell-gap) 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-5) var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+  }
+  .zn-page-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+  .zn-page-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--type-display-size);
+    line-height: var(--type-display-line);
+    font-weight: var(--type-display-weight);
+    letter-spacing: var(--type-display-tracking);
+    color: var(--text);
+  }
+  .zn-section-title {
+    margin: 0;
+    font-size: var(--type-title-size);
+    line-height: var(--type-title-line);
+    font-weight: var(--type-title-weight);
+  }
+}
+
+/* ---- Réglage du thème ------------------------------------------------- */
+@layer components {
+  .zn-theme-settings {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .zn-theme-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+  .zn-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .zn-swatch {
+    width: var(--control-sm);
+    height: var(--control-sm);
+    padding: 0;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--zn-swatch);
+    cursor: pointer;
+  }
+  .zn-swatch[aria-checked="true"] {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+  }
+  .zn-swatch:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  .zn-swatch-custom {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: var(--control-sm);
+    padding: 0 var(--space-2) 0 3px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-size: var(--type-label-size);
+    font-weight: var(--type-label-weight);
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+  .zn-swatch-custom[data-checked] {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+    color: var(--text);
+  }
+  .zn-swatch-custom input {
+    width: calc(var(--control-sm) - 8px);
+    height: calc(var(--control-sm) - 8px);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .zn-swatch-custom input::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+  .zn-swatch-custom input::-webkit-color-swatch {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xs);
+  }
+  .zn-swatch-custom:focus-within {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Zinc · Écrit — l'annexe de Zinc pour tout ce qui s'écrit : documents A4, pages
+   explicatives, petites documentations, schémas, lettres, fiches.
+
+   Elle s'ajoute à zinc.css (tokens, badges, encadrés, blocs de code du cœur)
+   et ne lit que des tokens : aucune couleur, police ou coin en dur. Le contenu
+   se place dans un conteneur `.zn-prose`.
+
+   Options, sur n'importe quel ancêtre :
+   - data-tone="epure"          les touches d'accent (numéros, légendes,
+                                en-têtes de tableau, guillemet) passent au gris ;
+                                seule l'étiquette de section garde l'accent ;
+   - data-numbering="simple"    numéros de titre sans étiquette (« 4. ») ;
+   - data-variant="surligneur"  thème annexe : Figtree, l'accent en surligneur
+                                (à demander explicitement ; neutre « chaud »).
+
+   Les réglages internes (--ze-*) ne sont jamais déclarés par défaut : chaque
+   règle lit `var(--ze-…, <token>)`, pour qu'un bloc en data-theme="dark"
+   garde les bonnes valeurs. */
+
+[data-tone="epure"] {
+  --ze-mark: var(--text);
+  --ze-kicker: var(--text-muted);
+  --ze-sublabel: var(--surface-muted);
+  --ze-subline: var(--border);
+  --ze-on-sublabel: var(--text-muted);
+  --ze-eyebrow: var(--text-muted);
+  --ze-thead: var(--surface-subtle);
+  --ze-thead-line: var(--border);
+  --ze-current: var(--surface-subtle);
+  --ze-total: var(--surface-subtle);
+  --ze-rule: var(--text);
+  --ze-track: var(--surface-muted);
+  --ze-box: var(--surface-subtle);
+  --ze-boxline: var(--border);
+  --ze-step-open: var(--surface-subtle);
+}
+
+@layer components {
+  /* ---- Texte ----------------------------------------------------------- */
+  .zn-prose {
+    font-family: var(--font-sans);
+    font-size: var(--type-doc-body-size);
+    line-height: var(--type-doc-body-line);
+    color: var(--text);
+    font-variant-numeric: proportional-nums;
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+  .zn-prose :where(p, ul, ol, dl, pre, table, figure, blockquote) {
+    margin-top: 0;
+  }
+  .zn-prose :where(p) {
+    margin: 0 0 var(--space-4);
+  }
+  .zn-prose strong,
+  .zn-prose b {
+    font-weight: 650;
+  }
+  .zn-prose a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--ze-mark, var(--accent-mark));
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+  .zn-prose a:hover {
+    color: var(--accent-text);
+  }
+
+  /* Surtitre au-dessus du titre : « EXPLICATION · ZORG · SÉCURITÉ ». */
+  .zn-kicker {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-sans);
+    font-size: var(--type-eyebrow-size);
+    line-height: var(--type-eyebrow-line);
+    font-weight: 700;
+    letter-spacing: var(--type-eyebrow-tracking);
+    text-transform: uppercase;
+    color: var(--ze-kicker, var(--accent-text));
+  }
+  .zn-kicker b {
+    color: var(--accent-text);
+  }
+
+  .zn-prose h1,
+  .zn-title {
+    margin: 0 0 var(--space-3);
+    font-family: var(--type-doc-title-family);
+    font-size: var(--type-doc-title-size);
+    line-height: var(--type-doc-title-line);
+    font-weight: var(--type-doc-title-weight);
+    letter-spacing: var(--type-doc-title-tracking);
+    text-wrap: balance;
+  }
+  .zn-lead {
+    margin: 0 0 var(--space-3);
+    font-size: var(--type-doc-lead-size);
+    line-height: var(--type-doc-lead-line);
+    color: var(--text-soft);
+    text-wrap: pretty;
+  }
+  /* Métadonnées : jamais en cases, une ligne de texte. */
+  .zn-meta {
+    margin: 0 0 var(--space-6);
+    font-size: var(--type-doc-small-size);
+    line-height: var(--type-doc-small-line);
+    color: var(--text-muted);
+  }
+  .zn-meta > b,
+  .zn-meta > strong {
+    color: var(--text);
+    font-weight: 650;
+  }
+  .zn-meta > * + *::before {
+    content: "·";
+    margin: 0 var(--space-2);
+    color: var(--text-faint);
+    font-weight: 400;
+  }
+
+  /* ---- Titres : numéro dans une étiquette (par défaut) ou simple --------- */
+  .zn-prose h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 40px 0 14px;
+    font-size: var(--type-doc-section-size);
+    line-height: var(--type-doc-section-line);
+    font-weight: var(--type-doc-section-weight);
+    letter-spacing: var(--type-doc-section-tracking);
+    text-wrap: balance;
+    break-after: avoid;
+  }
+  .zn-prose h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 28px 0 10px;
+    font-size: var(--type-doc-subsection-size);
+    line-height: var(--type-doc-subsection-line);
+    font-weight: var(--type-doc-subsection-weight);
+    break-after: avoid;
+  }
+  .zn-prose h4 {
+    margin: 24px 0 8px;
+    font-size: var(--type-eyebrow-size);
+    line-height: var(--type-eyebrow-line);
+    font-weight: 700;
+    letter-spacing: var(--type-eyebrow-tracking);
+    text-transform: uppercase;
+    color: var(--ze-eyebrow, var(--accent-text));
+    break-after: avoid;
+  }
+  .zn-num {
+    flex: none;
+    position: relative;
+    top: -2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: var(--radius-xs);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    box-sizing: border-box;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-prose h3 .zn-num {
+    top: -1px;
+    min-width: 30px;
+    height: 20px;
+    padding: 0 5px;
+    border: 1px solid var(--ze-subline, var(--accent-line));
+    background: var(--ze-sublabel, var(--accent-tint));
+    color: var(--ze-on-sublabel, var(--accent-ink));
+    font-size: 11.5px;
+  }
+  [data-numbering="simple"] .zn-num,
+  [data-numbering="simple"] .zn-prose h3 .zn-num {
+    top: 0;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ze-mark, var(--accent-mark));
+    font: inherit;
+  }
+  [data-numbering="simple"] h2 > .zn-num::after {
+    content: ".";
+  }
+
+  /* ---- Listes ------------------------------------------------------------ */
+  .zn-prose :where(ul, ol) {
+    margin: 0 0 var(--space-4);
+    padding-left: 22px;
+  }
+  .zn-prose :where(li) {
+    margin: 4px 0;
+    padding-left: 4px;
+  }
+  .zn-prose li > :is(ul, ol) {
+    margin: 4px 0 0;
+  }
+  .zn-prose ul > li::marker {
+    color: var(--ze-mark, var(--accent-mark));
+  }
+  .zn-prose ul ul > li {
+    list-style-type: circle;
+  }
+  .zn-prose ol > li::marker {
+    color: var(--ze-mark, var(--accent-mark));
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Définitions courtes : sigle à gauche, sens à droite. */
+  .zn-defs {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px var(--space-6);
+    margin: 0 0 var(--space-4);
+  }
+  .zn-defs dt {
+    font-weight: 700;
+  }
+  .zn-defs dd {
+    margin: 0;
+    color: var(--text-soft);
+  }
+
+  /* ---- Code en ligne, touches -------------------------------------------- */
+  .zn-prose :not(pre) > code {
+    padding: 1px 5px;
+    border-radius: var(--radius-xs);
+    background: var(--surface-muted);
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    white-space: nowrap;
+    box-decoration-break: clone;
+  }
+  .zn-callout :not(pre) > code {
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+  }
+  .zn-prose kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    border: 1px solid var(--border-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--radius-xs);
+    background: var(--surface);
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+    line-height: 1.3;
+    vertical-align: 1px;
+  }
+  .zn-prose .zn-code,
+  .zn-prose .zn-callout,
+  .zn-prose .zn-codetabs {
+    margin: var(--space-5) 0;
+  }
+  .zn-prose .zn-code pre {
+    font-size: var(--type-doc-code-size);
+    line-height: var(--type-doc-code-line);
+  }
+
+  /* ---- Citation : un guillemet accent, pas de bloc ni de barre ----------- */
+  .zn-prose blockquote {
+    position: relative;
+    margin: var(--space-6) 0;
+    padding: 2px 0 2px 32px;
+  }
+  .zn-prose blockquote::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 20px;
+    height: 20px;
+    background: var(--ze-mark, var(--accent-mark));
+    transform: rotate(180deg);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2zM5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2zM5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-prose blockquote p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.55;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+  .zn-prose blockquote footer {
+    margin-top: 6px;
+    font-size: var(--type-doc-small-size);
+    color: var(--text-muted);
+  }
+  .zn-prose blockquote footer::before {
+    content: "— ";
+  }
+
+  /* ---- Notes de bas de page et renvois ----------------------------------- */
+  .zn-fnref {
+    margin-left: 1px;
+    font-size: 0.7em;
+    font-weight: 700;
+    line-height: 0;
+    color: var(--accent-text);
+    text-decoration: none;
+  }
+  .zn-prose .zn-fnref a,
+  .zn-prose a.zn-fnref {
+    color: inherit;
+    text-decoration: none;
+  }
+  .zn-footnotes {
+    margin: var(--space-6) 0 0;
+    padding: 0 0 0 18px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text-soft);
+  }
+  .zn-footnotes::before {
+    content: "";
+    display: block;
+    width: 180px;
+    margin: 0 0 var(--space-2) -18px;
+    border-top: 1px solid var(--border-strong);
+  }
+  .zn-footnotes li {
+    margin: 2px 0;
+    padding-left: 2px;
+  }
+  .zn-footnotes li::marker {
+    color: var(--ze-mark, var(--accent-mark));
+    font-weight: 700;
+  }
+
+  /* ---- Légendes : « Tableau 4. », « Figure 3. » -------------------------- */
+  .zn-caption,
+  .zn-table > caption {
+    margin: var(--space-2) 0 0;
+    font-size: var(--type-doc-small-size);
+    line-height: var(--type-doc-small-line);
+    color: var(--text-soft);
+    text-align: left;
+  }
+  .zn-table > caption {
+    caption-side: top;
+    margin: 0;
+    padding: 0 0 var(--space-2);
+  }
+  .zn-caption-num {
+    margin-right: 6px;
+    font-weight: 700;
+    color: var(--ze-mark, var(--accent-mark));
+  }
+  .zn-figure {
+    margin: var(--space-5) 0;
+    break-inside: avoid;
+  }
+  .zn-figure > img,
+  .zn-figure > svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* ---- Tableaux : Panneau (par défaut), Filets ---------------------------- */
+  .zn-table-wrap {
+    overflow-x: auto;
+    margin: var(--space-5) 0;
+  }
+  .zn-table {
+    width: 100%;
+    margin: var(--space-5) 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--type-body-size);
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+  }
+  .zn-table-wrap > .zn-table {
+    margin: 0;
+  }
+  .zn-table :is(th, td) {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .zn-table thead th {
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text-soft);
+    background: var(--ze-thead, var(--accent-tint));
+    border-bottom-color: var(--ze-thead-line, var(--accent-line));
+    white-space: nowrap;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-table :is(th, td).num {
+    text-align: right;
+  }
+  .zn-table td.ref,
+  .zn-ref {
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    color: var(--text-soft);
+  }
+  /* Panneau : cadre à 8 px. */
+  .zn-table:not(.zn-table-rules) {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .zn-table:not(.zn-table-rules) tr:last-child > :is(td, th) {
+    border-bottom: 0;
+  }
+  .zn-table:not(.zn-table-rules) tbody:not(:last-child) tr:last-child > td {
+    border-bottom: 1px solid var(--border);
+  }
+  .zn-table tr.is-current > td {
+    background: var(--ze-current, color-mix(in srgb, var(--accent-tint) 50%, var(--surface)));
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-table tr.is-current > td:first-child {
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  .zn-table :is(tfoot td, tr.is-total > td) {
+    font-weight: 700;
+    background: var(--ze-total, color-mix(in srgb, var(--accent-tint) 50%, var(--surface)));
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  /* Filets : pour les comptes et les montants. Pas de cadre ; filet épais
+     d'accent sous l'en-tête et en bas, filets fins entre les lignes. */
+  .zn-table-rules thead th {
+    background: none;
+    color: var(--text);
+    font-weight: 700;
+    border-bottom: 2.5px solid var(--ze-rule, var(--accent));
+  }
+  .zn-table-rules :is(tfoot td, tr.is-total > td) {
+    background: none;
+  }
+  .zn-table-rules > :last-child > tr:last-child > td {
+    border-bottom: 2.5px solid var(--ze-rule, var(--accent));
+  }
+  .zn-table-rules tfoot tr:first-child > td {
+    border-top: 1px solid var(--border-strong);
+  }
+
+  /* ---- Chiffres clés : une ligne sous un filet, jamais de cases ----------- */
+  .zn-figures {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px var(--space-6);
+    margin: var(--space-6) 0;
+    padding: var(--space-3) 0 0;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text-soft);
+    list-style: none;
+  }
+  .zn-figures > * {
+    margin: 0;
+    padding: 0;
+  }
+  .zn-figures b {
+    margin-right: 6px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ze-mark, var(--accent-mark));
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- Formules (composées à l'avance, KaTeX) ---------------------------- */
+  .zn-formula {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    margin: var(--space-5) 0;
+    break-inside: avoid;
+  }
+  .zn-formula > :first-child {
+    grid-column: 2;
+    margin: 0;
+  }
+  .zn-prose math {
+    font-size: 1.12em;
+  }
+  .zn-prose math[display="block"] {
+    margin: 0;
+  }
+  .zn-formula-num {
+    grid-column: 3;
+    justify-self: end;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+  .zn-formula-box {
+    margin: var(--space-5) 0;
+    padding: var(--space-4) var(--space-5) var(--space-3);
+    border: 1px solid var(--ze-boxline, var(--accent-line));
+    border-radius: var(--radius-md);
+    background: var(--ze-box, color-mix(in srgb, var(--accent-tint) 45%, var(--surface)));
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-formula-box > .zn-formula {
+    margin: var(--space-2) 0 0;
+  }
+  .zn-formula-title {
+    margin: 0;
+    font-size: var(--type-label-size);
+    font-weight: 650;
+  }
+
+  /* ---- Étapes qui se déplient --------------------------------------------- */
+  .zn-steps {
+    margin: var(--space-4) 0 var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .zn-step + .zn-step {
+    border-top: 1px solid var(--border);
+  }
+  .zn-step > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px var(--space-4) 11px 14px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .zn-step > summary::-webkit-details-marker {
+    display: none;
+  }
+  .zn-step > summary::after {
+    content: "";
+    flex: none;
+    width: 14px;
+    height: 14px;
+    background: var(--text-faint);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+  .zn-step[open] > summary::after {
+    transform: rotate(180deg);
+  }
+  .zn-step-num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    background: var(--surface-muted);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    box-sizing: border-box;
+  }
+  .zn-step[open] .zn-step-num {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .zn-step-meta {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-faint);
+  }
+  .zn-step[open] {
+    background: var(--ze-step-open, color-mix(in srgb, var(--accent-tint) 45%, var(--surface)));
+  }
+  .zn-step-body {
+    padding: 0 var(--space-4) 14px 48px;
+    color: var(--text-soft);
+  }
+  /* Sans méta, le chevron reste à droite ; sans numéro, le corps n'a pas de retrait. */
+  .zn-step > summary:not(:has(.zn-step-meta))::after {
+    margin-left: auto;
+  }
+  .zn-step > summary:not(:has(.zn-step-num)) + .zn-step-body {
+    padding-left: var(--space-4);
+  }
+  .zn-step-body > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* ---- Onglets de code : une piste au-dessus du bloc ----------------------- */
+  .zn-codetabs {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--code-bg);
+    overflow: hidden;
+  }
+  .zn-codetabs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin: 6px 6px 0;
+    padding: 3px;
+    border-radius: var(--radius-sm);
+    background: var(--ze-track, var(--accent-tint));
+  }
+  .zn-codetabs-list > button {
+    all: unset;
+    padding: 3px var(--space-3);
+    border-radius: calc(var(--radius-sm) - 2px);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-soft);
+    cursor: pointer;
+  }
+  .zn-codetabs-list > button[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 650;
+    box-shadow: var(--shadow-sm);
+    outline: 1px solid var(--border);
+  }
+  .zn-codetabs-list > button:focus-visible {
+    outline: 2px solid var(--focus-ring);
+  }
+  .zn-codetabs > [role="tabpanel"] > pre,
+  .zn-codetabs > pre {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: var(--type-doc-code-size);
+    line-height: var(--type-doc-code-line);
+  }
+  .zn-codetabs .zn-code {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* ---- Schéma en cartes : plusieurs sources vers une seule cible ---------- */
+  .zn-flow {
+    margin: var(--space-5) 0;
+  }
+  .zn-flow-sources {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    padding-bottom: 22px;
+  }
+  .zn-flow-sources::after {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: 0;
+    height: 12px;
+    border: 1px solid var(--border-strong);
+    border-top: 0;
+    border-radius: 0 0 var(--radius-xs) var(--radius-xs);
+  }
+  .zn-flow-item,
+  .zn-flow-target {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--text-muted);
+  }
+  .zn-flow-item b,
+  .zn-flow-target b {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--text);
+  }
+  .zn-flow-item b::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .zn-flow-target {
+    position: relative;
+    width: fit-content;
+    min-width: 40%;
+    margin: 12px auto 0;
+    border-color: var(--ze-boxline, var(--accent-line));
+    background: var(--ze-box, var(--accent-tint));
+    text-align: center;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-flow-target b {
+    justify-content: center;
+  }
+  .zn-flow-target::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -13px;
+    height: 12px;
+    border-left: 1px solid var(--border-strong);
+  }
+
+  /* ---- Graphiques simples en HTML ----------------------------------------
+     Les séries : --series-1 … --series-5 dans cet ordre, --series-context
+     pour le contexte. Le texte reste à l'encre, jamais à la couleur. */
+  .zn-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px var(--space-4);
+    margin: 0 0 var(--space-2);
+    padding: 0;
+    font-size: 12.5px;
+    color: var(--text-soft);
+    list-style: none;
+  }
+  .zn-legend > * {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+  }
+  .zn-legend > *::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--c, var(--series-1));
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  /* Barres classées, jauges : un rail fin et sa part. --v entre 0 et 1. */
+  .zn-bars {
+    display: grid;
+    gap: 14px;
+    margin: var(--space-4) 0;
+  }
+  .zn-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px var(--space-3);
+    align-items: baseline;
+    font-size: 13px;
+  }
+  .zn-bar > :nth-child(2) {
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .zn-bar-rail {
+    grid-column: 1 / -1;
+    position: relative;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--surface-muted);
+    overflow: hidden;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .zn-bar-rail::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--v, 0) * 100%);
+    border-radius: inherit;
+    background: var(--c, var(--series-1));
+  }
+  .zn-bar.is-over .zn-bar-rail {
+    --c: var(--series-4);
+  }
+  .zn-bar.is-over > :nth-child(2) {
+    color: var(--warning-ink);
+  }
+  /* Répartition : une barre fine découpée en parts (remplace le camembert). */
+  .zn-split {
+    display: flex;
+    gap: 3px;
+    height: 10px;
+    margin: var(--space-2) 0 var(--space-3);
+  }
+  .zn-split > i {
+    flex: var(--v, 1) 1 0;
+    border-radius: 3px;
+    background: var(--c, var(--series-1));
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  /* Un graphique en SVG : texte des axes en text-muted, grille en border. */
+  .zn-chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-family: var(--font-sans);
+    font-size: 11px;
+  }
+  .zn-chart text {
+    fill: var(--text-muted);
+  }
+  .zn-chart .grid {
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+  .zn-chart .axis {
+    stroke: var(--border-strong);
+  }
+
+  /* ---- Impression ---------------------------------------------------------- */
+  @media print {
+    .zn-prose :is(.zn-code, .zn-callout, .zn-figure, .zn-formula-box, .zn-flow, .zn-bars, blockquote, tr) {
+      break-inside: avoid;
+    }
+    .zn-step-body {
+      display: block;
+    }
+    /* Onglets de code : toutes les variantes à la suite, chacune sous son nom (data-tab, posé par le skill). */
+    .zn-codetabs-list {
+      display: none;
+    }
+    .zn-codetabs > [role="tabpanel"][hidden] {
+      display: block;
+    }
+    .zn-codetabs > [role="tabpanel"][data-tab]::before {
+      content: attr(data-tab);
+      display: block;
+      padding: var(--space-2) var(--space-4) 0;
+      font-family: var(--font-mono);
+      font-size: var(--type-eyebrow-size);
+      font-weight: 600;
+      letter-spacing: var(--type-eyebrow-tracking);
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .zn-codetabs > [role="tabpanel"] + [role="tabpanel"] {
+      border-top: 1px solid var(--border);
+    }
+    /* Sur papier, le code ne défile pas : il revient à la ligne. */
+    .zn-code pre,
+    .zn-codetabs pre {
+      overflow: visible;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    /* Une ligne coupée garde un retrait (lignes posées par la colle de coloration des skills). */
+    :is(.zn-code, .zn-codetabs) .zn-line {
+      display: block;
+      padding-left: 2ch;
+      text-indent: -2ch;
+    }
+  }
+
+  /* ---- Écran étroit : rien ne dépasse (écran seulement : l'impression a ses règles) --- */
+  @media screen and (max-width: 640px) {
+    .zn-prose h1,
+    .zn-title {
+      font-size: calc(var(--type-doc-title-size) * 0.72);
+    }
+    .zn-prose h2 {
+      font-size: calc(var(--type-doc-section-size) * 0.9);
+    }
+    .zn-code pre,
+    .zn-codetabs pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    :is(.zn-code, .zn-codetabs) .zn-line {
+      display: block;
+      padding-left: 2ch;
+      text-indent: -2ch;
+    }
+    .zn-prose :not(pre) > code {
+      white-space: normal;
+    }
+    .zn-flow-sources {
+      grid-template-columns: 1fr 1fr;
+    }
+    .zn-step-meta {
+      display: none;
+    }
+  }
+}
+
+/* ---- Thème annexe Surligneur ------------------------------------------------
+   Figtree, coins 4 · 6 · 8 (tokens de la variante), l'accent en surligneur.
+   Avec le neutre « chaud ». Seulement sur demande explicite. */
+[data-variant="surligneur"] {
+  --ze-hl: color-mix(in srgb, var(--accent) 52%, var(--surface));
+  --ze-hl-soft: color-mix(in srgb, var(--accent) 22%, var(--surface));
+}
+@layer components {
+  [data-variant="surligneur"] .zn-prose {
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+  [data-variant="surligneur"] :is(.zn-prose h1, .zn-title) {
+    font-weight: 850;
+    letter-spacing: -0.03em;
+  }
+  [data-variant="surligneur"] .zn-kicker {
+    font-size: 12.5px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  [data-variant="surligneur"] .zn-kicker b {
+    padding: 0 4px;
+    background: var(--ze-hl);
+    color: var(--text);
+    font-weight: 750;
+  }
+  [data-variant="surligneur"] .zn-prose :is(h2, h3) {
+    display: block;
+    width: fit-content;
+    padding: 0 3px;
+    margin-left: -3px;
+    background: linear-gradient(transparent 58%, var(--ze-hl) 58%);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  [data-variant="surligneur"] .zn-prose h2 {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.022em;
+  }
+  [data-variant="surligneur"] .zn-prose h3 {
+    font-size: 18.5px;
+    font-weight: 750;
+    background: linear-gradient(transparent 62%, var(--ze-hl-soft) 62%);
+  }
+  [data-variant="surligneur"] .zn-num,
+  [data-variant="surligneur"] .zn-prose h3 .zn-num {
+    top: 0;
+    min-width: 0;
+    height: auto;
+    margin-right: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+  [data-variant="surligneur"] .zn-prose h4 {
+    color: var(--text);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  [data-variant="surligneur"] .zn-prose ol > li::marker {
+    color: var(--text);
+    font-weight: 800;
+  }
+  [data-variant="surligneur"] .zn-callout {
+    padding: 13px var(--space-4) 14px;
+    border: 0;
+  }
+  [data-variant="surligneur"] .zn-callout::before {
+    content: none;
+  }
+  [data-variant="surligneur"] .zn-callout-title {
+    display: inline;
+    margin-right: 6px;
+    padding: 0 4px;
+    background: var(--zn-callout-line, var(--ze-hl));
+    color: var(--text);
+    font-weight: 800;
+  }
+  [data-variant="surligneur"] .zn-callout-title + p {
+    display: inline;
+  }
+  [data-variant="surligneur"] .zn-callout-band {
+    background: var(--zn-callout-tint, var(--surface-subtle));
+  }
+  [data-variant="surligneur"] .zn-callout-band > .zn-callout-title {
+    padding: 0 4px;
+    border: 0;
+    font-size: inherit;
+  }
+  [data-variant="surligneur"] .zn-callout-band > :not(.zn-callout-title) {
+    padding: 0;
+  }
+  [data-variant="surligneur"] .zn-callout-note {
+    --zn-callout-line: var(--ze-hl);
+  }
+  [data-variant="surligneur"] .zn-badge {
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: var(--zn-badge-line, var(--surface-muted));
+    color: var(--text);
+    font-weight: 750;
+  }
+  [data-variant="surligneur"] .zn-badge-accent {
+    --zn-badge-line: var(--ze-hl);
+  }
+  [data-variant="surligneur"] .zn-prose blockquote {
+    padding-left: 18px;
+  }
+  [data-variant="surligneur"] .zn-prose blockquote::before {
+    top: 4px;
+    bottom: 4px;
+    width: 6px;
+    height: auto;
+    border-radius: 3px;
+    background: var(--ze-hl);
+    transform: none;
+    -webkit-mask: none;
+    mask: none;
+  }
+  [data-variant="surligneur"] .zn-prose blockquote p {
+    font-size: 17px;
+  }
+  [data-variant="surligneur"] .zn-caption-num {
+    padding: 0 4px;
+    background: var(--ze-hl);
+    color: var(--text);
+  }
+  [data-variant="surligneur"] .zn-figures b {
+    padding: 0 3px;
+    background: linear-gradient(transparent 55%, var(--ze-hl) 55%);
+    color: var(--text);
+  }
+  /* Tableau Surligné : trait épais sous l'en-tête, total surligné. */
+  [data-variant="surligneur"] .zn-table {
+    border: 0;
+    border-radius: 0;
+  }
+  [data-variant="surligneur"] .zn-table thead th {
+    background: none;
+    color: var(--text);
+    font-weight: 750;
+    border-bottom: 2.5px solid var(--accent);
+  }
+  [data-variant="surligneur"] .zn-table :is(tfoot td, tr.is-total > td) {
+    background: var(--ze-hl);
+  }
+  [data-variant="surligneur"] .zn-table tr:last-child > td {
+    border-bottom: 1px solid var(--border);
+  }
+  [data-variant="surligneur"] .zn-table :is(tfoot tr:last-child > td, tr.is-total:last-child > td) {
+    border-bottom: 0;
+  }
+  [data-variant="surligneur"] .zn-step[open] .zn-step-num,
+  [data-variant="surligneur"] .zn-step-num {
+    border: 0;
+    background: var(--ze-hl-soft);
+    color: var(--text);
+  }
+  [data-variant="surligneur"] .zn-step[open] .zn-step-num {
+    background: var(--ze-hl);
+  }
+  [data-variant="surligneur"] .zn-step[open] {
+    background: none;
+  }
+  [data-variant="surligneur"] .zn-steps {
+    border-width: 1px 0;
+    border-radius: 0;
+  }
+  [data-variant="surligneur"] .zn-codetabs-list {
+    background: var(--surface-muted);
+  }
+}

@@ -9,6 +9,10 @@ Un schéma est un fichier HTML écrit à partir du modèle `templates/schema.htm
 `scripts/render.py`. Tous les schémas ont **le même style**, qu'ils aient 5 blocs ou 20 : seule la quantité
 de contenu change.
 
+> **Le style commun.** `references/ecrit.md` est le guide de Zinc · Écrit, le même dans les skills d'écriture
+> (`documents`, `pages`, `doc-site`, `diagrams`, `slides`) : thèmes et options, accent, mode sombre, écran étroit, règles des
+> composants, graphiques, principes. Le lire avant de changer la couleur d'accent ou de mêler un schéma à un document ; le détail des schémas reste dans `references/reference.md`.
+
 ## 1. L'idée d'un schéma
 
 Les schémas de `examples/` sont la référence. Un nouveau schéma doit avoir l'air de sortir de la même série :
@@ -211,7 +215,7 @@ c'est elle qui garantit les alignements. Détails : `references/reference.md` §
 
 - **Le style** (tokens de couleur, polices, coins, ombres) ne se modifie **que** dans le dépôt Zinc
   (`bun run ecrit`), puis `bun run plugin` le recopie dans `assets/design/` (thème, polices Hanken Grotesk et
-  JetBrains Mono, `dstools.py`).
+  JetBrains Mono, `dstools.py`) et `references/ecrit.md` (le guide commun).
 - **Les composants et le moteur** ont une source unique : `assets/diagram.css` (uniquement des tokens
   `var(--…)`, aucune couleur en dur : `bun run plugin` le refuse) et `assets/diagram.js`. Les mesures
   de S1J et de SJ sont les variables `--dg-*` en tête de `diagram.css`.

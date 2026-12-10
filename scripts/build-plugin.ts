@@ -1,17 +1,17 @@
 /**
- * Plugin « zinc » : les skills d'écriture (documents, pages, doc-site, diagrams) reçoivent le style Zinc · Écrit ;
+ * Plugin « zinc » : les skills d'écriture (documents, pages, doc-site, diagrams, slides) reçoivent le style Zinc · Écrit ;
  * le skill app-ui reçoit le guide et les fiches des apps (docs/).
  *
  *   bun scripts/build-plugin.ts           copie dans chaque skill le paquet ecrit/ et les outils communs
  *   bun scripts/build-plugin.ts --check   échoue si une copie est périmée ou si une mise en page a une couleur en dur
  *
  * Sources (rien n'est écrit à la main dans les copies) :
- *   ecrit/                  le paquet Écrit (bun run ecrit) : theme.css, zinc.css, fonts/, catalogue.md
+ *   ecrit/                  le paquet Écrit (bun run ecrit) : theme.css, zinc.css, fonts/, catalogue.md, guide.md
  *   scripts/skills/         outils communs aux skills : dstools.py, highlight.js (colle de Prism), ecrit.js,
  *                           vendor/prism.js
  * Copies, dans plugin/skills/<skill>/ :
  *   assets/design/          theme.css, zinc.css, fonts/, highlight.js, ecrit.js, VERSION
- *   scripts/dstools.py, references/catalogue.md
+ *   scripts/dstools.py, references/catalogue.md, references/ecrit.md (le guide, la référence commune du style)
  * Copies, dans plugin/skills/app-ui/references/ :
  *   guide.md, utilisation.md, composants/*.md, planches/*.md (depuis docs/), catalogue.md (depuis ecrit/)
  *
@@ -29,10 +29,11 @@ const check = process.argv.includes("--check");
 
 type Want = { assets: string[]; scripts?: string[]; references?: string[] };
 const CONSUMERS: Record<string, Want> = {
-  documents: { assets: ["theme.css", "zinc.css", "fonts", "ecrit.js", "highlight.js"], scripts: ["dstools.py"], references: ["catalogue.md"] },
-  pages: { assets: ["theme.css", "zinc.css", "fonts", "ecrit.js", "highlight.js"], scripts: ["dstools.py"], references: ["catalogue.md"] },
-  "doc-site": { assets: ["theme.css", "zinc.css", "fonts", "ecrit.js", "highlight.js"], scripts: ["dstools.py"], references: ["catalogue.md"] },
-  diagrams: { assets: ["theme.css", "fonts"], scripts: ["dstools.py"] },
+  documents: { assets: ["theme.css", "zinc.css", "fonts", "ecrit.js", "highlight.js"], scripts: ["dstools.py"], references: ["catalogue.md", "ecrit.md"] },
+  pages: { assets: ["theme.css", "zinc.css", "fonts", "ecrit.js", "highlight.js"], scripts: ["dstools.py"], references: ["catalogue.md", "ecrit.md"] },
+  "doc-site": { assets: ["theme.css", "zinc.css", "fonts", "ecrit.js", "highlight.js"], scripts: ["dstools.py"], references: ["catalogue.md", "ecrit.md"] },
+  diagrams: { assets: ["theme.css", "fonts"], scripts: ["dstools.py"], references: ["ecrit.md"] },
+  slides: { assets: ["theme.css", "zinc.css", "fonts", "ecrit.js", "highlight.js"], scripts: ["dstools.py"], references: ["catalogue.md", "ecrit.md"] },
 };
 // Copies laissées par les versions précédentes, à retirer.
 const OBSOLETE = ["assets/design/components.css", "assets/design/fonts/inter-latin-var.woff2", "references/components.md"];
@@ -58,6 +59,7 @@ const generated: Record<string, Buffer> = {
   "theme.css": Buffer.from(head("/*", "*/") + bundle.get("theme.css")!.toString("utf8")),
   "zinc.css": Buffer.from(head("/*", "*/") + bundle.get("zinc.css")!.toString("utf8")),
   "catalogue.md": Buffer.from(`${head("<!--", "-->")}\n${bundle.get("catalogue.md")!.toString("utf8")}`),
+  "ecrit.md": Buffer.from(`${head("<!--", "-->")}\n${bundle.get("guide.md")!.toString("utf8")}`),
   "ecrit.js": Buffer.from(head("/*", "*/") + text(join(TOOLS, "ecrit.js"))),
   "highlight.js": Buffer.from(
     `${head("/*", "*/")}window.Prism=window.Prism||{};window.Prism.manual=true;\n${text(join(TOOLS, "vendor/prism.js"))}\n${text(join(TOOLS, "highlight.js"))}`,
