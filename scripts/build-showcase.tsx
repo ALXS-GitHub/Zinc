@@ -30,7 +30,8 @@ mkdirSync(OUT, { recursive: true });
 
 const sha = Bun.spawnSync(["git", "rev-parse", "--short", "HEAD"], { cwd: ROOT }).stdout.toString().trim() || "local";
 const dirty = Bun.spawnSync(["git", "status", "--porcelain"], { cwd: ROOT }).stdout.toString().trim() !== "";
-const ref = `main@${sha}${dirty ? "+modifs" : ""}`;
+const branch = Bun.spawnSync(["git", "rev-parse", "--abbrev-ref", "HEAD"], { cwd: ROOT }).stdout.toString().trim() || "main";
+const ref = `${branch === "HEAD" ? "detache" : branch}@${sha}${dirty ? "+modifs" : ""}`;
 
 // --- Guide ---------------------------------------------------------------------
 write("README.md", read("docs/guide.md"));
