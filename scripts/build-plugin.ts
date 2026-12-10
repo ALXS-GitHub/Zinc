@@ -1,5 +1,6 @@
 /**
- * Plugin « zinc » : les skills d'écriture (documents, pages, doc-site, diagrams) reçoivent le style Zinc · Écrit.
+ * Plugin « zinc » : les skills d'écriture (documents, pages, doc-site, diagrams) reçoivent le style Zinc · Écrit ;
+ * le skill app-ui reçoit le guide et les fiches des apps (docs/).
  *
  *   bun scripts/build-plugin.ts           copie dans chaque skill le paquet ecrit/ et les outils communs
  *   bun scripts/build-plugin.ts --check   échoue si une copie est périmée ou si une mise en page a une couleur en dur
@@ -11,6 +12,8 @@
  * Copies, dans plugin/skills/<skill>/ :
  *   assets/design/          theme.css, zinc.css, fonts/, highlight.js, ecrit.js, VERSION
  *   scripts/dstools.py, references/catalogue.md
+ * Copies, dans plugin/skills/app-ui/references/ :
+ *   guide.md, utilisation.md, composants/*.md, planches/*.md (depuis docs/), catalogue.md (depuis ecrit/)
  *
  * Chaque skill garde sa propre copie : sur claude.ai, rien ne garantit qu'un skill puisse lire les fichiers d'un autre.
  */
@@ -64,6 +67,21 @@ const generated: Record<string, Buffer> = {
 };
 const fonts = [...bundle].filter(([rel]) => rel.startsWith("fonts/"));
 
+// --- Le skill app-ui : le guide et les fiches des apps, depuis docs/ ------------------------------
+const DOCS = join(ROOT, "docs");
+const docHead = (src: string) =>
+  `<!-- Copie de ${src} du dépôt Zinc, générée par scripts/build-plugin.ts. NE PAS MODIFIER : changer ${src}, puis bun run plugin -->\n\n`;
+const appUi: [string, Buffer][] = [
+  ["references/guide.md", Buffer.from(docHead("docs/guide.md") + text(join(DOCS, "guide.md")))],
+  ["references/utilisation.md", Buffer.from(docHead("docs/utilisation.md") + text(join(DOCS, "utilisation.md")))],
+  ["references/catalogue.md", generated["catalogue.md"]!],
+];
+for (const dir of ["composants", "planches"]) {
+  for (const f of readdirSync(join(DOCS, dir)).filter((n) => n.endsWith(".md")).sort()) {
+    appUi.push([`references/${dir}/${f}`, Buffer.from(docHead(`docs/${dir}/${f}`) + text(join(DOCS, dir, f)))]);
+  }
+}
+
 // --- Garde-fou : les mises en page des skills ne lisent que des tokens ---------------------------
 const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(/i;
 const NAMED = /:\s*(?:white|black|red|blue|green|gray|grey|yellow|orange|purple)\b/i;
@@ -110,6 +128,30 @@ for (const [skill, want] of Object.entries(CONSUMERS)) {
     if (!existsSync(old)) continue;
     stale.push(`${skill}/${rel} (ancienne copie)`);
     if (!check) rmSync(old);
+  }
+}
+
+{
+  const root = join(SKILLS, "app-ui");
+  const wanted = new Set(appUi.map(([rel]) => rel));
+  for (const [rel, data] of appUi) {
+    const path = join(root, rel);
+    if (existsSync(path) && readFileSync(path).equals(data)) continue;
+    stale.push(`plugin/skills/app-ui/${rel}`);
+    if (!check) {
+      mkdirSync(dirname(path), { recursive: true });
+      writeFileSync(path, data);
+    }
+  }
+  // Une fiche retirée de docs/ disparaît aussi du skill.
+  for (const dir of ["composants", "planches"]) {
+    const d = join(root, "references", dir);
+    if (!existsSync(d)) continue;
+    for (const f of readdirSync(d)) {
+      if (wanted.has(`references/${dir}/${f}`)) continue;
+      stale.push(`plugin/skills/app-ui/references/${dir}/${f} (fiche retirée)`);
+      if (!check) rmSync(join(d, f));
+    }
   }
 }
 

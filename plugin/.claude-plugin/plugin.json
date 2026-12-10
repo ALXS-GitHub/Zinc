@@ -1,7 +1,7 @@
 {
   "name": "zinc",
-  "version": "1.1.1",
-  "description": "Le style Zinc pour tout ce qui s'écrit : documents A4 et PDF (documents), pages explicatives (pages), petites documentations (doc-site), schémas (diagrams). Même style, même source que le design système Zinc.",
+  "version": "1.2.0",
+  "description": "Le style Zinc : pour tout ce qui s'écrit, documents A4 et PDF (documents), pages explicatives (pages), petites documentations (doc-site), schémas (diagrams) ; et, sur demande, l'interface d'une app (app-ui). Même style, même source que le design système Zinc.",
   "author": {
     "name": "Alexis Munch"
   },
@@ -12,6 +12,7 @@
     "pdf",
     "documentation",
     "schémas",
-    "design-system"
+    "design-system",
+    "apps"
   ]
 }

@@ -162,6 +162,7 @@ body { margin: 0; background: var(--bg); }
   write(`components/${name}/README.md`, `${subtitle}\n\nAnnexe écrite de Zinc : voir le guide « Écrit » (ecrit.md) et le catalogue des classes.\n`);
 }
 write("ecrit.md", read("docs/ecrit/guide.md"));
+write("ecrit-catalogue.md", read("docs/ecrit/catalogue.md"));
 
 // --- Fiches (README des cartes) ---------------------------------------------------
 for (const dir of ["docs/composants", "docs/planches"]) {
