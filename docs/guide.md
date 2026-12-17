@@ -2,7 +2,7 @@ Zinc est le design système des apps perso d'Alexis. Il couvre d'abord les **int
 
 > **Source de vérité : le dépôt `zinc`.** Ce guide, les tokens, le moteur de thème, les variantes et les composants vivent dans le dépôt. L'artefact Design System en est la vitrine, générée par `/design-sync` : il est en lecture seule. Pour changer quoi que ce soit, modifier le dépôt puis relancer la synchro. Installation et usage dans une app : section « Utiliser Zinc dans une app ».
 
-> **Style par défaut : « Panneau ».** Navigation posée sur le fond, contenu dans un panneau surélevé ; police Hanken Grotesk. Les tokens et les composants de base suivent ce style. Deux **variantes** sont disponibles, Net et Tempéré (voir « Variantes de style »).
+> **Style par défaut : « Panneau ».** Navigation posée sur le fond, contenu dans un panneau surélevé ; police Hanken Grotesk. Les tokens et les composants de base suivent ce style. Trois **variantes** sont disponibles, Net, Tempéré et Silent (voir « Variantes de style »).
 
 ## Principes
 
@@ -72,8 +72,11 @@ Panneau est le style par défaut. Une app, ou une seule zone d'une app, peut pas
 
 - `data-variant="net"` : pas de panneau surélevé (la nav a son fond `surface` et un filet, le contenu est sur `bg`), coins 6 / 8 / 10, nav active en `accent-soft`, tabs rectangulaires collés, cartes `surface` sans ombre. Pour un outil très sobre.
 - `data-variant="tempere"` : même coquille que Net, coins 8 / 12 / 14, texte en Plus Jakarta Sans et titres en Outfit, cartes et bouton secondaire avec `shadow-sm`. Pour une app plus douce.
+- `data-variant="silent"` : la coquille Panneau sans traits, inspirée du navigateur Dia. Même police, mêmes couleurs, même panneau, mais : panneau sans contour (un filet d'ombre de 0,5 px), coins 10 ; titres de groupe en casse normale ; nav de 208 px, items de 28, item actif en simple aplat ; contrôles de 28 (recherche 32) ; recherche, bouton secondaire, onglets et cartes en aplats tirés de `text`, sans contour ; chips de statut réduites au point et au mot ; texte 13 px, titre de page 18 px, icônes 15 px en trait 1,6. Pour une app qui doit se faire oublier : on voit le contenu avant la structure.
 
-Les valeurs propres à chaque variante (coins, polices) sont dans `tokens.json` › `variants` ; les règles de coquille, nav, tabs et cartes dans `src/styles/variants.css`. Une variante ne redéfinit que des tokens de style (`radius-*`, polices) et la coquille, la nav, les tabs et les cartes ; tout le reste du guide s'applique à l'identique. Elle ne touche jamais aux couleurs.
+Les valeurs propres à chaque variante (coins, polices, hauteurs de contrôle, tailles de texte) sont dans `tokens.json` › `variants` ; les règles de coquille, nav, tabs et cartes dans `src/styles/variants.css`. Une variante ne redéfinit que des tokens de style et la coquille, la nav, les tabs, les cartes et les contours des contrôles ; tout le reste du guide s'applique à l'identique. Elle ne touche jamais aux couleurs : Silent en tire seulement des aplats translucides (`text` à 3–10 %).
+
+Compromis assumé de Silent : le contour des champs est adouci (`border-control` à 45 %) et passe sous le seuil de 3:1 qu'impose le reste du système. Il est compensé par un focus bien visible (contour `focus-ring` et halo d'accent de 3 px). Une app qui doit tenir ce seuil partout reste sur Panneau.
 
 ## Donner une identité propre à une app
 
@@ -86,14 +89,14 @@ Les réglages, du plus marquant au plus discret :
 1. **La structure.** Le choix de la navigation et de l'organisation des pages (barre latérale, rail d'icônes, barre supérieure, liste / détail, panneau d'outil en bas…). C'est ce qui donne le plus l'impression de changer d'environnement.
 2. **La police `display`.** Une police propre à l'app, pour le titre de page et le nom de l'app seulement ; le texte courant reste en `sans`. Elle reste sobre et lisible : pas de police fantaisie, pas de script, une seule par app.
 3. **Le thème par défaut.** Un accent et une température de neutre (pur, ardoise, chaud, teinté) propres à l'app. Ce n'est qu'une valeur de départ : l'utilisateur garde la main sur le thème.
-4. **La variante de style.** Panneau, `net` ou `tempere`, pour toute l'app ou une zone.
+4. **La variante de style.** Panneau, `net`, `tempere` ou `silent`, pour toute l'app ou une zone.
 5. **Un élément signature.** Un motif tiré du métier de l'app, qui revient d'une page à l'autre (une façon d'afficher les références, les chiffres, les statuts, un panneau d'outil…), construit avec les composants et les tokens existants.
 6. **La voix.** La marque de l'app, le ton des textes, les états vides.
 
 Règles :
 
 - Changer **deux ou trois réglages** par app, pas tous. Pour qu'une app se sente vraiment différente, toucher au moins à la structure ou à la police `display`.
-- Ne **jamais** changer : le comportement des composants, la grille de 4 px, les hauteurs de contrôle, les états (focus, survol, désactivé), les seuils de contraste, les exceptions de forme.
+- Ne **jamais** changer : le comportement des composants, la grille de 4 px, les hauteurs de contrôle, les états (focus, survol, désactivé), les seuils de contraste, les exceptions de forme. (Une variante du système, comme Silent, peut redéfinir hauteurs et contours : c'est un choix de Zinc, pas d'une app.)
 - Ne **jamais** réintroduire ce que le système exclut : verre dépoli, reflets, dégradés décoratifs, emoji, polices fantaisie.
 - Techniquement, le profil d'une app tient dans une petite feuille posée après Zinc : `data-variant` sur `<html>` si besoin, `--font-display`, les graines du thème par défaut (passées à `initTheme`), et les styles de l'élément signature. Aucun composant n'est copié. Exemple dans « Utiliser Zinc dans une app ».
 

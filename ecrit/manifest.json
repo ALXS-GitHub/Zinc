@@ -1,10 +1,10 @@
 {
   "name": "Zinc · Écrit",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "about": "Paquet des documents autonomes, généré par scripts/build-ecrit.ts. Les skills le copient tel quel.",
   "files": {
-    "theme.css": "11866fedb320d119",
-    "zinc.css": "ff95af46db94ec59",
+    "theme.css": "cb79c2756373b0cf",
+    "zinc.css": "ee3b4170c4bb66ac",
     "catalogue.md": "1741200ef4fc07e8",
     "guide.md": "c466777099f20186",
     "fonts/hanken-grotesk-latin-wght-normal.woff2": "e9201eddf1d41d0b",

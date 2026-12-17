@@ -6,7 +6,7 @@
     <title>Zinc — démo</title>
     <link rel="icon" href="data:," />
     <script>
-      (function(){try{var q=new URLSearchParams(location.search);var s=JSON.parse(localStorage.getItem("zinc:theme")||"null");var m=q.get("mode")||s&&s.mode||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var r=document.documentElement;r.setAttribute("data-theme",m);if(m==="dark")r.classList.add("dark");var v=q.get("variant");if(v==="net"||v==="tempere")r.setAttribute("data-variant",v);}catch(e){}})();
+      (function(){try{var q=new URLSearchParams(location.search);var s=JSON.parse(localStorage.getItem("zinc:theme")||"null");var m=q.get("mode")||s&&s.mode||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");var r=document.documentElement;r.setAttribute("data-theme",m);if(m==="dark")r.classList.add("dark");var v=q.get("variant");if(v==="net"||v==="tempere"||v==="silent")r.setAttribute("data-variant",v);}catch(e){}})();
     </script>
   </head>
   <body>

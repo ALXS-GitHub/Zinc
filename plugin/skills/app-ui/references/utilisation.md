@@ -99,7 +99,7 @@ Le comportement et l'accessibilité viennent de Radix ; le style vient uniquemen
 `@zinc/ui/shadcn.css` fait deux choses, pour que les composants shadcn existants deviennent des composants Zinc sans être réécrits :
 
 1. **Couleurs, coins, ombres, polices.** Les tokens sont branchés sur les variables de shadcn (`--background`, `--primary`, `--muted`, `--input`, `--ring`, `--sidebar-*`, `--chart-*`…) et sur les utilitaires Tailwind (`text-xs` / `text-sm` compris).
-2. **Mesures imposées.** Chaque composant shadcn v4 porte un attribut `data-slot` (`button`, `input`, `select-trigger`, `tabs-list`, `card`, `checkbox`, `switch`, `badge`, `dropdown-menu-item`, `dialog-content`…), et souvent `data-size` / `data-variant`. La couche s'en sert pour imposer les mesures Zinc, quelles que soient les classes du composant : boutons à `control-md` (`sm` → `control-sm`, `lg` → `control-lg`, icônes carrées), champs et listes à `control-md` avec contour `border-control` et focus Zinc, onglets segmentés, cartes `surface-subtle` en `radius-md` sans ombre, cases et interrupteurs aux tailles Zinc, menus et listes en `shadow-pop` avec items `control-md`, badges au gabarit d'un tag, variantes Net et Tempéré comprises. Ces règles sont dans une couche CSS déclarée après `utilities` : un `h-10` ou un `rounded-xl` passé en `className` à un composant shadcn ne change rien.
+2. **Mesures imposées.** Chaque composant shadcn v4 porte un attribut `data-slot` (`button`, `input`, `select-trigger`, `tabs-list`, `card`, `checkbox`, `switch`, `badge`, `dropdown-menu-item`, `dialog-content`…), et souvent `data-size` / `data-variant`. La couche s'en sert pour imposer les mesures Zinc, quelles que soient les classes du composant : boutons à `control-md` (`sm` → `control-sm`, `lg` → `control-lg`, icônes carrées), champs et listes à `control-md` avec contour `border-control` et focus Zinc, onglets segmentés, cartes `surface-subtle` en `radius-md` sans ombre, cases et interrupteurs aux tailles Zinc, menus et listes en `shadow-pop` avec items `control-md`, badges au gabarit d'un tag, variantes Net, Tempéré et Silent comprises. Ces règles sont dans une couche CSS déclarée après `utilities` : un `h-10` ou un `rounded-xl` passé en `className` à un composant shadcn ne change rien.
 
 - **Exception : le padding horizontal des champs** (`input`, `textarea`, `select-trigger`) n'est pas imposé : il vaut `space-3` par défaut, sous les utilitaires, pour qu'une icône posée dans le champ (recherche, mot de passe) réserve sa place avec `pl-9` / `pr-9`.
 - **Un bouton shadcn passé en `asChild`** à un déclencheur (`<DropdownMenuTrigger asChild><Button/></DropdownMenuTrigger>`) prend le `data-slot` du déclencheur : il est quand même reconnu, par ses `data-variant` et `data-size`.
@@ -115,6 +115,7 @@ Le comportement et l'accessibilité viennent de Radix ; le style vient uniquemen
 ```html
 <html data-variant="net">          <!-- toute l'app -->
 <section data-variant="tempere">   <!-- une zone -->
+<div data-variant="silent">        <!-- idem -->
 ```
 
 Les coins et les polices suivent partout (composants Zinc et shadcn) ; les changements de coquille, de nav, d'onglets et de cartes s'appliquent aux composants Zinc.
@@ -128,7 +129,7 @@ Par défaut, une app applique Zinc tel quel. Son profil, quand il existe, est un
 :root {
   --font-display: "<Police display>", var(--font-sans);   /* titre de page et nom de l'app */
 }
-/* data-variant="net" ou "tempere" sur <html>, si besoin */
+/* data-variant="net", "tempere" ou "silent" sur <html>, si besoin */
 /* styles de l'élément signature, construits avec les tokens existants */
 ```
 

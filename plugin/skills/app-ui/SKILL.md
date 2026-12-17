@@ -25,7 +25,7 @@ d'avance.
 | `references/guide.md` | avant de dessiner un écran : principes, couleur, typographie, coquille, identité d'une app, densité, états |
 | `references/composants/<Nom>.md` | avant d'utiliser ou d'imiter ce composant (Button, Field, Menu, Shell, Tabs, Card, Badge, Switch, Couleurs, Variantes) |
 | `references/planches/Dispositions.md` | pour disposer le contenu d'un panneau (grille de cartes, tableau, formulaire, liste et détail) |
-| `references/planches/Style*.md`, `Directions.md` | pour choisir ou comprendre une variante (Panneau, Net, Tempéré) |
+| `references/planches/Style*.md`, `Directions.md` | pour choisir ou comprendre une variante (Panneau, Net, Tempéré, Silent) |
 | `references/catalogue.md` | seulement pour du texte rédigé dans l'app (aide, changelog) : classes de l'annexe écrite, sous `.zn-prose` |
 
 Une fois le paquet installé, les mêmes documents sont aussi dans `node_modules/@zinc/ui/docs/`.

@@ -97,7 +97,7 @@ import {
   ShTextarea,
 } from "./shadcn/ui";
 
-type Variant = "panneau" | "net" | "tempere";
+type Variant = "panneau" | "net" | "tempere" | "silent";
 type View = "apercu" | "composants" | "variantes" | "theme" | "shadcn";
 
 const VIEWS: { id: View; label: string; icon: ReactNode }[] = [
@@ -112,6 +112,7 @@ const VARIANTS: { id: Variant; label: string }[] = [
   { id: "panneau", label: "Panneau" },
   { id: "net", label: "Net" },
   { id: "tempere", label: "Tempéré" },
+  { id: "silent", label: "Silent" },
 ];
 
 const query = new URLSearchParams(location.search);
@@ -126,7 +127,7 @@ function initialView(): View {
 
 function initialVariant(): Variant {
   const v = document.documentElement.getAttribute("data-variant");
-  return v === "net" || v === "tempere" ? v : "panneau";
+  return v === "net" || v === "tempere" || v === "silent" ? v : "panneau";
 }
 
 export function App() {

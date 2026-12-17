@@ -301,6 +301,37 @@
   --type-print-section-family: var(--font-sans);
 }
 
+[data-variant="silent"] {
+  --radius-lg: 10px;
+  --control-sm: 24px;
+  --control-md: 28px;
+  --control-lg: 32px;
+  --sidebar-width: 208px;
+  --icon-md: 15px;
+  --type-display-size: 18px;
+  --type-display-line: 24px;
+  --type-body-size: 13px;
+  --type-eyebrow-size: 11.5px;
+  --type-eyebrow-weight: 500;
+  --type-eyebrow-tracking: 0;
+  --type-display-family: var(--font-display);
+  --type-title-family: var(--font-sans);
+  --type-body-family: var(--font-sans);
+  --type-label-family: var(--font-sans);
+  --type-caption-family: var(--font-sans);
+  --type-eyebrow-family: var(--font-sans);
+  --type-code-family: var(--font-mono);
+  --type-doc-title-family: var(--font-display);
+  --type-doc-section-family: var(--font-sans);
+  --type-doc-subsection-family: var(--font-sans);
+  --type-doc-lead-family: var(--font-sans);
+  --type-doc-body-family: var(--font-sans);
+  --type-doc-small-family: var(--font-sans);
+  --type-doc-code-family: var(--font-mono);
+  --type-print-body-family: var(--font-sans);
+  --type-print-section-family: var(--font-sans);
+}
+
 [data-variant="surligneur"] {
   --radius-lg: 8px;
   --font-sans: var(--font-surligneur);

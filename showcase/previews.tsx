@@ -84,7 +84,7 @@ function ProjectCard({ name, path, status, label, tags }: { name: string; path: 
   );
 }
 
-function MiniApp({ variant, height = 340, compact = false }: { variant?: "net" | "tempere"; height?: number; compact?: boolean }) {
+function MiniApp({ variant, height = 340, compact = false }: { variant?: "net" | "tempere" | "silent"; height?: number; compact?: boolean }) {
   return (
     <div data-variant={variant}>
       <Shell framed style={{ height, gridTemplateColumns: compact ? "150px minmax(0, 1fr)" : undefined }}>
@@ -370,15 +370,16 @@ export const previews: Record<string, Preview> = {
   Variantes: {
     group: "Styles",
     height: 440,
-    width: 1500,
+    width: 1960,
     subtitle: "Les mêmes composants, le même thème : seul data-variant change.",
     element: (
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "var(--space-4)", width: "100%" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "var(--space-4)", width: "100%" }}>
         {(
           [
             [undefined, "Panneau (défaut)"],
             ["net", "Net · data-variant=\"net\""],
             ["tempere", "Tempéré · data-variant=\"tempere\""],
+            ["silent", "Silent · data-variant=\"silent\""],
           ] as const
         ).map(([v, label]) => (
           <div key={label} style={{ display: "flex", flexDirection: "column", gap: "var(--space-2)" }}>

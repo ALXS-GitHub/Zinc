@@ -457,6 +457,23 @@ export const variants = {
       "font-display": "{display-tempere}"
     }
   },
+  "silent": {
+    "name": "Silent",
+    "tokens": {
+      "radius-lg": "10px",
+      "control-sm": "24px",
+      "control-md": "28px",
+      "control-lg": "32px",
+      "sidebar-width": "208px",
+      "icon-md": "15px",
+      "type-display-size": "18px",
+      "type-display-line": "24px",
+      "type-body-size": "13px",
+      "type-eyebrow-size": "11.5px",
+      "type-eyebrow-weight": "500",
+      "type-eyebrow-tracking": "0"
+    }
+  },
   "surligneur": {
     "name": "Surligneur",
     "tokens": {

@@ -30,7 +30,7 @@ import { Shell, Sidebar, NavItem, Panel, PageHeader, Button, useZincTheme } from
 | `tokens.json` | toutes les valeurs (source unique) |
 | `scripts/build-tokens.ts` | génère `src/styles/tokens.css` et `src/tokens/tokens.gen.ts` |
 | `src/theme/` | moteur de thème : trois graines → tokens `color`, application sur `:root`, persistance |
-| `src/styles/` | polices, base, composants `zn-`, variantes Net et Tempéré |
+| `src/styles/` | polices, base, composants `zn-`, variantes Net, Tempéré et Silent |
 | `src/tailwind/shadcn.css` | couche qui branche Zinc sur shadcn/ui et Tailwind v4 |
 | `src/components/` | composants React (Radix pour le comportement, tokens pour le style) |
 | `src/ecrit/ecrit.css` | annexe écrite : titres numérotés, listes, citation, notes, légendes, tableaux, chiffres clés, formules, étapes, graphiques simples ; options épuré et Surligneur |

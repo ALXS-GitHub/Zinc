@@ -89,13 +89,13 @@ async function checkShadcnMetrics(page: Page): Promise<string[]> {
 
 const shots: Shot[] = [];
 for (const mode of ["light", "dark"]) {
-  for (const variant of ["panneau", "net", "tempere"]) {
+  for (const variant of ["panneau", "net", "tempere", "silent"]) {
     shots.push({ name: `apercu-${variant}-${mode}`, query: `view=apercu&mode=${mode}&variant=${variant}`, height: 860 });
   }
   for (const view of ["composants", "variantes", "theme"]) {
     shots.push({ name: `${view}-${mode}`, query: `view=${view}&mode=${mode}` });
   }
-  for (const variant of ["panneau", "net", "tempere"]) {
+  for (const variant of ["panneau", "net", "tempere", "silent"]) {
     shots.push({
       name: `shadcn-${variant}-${mode}`,
       query: `view=shadcn&mode=${mode}&variant=${variant}`,

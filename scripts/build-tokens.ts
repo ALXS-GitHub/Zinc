@@ -140,13 +140,17 @@ const variants = Object.entries((tokens.variants ?? {}) as Record<string, Varian
 );
 const flatNames = new Set(FLAT_FAMILIES.flatMap((k) => family(k).tokens.map((t) => t.name)));
 const fontNames = new Set(Object.keys(tokens.type.families).map((k) => `font-${k}`));
+// Une variante peut aussi redéfinir une échelle de texte : type-<style>-size|line|weight|tracking.
+const typeNames = new Set(
+  tokens.type.groups.flatMap((g) => g.styles.flatMap((s) => ["size", "line", "weight", "tracking"].map((p) => `type-${s.name}-${p}`))),
+);
 if (variants.length) {
   css.push("/* Variantes de style (data-variant sur <html> ou sur un conteneur). Couche Style seulement. */");
 }
 for (const [id, v] of variants) {
   css.push(`[data-variant="${id}"] {`);
   for (const [name, value] of Object.entries(v.tokens)) {
-    if (!flatNames.has(name) && !fontNames.has(name)) throw new Error(`Variante ${id} : token inconnu ${name}`);
+    if (!flatNames.has(name) && !fontNames.has(name) && !typeNames.has(name)) throw new Error(`Variante ${id} : token inconnu ${name}`);
     const fam = /^\{(.+)\}$/.exec(value)?.[1];
     if (fam && !(fam in tokens.type.families)) throw new Error(`Variante ${id} : famille inconnue ${value}`);
     css.push(`  --${name}: ${fam ? `var(--font-${fam})` : value};`);
