@@ -8,3 +8,5 @@ demo/dist/
 __pycache__/
 *.pyc
 !plugin/skills/doc-site/examples/*/dist/
+.site/
+.site-work/

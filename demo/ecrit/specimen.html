@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zinc · Écrit — spécimen</title>
+<!-- Source de la page « Spécimen de l'écrit » de la démo publique. Les blocs ds-*, page-layout et page-engine
+     restent vides ici : scripts/build-site.ts les remplit avec plugin/skills/pages/scripts/render.py, donc
+     toujours avec la version courante du paquet Écrit. Données fictives uniquement (la page est publique). -->
+<style id="ds-fonts"></style>
+<style id="ds-theme"></style>
+<style id="ds-components"></style>
+<style id="page-layout"></style>
+<style id="page-custom">
+  /* Barre de réglages : collée en haut pendant la lecture. */
+  .opts { position: sticky; top: 8px; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 28px 0 0; padding: 10px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(6px); box-shadow: var(--shadow-sm); }
+  .opts .opt-group { display: flex; align-items: center; gap: 8px; }
+  .opts .opt-label { font-size: var(--type-eyebrow-size); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-faint); }
+  .opts .switch { margin: 0; }
+  .opts .opt-reset { all: unset; margin-left: auto; font-size: var(--type-label-size); color: var(--text-muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .opts .opt-reset:hover { color: var(--text); }
+  .opts .opt-reset:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: var(--radius-full); background: var(--sw); vertical-align: -1px; }
+  /* Démonstration des titres hors sommaire. */
+  .demo-heads { padding: 4px 20px 8px; }
+  .demo-heads > h2:first-child { margin-top: 12px; }
+  /* Liens vers les autres supports. */
+  .others { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .others > li { margin: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-subtle); }
+  .others > li::marker { content: none; }
+  .others a { font-weight: 650; }
+  .others p { margin: 4px 0 0; font-size: var(--type-doc-small-size); color: var(--text-muted); }
+  .screen-body { padding: 18px 18px 8px; }
+  .side-by-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+  .side-by-side > div { padding: 18px 20px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); color: var(--text); }
+  .side-by-side > div > :first-child { margin-top: 0; }
+  .side-by-side > div > :last-child { margin-bottom: 0; }
+  @media (max-width: 640px) { .side-by-side { grid-template-columns: 1fr; } .opts { position: static; } }
+  @media print { .opts { display: none; } }
+</style>
+</head>
+<body>
+<div class="page with-toc">
+  <aside class="page-toc"></aside>
+  <article class="page-main zn-prose">
+
+    <header class="page-hero">
+      <p class="zn-kicker"><b>Spécimen</b> · Zinc · Écrit</p>
+      <h1>Tout ce qui s’écrit avec Zinc</h1>
+      <p class="zn-lead">Chaque composant de l’annexe écrite, rendu avec le vrai paquet Écrit et le moteur du skill <code>pages</code>. Changez l’accent, le neutre, le ton ou le thème : toute la page suit.</p>
+      <p class="zn-meta"><b>Zinc · Écrit <span data-version>0.4.0</span></b><span>données fictives (Héron, Atelier Lumen)</span><span>généré depuis le dépôt</span></p>
+    </header>
+
+    <div class="opts" role="group" aria-label="Réglages du spécimen">
+      <div class="opt-group"><span class="opt-label">Accent</span>
+        <div class="switch" data-opt="accent">
+          <button type="button" data-v="" aria-pressed="true"><span class="swatch" style="--sw:var(--series-1)"></span>Jaune</button>
+          <button type="button" data-v="teal">Teal</button>
+          <button type="button" data-v="bleu">Bleu</button>
+          <button type="button" data-v="violet">Violet</button>
+          <button type="button" data-v="vert">Vert</button>
+          <button type="button" data-v="rose">Rose</button>
+          <button type="button" data-v="graphite">Graphite</button>
+        </div>
+      </div>
+      <div class="opt-group"><span class="opt-label">Neutre</span>
+        <div class="switch" data-opt="neutral">
+          <button type="button" data-v="" aria-pressed="true">Ardoise</button>
+          <button type="button" data-v="pur">Pur</button>
+          <button type="button" data-v="chaud">Chaud</button>
+        </div>
+      </div>
+      <div class="opt-group"><span class="opt-label">Ton</span>
+        <div class="switch" data-opt="tone">
+          <button type="button" data-v="" aria-pressed="true">Zinc</button>
+          <button type="button" data-v="epure">Épuré</button>
+        </div>
+      </div>
+      <div class="opt-group"><span class="opt-label">Numéros</span>
+        <div class="switch" data-opt="numbering">
+          <button type="button" data-v="" aria-pressed="true">Étiquette</button>
+          <button type="button" data-v="simple">Simple</button>
+        </div>
+      </div>
+      <div class="opt-group"><span class="opt-label">Thème</span>
+        <div class="switch" data-opt="variant">
+          <button type="button" data-v="" aria-pressed="true">Zinc</button>
+          <button type="button" data-v="surligneur">Surligneur</button>
+        </div>
+      </div>
+      <button type="button" class="opt-reset" data-reset>Réinitialiser</button>
+    </div>
+
+    <div class="zn-callout zn-callout-note"><span class="zn-callout-title">En bref</span>
+      <p><strong>Une seule source de style pour tous les supports.</strong> Documents A4, pages, doc-sites, schémas et présentations partagent ce thème et ces composants : seul le support change. Le mode Auto / Clair / Sombre est en haut à droite.</p>
+    </div>
+
+    <section>
+      <h2>Titres et texte</h2>
+      <p class="section-lead">Les éléments simples sont stylés sans classe dans <code>.zn-prose</code> ; les titres de section portent une étiquette d’accent.</p>
+
+      <h3><span class="zn-num">1.1</span>Hiérarchie des titres</h3>
+      <div class="panel soft demo-heads">
+        <h2><span class="zn-num">4</span>Synchronisation des carnets</h2>
+        <h3><span class="zn-num">4.1</span>Ce qui part au serveur</h3>
+        <h4>Pourquoi un journal d’opérations</h4>
+        <p>Chaque modification devient une opération signée, rejouée dans l’ordre sur les autres appareils.</p>
+      </div>
+
+      <h3><span class="zn-num">1.2</span>Paragraphes et listes</h3>
+      <p>Héron garde une copie complète des notes sur chaque appareil. La commande <code>heron sync --now</code> force un envoi immédiat ; dans l’app, <kbd>Ctrl</kbd> <kbd>K</kbd> puis « synchroniser » fait la même chose. Le détail du chiffrement est en <a href="#code-et-terminal">section 4</a>, et la reprise après incident dans l’annexe du dossier d’architecture<sup class="zn-fnref">1</sup>.</p>
+      <ol>
+        <li><b>Écrire hors ligne.</b> La note est enregistrée localement, dans une base SQLite chiffrée.</li>
+        <li><b>Retrouver le réseau.</b> Le client envoie les opérations en attente, par lots de 200 au plus.</li>
+        <li><b>Fusionner.</b> Le serveur ordonne les opérations ; les conflits sont résolus champ par champ.</li>
+      </ol>
+      <ul>
+        <li>Carnets partagés
+          <ul><li>jusqu’à 25 membres ;</li><li>droits en lecture ou en écriture.</li></ul>
+        </li>
+        <li>Pièces jointes : envoyées à part, dédupliquées par empreinte.</li>
+      </ul>
+
+      <h3><span class="zn-num">1.3</span>Citation, définitions et notes</h3>
+      <blockquote>
+        <p>Nous avons écrit tout un carnet de voyage sans réseau ; il était sur l’ordinateur avant même que l’avion n’atterrisse.</p>
+        <footer>Retour d’une utilisatrice de la bêta, novembre 2026</footer>
+      </blockquote>
+      <dl class="zn-defs">
+        <dt>Opération</dt><dd>la plus petite modification envoyée au serveur : insérer, modifier ou supprimer un bloc.</dd>
+        <dt>Horloge</dt><dd>compteur logique par appareil, qui ordonne les opérations sans dépendre de l’heure.</dd>
+        <dt>RPO</dt><dd>perte de données maximale acceptée : cinq minutes.</dd>
+      </dl>
+      <ol class="zn-footnotes"><li>Les sauvegardes sont chiffrées avec age avant de quitter le serveur.</li></ol>
+    </section>
+
+    <section>
+      <h2>Encadrés</h2>
+      <p class="section-lead">Cinq tons, en version teintée pour une note courte ou en bandeau pour un encadré long.</p>
+      <div class="zn-callout zn-callout-note"><span class="zn-callout-title">Note</span><p>La note suit l’accent : changez-le dans la barre de réglages.</p></div>
+      <div class="zn-callout zn-callout-tip"><span class="zn-callout-title">Conseil</span><p>Activez la synchronisation sur le Wi-Fi seulement pour les carnets riches en images.</p></div>
+      <div class="zn-callout zn-callout-info"><span class="zn-callout-title">Bon à savoir</span><p>Le serveur ne voit jamais le texte des notes : il ne stocke que des opérations chiffrées.</p></div>
+      <div class="zn-callout zn-callout-warning"><span class="zn-callout-title">Attention</span><p>Supprimer un appareil révoque sa clé : ses notes non synchronisées sont perdues.</p></div>
+      <div class="zn-callout zn-callout-danger zn-callout-band"><span class="zn-callout-title">Important</span>
+        <p>La phrase de récupération est la seule façon de relire vos carnets sur un nouvel appareil. Atelier Lumen ne peut pas la retrouver pour vous.</p>
+        <p>Imprimez-la et rangez-la loin de l’ordinateur.</p>
+      </div>
+      <div class="zn-callout zn-callout-tip zn-callout-band"><span class="zn-callout-title">Bandeau, ton conseil</span>
+        <p>Le bandeau convient aux encadrés de plusieurs paragraphes : le titre passe dans une bande, le texte reste sur un fond clair.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Badges, chips et tags</h2>
+      <p class="section-lead">Trois composants distincts : le badge colore un mot, la chip donne l’état d’un objet, le tag classe.</p>
+      <table class="zn-table">
+        <caption><span class="zn-caption-num">Tableau 1.</span>Les trois marqueurs et leurs variantes</caption>
+        <thead><tr><th>Composant</th><th>Variantes</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td>Badge</td><td><span class="zn-badge zn-badge-success">Stable</span> <span class="zn-badge zn-badge-accent">Bêta</span> <span class="zn-badge zn-badge-info">Nouveau</span> <span class="zn-badge zn-badge-warning">Obsolète</span> <span class="zn-badge zn-badge-danger">Retiré</span> <span class="zn-badge">v2.3</span></td><td>un mot dans un texte, un tableau</td></tr>
+          <tr><td>Chip</td><td><span class="zn-chip zn-chip-open">Ouvert</span> <span class="zn-chip zn-chip-progress">En cours</span> <span class="zn-chip zn-chip-done">Terminé</span> <span class="zn-chip zn-chip-blocked">Bloqué</span></td><td>l’état d’un objet</td></tr>
+          <tr><td>Tag</td><td><span class="zn-tag">rust</span> <span class="zn-tag">postgres</span> <span class="zn-tag">mobile</span></td><td>classer, sans signal</td></tr>
+          <tr><td>Touche</td><td><kbd>Ctrl</kbd> <kbd>Maj</kbd> <kbd>S</kbd></td><td>un raccourci clavier</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Code et terminal</h2>
+      <p class="section-lead">Toujours clair en mode clair, avec une barre de titre et un bouton Copier ; la coloration suit le langage.</p>
+      <figure class="zn-code">
+        <figcaption class="zn-code-bar"><span>sync/src/merge.rs</span><span class="zn-code-lang">rust</span></figcaption>
+        <pre><code data-lang="rust">/// Applique un lot d'opérations dans l'ordre de leurs horloges.
+pub fn apply_batch(store: &amp;mut Store, ops: Vec&lt;Op&gt;) -&gt; Result&lt;usize, MergeError&gt; {
+    let mut applied = 0;
+    for op in ops.into_iter().sorted_by_key(|o| o.clock) {
+        if store.seen(&amp;op.id) { continue; } // déjà rejouée
+        store.apply(op)?;
+        applied += 1;
+    }
+    Ok(applied)
+}</code></pre>
+      </figure>
+      <figure class="zn-code zn-code-term">
+        <figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption>
+        <pre><code data-lang="console">$ heron sync --now
+Carnets : 12   opérations envoyées : 184   reçues : 37
+Synchronisation terminée en 1,4 s
+$ heron devices list
+macbook-camille   actif   il y a 2 min
+pixel-leo         actif   il y a 1 h</code></pre>
+      </figure>
+      <div class="zn-codetabs">
+        <div class="zn-codetabs-list" role="tablist"><button role="tab" aria-selected="true">heron.toml</button><button role="tab" aria-selected="false">Variables d’environnement</button><button role="tab" aria-selected="false">JSON</button></div>
+        <div role="tabpanel"><pre><code data-lang="toml">[sync]
+server = "https://sync.heron.example"
+interval_seconds = 30
+wifi_only = false
+
+[attachments]
+max_size_mb = 25</code></pre></div>
+        <div role="tabpanel" hidden><pre><code data-lang="bash">export HERON_SYNC_SERVER="https://sync.heron.example"
+export HERON_SYNC_INTERVAL=30
+export HERON_ATTACHMENTS_MAX_MB=25</code></pre></div>
+        <div role="tabpanel" hidden><pre><code data-lang="json">{
+  "sync": { "server": "https://sync.heron.example", "intervalSeconds": 30 },
+  "attachments": { "maxSizeMb": 25 }
+}</code></pre></div>
+      </div>
+      <p>Coloration à la main, sans langage déclaré :</p>
+      <figure class="zn-code">
+        <figcaption class="zn-code-bar"><span>client/notes.ts</span><span class="zn-code-lang">ts</span></figcaption>
+        <pre><code><span class="tok-k">export async function</span> <span class="tok-f">lastNote</span>(book: <span class="tok-t">string</span>) {
+  <span class="tok-k">const</span> rows = <span class="tok-k">await</span> db.<span class="tok-f">notes</span>(book).<span class="tok-f">limit</span>(<span class="tok-n">1</span>)
+  <span class="tok-k">return</span> rows[<span class="tok-n">0</span>] ?? <span class="tok-k">null</span>  <span class="tok-c">// carnet vide : null</span>
+}</code></pre>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Tableaux</h2>
+      <p class="section-lead">Panneau par défaut, Filets pour les comptes et les montants ; nombres alignés, ligne en cours, total.</p>
+      <table class="zn-table">
+        <caption><span class="zn-caption-num">Tableau 2.</span>Jalons de la version 3 de Héron</caption>
+        <thead><tr><th>Ticket</th><th>Sujet</th><th>État</th><th class="num">Points</th></tr></thead>
+        <tbody>
+          <tr><td class="ref">HER-112</td><td>Fusion champ par champ</td><td><span class="zn-badge zn-badge-success">fait</span></td><td class="num">8</td></tr>
+          <tr class="is-current"><td class="ref">HER-118</td><td>Pièces jointes dédupliquées</td><td><span class="zn-badge zn-badge-accent">en cours</span></td><td class="num">5</td></tr>
+          <tr><td class="ref">HER-121</td><td>Partage par lien en lecture</td><td><span class="zn-badge">à faire</span></td><td class="num">3</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td></td><td></td><td class="num">16</td></tr></tfoot>
+      </table>
+      <table class="zn-table zn-table-rules">
+        <caption><span class="zn-caption-num">Tableau 3.</span>Coût mensuel de l’hébergement (euros HT)</caption>
+        <thead><tr><th>Poste</th><th class="num">Octobre</th><th class="num">Novembre</th><th class="num">Décembre</th></tr></thead>
+        <tbody>
+          <tr><td>Serveurs de synchro</td><td class="num">412,00</td><td class="num">418,50</td><td class="num">431,20</td></tr>
+          <tr><td>Postgres managé</td><td class="num">189,00</td><td class="num">189,00</td><td class="num">214,00</td></tr>
+          <tr><td>Stockage objet</td><td class="num">96,40</td><td class="num">104,10</td><td class="num">111,75</td></tr>
+          <tr class="is-total"><td>Total</td><td class="num">697,40</td><td class="num">711,60</td><td class="num">756,95</td></tr>
+        </tbody>
+      </table>
+      <div class="zn-table-wrap">
+        <table class="zn-table">
+          <caption><span class="zn-caption-num">Tableau 4.</span>Tableau large, qui défile dans son cadre sur écran étroit</caption>
+          <thead><tr><th>Région</th><th class="num">Utilisateurs</th><th class="num">Carnets</th><th class="num">Opérations / jour</th><th class="num">Latence p50</th><th class="num">Latence p95</th><th class="num">Disponibilité</th></tr></thead>
+          <tbody>
+            <tr><td>Europe de l’Ouest</td><td class="num">48 210</td><td class="num">312 904</td><td class="num">4,1 M</td><td class="num">38 ms</td><td class="num">121 ms</td><td class="num">99,97 %</td></tr>
+            <tr><td>Amérique du Nord</td><td class="num">21 655</td><td class="num">140 117</td><td class="num">1,8 M</td><td class="num">52 ms</td><td class="num">164 ms</td><td class="num">99,95 %</td></tr>
+            <tr><td>Asie-Pacifique</td><td class="num">9 870</td><td class="num">58 302</td><td class="num">0,7 M</td><td class="num">71 ms</td><td class="num">210 ms</td><td class="num">99,92 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Chiffres clés, figures et formules</h2>
+      <p class="section-lead">Les chiffres s’écrivent en ligne sous un filet, jamais dans des cases ; une formule se numérote et se cite comme un tableau.</p>
+      <p class="zn-figures"><span><b>79 735</b>utilisateurs actifs</span><span><b>6,6 M</b>opérations par jour</span><span><b>1,4 s</b>pour une synchro complète</span><span><b>0</b>note lisible par le serveur</span></p>
+      <p>Un lot d’opérations pèse environ <math><msub><mi>s</mi><mi>op</mi></msub><mo>≈</mo><mn>180</mn></math> octets par opération, en-tête compris. Le volume transféré pour <math><mi>n</mi></math> opérations est donc :</p>
+      <div class="zn-formula"><math display="block"><mi>V</mi><mo>=</mo><msub><mi>s</mi><mi>h</mi></msub><mo>+</mo><mi>n</mi><mo>·</mo><msub><mi>s</mi><mi>op</mi></msub><mo>·</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo>)</mo></math><span class="zn-formula-num">(1)</span></div>
+      <div class="zn-formula-box"><p class="zn-formula-title">Délai moyen avant qu’une note n’arrive sur un autre appareil</p>
+        <div class="zn-formula"><math display="block"><mover><mi>d</mi><mo>‾</mo></mover><mo>=</mo><mfrac><mi>T</mi><mn>2</mn></mfrac><mo>+</mo><msub><mi>t</mi><mi>réseau</mi></msub><mo>+</mo><msub><mi>t</mi><mi>fusion</mi></msub></math><span class="zn-formula-num">(2)</span></div>
+      </div>
+      <p>Avec <math><mi>T</mi><mo>=</mo><mn>30</mn></math> s, la formule (2) donne un peu plus de 15 secondes.</p>
+    </section>
+
+    <section>
+      <h2>Étapes qui se déplient</h2>
+      <p class="section-lead">Un parcours en étapes ; la première est ouverte, les autres se déplient au clic.</p>
+      <div class="zn-steps">
+        <details class="zn-step" open>
+          <summary><span class="zn-step-num">1</span>L’appareil enregistre l’opération<span class="zn-step-meta">client · SQLite</span></summary>
+          <div class="zn-step-body"><p>L’opération est chiffrée avec la clé du carnet puis placée dans la file d’envoi locale.</p></div>
+        </details>
+        <details class="zn-step">
+          <summary><span class="zn-step-num">2</span>Le client envoie le lot<span class="zn-step-meta">POST /v1/ops</span></summary>
+          <div class="zn-step-body"><p>Le lot est signé par la clé de l’appareil ; le serveur vérifie la signature avant toute écriture.</p></div>
+        </details>
+        <details class="zn-step">
+          <summary><span class="zn-step-num">3</span>Le serveur ordonne et diffuse<span class="zn-step-meta">héron-sync</span></summary>
+          <div class="zn-step-body"><p>Les opérations sont rangées par horloge puis poussées aux autres appareils connectés.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2>Schémas</h2>
+      <p class="section-lead">Les cartes pour une idée simple dans une page ; le schéma S1J pour des zones, des flux nommés et une légende.</p>
+      <div class="zn-flow">
+        <div class="zn-flow-sources">
+          <div class="zn-flow-item"><b>App mobile</b>iOS · Android</div>
+          <div class="zn-flow-item"><b>App de bureau</b>macOS · Windows · Linux</div>
+          <div class="zn-flow-item"><b>CLI heron</b>scripts et sauvegardes</div>
+        </div>
+        <div class="zn-flow-target"><b>héron-sync</b>un seul point d’entrée, chiffrement de bout en bout</div>
+      </div>
+      <!--SCHEMA-->
+    </section>
+
+    <section>
+      <h2>Graphiques</h2>
+      <p class="section-lead">Cinq séries dans un ordre fixe, un gris pour le contexte ; le texte reste à l’encre.</p>
+      <ul class="zn-legend"><li style="--c:var(--series-1)">Mobile</li><li style="--c:var(--series-2)">Bureau</li><li style="--c:var(--series-3)">CLI</li><li style="--c:var(--series-4)">Web</li><li style="--c:var(--series-5)">API</li></ul>
+      <div class="zn-split"><i style="--v:46;--c:var(--series-1)"></i><i style="--v:31;--c:var(--series-2)"></i><i style="--v:11;--c:var(--series-3)"></i><i style="--v:8;--c:var(--series-4)"></i><i style="--v:4;--c:var(--series-5)"></i></div>
+      <p>Répartition des opérations par client : mobile 46 %, bureau 31 %, CLI 11 %, web 8 %, API 4 %.</p>
+      <div class="zn-bars">
+        <div class="zn-bar" style="--v:1"><span class="zn-ref">pièces jointes</span><span>1,8 To</span><span class="zn-bar-rail"></span></div>
+        <div class="zn-bar" style="--v:.41"><span class="zn-ref">opérations</span><span>740 Go</span><span class="zn-bar-rail"></span></div>
+        <div class="zn-bar" style="--v:.12"><span class="zn-ref">index</span><span>215 Go</span><span class="zn-bar-rail"></span></div>
+        <div class="zn-bar is-over" style="--v:.88"><span>Quota du stockage objet · 2,7 To sur 3</span><span>88 %</span><span class="zn-bar-rail"></span></div>
+      </div>
+      <figure class="zn-figure">
+        <svg class="zn-chart" viewBox="0 0 520 190" role="img" aria-label="Opérations par jour, en millions, de juillet à décembre">
+          <g class="grid"><line x1="40" x2="510" y1="20" y2="20"/><line x1="40" x2="510" y1="63" y2="63"/><line x1="40" x2="510" y1="106" y2="106"/></g>
+          <line class="axis" x1="40" x2="510" y1="150" y2="150"/>
+          <text x="32" y="24" text-anchor="end">7</text><text x="32" y="110" text-anchor="end">2</text><text x="32" y="154" text-anchor="end">0</text>
+          <rect x="66" y="78" width="18" height="72" rx="3" style="fill:var(--series-context)"/>
+          <rect x="144" y="68" width="18" height="82" rx="3" style="fill:var(--series-context)"/>
+          <rect x="222" y="60" width="18" height="90" rx="3" style="fill:var(--series-context)"/>
+          <rect x="300" y="50" width="18" height="100" rx="3" style="fill:var(--series-context)"/>
+          <rect x="378" y="40" width="18" height="110" rx="3" style="fill:var(--series-context)"/>
+          <rect x="456" y="26" width="18" height="124" rx="3" style="fill:var(--series-1)"/>
+          <text x="465" y="18" text-anchor="middle">6,6</text>
+          <text x="75" y="170" text-anchor="middle">juil.</text><text x="153" y="170" text-anchor="middle">août</text><text x="231" y="170" text-anchor="middle">sept.</text><text x="309" y="170" text-anchor="middle">oct.</text><text x="387" y="170" text-anchor="middle">nov.</text><text x="465" y="170" text-anchor="middle">déc.</text>
+        </svg>
+        <figcaption class="zn-caption"><span class="zn-caption-num">Figure 2.</span>Opérations par jour, en millions : décembre en jaune, les mois passés en gris</figcaption>
+      </figure>
+      <figure class="zn-figure">
+        <svg class="zn-chart" viewBox="0 0 520 190" role="img" aria-label="Latence p95 en millisecondes, deux régions, sur huit semaines">
+          <g class="grid"><line x1="40" x2="510" y1="20" y2="20"/><line x1="40" x2="510" y1="85" y2="85"/></g>
+          <line class="axis" x1="40" x2="510" y1="150" y2="150"/>
+          <text x="32" y="24" text-anchor="end">250</text><text x="32" y="89" text-anchor="end">125</text><text x="32" y="154" text-anchor="end">0</text>
+          <polyline points="60,70 125,66 190,72 255,60 320,58 385,52 450,48 500,44" style="fill:none;stroke:var(--series-1);stroke-width:2"/>
+          <polyline points="60,100 125,96 190,98 255,92 320,95 385,88 450,86 500,83" style="fill:none;stroke:var(--series-2);stroke-width:2"/>
+          <circle cx="500" cy="44" r="4" style="fill:var(--series-1);stroke:var(--surface);stroke-width:2"/>
+          <circle cx="500" cy="83" r="4" style="fill:var(--series-2);stroke:var(--surface);stroke-width:2"/>
+          <text x="60" y="170" text-anchor="middle">S1</text><text x="255" y="170" text-anchor="middle">S4</text><text x="500" y="170" text-anchor="middle">S8</text>
+        </svg>
+        <figcaption class="zn-caption"><span class="zn-caption-num">Figure 3.</span>Latence p95 (ms) : Asie-Pacifique en jaune, Europe en bleu</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Outils des pages</h2>
+      <p class="section-lead">Ce que le moteur du skill <code>pages</code> ajoute : onglets, avant / après, filtres, questions, jalons, verdict, maquettes.</p>
+      <h3><span class="zn-num">10.1</span>Onglets de contenu</h3>
+      <div class="tabs">
+        <section data-tab="App mobile"><p>Synchronise en arrière-plan toutes les 30 secondes quand l’app est ouverte, sinon à chaque réveil du système.</p></section>
+        <section data-tab="App de bureau"><p>Garde une connexion ouverte avec le serveur : les modifications arrivent en moins d’une seconde.</p></section>
+        <section data-tab="CLI"><p>Synchronise à la demande (<code>heron sync</code>) ou en tâche planifiée pour les sauvegardes.</p></section>
+      </div>
+      <h3><span class="zn-num">10.2</span>Avant / après</h3>
+      <div class="compare">
+        <div data-state="Version 2"><p>Un conflit garde les deux versions de la note entière ; l’utilisateur choisit à la main.</p></div>
+        <div data-state="Version 3"><p>Un conflit se résout champ par champ : seuls les paragraphes modifiés des deux côtés sont signalés.</p></div>
+      </div>
+      <h3><span class="zn-num">10.3</span>Filtres</h3>
+      <div class="filterable" data-all-label="Toutes">
+        <div data-tags="mobile hors-ligne"><p><b>Écriture hors ligne</b> : tout fonctionne sans réseau, la synchro reprend seule. <span class="zn-tag">mobile</span> <span class="zn-tag">hors ligne</span></p></div>
+        <div data-tags="bureau"><p><b>Raccourcis clavier</b> : toutes les actions ont un raccourci. <span class="zn-tag">bureau</span></p></div>
+        <div data-tags="mobile bureau"><p><b>Carnets partagés</b> : jusqu’à 25 membres par carnet. <span class="zn-tag">mobile</span> <span class="zn-tag">bureau</span></p></div>
+      </div>
+      <h3><span class="zn-num">10.4</span>Questions</h3>
+      <div class="accordion">
+        <details open><summary>Le serveur peut-il lire mes notes ?</summary><p>Non. Il ne reçoit que des opérations chiffrées avec la clé du carnet, qui ne quitte jamais vos appareils.</p></details>
+        <details><summary>Que se passe-t-il si deux appareils modifient la même phrase ?</summary><p>Les deux versions sont gardées côte à côte et signalées dans la note.</p></details>
+        <details><summary>Peut-on héberger son propre serveur ?</summary><p>Oui, héron-sync est distribué en image Docker.</p></details>
+      </div>
+      <h3><span class="zn-num">10.5</span>Jalons</h3>
+      <ol class="milestones">
+        <li class="done"><span class="when">Octobre</span><b>Bêta fermée</b><p>300 testeurs, carnets personnels seulement.</p><span class="tags"><span class="zn-tag">mobile</span></span></li>
+        <li class="done"><span class="when">Novembre</span><b>Carnets partagés</b><p>Droits par membre, invitations par lien.</p><span class="tags"><span class="zn-tag">serveur</span></span></li>
+        <li><span class="when">Janvier</span><b>Version 3</b><p>Fusion champ par champ et pièces jointes dédupliquées.</p><span class="tags"><span class="zn-tag">tous</span></span></li>
+      </ol>
+      <h3><span class="zn-num">10.6</span>Verdict</h3>
+      <div class="verdict" data-label="Recommandation"><p><strong>Publier la version 3 en janvier.</strong> La fusion champ par champ divise les conflits signalés par six pendant la bêta.</p></div>
+      <h3><span class="zn-num">10.7</span>Maquettes</h3>
+      <div class="split">
+        <div class="mock" data-title="Héron — Carnets"><div class="mock-body">
+          <p><b>Carnet de voyage</b> <span class="zn-chip zn-chip-done">Synchronisé</span></p>
+          <p>12 notes · modifié il y a 3 min</p>
+          <p><b>Recettes</b> <span class="zn-chip zn-chip-progress">En cours</span></p>
+          <p>48 notes · 4 opérations en attente</p>
+        </div></div>
+        <div class="phone"><div class="screen"><div class="screen-body">
+          <p><b>Aujourd’hui</b></p>
+          <p>Liste des courses <span class="zn-badge zn-badge-accent">partagé</span></p>
+          <p>Idées de week-end</p>
+          <p>Notes de réunion <span class="zn-badge">brouillon</span></p>
+        </div></div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Clair et sombre côte à côte</h2>
+      <p class="section-lead">Un bloc peut passer dans l’autre mode à l’écran ; l’impression reste toujours claire.</p>
+      <div class="side-by-side">
+        <div data-theme="light">
+          <p><b>Clair</b> <span class="zn-badge zn-badge-accent">accent</span> <span class="zn-badge zn-badge-success">stable</span></p>
+          <div class="zn-callout zn-callout-note"><span class="zn-callout-title">Note</span><p>Même composant, autre mode.</p></div>
+          <figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="console">$ heron status
+à jour</code></pre></figure>
+        </div>
+        <div data-theme="dark">
+          <p><b>Sombre</b> <span class="zn-badge zn-badge-accent">accent</span> <span class="zn-badge zn-badge-success">stable</span></p>
+          <div class="zn-callout zn-callout-note"><span class="zn-callout-title">Note</span><p>Même composant, autre mode.</p></div>
+          <figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="console">$ heron status
+à jour</code></pre></figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Les autres supports</h2>
+      <p class="section-lead">Les mêmes composants, sur chaque support, produits par les skills du plugin <code>zinc</code>.</p>
+      <ul class="others">
+        <li><a href="../exemples/document.html">Document A4</a><p>Dossier d’architecture : page de garde, sommaire, annexes ; aussi en PDF.</p></li>
+        <li><a href="../exemples/doc-site.html">Doc-site</a><p>La documentation de la CLI <code>heron</code> : navigation, recherche, sommaire.</p></li>
+        <li><a href="../exemples/presentation.html">Présentation</a><p>Deck 16:9 avec intercalaires sombres et mode présentation.</p></li>
+        <li><a href="../exemples/schema-architecture.html">Schéma d’architecture</a><p>S1J : zones, liens libellés, légende.</p></li>
+        <li><a href="../exemples/schema-process.html">Schéma de process</a><p>Le parcours d’une note, avec décision et erreurs.</p></li>
+        <li><a href="../app/">Interfaces d’app</a><p>Composants React, variantes Panneau, Net, Tempéré, Silent, moteur de thème.</p></li>
+      </ul>
+    </section>
+
+    <footer class="page-end"><span>Zinc · Écrit · spécimen</span><span>données fictives</span></footer>
+  </article>
+</div>
+<script id="page-engine"></script>
+<script id="page-script">
+(() => {
+  const html = document.documentElement;
+  const ATTR = { accent: "data-accent", neutral: "data-neutral", tone: "data-tone", numbering: "data-numbering", variant: "data-variant" };
+  const groups = [...document.querySelectorAll(".opts [data-opt]")];
+  const params = new URLSearchParams(location.search);
+  function set(opt, v, push) {
+    const a = ATTR[opt];
+    if (v) html.setAttribute(a, v); else html.removeAttribute(a);
+    const g = groups.find(x => x.dataset.opt === opt);
+    if (g) g.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+    if (opt === "variant") {   // le thème Surligneur va avec le neutre chaud
+      if (v === "surligneur" && !html.getAttribute("data-neutral")) set("neutral", "chaud", false);
+    }
+    if (push) {
+      const q = new URLSearchParams(location.search);
+      if (v) q.set(opt, v); else q.delete(opt);
+      if (opt === "variant" && v === "surligneur" && !q.get("neutral")) q.set("neutral", "chaud");
+      const s = q.toString();
+      history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
+    }
+  }
+  groups.forEach(g => g.querySelectorAll("button").forEach(b => b.addEventListener("click", () => set(g.dataset.opt, b.dataset.v, true))));
+  Object.keys(ATTR).forEach(opt => { const v = params.get(opt); if (v) set(opt, v, false); });
+  const reset = document.querySelector("[data-reset]");
+  if (reset) reset.addEventListener("click", () => Object.keys(ATTR).forEach(opt => set(opt, "", true)));
+})();
+</script>
+</body>
+</html>

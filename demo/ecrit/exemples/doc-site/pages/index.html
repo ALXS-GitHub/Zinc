@@ -1,0 +1,33 @@
+<h1>Vue d'ensemble</h1>
+<p class="zn-lead">La CLI <code>heron</code> donne accès à vos notes Héron depuis le terminal : écrire, chercher, exporter et synchroniser, avec le même chiffrement de bout en bout que les applications mobile et de bureau.</p>
+
+<p>Héron est un outil libre de prise de notes pensé pour fonctionner d'abord hors ligne. Chaque appareil garde toutes les notes dans un coffre local chiffré, et ne parle au serveur de synchronisation que pour échanger des versions déjà chiffrées. La CLI est un appareil comme les autres : elle a son propre coffre, sa propre clé d'appareil, et apparaît dans la liste de vos appareils au même titre qu'un téléphone.</p>
+
+<p>Elle sert surtout à trois choses : écrire vite sans quitter son éditeur, automatiser (sauvegardes, exports, notes générées par un script) et diagnostiquer une synchronisation qui coince. Elle ne remplace pas les applications : elle n'affiche ni les images ni les dessins, seulement le texte et les pièces jointes sous forme de fichiers.</p>
+
+<h2>Comment la CLI s'insère dans Héron</h2>
+<p>Toutes les applications reposent sur la même bibliothèque, <code>heron-core</code>, écrite en Rust. C'est elle qui chiffre, qui range les notes dans le coffre local et qui fusionne les versions concurrentes. Le serveur, <code>héron-sync</code>, ne fait que stocker et diffuser des blobs qu'il ne sait pas lire.</p>
+
+<figure class="zn-figure">
+  <img src="img/architecture.png" alt="Les applications et la CLI passent par heron-core, qui parle à héron-sync par une passerelle ; héron-sync s'appuie sur Postgres et un stockage objet.">
+  <figcaption class="zn-caption"><span class="zn-caption-num">Figure 1.</span>Les appareils chiffrent tout avant l'envoi ; le serveur ne voit jamais une note en clair.</figcaption>
+</figure>
+
+<p>Le schéma se lit de gauche à droite. À gauche, les trois applications partagent le cœur commun et son coffre. Au centre, la passerelle et le serveur de synchronisation, hébergés par Atelier Lumen. À droite, les quelques services tiers utilisés pour les notifications et les e-mails, qui ne reçoivent jamais le contenu d'une note.</p>
+
+<h2>Ce que la CLI garde en local</h2>
+<p>Tout ce que la CLI sait de vos notes tient dans un seul fichier, le coffre local, chiffré avec la clé de l'appareil. Savoir ce qu'il contient aide à comprendre ce qui se passe quand on change d'ordinateur ou quand on réinstalle.</p>
+
+<div class="zn-flow">
+  <div class="zn-flow-sources">
+    <div class="zn-flow-item"><b>Vos notes</b>texte et pièces jointes</div>
+    <div class="zn-flow-item"><b>File d'envoi</b>versions pas encore parties</div>
+    <div class="zn-flow-item"><b>Index de recherche</b>reconstruit à la demande</div>
+  </div>
+  <div class="zn-flow-target"><b>Coffre local</b>SQLite chiffré avec la clé d'appareil</div>
+</div>
+
+<p>Supprimer le coffre n'efface rien sur le serveur : la prochaine synchronisation le reconstruit, à l'exception de la file d'envoi. La clé d'appareil, elle, est rangée à part, dans le trousseau du système ; la perdre oblige à relier de nouveau l'appareil à votre compte, comme expliqué dans <a href="@installation#relier-l-appareil">Installation</a>.</p>
+
+<h2>Par où commencer</h2>
+<p>Pour installer la CLI et la relier à votre compte, commencez par <a href="@installation">Installation</a>. Pour comprendre ce que fait <code>heron sync</code> et comment un conflit se règle, lisez <a href="@synchronisation">Synchronisation</a>. La liste complète des commandes est dans <a href="@commandes">Commandes</a>, et chaque réglage du fichier de configuration est décrit dans <a href="@configuration">Configuration</a>. Si quelque chose ne fonctionne pas, la page <a href="@depannage">Dépannage</a> part des messages d'erreur.</p>

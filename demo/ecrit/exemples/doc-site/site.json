@@ -1,0 +1,13 @@
+{
+  "title": "Héron CLI",
+  "subtitle": "Vos notes chiffrées, depuis le terminal",
+  "mark": "H",
+  "options": {},
+  "output": "single",
+  "nav": [
+    { "group": "Démarrer", "pages": ["index", "installation"] },
+    { "group": "Guides", "pages": ["synchronisation", "depannage"] },
+    { "group": "Référence", "pages": ["commandes", "configuration"] }
+  ],
+  "footer": "Héron CLI 2.4.1 · Atelier Lumen · décembre 2026 · projet et données fictifs, pour la démonstration"
+}

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zinc — démo</title>
+<!-- Accueil de la démo publique (GitHub Pages). Les blocs ds-*, page-layout et page-engine restent vides :
+     scripts/build-site.ts remplace les {{…}} puis les remplit avec le render.py du skill pages.
+     Données fictives uniquement. -->
+<style id="ds-fonts"></style>
+<style id="ds-theme"></style>
+<style id="ds-components"></style>
+<style id="page-layout"></style>
+<style id="page-custom">
+  .page-main.no-numbers { }   /* sections sans numéro (classe lue par le moteur) */
+  .entries { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
+  .entries > li { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-subtle); }
+  .entries > li::marker { content: none; }
+  .entries .entry-title { font-weight: 650; font-size: 16px; }
+  .entries p { margin: 0; font-size: var(--type-doc-small-size); color: var(--text-muted); }
+  .entries .entry-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: auto; padding-top: 6px; font-size: var(--type-doc-small-size); }
+  .entries .shot { display: block; margin: -16px -18px 8px; border-bottom: 1px solid var(--border); border-radius: var(--radius-md) var(--radius-md) 0 0; overflow: hidden; background: var(--surface-muted); aspect-ratio: 16 / 10; }
+  .entries .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .quick { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: var(--type-doc-small-size); }
+  .quick b { color: var(--text-muted); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page">
+  <article class="page-main zn-prose no-numbers">
+
+    <header class="page-hero">
+      <p class="zn-kicker"><b>Démo</b> · design système</p>
+      <h1>Zinc</h1>
+      <p class="zn-lead">Le design système des interfaces d’app, et son annexe écrite pour les documents, les pages, les petites docs, les schémas et les présentations. Tout ce qui suit est construit depuis le dépôt, à chaque mise à jour.</p>
+      <p class="zn-meta"><b>@zinc/ui {{ZINC_VERSION}}</b><span>Écrit {{ECRIT_VERSION}}</span><span>plugin zinc {{PLUGIN_VERSION}}</span><span>commit <code>{{COMMIT}}</code></span><span>{{DATE}}</span></p>
+    </header>
+
+    <div class="zn-callout zn-callout-info"><span class="zn-callout-title">Données fictives</span>
+      <p>Les projets, personnes et chiffres de cette démo sont inventés : « Héron » et « Atelier Lumen » n’existent pas.</p>
+    </div>
+
+    <section>
+      <h2>Interfaces d’app</h2>
+      <p class="section-lead">Les composants React de <code>@zinc/ui</code>, la coquille, le moteur de thème et la couche shadcn.</p>
+      <ul class="entries">
+        <li>
+          <a class="shot" href="app/" aria-hidden="true" tabindex="-1"><!--SHOT:app--></a>
+          <a class="entry-title" href="app/">Démo interactive</a>
+          <p>Une page type dans la coquille, puis chaque composant : boutons, champs, listes, onglets, cartes, chips, menus, interrupteurs.</p>
+          <span class="entry-links"><a href="app/?view=composants">Composants</a><a href="app/?view=theme">Thème et contrastes</a><a href="app/?view=shadcn">shadcn</a></span>
+        </li>
+        <li>
+          <a class="shot" href="app/?view=variantes" aria-hidden="true" tabindex="-1"><!--SHOT:variantes--></a>
+          <a class="entry-title" href="app/?view=variantes">Variantes de style</a>
+          <p>Panneau, Net, Tempéré et Silent côte à côte, en clair et en sombre, avec le même thème de couleur.</p>
+          <span class="entry-links"><a href="app/?variant=net">Net</a><a href="app/?variant=tempere">Tempéré</a><a href="app/?variant=silent">Silent</a><a href="app/?mode=dark">Sombre</a></span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>L’écrit</h2>
+      <p class="section-lead">Tous les composants de l’annexe écrite sur une seule page, avec les réglages d’accent, de neutre, de ton et de thème.</p>
+      <ul class="entries">
+        <li>
+          <a class="shot" href="ecrit/" aria-hidden="true" tabindex="-1"><!--SHOT:ecrit--></a>
+          <a class="entry-title" href="ecrit/">Spécimen de l’écrit</a>
+          <p>Titres, encadrés, badges, code, tableaux, chiffres clés, formules, étapes, schémas en cartes, graphiques, outils des pages.</p>
+          <span class="entry-links"><a href="ecrit/?accent=bleu">Accent bleu</a><a href="ecrit/?tone=epure">Épuré</a><a href="ecrit/?variant=surligneur&amp;neutral=chaud">Surligneur</a><a href="ecrit/#dark">Sombre</a></span>
+        </li>
+      </ul>
+    </section>
+
+    <section id="exemples">
+      <h2>Exemples par support</h2>
+      <p class="section-lead">Un exemple par skill du plugin <code>zinc</code>, rendu au moment de la publication avec la version courante du style.</p>
+      <ul class="entries">
+        <li>
+          <a class="shot" href="exemples/document.html" aria-hidden="true" tabindex="-1"><!--SHOT:document--></a>
+          <a class="entry-title" href="exemples/document.html">Document A4</a>
+          <p>Skill <code>documents</code> : page de garde, sommaire, sections numérotées, figures et tableaux légendés, notes, annexe.</p>
+          <span class="entry-links"><a href="exemples/document.html">HTML</a><a href="exemples/document.pdf">PDF</a></span>
+        </li>
+        <li>
+          <a class="shot" href="exemples/presentation.html" aria-hidden="true" tabindex="-1"><!--SHOT:presentation--></a>
+          <a class="entry-title" href="exemples/presentation.html">Présentation 16:9</a>
+          <p>Skill <code>slides</code> : couverture, intercalaires sombres, notions, chiffres clés, citation, code ; mode présentation.</p>
+          <span class="entry-links"><a href="exemples/presentation.html">HTML</a><a href="exemples/presentation.pdf">PDF</a></span>
+        </li>
+        <li>
+          <a class="shot" href="exemples/doc-site.html" aria-hidden="true" tabindex="-1"><!--SHOT:doc-site--></a>
+          <a class="entry-title" href="exemples/doc-site.html">Doc-site</a>
+          <p>Skill <code>doc-site</code> : la documentation de la CLI <code>heron</code>, avec navigation, recherche, sommaire et mode sombre.</p>
+          <span class="entry-links"><a href="exemples/doc-site.html">Ouvrir</a></span>
+        </li>
+        <li>
+          <a class="shot" href="exemples/schema-architecture.html" aria-hidden="true" tabindex="-1"><!--SHOT:schema-architecture--></a>
+          <a class="entry-title" href="exemples/schema-architecture.html">Schéma d’architecture</a>
+          <p>Skill <code>diagrams</code> : zones titrées, blocs, liens orthogonaux libellés, légende.</p>
+          <span class="entry-links"><a href="exemples/schema-architecture.html">Ouvrir</a></span>
+        </li>
+        <li>
+          <a class="shot" href="exemples/schema-process.html" aria-hidden="true" tabindex="-1"><!--SHOT:schema-process--></a>
+          <a class="entry-title" href="exemples/schema-process.html">Schéma de process</a>
+          <p>Skill <code>diagrams</code> : le parcours d’une note, de l’écriture hors ligne à la synchronisation.</p>
+          <span class="entry-links"><a href="exemples/schema-process.html">Ouvrir</a></span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Utiliser Zinc</h2>
+      <p class="section-lead">Dans une app React, ou par le plugin Claude pour tout ce qui s’écrit.</p>
+      <div class="tabs">
+        <section data-tab="Dans une app">
+          <figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="console">$ bun add @zinc/ui@file:../Zinc</code></pre></figure>
+          <figure class="zn-code"><figcaption class="zn-code-bar"><span>app.css</span><span class="zn-code-lang">css</span></figcaption><pre><code data-lang="css">@import "tailwindcss";
+@import "@zinc/ui/zinc.css";
+@import "@zinc/ui/shadcn.css";</code></pre></figure>
+        </section>
+        <section data-tab="Plugin Claude">
+          <figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Claude Code</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="console">$ /plugin install zinc --marketplace ALXS-GitHub/Zinc</code></pre></figure>
+          <p>Skills : <code>documents</code>, <code>pages</code>, <code>doc-site</code>, <code>diagrams</code>, <code>slides</code>, et <code>app-ui</code> sur demande.</p>
+        </section>
+      </div>
+      <p class="quick"><b>Dépôt</b><a href="https://github.com/ALXS-GitHub/Zinc">GitHub</a><a href="https://github.com/ALXS-GitHub/Zinc/blob/main/docs/guide.md">Guide</a><a href="https://github.com/ALXS-GitHub/Zinc/blob/main/docs/ecrit/guide.md">Guide de l’écrit</a><a href="https://github.com/ALXS-GitHub/Zinc/blob/main/docs/ecrit/catalogue.md">Catalogue des classes</a></p>
+    </section>
+
+    <footer class="page-end"><span>Zinc · démo</span><span>{{DATE}}</span></footer>
+  </article>
+</div>
+<script id="page-engine"></script>
+<script id="page-script"></script>
+</body>
+</html>

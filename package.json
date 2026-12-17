@@ -31,6 +31,7 @@
     "demo": "vite --config demo/vite.config.ts",
     "build:demo": "vite build --config demo/vite.config.ts",
     "build:showcase": "bun scripts/build-showcase.tsx",
+    "site": "bun scripts/build-site.ts",
     "build": "bun run tokens:check && bun run ecrit:check && bun run plugin:check && bun run typecheck && bun test && bun run build:demo && bun run build:showcase",
     "shots": "bun scripts/screenshots.ts",
     "ecrit": "bun scripts/build-ecrit.ts",

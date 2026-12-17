@@ -1,5 +1,7 @@
 import {
+  BookOpen,
   Component,
+  FileText,
   Copy,
   FolderKanban,
   Layers,
@@ -160,6 +162,13 @@ export function App() {
             {v.label}
           </NavItem>
         ))}
+        <SidebarGroupLabel>Écrit</SidebarGroupLabel>
+        <NavItem href="../ecrit/" icon={<FileText />}>
+          Spécimen de l’écrit
+        </NavItem>
+        <NavItem href="../#exemples" icon={<BookOpen />}>
+          Exemples
+        </NavItem>
         <SidebarFooter>
           <SidebarGroupLabel>Style</SidebarGroupLabel>
           <Select value={variant} onValueChange={(v) => setVariant(v as Variant)}>
@@ -200,10 +209,10 @@ export function App() {
 /* ---- Aperçu : une page type dans la coquille --------------------------- */
 
 const PROJECTS: { name: string; path: string; desc: string; status: ChipStatus; label: string; tags: string[] }[] = [
-  { name: "Zorg", path: "~/dev/zorg", desc: "Tickets et kanbans pour tous les projets.", status: "progress", label: "En cours", tags: ["web", "supabase"] },
-  { name: "CortX", path: "~/dev/cortx", desc: "Terminal et agents de développement.", status: "done", label: "En ligne", tags: ["tauri", "rust"] },
-  { name: "PayLedger", path: "~/dev/payledger", desc: "Fiches de paye et suivi des démarches.", status: "blocked", label: "Bloqué", tags: ["local", "sqlite"] },
-  { name: "Souvenirs", path: "~/dev/souvenirs", desc: "Albums photo hors ligne.", status: "open", label: "Ouvert", tags: ["web"] },
+  { name: "Héron", path: "~/dev/heron", desc: "Notes hors ligne, synchronisées et chiffrées.", status: "progress", label: "En cours", tags: ["web", "postgres"] },
+  { name: "Sémaphore", path: "~/dev/semaphore", desc: "Alertes et état des services.", status: "done", label: "En ligne", tags: ["tauri", "rust"] },
+  { name: "Lanterne", path: "~/dev/lanterne", desc: "Lecteur de flux RSS pour liseuse.", status: "blocked", label: "Bloqué", tags: ["local", "sqlite"] },
+  { name: "Boussole", path: "~/dev/boussole", desc: "Itinéraires de randonnée hors ligne.", status: "open", label: "Ouvert", tags: ["web"] },
 ];
 
 function ProjectCard({ p }: { p: (typeof PROJECTS)[number] }) {
@@ -350,7 +359,7 @@ function Components() {
             <Input placeholder="Mon projet" />
           </Field>
           <Field label="Dossier">
-            <Input defaultValue="~/dev/zorg" />
+            <Input defaultValue="~/dev/heron" />
           </Field>
           <Field label="Statut">
             <Select defaultValue="progress">
@@ -473,7 +482,7 @@ function MiniApp({ variant }: { variant: Variant }) {
     <div data-variant={variant === "panneau" ? undefined : variant}>
       <Shell framed>
         <Sidebar aria-label="Navigation de l'exemple">
-          <SidebarBrand>Zorg</SidebarBrand>
+          <SidebarBrand>Héron</SidebarBrand>
           <NavItem href="#" icon={<FolderKanban />} active count={22} onClick={(e) => e.preventDefault()}>
             Projets
           </NavItem>
@@ -494,11 +503,11 @@ function MiniApp({ variant }: { variant: Variant }) {
           </Tabs>
           <Card>
             <CardHeader>
-              <CardTitle>Zorg</CardTitle>
+              <CardTitle>Héron</CardTitle>
               <Spacer />
               <Chip status="progress">En cours</Chip>
             </CardHeader>
-            <CardMeta>~/dev/zorg</CardMeta>
+            <CardMeta>~/dev/heron</CardMeta>
             <CardFooter>
               <Tag>web</Tag>
               <Spacer />

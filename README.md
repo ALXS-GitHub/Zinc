@@ -6,6 +6,7 @@ Le design système des interfaces d'app, et son **annexe écrite** pour les docu
 - **Utiliser Zinc dans une app** : [docs/utilisation.md](docs/utilisation.md) (installation, styles, thème, couche shadcn, profil d'app).
 - **Composants** : [docs/composants/](docs/composants/).
 - **Écrit** (documents, pages, doc-site, schémas) : [docs/ecrit/guide.md](docs/ecrit/guide.md) et le [catalogue des classes](docs/ecrit/catalogue.md).
+- **Démo publique** : https://alxs-github.github.io/Zinc/ (composants d'app et variantes, spécimen de l'écrit, un exemple par skill), reconstruite à chaque poussée sur `main`.
 
 ## En bref
 
@@ -41,7 +42,8 @@ import { Shell, Sidebar, NavItem, Panel, PageHeader, Button, useZincTheme } from
 | `scripts/skills/` | outils communs aux skills (`dstools.py`, coloration Prism, `ecrit.js`), recopiés dans chacun |
 | `scripts/build-plugin.ts` | recopie le paquet Écrit et les outils dans chaque skill d'écriture, le guide et les fiches (`docs/`) dans `app-ui` ; refuse toute couleur en dur dans leurs mises en page |
 | `docs/` | le guide, l'usage, les fiches de composants et de planches |
-| `demo/` | page de démo et test visuel |
+| `demo/` | page de démo et test visuel ; `demo/ecrit/` : sources de la démo publique (accueil, spécimen de l'écrit, exemples fictifs par skill) |
+| `scripts/build-site.ts` | construit la démo publique dans `.site/` : app Vite, puis chaque page et exemple rendu par le script de son skill (style courant) ; publiée par `.github/workflows/pages.yml` |
 | `showcase/` | couverture, planches et aperçus de la vitrine ; `showcase/ecrit/` : planches de l'écrit, rendues avec le vrai paquet |
 | `scripts/build-showcase.tsx` | construit la vitrine dans `.showcase/project/` pour `/design-sync` |
 | `tests/` | contrastes du moteur pour chaque préréglage, neutre et mode |
@@ -54,6 +56,7 @@ import { Shell, Sidebar, NavItem, Panel, PageHeader, Button, useZincTheme } from
 | `bun test` | tests du moteur de thème (contrastes, tons de l'écrit, coloration du code) |
 | `bun run ecrit` | régénère le paquet `ecrit/` après une modification des tokens, des composants ou de l'écrit |
 | `bun run demo` | démo en local |
+| `bun run site` | démo publique dans `.site/` (Python 3 et Chrome requis ; `CHROME_PATH` sinon) — données fictives seulement |
 | `bun run shots` | captures de la démo (après `build:demo`) dans `.showcase/shots/` |
 | `bun run plugin` | recopie le paquet Écrit, les outils communs et les docs des apps dans les skills du plugin |
 | `bun run build` | tokens, paquet Écrit et plugin à jour, typecheck, tests, build de la démo, vitrine |

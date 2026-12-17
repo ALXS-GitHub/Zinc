@@ -1,0 +1,74 @@
+<h1>Commandes</h1>
+<p class="zn-lead">Toutes les commandes de <code>heron</code>, rangées par usage, avec leurs options principales et un exemple pour chacune des plus courantes.</p>
+
+<p>Les commandes suivent toutes la même forme : <code>heron &lt;commande&gt; [arguments] [options]</code>. Une note se désigne par son identifiant court, affiché par <code>heron list</code>, ou par son titre exact entre guillemets. Toute commande accepte <code>--help</code>, qui affiche ses options sans rien exécuter.</p>
+
+<h2>Écrire et lire</h2>
+<p>Ces commandes travaillent sur le coffre local et fonctionnent sans réseau. Celles qui modifient une note déclenchent une synchronisation à la fin, sauf si <code>auto</code> est désactivé dans la <a href="@configuration#synchronisation">configuration</a>.</p>
+
+<table class="zn-table">
+  <thead><tr><th>Commande</th><th>Ce qu'elle fait</th><th>Options utiles</th></tr></thead>
+  <tbody>
+    <tr><td><code>heron new</code></td><td>crée une note et l'ouvre dans l'éditeur</td><td><code>--tag</code>, <code>--stdin</code></td></tr>
+    <tr><td><code>heron edit</code></td><td>ouvre une note existante dans l'éditeur</td><td><code>--readonly</code></td></tr>
+    <tr><td><code>heron list</code></td><td>liste les notes, les plus récentes d'abord</td><td><code>--tag</code>, <code>--limit</code></td></tr>
+    <tr><td><code>heron search</code></td><td>recherche plein texte dans le coffre local</td><td><code>--tag</code>, <code>--json</code></td></tr>
+    <tr><td><code>heron export</code></td><td>exporte des notes en clair, en Markdown ou en JSON</td><td><code>--format</code>, <code>--out</code></td></tr>
+  </tbody>
+</table>
+
+<p>Par exemple, pour retrouver les notes d'un projet puis les exporter dans un dossier :</p>
+<figure class="zn-code zn-code-term">
+  <figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption>
+  <pre><code data-lang="bash">$ heron search "facture" --tag atelier
+a3f9  Facture imprimeur        atelier · compta    12 déc. 2026
+7c21  Devis reliure            atelier             4 déc. 2026
+$ heron export --tag atelier --format md --out ~/exports/atelier
+2 notes exportées en clair dans ~/exports/atelier</code></pre>
+</figure>
+<p>Un export est en clair : il sort du chiffrement de Héron. Rangez-le à un endroit dont vous maîtrisez l'accès, et supprimez-le quand il n'est plus utile.</p>
+
+<p>L'éditeur utilisé par <code>new</code> et <code>edit</code> est celui de la section <code>[editor]</code> de la configuration, ou à défaut celui de la variable <code>EDITOR</code>. La note s'ouvre comme un simple fichier texte, déchiffré dans un dossier temporaire réservé à votre utilisateur ; à la fermeture de l'éditeur, la CLI chiffre le nouveau contenu, crée une version et efface le fichier temporaire. Si l'éditeur se ferme sans enregistrer, aucune version n'est créée.</p>
+
+<h2>Synchroniser</h2>
+<p>Ces commandes parlent au serveur. Leur fonctionnement détaillé, avec le traitement des conflits, est expliqué dans <a href="@synchronisation">Synchronisation</a>.</p>
+
+<table class="zn-table">
+  <thead><tr><th>Commande</th><th>Ce qu'elle fait</th><th>Options utiles</th></tr></thead>
+  <tbody>
+    <tr><td><code>heron sync</code></td><td>envoie la file d'envoi et récupère les nouvelles versions</td><td><code>--watch</code>, <code>--dry-run</code></td></tr>
+    <tr><td><code>heron status</code></td><td>résume l'état de l'appareil, du coffre et de la file</td><td><code>--json</code></td></tr>
+    <tr><td><code>heron queue</code></td><td>exporte ou réimporte la file d'envoi</td><td><code>export</code>, <code>import</code></td></tr>
+    <tr><td><code>heron vault rebuild</code></td><td>reconstruit le coffre local depuis le serveur</td><td><code>--keep-old</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Appareils et sécurité</h2>
+<p>Les dernières commandes gèrent ce qui protège vos notes : la clé de l'appareil, la liste des appareils reliés au compte et la phrase de récupération. Elles demandent une confirmation avant toute action irréversible.</p>
+
+<table class="zn-table">
+  <thead><tr><th>Commande</th><th>Ce qu'elle fait</th><th>Options utiles</th></tr></thead>
+  <tbody>
+    <tr><td><code>heron init</code></td><td>crée le coffre local et la clé d'appareil</td><td><code>--name</code></td></tr>
+    <tr><td><code>heron login</code></td><td>relie l'appareil à un compte par un code</td><td><code>--new-account</code></td></tr>
+    <tr><td><code>heron devices</code></td><td>liste ou révoque les appareils du compte</td><td><code>list</code>, <code>revoke</code></td></tr>
+    <tr><td><code>heron key backup</code></td><td>affiche ou renouvelle la phrase de récupération</td><td><code>--rotate</code></td></tr>
+    <tr><td><code>heron doctor</code></td><td>vérifie l'installation de bout en bout</td><td><code>--report</code></td></tr>
+  </tbody>
+</table>
+
+<div class="zn-callout zn-callout-warning"><span class="zn-callout-title">Révoquer un appareil perdu</span><p><code>heron devices revoke</code> coupe l'accès de l'appareil au serveur, mais ne peut pas effacer les notes déjà présentes sur lui. Si un téléphone est volé, révoquez-le sans attendre, puis changez la phrase de récupération avec <code>heron key backup --rotate</code>.</p></div>
+
+<h2>Options communes</h2>
+<p>Quelques options valent pour toutes les commandes. Elles priment sur le fichier de configuration et sur les variables d'environnement.</p>
+<table class="zn-table">
+  <thead><tr><th>Option</th><th>Effet</th></tr></thead>
+  <tbody>
+    <tr><td><code>--config &lt;fichier&gt;</code></td><td>utilise un autre fichier de configuration</td></tr>
+    <tr><td><code>--offline</code></td><td>n'essaie pas de joindre le serveur</td></tr>
+    <tr><td><code>--json</code></td><td>sortie lisible par un programme, quand la commande l'accepte</td></tr>
+    <tr><td><code>-q</code>, <code>--quiet</code></td><td>n'affiche que les erreurs</td></tr>
+  </tbody>
+</table>
+
+<p>Pour un script, préférez toujours l'option <code>--json</code> à la lecture de la sortie normale : le texte affiché peut changer d'une version à l'autre, alors que le format JSON est stable au sein d'une même version majeure.</p>

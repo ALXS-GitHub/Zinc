@@ -1,0 +1,1454 @@
+<!doctype html>
+<html data-ds-version="0.4.0" lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Architecture de Héron · Schéma</title>
+<style id="diagram-theme">
+/* Zinc · Écrit 0.4.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin */
+/* Zinc · Écrit 0.4.0 — thème des documents autonomes. Généré par scripts/build-ecrit.ts depuis tokens.json
+   et le moteur de thème. Ne pas modifier : modifier le dépôt Zinc. */
+
+/* Clair : neutre ardoise, accent jaune. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef1f6;
+  --surface: #ffffff;
+  --surface-subtle: #f9fafc;
+  --surface-muted: #f1f4f7;
+  --surface-sunken: #ebeef2;
+  --border: #e0e3e7;
+  --border-strong: #ced1d5;
+  --border-control: #888b8e;
+  --text: #1b1e23;
+  --text-soft: #3a3e44;
+  --text-muted: #595d61;
+  --text-faint: #6a6d71;
+  --accent: #f5c518;
+  --accent-hover: #dfb200;
+  --accent-soft: #f5c51833;
+  --accent-text: #856900;
+  --on-accent: #1e1500;
+  --focus-ring: #856900;
+  --accent-mark: #e9ba00;
+  --accent-tint: #fff2cf;
+  --accent-line: #f5da8c;
+  --accent-ink: #795f02;
+  --danger: #dc2626;
+  --on-danger: #ffffff;
+  --success: #15803d;
+  --warning: #c2410c;
+  --info: #2563eb;
+  --success-tint: #eaf6ee;
+  --success-line: #bfdfc9;
+  --success-ink: #166534;
+  --warning-tint: #fdeee5;
+  --warning-line: #f3c9ae;
+  --warning-ink: #9a3412;
+  --danger-tint: #fdecec;
+  --danger-line: #f2c0c0;
+  --danger-ink: #b91c1c;
+  --info-tint: #eaf1fd;
+  --info-line: #c3d4f5;
+  --info-ink: #1d4ed8;
+  --code-keyword: #7c3aed;
+  --code-string: #8a6d00;
+  --code-number: #b45309;
+  --code-function: #1d4ed8;
+  --code-type: #0f766e;
+  --code-comment: #6a6d71;
+  --series-1: #e5ad00;
+  --series-2: #4361a8;
+  --series-3: #0f9480;
+  --series-4: #cc5a3a;
+  --series-5: #8061bd;
+  --series-context: #cdd1d6;
+  --schema-data-tint: #e4f4ee;
+  --schema-data-line: #1e6b5d;
+  --schema-data-ink: #1e6b5d;
+  --schema-ai-tint: #f3eefe;
+  --schema-ai-line: #7c3aed;
+  --schema-ai-ink: #6d28d9;
+  --schema-todo-tint: #fff6ed;
+  --schema-todo-line: #b45309;
+  --schema-todo-ink: #a3480a;
+  --code-bg: #ffffff;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-pop: 0 8px 24px -8px rgba(16, 24, 40, 0.18), 0 2px 6px -2px rgba(16, 24, 40, 0.08);
+}
+
+/* Accents préréglés : <html data-accent="bleu">. */
+:root[data-accent="teal"] {
+  --accent: #0f766e;
+  --accent-hover: #006059;
+  --accent-soft: #0f766e1a;
+  --accent-text: #0f766e;
+  --on-accent: #ffffff;
+  --focus-ring: #0f766e;
+  --accent-mark: #0f766e;
+  --accent-tint: #dff9f6;
+  --accent-line: #b6e7e1;
+  --accent-ink: #386661;
+}
+
+:root[data-accent="bleu"] {
+  --accent: #2563eb;
+  --accent-hover: #0f4cd3;
+  --accent-soft: #2563eb1a;
+  --accent-text: #2563eb;
+  --on-accent: #ffffff;
+  --focus-ring: #2563eb;
+  --accent-mark: #2563eb;
+  --accent-tint: #edf3ff;
+  --accent-line: #cadcff;
+  --accent-ink: #3d63b0;
+}
+
+:root[data-accent="violet"] {
+  --accent: #6d28d9;
+  --accent-hover: #5a00be;
+  --accent-soft: #6d28d91a;
+  --accent-text: #6d28d9;
+  --on-accent: #ffffff;
+  --focus-ring: #6d28d9;
+  --accent-mark: #6d28d9;
+  --accent-tint: #f3f1ff;
+  --accent-line: #dcd5ff;
+  --accent-ink: #5c429f;
+}
+
+:root[data-accent="vert"] {
+  --accent: #15803d;
+  --accent-hover: #006a2e;
+  --accent-soft: #15803d1a;
+  --accent-text: #0f7d3a;
+  --on-accent: #ffffff;
+  --focus-ring: #15803d;
+  --accent-mark: #15803d;
+  --accent-tint: #defce3;
+  --accent-line: #b5ecbf;
+  --accent-ink: #396b45;
+}
+
+:root[data-accent="rose"] {
+  --accent: #be185d;
+  --accent-hover: #a0004b;
+  --accent-soft: #be185d1a;
+  --accent-text: #be185d;
+  --on-accent: #ffffff;
+  --focus-ring: #be185d;
+  --accent-mark: #be185d;
+  --accent-tint: #ffeef1;
+  --accent-line: #ffccd7;
+  --accent-ink: #953f58;
+}
+
+:root[data-accent="graphite"] {
+  --accent: #27272a;
+  --accent-hover: #171719;
+  --accent-soft: #27272a1a;
+  --accent-text: #27272a;
+  --on-accent: #ffffff;
+  --focus-ring: #27272a;
+  --accent-mark: #27272a;
+  --accent-tint: #f2f2f4;
+  --accent-line: #dbdbde;
+  --accent-ink: #1f1f20;
+}
+
+/* Neutres : <html data-neutral="chaud"> (thème Surligneur) ou "pur". */
+:root[data-neutral="pur"] {
+  --bg: #f1f1f1;
+  --surface: #ffffff;
+  --surface-subtle: #fafafa;
+  --surface-muted: #f3f3f3;
+  --surface-sunken: #eeeeee;
+  --border: #e3e3e3;
+  --border-strong: #d1d1d1;
+  --border-control: #8a8a8a;
+  --text: #1e1e1e;
+  --text-soft: #3e3e3e;
+  --text-muted: #5c5c5c;
+  --text-faint: #6d6d6d;
+  --code-bg: #ffffff;
+}
+
+:root[data-neutral="chaud"] {
+  --bg: #f5f0ea;
+  --surface: #ffffff;
+  --surface-subtle: #fcfaf7;
+  --surface-muted: #f7f3ee;
+  --surface-sunken: #f1ede8;
+  --border: #e6e2dd;
+  --border-strong: #d4d0cb;
+  --border-control: #8e8a85;
+  --text: #231d17;
+  --text-soft: #433c35;
+  --text-muted: #615b55;
+  --text-faint: #716c67;
+  --code-bg: #ffffff;
+}
+
+/* Sombre, à l'écran seulement : selon l'appareil, ou forcé par <html data-mode="dark">, ou un bloc data-theme="dark". */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-mode="light"]) {
+    color-scheme: dark;
+    --bg: #0a0c10;
+    --surface: #15171b;
+    --surface-subtle: #181b1f;
+    --surface-muted: #1d2023;
+    --surface-sunken: #090b0e;
+    --border: #292c30;
+    --border-strong: #393c40;
+    --border-control: #696c70;
+    --text: #edeef0;
+    --text-soft: #c9cbce;
+    --text-muted: #abaeb2;
+    --text-faint: #8b8e91;
+    --accent: #facc15;
+    --accent-hover: #e4b900;
+    --accent-soft: #facc1526;
+    --accent-text: #facc15;
+    --on-accent: #1d1500;
+    --focus-ring: #facc15;
+    --accent-mark: #facc15;
+    --accent-tint: #221c0b;
+    --accent-line: #4c3e13;
+    --accent-ink: #fcd34a;
+    --danger: #f87171;
+    --on-danger: #1f0707;
+    --success: #4ade80;
+    --warning: #fb923c;
+    --info: #60a5fa;
+    --success-tint: #0f2117;
+    --success-line: #1f4a31;
+    --success-ink: #4ade80;
+    --warning-tint: #26170c;
+    --warning-line: #5a3218;
+    --warning-ink: #fb923c;
+    --danger-tint: #261111;
+    --danger-line: #5c2626;
+    --danger-ink: #f87171;
+    --info-tint: #0f1a2b;
+    --info-line: #1e3a5f;
+    --info-ink: #60a5fa;
+    --code-keyword: #c4a5ff;
+    --code-string: #f2cf63;
+    --code-number: #f4a35e;
+    --code-function: #7fb0ff;
+    --code-type: #5eead4;
+    --code-comment: #8b8e91;
+    --series-1: #facc15;
+    --series-2: #7b97d6;
+    --series-3: #2fbfa6;
+    --series-4: #e0795a;
+    --series-5: #a58ae0;
+    --series-context: #43464b;
+    --schema-data-tint: #0d2420;
+    --schema-data-line: #3fa58f;
+    --schema-data-ink: #6ee7c8;
+    --schema-ai-tint: #1e1533;
+    --schema-ai-line: #9f7aea;
+    --schema-ai-ink: #c4a5ff;
+    --schema-todo-tint: #26180b;
+    --schema-todo-line: #d97706;
+    --schema-todo-ink: #f4a35e;
+    --code-bg: #090b0e;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-pop: 0 12px 32px -8px rgba(0, 0, 0, 0.6), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
+  }
+  :root[data-accent="teal"]:not([data-mode="light"]) {
+    --accent: #2dd4bf;
+    --accent-hover: #00c0ac;
+    --accent-soft: #2dd4bf26;
+    --accent-text: #2dd4bf;
+    --on-accent: #001b17;
+    --focus-ring: #2dd4bf;
+    --accent-mark: #2dd4bf;
+    --accent-tint: #0f211e;
+    --accent-line: #1f4842;
+    --accent-ink: #6ff1dd;
+  }
+  :root[data-accent="bleu"]:not([data-mode="light"]) {
+    --accent: #60a5fa;
+    --accent-hover: #4d92e5;
+    --accent-soft: #60a5fa26;
+    --accent-text: #60a5fa;
+    --on-accent: #05162c;
+    --focus-ring: #60a5fa;
+    --accent-mark: #60a5fa;
+    --accent-tint: #151e29;
+    --accent-line: #2d415b;
+    --accent-ink: #bddaff;
+  }
+  :root[data-accent="violet"]:not([data-mode="light"]) {
+    --accent: #a78bfa;
+    --accent-hover: #9578e5;
+    --accent-soft: #a78bfa26;
+    --accent-text: #a78bfa;
+    --on-accent: #17112a;
+    --focus-ring: #a78bfa;
+    --accent-mark: #a78bfa;
+    --accent-tint: #1d1a29;
+    --accent-line: #413a5b;
+    --accent-ink: #d9d0ff;
+  }
+  :root[data-accent="vert"]:not([data-mode="light"]) {
+    --accent: #4ade80;
+    --accent-hover: #2eca6d;
+    --accent-soft: #4ade8026;
+    --accent-text: #4ade80;
+    --on-accent: #011c0a;
+    --focus-ring: #4ade80;
+    --accent-mark: #4ade80;
+    --accent-tint: #112115;
+    --accent-line: #224a2e;
+    --accent-ink: #7af6a0;
+  }
+  :root[data-accent="rose"]:not([data-mode="light"]) {
+    --accent: #f472b6;
+    --accent-hover: #df5fa3;
+    --accent-soft: #f472b626;
+    --accent-text: #f472b6;
+    --on-accent: #260b19;
+    --focus-ring: #f472b6;
+    --accent-mark: #f472b6;
+    --accent-tint: #28171f;
+    --accent-line: #593145;
+    --accent-ink: #ffc4df;
+  }
+  :root[data-accent="graphite"]:not([data-mode="light"]) {
+    --accent: #e4e4e7;
+    --accent-hover: #d0d0d3;
+    --accent-soft: #e4e4e726;
+    --accent-text: #e4e4e7;
+    --on-accent: #161618;
+    --focus-ring: #e4e4e7;
+    --accent-mark: #e4e4e7;
+    --accent-tint: #1d1d1d;
+    --accent-line: #404040;
+    --accent-ink: #e4e4e7;
+  }
+  :root[data-neutral="pur"]:not([data-mode="light"]) {
+    --bg: #0c0c0c;
+    --surface: #171717;
+    --surface-subtle: #1b1b1b;
+    --surface-muted: #1f1f1f;
+    --surface-sunken: #0b0b0b;
+    --border: #2b2b2b;
+    --border-strong: #3c3c3c;
+    --border-control: #6c6c6c;
+    --text: #eeeeee;
+    --text-soft: #cbcbcb;
+    --text-muted: #aeaeae;
+    --text-faint: #8d8d8d;
+    --code-bg: #0b0b0b;
+  }
+  :root[data-neutral="chaud"]:not([data-mode="light"]) {
+    --bg: #0f0b07;
+    --surface: #1b1612;
+    --surface-subtle: #1f1a15;
+    --surface-muted: #231e1a;
+    --surface-sunken: #0e0a07;
+    --border: #2f2a25;
+    --border-strong: #403b36;
+    --border-control: #6f6b66;
+    --text: #f0eeec;
+    --text-soft: #cecac7;
+    --text-muted: #b1ada9;
+    --text-faint: #918d88;
+    --code-bg: #0e0a07;
+  }
+}
+@media screen {
+  :root[data-mode="dark"],
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a0c10;
+    --surface: #15171b;
+    --surface-subtle: #181b1f;
+    --surface-muted: #1d2023;
+    --surface-sunken: #090b0e;
+    --border: #292c30;
+    --border-strong: #393c40;
+    --border-control: #696c70;
+    --text: #edeef0;
+    --text-soft: #c9cbce;
+    --text-muted: #abaeb2;
+    --text-faint: #8b8e91;
+    --accent: #facc15;
+    --accent-hover: #e4b900;
+    --accent-soft: #facc1526;
+    --accent-text: #facc15;
+    --on-accent: #1d1500;
+    --focus-ring: #facc15;
+    --accent-mark: #facc15;
+    --accent-tint: #221c0b;
+    --accent-line: #4c3e13;
+    --accent-ink: #fcd34a;
+    --danger: #f87171;
+    --on-danger: #1f0707;
+    --success: #4ade80;
+    --warning: #fb923c;
+    --info: #60a5fa;
+    --success-tint: #0f2117;
+    --success-line: #1f4a31;
+    --success-ink: #4ade80;
+    --warning-tint: #26170c;
+    --warning-line: #5a3218;
+    --warning-ink: #fb923c;
+    --danger-tint: #261111;
+    --danger-line: #5c2626;
+    --danger-ink: #f87171;
+    --info-tint: #0f1a2b;
+    --info-line: #1e3a5f;
+    --info-ink: #60a5fa;
+    --code-keyword: #c4a5ff;
+    --code-string: #f2cf63;
+    --code-number: #f4a35e;
+    --code-function: #7fb0ff;
+    --code-type: #5eead4;
+    --code-comment: #8b8e91;
+    --series-1: #facc15;
+    --series-2: #7b97d6;
+    --series-3: #2fbfa6;
+    --series-4: #e0795a;
+    --series-5: #a58ae0;
+    --series-context: #43464b;
+    --schema-data-tint: #0d2420;
+    --schema-data-line: #3fa58f;
+    --schema-data-ink: #6ee7c8;
+    --schema-ai-tint: #1e1533;
+    --schema-ai-line: #9f7aea;
+    --schema-ai-ink: #c4a5ff;
+    --schema-todo-tint: #26180b;
+    --schema-todo-line: #d97706;
+    --schema-todo-ink: #f4a35e;
+    --code-bg: #090b0e;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-pop: 0 12px 32px -8px rgba(0, 0, 0, 0.6), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
+  }
+  :root[data-accent="teal"][data-mode="dark"] {
+    --accent: #2dd4bf;
+    --accent-hover: #00c0ac;
+    --accent-soft: #2dd4bf26;
+    --accent-text: #2dd4bf;
+    --on-accent: #001b17;
+    --focus-ring: #2dd4bf;
+    --accent-mark: #2dd4bf;
+    --accent-tint: #0f211e;
+    --accent-line: #1f4842;
+    --accent-ink: #6ff1dd;
+  }
+  :root[data-accent="bleu"][data-mode="dark"] {
+    --accent: #60a5fa;
+    --accent-hover: #4d92e5;
+    --accent-soft: #60a5fa26;
+    --accent-text: #60a5fa;
+    --on-accent: #05162c;
+    --focus-ring: #60a5fa;
+    --accent-mark: #60a5fa;
+    --accent-tint: #151e29;
+    --accent-line: #2d415b;
+    --accent-ink: #bddaff;
+  }
+  :root[data-accent="violet"][data-mode="dark"] {
+    --accent: #a78bfa;
+    --accent-hover: #9578e5;
+    --accent-soft: #a78bfa26;
+    --accent-text: #a78bfa;
+    --on-accent: #17112a;
+    --focus-ring: #a78bfa;
+    --accent-mark: #a78bfa;
+    --accent-tint: #1d1a29;
+    --accent-line: #413a5b;
+    --accent-ink: #d9d0ff;
+  }
+  :root[data-accent="vert"][data-mode="dark"] {
+    --accent: #4ade80;
+    --accent-hover: #2eca6d;
+    --accent-soft: #4ade8026;
+    --accent-text: #4ade80;
+    --on-accent: #011c0a;
+    --focus-ring: #4ade80;
+    --accent-mark: #4ade80;
+    --accent-tint: #112115;
+    --accent-line: #224a2e;
+    --accent-ink: #7af6a0;
+  }
+  :root[data-accent="rose"][data-mode="dark"] {
+    --accent: #f472b6;
+    --accent-hover: #df5fa3;
+    --accent-soft: #f472b626;
+    --accent-text: #f472b6;
+    --on-accent: #260b19;
+    --focus-ring: #f472b6;
+    --accent-mark: #f472b6;
+    --accent-tint: #28171f;
+    --accent-line: #593145;
+    --accent-ink: #ffc4df;
+  }
+  :root[data-accent="graphite"][data-mode="dark"] {
+    --accent: #e4e4e7;
+    --accent-hover: #d0d0d3;
+    --accent-soft: #e4e4e726;
+    --accent-text: #e4e4e7;
+    --on-accent: #161618;
+    --focus-ring: #e4e4e7;
+    --accent-mark: #e4e4e7;
+    --accent-tint: #1d1d1d;
+    --accent-line: #404040;
+    --accent-ink: #e4e4e7;
+  }
+  :root[data-neutral="pur"][data-mode="dark"] {
+    --bg: #0c0c0c;
+    --surface: #171717;
+    --surface-subtle: #1b1b1b;
+    --surface-muted: #1f1f1f;
+    --surface-sunken: #0b0b0b;
+    --border: #2b2b2b;
+    --border-strong: #3c3c3c;
+    --border-control: #6c6c6c;
+    --text: #eeeeee;
+    --text-soft: #cbcbcb;
+    --text-muted: #aeaeae;
+    --text-faint: #8d8d8d;
+    --code-bg: #0b0b0b;
+  }
+  :root[data-neutral="chaud"][data-mode="dark"] {
+    --bg: #0f0b07;
+    --surface: #1b1612;
+    --surface-subtle: #1f1a15;
+    --surface-muted: #231e1a;
+    --surface-sunken: #0e0a07;
+    --border: #2f2a25;
+    --border-strong: #403b36;
+    --border-control: #6f6b66;
+    --text: #f0eeec;
+    --text-soft: #cecac7;
+    --text-muted: #b1ada9;
+    --text-faint: #918d88;
+    --code-bg: #0e0a07;
+  }
+}
+
+/* Style : espacements, coins, hauteurs, mesures, polices, échelles typographiques. */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+  --control-sm: 28px;
+  --control-md: 32px;
+  --control-lg: 36px;
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --chip-height: 22px;
+  --tag-height: 20px;
+  --checkbox-size: 16px;
+  --switch-width: 32px;
+  --switch-height: 18px;
+  --sidebar-width: 232px;
+  --shell-gap: 6px;
+  --rail-width: 56px;
+  --header-height: 48px;
+  --content-max: 1120px;
+  --list-pane-width: 360px;
+  --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Hanken Grotesk Variable", "Hanken Grotesk", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans-tempere: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display-tempere: "Outfit Variable", Outfit, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-surligneur: "Figtree Variable", Figtree, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --type-display-family: var(--font-display);
+  --type-display-size: 22px;
+  --type-display-line: 28px;
+  --type-display-weight: 600;
+  --type-display-tracking: -0.01em;
+  --type-title-family: var(--font-sans);
+  --type-title-size: 15px;
+  --type-title-line: 20px;
+  --type-title-weight: 600;
+  --type-title-tracking: 0;
+  --type-body-family: var(--font-sans);
+  --type-body-size: 13.5px;
+  --type-body-line: 20px;
+  --type-body-weight: 400;
+  --type-body-tracking: 0;
+  --type-label-family: var(--font-sans);
+  --type-label-size: 13px;
+  --type-label-line: 18px;
+  --type-label-weight: 500;
+  --type-label-tracking: 0;
+  --type-caption-family: var(--font-sans);
+  --type-caption-size: 12px;
+  --type-caption-line: 16px;
+  --type-caption-weight: 400;
+  --type-caption-tracking: 0;
+  --type-eyebrow-family: var(--font-sans);
+  --type-eyebrow-size: 11px;
+  --type-eyebrow-line: 14px;
+  --type-eyebrow-weight: 600;
+  --type-eyebrow-tracking: 0.06em;
+  --type-code-family: var(--font-mono);
+  --type-code-size: 12.5px;
+  --type-code-line: 18px;
+  --type-code-weight: 400;
+  --type-code-tracking: 0;
+  --type-doc-title-family: var(--font-display);
+  --type-doc-title-size: 40px;
+  --type-doc-title-line: 1.1;
+  --type-doc-title-weight: 750;
+  --type-doc-title-tracking: -0.025em;
+  --type-doc-section-family: var(--font-sans);
+  --type-doc-section-size: 22px;
+  --type-doc-section-line: 1.25;
+  --type-doc-section-weight: 700;
+  --type-doc-section-tracking: -0.015em;
+  --type-doc-subsection-family: var(--font-sans);
+  --type-doc-subsection-size: 16.5px;
+  --type-doc-subsection-line: 1.3;
+  --type-doc-subsection-weight: 700;
+  --type-doc-subsection-tracking: 0;
+  --type-doc-lead-family: var(--font-sans);
+  --type-doc-lead-size: 18px;
+  --type-doc-lead-line: 1.5;
+  --type-doc-lead-weight: 400;
+  --type-doc-lead-tracking: 0;
+  --type-doc-body-family: var(--font-sans);
+  --type-doc-body-size: 15px;
+  --type-doc-body-line: 1.62;
+  --type-doc-body-weight: 400;
+  --type-doc-body-tracking: 0;
+  --type-doc-small-family: var(--font-sans);
+  --type-doc-small-size: 13px;
+  --type-doc-small-line: 1.5;
+  --type-doc-small-weight: 400;
+  --type-doc-small-tracking: 0;
+  --type-doc-code-family: var(--font-mono);
+  --type-doc-code-size: 13px;
+  --type-doc-code-line: 1.65;
+  --type-doc-code-weight: 400;
+  --type-doc-code-tracking: 0;
+  --type-print-body-family: var(--font-sans);
+  --type-print-body-size: 14px;
+  --type-print-body-line: 1.5;
+  --type-print-body-weight: 400;
+  --type-print-body-tracking: 0;
+  --type-print-section-family: var(--font-sans);
+  --type-print-section-size: 21px;
+  --type-print-section-line: 1.25;
+  --type-print-section-weight: 700;
+  --type-print-section-tracking: -0.015em;
+}
+
+[data-variant="net"] {
+  --radius-lg: 10px;
+  --type-display-family: var(--font-display);
+  --type-title-family: var(--font-sans);
+  --type-body-family: var(--font-sans);
+  --type-label-family: var(--font-sans);
+  --type-caption-family: var(--font-sans);
+  --type-eyebrow-family: var(--font-sans);
+  --type-code-family: var(--font-mono);
+  --type-doc-title-family: var(--font-display);
+  --type-doc-section-family: var(--font-sans);
+  --type-doc-subsection-family: var(--font-sans);
+  --type-doc-lead-family: var(--font-sans);
+  --type-doc-body-family: var(--font-sans);
+  --type-doc-small-family: var(--font-sans);
+  --type-doc-code-family: var(--font-mono);
+  --type-print-body-family: var(--font-sans);
+  --type-print-section-family: var(--font-sans);
+}
+
+[data-variant="tempere"] {
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --font-sans: var(--font-sans-tempere);
+  --font-display: var(--font-display-tempere);
+  --type-display-family: var(--font-display);
+  --type-title-family: var(--font-sans);
+  --type-body-family: var(--font-sans);
+  --type-label-family: var(--font-sans);
+  --type-caption-family: var(--font-sans);
+  --type-eyebrow-family: var(--font-sans);
+  --type-code-family: var(--font-mono);
+  --type-doc-title-family: var(--font-display);
+  --type-doc-section-family: var(--font-sans);
+  --type-doc-subsection-family: var(--font-sans);
+  --type-doc-lead-family: var(--font-sans);
+  --type-doc-body-family: var(--font-sans);
+  --type-doc-small-family: var(--font-sans);
+  --type-doc-code-family: var(--font-mono);
+  --type-print-body-family: var(--font-sans);
+  --type-print-section-family: var(--font-sans);
+}
+
+[data-variant="silent"] {
+  --radius-lg: 10px;
+  --control-sm: 24px;
+  --control-md: 28px;
+  --control-lg: 32px;
+  --sidebar-width: 208px;
+  --icon-md: 15px;
+  --type-display-size: 18px;
+  --type-display-line: 24px;
+  --type-body-size: 13px;
+  --type-eyebrow-size: 11.5px;
+  --type-eyebrow-weight: 500;
+  --type-eyebrow-tracking: 0;
+  --type-display-family: var(--font-display);
+  --type-title-family: var(--font-sans);
+  --type-body-family: var(--font-sans);
+  --type-label-family: var(--font-sans);
+  --type-caption-family: var(--font-sans);
+  --type-eyebrow-family: var(--font-sans);
+  --type-code-family: var(--font-mono);
+  --type-doc-title-family: var(--font-display);
+  --type-doc-section-family: var(--font-sans);
+  --type-doc-subsection-family: var(--font-sans);
+  --type-doc-lead-family: var(--font-sans);
+  --type-doc-body-family: var(--font-sans);
+  --type-doc-small-family: var(--font-sans);
+  --type-doc-code-family: var(--font-mono);
+  --type-print-body-family: var(--font-sans);
+  --type-print-section-family: var(--font-sans);
+}
+
+[data-variant="surligneur"] {
+  --radius-lg: 8px;
+  --font-sans: var(--font-surligneur);
+  --font-display: var(--font-surligneur);
+  --type-display-family: var(--font-display);
+  --type-title-family: var(--font-sans);
+  --type-body-family: var(--font-sans);
+  --type-label-family: var(--font-sans);
+  --type-caption-family: var(--font-sans);
+  --type-eyebrow-family: var(--font-sans);
+  --type-code-family: var(--font-mono);
+  --type-doc-title-family: var(--font-display);
+  --type-doc-section-family: var(--font-sans);
+  --type-doc-subsection-family: var(--font-sans);
+  --type-doc-lead-family: var(--font-sans);
+  --type-doc-body-family: var(--font-sans);
+  --type-doc-small-family: var(--font-sans);
+  --type-doc-code-family: var(--font-mono);
+  --type-print-body-family: var(--font-sans);
+  --type-print-section-family: var(--font-sans);
+}
+</style>
+<style id="diagram-css">
+/* ── diagrams · composants ───────────────────────────────────────────────────────
+   Source unique : assets/diagram.css. Réinjecté dans le modèle et les exemples par scripts/sync.py.
+   Les couleurs, polices, coins et ombres sont les tokens de Zinc · Écrit (bloc diagram-theme, copié dans
+   assets/design/ par bun run plugin, dans le dépôt Zinc) : ici, uniquement des var(--…), aucune valeur en dur.
+   Deux styles : S1J par défaut (traits fins, sobre, pour l'écrit) ; SJ avec <html data-schema="sj"> (traits
+   marqués, texte plus grand, pour lire de loin ou projeter). Police : Hanken Grotesk dans les deux.
+   Dans un schéma, ne modifie pas ce bloc : mets tes réglages dans le <style> « réglages ». */
+:root, [data-theme] {
+  /* S1J : les mesures et couleurs de trait du style par défaut */
+  --dg-ink: var(--text-soft);              /* contour d'un bloc, liens */
+  --dg-node-bw: 1.1px;                     /* épaisseur du contour d'un bloc */
+  --dg-fill-bw: 1.25px;                    /* contour d'un bloc teinté */
+  --dg-node-r: var(--radius-sm);
+  --dg-zone-r: var(--radius-md);
+  --dg-zone-bg: var(--surface-muted);
+  --dg-zone-bd: transparent;
+  --dg-ext-bd: color-mix(in srgb, var(--border-control) 45%, var(--border-strong));
+  --dg-shadow: none;
+  --dg-wire: 1.1px;
+  --dg-title-size: 10.5px; --dg-title-weight: 650; --dg-title-track: .07em; --dg-title-ico: 16px;
+  --dg-name-size: 12.5px; --dg-name-weight: 650;
+  --dg-small-size: 11px;
+  --dg-label-size: 10.5px;
+  --dg-ico: 18px; --dg-ico-stroke: 1.7;
+  /* Couleurs des liens et des légendes : color: "green" dans LINKS → --dg-green */
+  --dg-edge: var(--dg-ink);
+  --dg-accent: var(--accent-ink);
+  --dg-blue: var(--info-ink);
+  --dg-green: var(--success-ink);
+  --dg-teal: var(--series-3);
+  --dg-violet: var(--code-keyword);
+  --dg-amber: var(--warning-ink);
+  --dg-rose: var(--danger-ink);
+  --dg-gray: var(--text-muted);
+  --dg-black: var(--text);
+}
+[data-schema="sj"] {
+  --dg-ink: var(--text);
+  --dg-node-bw: 1.5px;
+  --dg-fill-bw: 1.5px;
+  --dg-node-r: var(--radius-md);
+  --dg-zone-r: var(--radius-lg);
+  --dg-zone-bd: var(--border-strong);
+  --dg-shadow: var(--shadow-sm);
+  --dg-wire: 1.3px;
+  --dg-title-size: 13px; --dg-title-weight: 700; --dg-title-track: .04em; --dg-title-ico: 18px;
+  --dg-name-size: 14px; --dg-name-weight: 700;
+  --dg-small-size: 12px;
+  --dg-label-size: 11.5px;
+  --dg-ico: 24px; --dg-ico-stroke: 1.7;
+}
+
+/* Tons d'un bloc, d'une zone, d'un lien : --fg (icône, encre), --bg (teinte), --bd (contour teinté) */
+.k-accent { --fg: var(--accent-ink);   --bg: var(--accent-tint);   --bd: var(--accent-ink); }
+.k-green  { --fg: var(--schema-data-ink); --bg: var(--schema-data-tint); --bd: var(--schema-data-line); }   /* données */
+.k-blue   { --fg: var(--info-ink);     --bg: var(--info-tint);     --bd: var(--info-ink); }
+.k-amber  { --fg: var(--schema-todo-ink); --bg: var(--schema-todo-tint); --bd: var(--schema-todo-line); }   /* à compléter */
+.k-rose   { --fg: var(--danger-ink);   --bg: var(--danger-tint);   --bd: var(--danger-ink); }
+.k-violet { --fg: var(--schema-ai-ink);   --bg: var(--schema-ai-tint);   --bd: var(--schema-ai-line); }     /* modèle d'IA */
+.k-teal   { --fg: var(--series-3);     --bg: color-mix(in srgb, var(--series-3) 10%, var(--surface));     --bd: color-mix(in srgb, var(--series-3) 70%, var(--text)); }
+.k-gray   { --fg: var(--text-muted);   --bg: var(--surface-muted); --bd: var(--dg-ink); }
+.k-black  { --fg: var(--text);         --bg: var(--surface-muted); --bd: var(--text); }
+
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--text); font: 14px/1.45 var(--font-sans); -webkit-font-smoothing: antialiased; }
+/* La page épouse la largeur du schéma : c'est la largeur de .diagram qui commande. */
+.page { width: fit-content; max-width: 100%; margin: 0 auto; padding: 26px 22px; }
+h1 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; margin: 0 0 6px 18px; contain: inline-size; }
+.sub { margin: 0 0 6px 18px; color: var(--text-muted); font-size: 12px; contain: inline-size; }
+.canvas { padding: 20px 18px; overflow-x: auto; }
+
+/* ── Mise en page : grille (défaut) ou position libre ── */
+.diagram { position: relative; display: grid; column-gap: var(--gap-x, 18px); row-gap: var(--gap-y, 18px); }
+.diagram > .free { position: absolute; left: var(--x, 0px); top: var(--y, 0px); width: var(--w, auto); height: var(--h, auto); margin: 0; }
+.diagram[data-layout="free"] { display: block; }   /* donner width et height en style sur .diagram */
+.diagram[data-layout="free"] > :not(svg) { position: absolute; left: var(--x, 0px); top: var(--y, 0px); width: var(--w, auto); height: var(--h, auto); margin: 0; }
+
+/* ── Zones : .group = fond posé sur des cellules (déborde de 16px) ; .box = conteneur avec sa propre grille ── */
+.group, .box { border: 1px solid var(--dg-zone-bd); background: var(--dg-zone-bg); border-radius: var(--dg-zone-r); }
+.group:is(.k-accent, .k-green, .k-blue, .k-amber, .k-rose, .k-violet, .k-teal, .k-gray, .k-black),
+.box:is(.k-accent, .k-green, .k-blue, .k-amber, .k-rose, .k-violet, .k-teal, .k-gray, .k-black) {
+  background: color-mix(in srgb, var(--fg) 7%, var(--surface)); border-color: color-mix(in srgb, var(--fg) 30%, var(--surface));
+}
+.group { position: relative; z-index: 0; margin: -14px -16px; }
+.group.main, .box.main { background: var(--surface); border-color: var(--border); }
+.group.ext, .box.ext { border: 1px dashed var(--dg-ext-bd); background: none; }
+.group.outer { margin: -14px -34px -30px; background: var(--surface-subtle); border-color: var(--border); }
+.group.lane { margin: -7px -16px; border-radius: var(--radius-md); }
+.box { position: relative; display: grid; align-content: start; column-gap: var(--gap-x, 18px); row-gap: var(--gap-y, 18px); min-width: 0; padding: 14px 16px 16px; }
+.box .box { background: var(--surface); border-color: var(--border); }
+.box.main .box { background: var(--surface-subtle); }
+.stack { display: grid; align-content: start; column-gap: var(--gap-x, 18px); row-gap: var(--gap-y, 18px); min-width: 0; }
+.diagram > .box, .diagram > .stack { margin: -14px -16px; }          /* même emprise qu'un .group sur les mêmes cellules */
+.diagram > .box { padding: 13px 15px 15px; }
+.box > .group-label { grid-column: 1 / -1; justify-self: stretch; min-height: 22px; }
+.box > .note { align-self: start; }
+.group-label { z-index: 1; align-self: center; justify-self: start; display: flex; align-items: center; gap: 7px; white-space: nowrap; font-size: var(--dg-title-size); font-weight: var(--dg-title-weight); letter-spacing: var(--dg-title-track); text-transform: uppercase; color: var(--fg, var(--text-muted)); }
+.group-label svg, .group-label img { width: var(--dg-title-ico); height: var(--dg-title-ico); flex: none; stroke-width: 1.8; }
+.group-label small { display: block; margin-top: 1px; font-size: 11px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+.pill { z-index: 2; align-self: center; justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 1px 8px; border-radius: var(--radius-xs); border: 1px solid var(--bd, var(--border-strong)); background: var(--bg, var(--surface)); color: var(--fg, var(--text-soft)); font-size: 10.5px; font-weight: 600; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.pill.dashed { border-style: dashed; }
+.group-label .pill { margin-left: auto; }
+.lane-label { z-index: 1; align-self: stretch; display: flex; align-items: center; padding-left: 10px; border-left: 3px solid var(--fg, var(--border-strong)); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--fg, var(--text-muted)); line-height: 1.3; }
+.phase { z-index: 1; align-self: center; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--fg, var(--text-muted)); padding: 4px 8px; border-bottom: 2px solid var(--bd, var(--border-strong)); }
+
+/* ── Blocs ── */
+.node {
+  z-index: 2; align-self: center; position: relative; min-width: 0; min-height: 66px;
+  display: flex; align-items: center; gap: 10px; padding: 12px;
+  background: var(--fill, var(--surface)); border: var(--node-bw, var(--dg-node-bw)) solid var(--stroke, var(--dg-ink)); border-radius: var(--dg-node-r);
+  box-shadow: var(--dg-shadow); translate: var(--dx, 0px) var(--dy, 0px);
+}
+.node .ico { flex: none; width: calc(var(--dg-ico) + 4px); height: calc(var(--dg-ico) + 4px); display: grid; place-items: center; color: var(--fg, var(--text-muted)); }
+.node .ico svg { width: var(--dg-ico); height: var(--dg-ico); stroke-width: var(--dg-ico-stroke); }
+.node .ico img { width: calc(var(--dg-ico) + 2px); height: calc(var(--dg-ico) + 2px); }
+.node > div:not(.ico) { flex: 1; min-width: 0; text-align: center; }
+.node b { display: block; font-size: var(--dg-name-size); font-weight: var(--dg-name-weight); line-height: 1.3; color: var(--text); }
+.node small { display: block; color: var(--text-muted); font-size: var(--dg-small-size); line-height: 1.4; }
+.node code { display: block; color: var(--text-muted); font: 10.5px/1.5 var(--font-mono); }
+.node p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--dg-small-size); line-height: 1.35; }
+/* .fill : tout le bloc prend la teinte de son ton k-* (sinon fond blanc, contour sombre, icône au ton) */
+.node.fill { --fill: var(--bg, var(--surface-muted)); --stroke: var(--bd, var(--dg-ink)); --node-bw: var(--dg-fill-bw); }
+.node.dashed { border-style: dashed; }
+.node.ext { border: var(--dg-node-bw) dashed var(--dg-ext-bd); }
+.node.hl { border-color: var(--accent-ink); box-shadow: 0 0 0 3px var(--accent-tint); }
+.node.tall { align-self: stretch; }
+
+.node.person { flex-direction: column; gap: 6px; min-height: 0; padding: 4px; border: none; box-shadow: none; background: none; }
+.node.person .ico { width: 42px; height: 42px; border-radius: 50%; background: var(--bg, var(--surface-muted)); }
+.node.person .ico svg { width: 22px; height: 22px; }
+
+.node.tile { flex-direction: column; gap: 6px; min-height: 0; padding: 0; border: none; box-shadow: none; background: none; }
+.node.tile .ico { width: 52px; height: 52px; border-radius: var(--radius-lg); background: var(--surface); border: var(--dg-node-bw) solid var(--dg-ink); }
+
+.node.decision { justify-self: center; flex-direction: column; justify-content: center; gap: 0; min-width: 156px; min-height: 92px; padding: 18px 40px; background: none; border: none; box-shadow: none; isolation: isolate;
+  --fill: var(--bg, var(--surface-muted)); --stroke: var(--bd, var(--dg-ink)); }
+.node.decision::before, .node.decision::after { content: ""; position: absolute; z-index: -1; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.node.decision::before { inset: 0; background: var(--stroke); }
+.node.decision::after  { inset: 1.5px 2.5px; background: var(--fill); }
+.node.decision b { font-size: 12.5px; line-height: 1.25; }
+
+.node.terminal { justify-self: center; min-height: 0; border-radius: var(--radius-full); padding: 7px 18px; background: var(--text); border-color: var(--text); }
+.node.terminal b { font-size: 12.5px; color: var(--surface); }
+.node.terminal.start { background: var(--surface); }
+.node.terminal.start b { color: var(--text); }
+
+/* Statut posé sur le bord d'un bloc : gris foncé par défaut (« nouveau »), au ton du bloc avec .tone, clair avec .soft */
+.badge { position: absolute; top: -9px; right: 10px; z-index: 3; padding: 3px 7px; border-radius: var(--radius-xs); background: var(--text-soft); color: var(--surface); font: 600 9.5px/1.2 var(--font-sans); font-style: normal; letter-spacing: .02em; white-space: nowrap; }
+.badge.tone { background: var(--fg, var(--text-soft)); }
+.badge.center { right: auto; left: 50%; translate: -50% 0; }
+.badge.left { right: auto; left: 10px; }
+.badge.soft { background: var(--surface); color: var(--fg, var(--text-soft)); box-shadow: inset 0 0 0 1px var(--bd, var(--border-strong)); }
+.stepno { position: absolute; top: -10px; left: -10px; z-index: 3; width: 21px; height: 21px; border-radius: 50%; display: grid; place-items: center; background: var(--text); color: var(--surface); font: 600 11px/1 var(--font-sans); box-shadow: 0 0 0 2px var(--surface); }
+.node.decision .stepno { top: 8px; left: 22px; }
+.chip { display: inline-block; margin: 4px 4px 0 0; padding: 1px 6px; border-radius: var(--radius-xs); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border-strong); color: var(--text-muted); font-size: 10.5px; font-weight: 500; }
+
+/* ── Annotations ── */
+.note { z-index: 3; align-self: center; position: relative; padding: 7px 10px; border: 1px solid var(--accent-line); border-radius: var(--radius-sm); background: var(--accent-tint); color: var(--text); font-size: 11.5px; line-height: 1.4; translate: var(--dx, 0px) var(--dy, 0px); }
+.note b { font-weight: 650; color: var(--accent-ink); }
+.note.plain { padding: 0; border: none; background: none; color: var(--text-muted); font-style: italic; font-size: 11px; }
+.code { z-index: 3; align-self: center; position: relative; margin: 0; padding: 9px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: var(--code-bg); color: var(--text); font: 11px/1.55 var(--font-mono); white-space: pre; overflow: hidden; translate: var(--dx, 0px) var(--dy, 0px); }
+.code[data-title]::before { content: attr(data-title); display: block; margin-bottom: 4px; color: var(--text-muted); font: 600 10.5px/1.4 var(--font-sans); letter-spacing: .02em; }
+.code .c { color: var(--code-comment); font-style: italic; }  .code .k { color: var(--code-keyword); }  .code .s { color: var(--code-string); }
+
+/* Logo presque noir (GitHub, Vercel…) : inversé en mode sombre */
+@media screen and (prefers-color-scheme: dark) { :root:not([data-mode="light"]) img.logo-dark { filter: invert(1) brightness(1.6); } }
+@media screen { :root[data-mode="dark"] img.logo-dark, [data-theme="dark"] img.logo-dark { filter: invert(1) brightness(1.6); } }
+
+/* ── Liens (dessinés par le moteur) ── */
+svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+.wire { fill: none; stroke: var(--dg-edge); stroke-width: var(--dg-wire); }
+.wire.dash { stroke-dasharray: 3.5 3; }
+[data-schema="sj"] .wire.dash { stroke-dasharray: 5 4; }
+.wire.dot { stroke-dasharray: 1 4; stroke-linecap: round; }
+.lbl text { font: 500 var(--dg-label-size) var(--font-sans); fill: var(--text-muted); dominant-baseline: central; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.lbl text.n { font-weight: 700; fill: var(--surface); stroke: none; }
+.gridline { stroke: var(--danger-ink); stroke-width: .5; opacity: .35; }
+.gridtxt { font: 9px var(--font-mono); fill: var(--danger-ink); }
+.diagram-error { position: absolute; z-index: 9; top: 0; left: 0; right: 0; padding: 8px 12px; background: var(--danger-tint); color: var(--danger-ink); border: 1px solid var(--danger-line); border-radius: var(--radius-md); font: 600 13px var(--font-sans); }
+
+/* ── Légende : elle nomme chaque couleur et chaque trait utilisés ── */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; padding-left: 18px; color: var(--text-muted); font-size: 11px; contain: inline-size; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 18px; height: 12px; border-radius: 3px; border: var(--dg-fill-bw) solid var(--bd, var(--dg-ink)); background: var(--bg, var(--surface)); }
+.legend .k-gray i { background: var(--surface); border-color: var(--dg-ink); border-width: var(--dg-node-bw); }
+.legend .dashed i { border-style: dashed; }
+.legend .diamond i { width: 12px; transform: rotate(45deg) scale(.85); border-radius: 1px; }
+.legend i.l { width: 22px; height: 0; border: none; border-top: 1.2px solid var(--c, var(--dg-edge)); border-radius: 0; background: none; }
+.legend i.l.d { border-top-style: dashed; }
+.legend i.l.a { border-top-width: 2px; }
+
+/* ── Mode figure (#figure) : uniquement le schéma et sa légende, pour un document ── */
+html.figure .page { padding: 0; }
+html.figure h1, html.figure .sub { display: none; }
+html.figure .canvas { padding: 30px 28px 22px; }
+html.figure .legend { margin: 0; padding: 0 28px 22px; }
+</style>
+<style>
+  /* Réglages propres à ce schéma */
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Architecture de Héron</h1>
+  <p class="sub">Les appareils chiffrent tout avant l'envoi : héron-sync range et diffuse des blobs qu'il ne sait pas lire.</p>
+
+  <div class="canvas">
+  <!-- Colonnes : applis | bus | cœur client | gouttière à libellé | passerelle | petite gouttière | 2 colonnes serveur | gouttière à libellé | tiers.
+       Rangées : titres | services annexes | libellés | flux principal | libellés | données | note. -->
+  <div class="diagram" data-flow="lr" style="width:1376px;
+       grid-template-columns: 170px 30px 190px 60px 164px 20px 170px 170px 54px 186px;
+       grid-template-rows: 22px 88px 30px 112px 30px 96px 14px;">
+
+    <!-- zones -->
+    <div class="group" id="appareils" style="grid-column:1/4;grid-row:1/8"></div>
+    <div class="group main" id="infra" style="grid-column:5/9;grid-row:1/8"></div>
+    <div class="group ext" id="tiers" style="grid-column:10;grid-row:1/7"></div>
+    <div class="group-label" style="grid-column:1/3;grid-row:1"><i data-lucide="laptop"></i>Appareils de l'utilisateur</div>
+    <div class="pill" style="grid-column:3;grid-row:1;justify-self:end">Chiffré de bout en bout</div>
+    <div class="group-label" style="grid-column:5/8;grid-row:1"><i data-lucide="server"></i>Atelier Lumen · région Paris</div>
+    <div class="pill" style="grid-column:8;grid-row:1;justify-self:end">Zéro connaissance</div>
+    <div class="group-label" style="grid-column:10;grid-row:1"><i data-lucide="plug"></i>Services tiers</div>
+
+    <!-- appareils -->
+    <div class="node" id="mobile" style="grid-column:1;grid-row:2">
+      <div class="ico"><i data-lucide="smartphone"></i></div><div><b>App mobile</b><small>iOS · Android</small></div>
+    </div>
+    <div class="node" id="bureau" style="grid-column:1;grid-row:4">
+      <div class="ico"><i data-lucide="monitor"></i></div><div><b>App de bureau</b><small>macOS · Windows</small><small>Linux</small></div>
+    </div>
+    <div class="node" id="cli" style="grid-column:1;grid-row:6">
+      <div class="ico"><i data-lucide="square-terminal"></i></div><div><b>CLI</b><code>heron</code></div>
+    </div>
+    <div class="node k-violet fill" id="modele" style="grid-column:3;grid-row:2">
+      <div class="ico"><i data-lucide="sparkles"></i></div><div><b>Modèle embarqué</b><small>résumés · recherche</small></div>
+    </div>
+    <div class="node tall" id="core" style="grid-column:3;grid-row:4">
+      <div class="ico"><i data-lucide="cpu"></i></div><div><b>Cœur commun</b><code>heron-core</code><small>chiffrement · fusion CRDT</small></div>
+    </div>
+    <div class="node k-green fill" id="coffre" style="grid-column:3;grid-row:6">
+      <div class="ico"><i data-lucide="hard-drive"></i></div><div><b>Coffre local</b><small>SQLite chiffré</small><small>notes · file d'envoi</small></div>
+    </div>
+
+    <!-- infrastructure -->
+    <div class="node k-amber fill dashed" id="partage" style="grid-column:5;grid-row:2">
+      <em class="badge soft">à compléter</em>
+      <div class="ico"><i data-lucide="link"></i></div><div><b>Partage par lien</b><small>lecture seule</small></div>
+    </div>
+    <div class="node tall" id="passerelle" style="grid-column:5;grid-row:4">
+      <div class="ico"><i data-lucide="shield-check"></i></div><div><b>Passerelle</b><small>TLS 1.3</small><small>limite de débit</small></div>
+    </div>
+    <div class="node" id="worker" style="grid-column:7;grid-row:2">
+      <div class="ico"><i data-lucide="layers"></i></div><div><b>Compaction</b><small>tâches de fond</small></div>
+    </div>
+    <div class="node" id="relais" style="grid-column:8;grid-row:2">
+      <div class="ico"><i data-lucide="bell"></i></div><div><b>Relais push</b><small>« note modifiée »</small></div>
+    </div>
+    <div class="node k-accent fill tall" id="sync" style="grid-column:7/9;grid-row:4">
+      <em class="badge">v2.4</em>
+      <div class="ico"><img data-logo="devicon:rust"></div><div><b>héron-sync</b><small>serveur de synchronisation · Rust</small><small>journal de versions · diffusion</small></div>
+    </div>
+    <div class="node k-green fill" id="pg" style="grid-column:7;grid-row:6">
+      <div class="ico"><img data-logo="devicon:postgresql"></div><div><b>Postgres</b><small>comptes · versions</small><small>métadonnées</small></div>
+    </div>
+    <div class="node k-green fill" id="s3" style="grid-column:8;grid-row:6">
+      <div class="ico"><i data-lucide="hard-drive"></i></div><div><b>Stockage objet</b><small>S3 · blobs chiffrés</small><small>pièces jointes</small></div>
+    </div>
+    <div class="note plain" style="grid-column:5/9;grid-row:7">Aucune clé côté serveur : une note n'est lisible que sur les appareils de son auteur.</div>
+
+    <!-- tiers -->
+    <div class="node" id="push" style="grid-column:10;grid-row:2">
+      <div class="ico"><i data-lucide="send"></i></div><div><b>Notifications</b><small>APNs · FCM</small></div>
+    </div>
+    <div class="node" id="mail" style="grid-column:10;grid-row:4">
+      <div class="ico"><i data-lucide="mail"></i></div><div><b>Envoi d'e-mails</b><small>vérification</small><small>récupération</small></div>
+    </div>
+    <div class="node" id="froid" style="grid-column:10;grid-row:6">
+      <div class="ico"><i data-lucide="archive"></i></div><div><b>Stockage froid</b><small>autre région</small><small>rétention 30 j</small></div>
+    </div>
+
+    <svg class="wires"></svg>
+  </div>
+  </div>
+
+  <div class="legend" data-auto></div>
+</div>
+
+<script>
+const LINKS = [
+  ["mobile", "core", { toAt: .25 }],
+  ["bureau", "core"],
+  ["cli", "core", { toAt: .75 }],
+  ["core", "modele", { label: "local" }],
+  ["core", "coffre"],
+  ["core", "passerelle", { label: "HTTPS\nWebSocket" }],
+  ["passerelle", "sync"],
+  ["passerelle", "partage", { dash: true }],
+  ["sync", "worker", { dash: true, label: "file" }],
+  ["sync", "relais", { dash: true }],
+  ["sync", "pg", { label: "SQL" }],
+  ["sync", "s3", { label: "blobs" }],
+  ["relais", "push"],
+  ["sync", "mail", { dash: true, label: "SMTP" }],
+  ["s3", "froid", { dash: true, label: "copie\nnocturne" }],
+];
+const LEGEND = {
+  blocks: { gray: "Composant", accent: "Cœur de la synchro", green: "Données", violet: "Modèle d'IA sur l'appareil", "amber dashed": "À compléter" },
+  line: "Appel ou flux", dash: "Asynchrone",
+};
+</script>
+<script id="diagram-assets"></script>
+<script id="diagram-engine">
+/* ── diagrams · moteur ── ───────────────────────────────────────────────────────
+   Source unique : assets/diagram.js (réinjecté par scripts/sync.py). Ne pas modifier dans un schéma.
+
+   LINKS = [ ["source", "cible", { options }], … ]   source/cible = id d'un bloc, d'un groupe ou d'une boîte, ou point [x, y]
+     from / to      côté d’ancrage "l" | "r" | "t" | "b" (sinon déduit du sens data-flow)
+     fromAt / toAt  position le long du côté, 0..1 (défaut .5) : écarter plusieurs liens d’un même côté
+     at             position du coude entre les deux blocs, 0..1 (défaut .5). Même `at` = bus commun
+     via            points de passage [[x, y], …] ; x / y = nombre ou "id.l|r|t|b|cx|cy±n"
+     detour         écart (px) d’un lien en U (même côté des deux blocs) ou d’un retour en arrière (défaut 28)
+     straight       trait direct (sans coude), ancré sur le bord des blocs
+     label, labelAt, labelDx, labelDy   libellé ("\\n" = retour à la ligne), position 0..1 le long du lien, décalage px
+     labelSide      "above" | "below" | "left" | "right" : côté du trait (par défaut : au-dessus d'un tronçon horizontal, à droite d'un vertical)
+     step           numéro d’étape (pastille pleine), seul ou devant le libellé
+     dash / dot     pointillé          accent   couleur de l’accent (marque), plus épais
+     color          "accent" | "blue" | "green" | "teal" | "violet" | "amber" | "rose" | "gray" | "black" (tokens Zinc, --dg-*)
+     width          épaisseur          both     flèche aux deux bouts          plain   sans flèche
+   LEGEND = { blocks: { blue: "…", dashed: "…" }, line: "…", accent: "…", links: { rose: "…" }, dash: "…" }   (facultatif)
+   Diagnostics : bandeau rouge (id introuvable) + rapport #diagram-report lu par scripts/render.py.
+   URL : #figure (schéma seul, pour un livrable) · #grid (quadrillage de coordonnées) · #dark / #light (mode forcé).
+   Style : S1J par défaut ; <html data-schema="sj"> pour SJ (flèches pleines, traits marqués). */
+(function () {
+  "use strict";
+  const root = document.querySelector(".diagram");
+  if (!root) return;
+  const html = document.documentElement, ASSETS = window.DIAGRAM_ASSETS || {}, hash = location.hash;
+  if (/figure/.test(hash)) html.classList.add("figure");
+  if (/dark/.test(hash)) html.dataset.mode = "dark";
+  if (/light/.test(hash)) html.dataset.mode = "light";
+  const NS = "http://www.w3.org/2000/svg", GAP = 2, PALETTE = ["accent", "blue", "green", "teal", "violet", "amber", "rose", "gray", "black"];
+  const SJ = () => html.dataset.schema === "sj";
+  let svg = root.querySelector("svg.wires");
+  if (!svg) { svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "wires"); root.appendChild(svg); }
+  const flow = root.dataset.flow || "lr";
+  const RADIUS = +(root.dataset.radius || 3);   // arrondi des coudes
+  const links = () => (typeof LINKS !== "undefined" && LINKS) || [];
+  const legendCfg = () => (typeof LEGEND !== "undefined" && LEGEND) || {};
+
+  /* ── Ressources : embarquées par render.py (hors ligne), sinon chargées depuis les CDN ── */
+  function loadFont() {
+    if (ASSETS.fontFaces) {   // Hanken Grotesk et JetBrains Mono, embarquées par render.py
+      const st = document.createElement("style");
+      st.textContent = ASSETS.fontFaces;
+      document.head.appendChild(st);
+    } else {
+      const l = document.createElement("link");
+      l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400..700&display=swap";
+      document.head.appendChild(l);
+    }
+  }
+  const ICON_ATTR = `xmlns="${NS}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`;
+  function logoUrl(key) {
+    const [src, name, variant] = key.split(":");
+    if (src === "si") return `https://cdn.simpleicons.org/${name}${variant ? "/" + variant : ""}`;
+    if (src === "devicon") return `https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/${name}/${name}-${variant || "original"}.svg`;
+    return key;
+  }
+  function hydrate() {
+    let missing = false;
+    document.querySelectorAll("i[data-lucide]").forEach(el => {
+      const inner = ASSETS.icons && ASSETS.icons[el.dataset.lucide];
+      if (inner) el.outerHTML = `<svg ${ICON_ATTR} data-icon="${el.dataset.lucide}">${inner}</svg>`; else missing = true;
+    });
+    if (missing) {
+      if (window.lucide) window.lucide.createIcons();
+      else if (!ASSETS.icons) {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js";
+        s.onload = () => { window.lucide.createIcons(); draw(); };
+        document.head.appendChild(s);
+      }
+    }
+    document.querySelectorAll("img[data-logo]").forEach(img => {
+      img.alt = img.alt || "";
+      img.addEventListener("load", draw);
+      img.src = (ASSETS.logos && ASSETS.logos[img.dataset.logo]) || logoUrl(img.dataset.logo);
+      if ((ASSETS.logoDark || []).includes(img.dataset.logo)) img.classList.add("logo-dark");
+    });
+    document.querySelectorAll(".node[data-step]").forEach(n => {
+      if (!n.querySelector(":scope > .stepno")) n.insertAdjacentHTML("beforeend", `<span class="stepno">${n.dataset.step}</span>`);
+    });
+  }
+
+  /* ── Géométrie ── */
+  const horiz = s => s === "l" || s === "r";
+  const near = (u, v) => Math.abs(u - v) < 1.5;
+  const f1 = v => Math.round(v * 10) / 10;
+  function rectOf(el) {
+    const o = root.getBoundingClientRect(), r = el.getBoundingClientRect();
+    return { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top };
+  }
+  function box(ref) {
+    if (Array.isArray(ref)) { const x = coord(ref[0]), y = coord(ref[1]); return { l: x, r: x, t: y, b: y, cx: x, cy: y, point: true }; }
+    const n = document.getElementById(ref);
+    if (!n || !root.contains(n)) throw new Error(`bloc introuvable : « ${ref} »`);
+    const q = rectOf(n);
+    q.cx = (q.l + q.r) / 2; q.cy = (q.t + q.b) / 2; q.el = n;
+    if (n.classList.contains("tile")) { // tuile : ancrée sur l’icône, et sous le texte en bas
+      const t = rectOf(n.querySelector(".ico"));
+      return { l: t.l, r: t.r, t: t.t, b: q.b + 5, cx: (t.l + t.r) / 2, cy: (t.t + t.b) / 2, el: n };
+    }
+    return q;
+  }
+  function coord(v) {
+    if (typeof v === "number") return v;
+    const m = /^([\w-]+)\.(l|r|t|b|cx|cy)\s*([+-]\s*\d+(?:\.\d+)?)?$/.exec(String(v).trim());
+    if (!m) throw new Error(`coordonnée invalide : « ${v} »`);
+    return box(m[1])[m[2]] + (m[3] ? parseFloat(m[3].replace(/\s/g, "")) : 0);
+  }
+  function autoSides(a, b) {
+    if (!a.point && !b.point) { // l'un au-dessus de l'autre (même partiellement) → vertical ; côte à côte → horizontal
+      const ox = Math.min(a.r, b.r) - Math.max(a.l, b.l), oy = Math.min(a.b, b.b) - Math.max(a.t, b.t);
+      if (ox > 12 && oy <= 0) return a.cy < b.cy ? ["b", "t"] : ["t", "b"];
+      if (oy > 12 && ox <= 0) return a.cx < b.cx ? ["r", "l"] : ["l", "r"];
+    }
+    if (flow === "tb") {
+      if (Math.abs(a.cy - b.cy) < 8) return a.cx < b.cx ? ["r", "l"] : ["l", "r"];
+      return a.cy < b.cy ? ["b", "t"] : ["t", "b"];
+    }
+    if (Math.abs(a.cx - b.cx) < 8) return a.cy < b.cy ? ["b", "t"] : ["t", "b"];
+    return a.cx < b.cx ? ["r", "l"] : ["l", "r"];
+  }
+  function anchor(bx, s, gap, t) {
+    if (bx.point) return [bx.cx, bx.cy];
+    const mid = t == null || t === .5, x = mid ? bx.cx : bx.l + (bx.r - bx.l) * t, y = mid ? bx.cy : bx.t + (bx.b - bx.t) * t;
+    return { l: [bx.l - gap, y], r: [bx.r + gap, y], t: [x, bx.t - gap], b: [x, bx.b + gap] }[s];
+  }
+  function edgePoint(bx, tx, ty, gap) { // point du bord de bx sur la droite centre → (tx, ty)
+    if (bx.point) return [bx.cx, bx.cy];
+    const dx = tx - bx.cx, dy = ty - bx.cy, hw = (bx.r - bx.l) / 2 + gap, hh = (bx.b - bx.t) / 2 + gap;
+    const k = bx.el && bx.el.classList.contains("decision")
+      ? 1 / (Math.abs(dx) / hw + Math.abs(dy) / hh || 1)
+      : Math.min(dx ? hw / Math.abs(dx) : Infinity, dy ? hh / Math.abs(dy) : Infinity);
+    return [bx.cx + dx * k, bx.cy + dy * k];
+  }
+
+  /* ── Tracé : liste de points orthogonaux, puis coins arrondis ── */
+  function orth(pts, s1, s2) {
+    const out = [pts[0]];
+    let h = horiz(s1);
+    for (let i = 1; i < pts.length; i++) {
+      const a = out[out.length - 1], b = pts[i];
+      if (!near(a[0], b[0]) && !near(a[1], b[1])) {
+        const hh = i === pts.length - 1 ? !horiz(s2) : h;
+        out.push(hh ? [b[0], a[1]] : [a[0], b[1]]);
+        h = hh;
+      } else h = !near(a[1], b[1]);
+      out.push(b);
+    }
+    return out;
+  }
+  function routePts(p1, s1, p2, s2, o, A, B) {
+    const [x1, y1] = p1, [x2, y2] = p2, at = o.at ?? .5, d = o.detour ?? 28;
+    if (o.via) return orth([p1, ...o.via.map(v => [coord(v[0]), coord(v[1])]), p2], s1, s2);
+    if (s1 === s2) { // lien en U
+      if (s1 === "b") { const y = Math.max(A.b, B.b) + d; return [p1, [x1, y], [x2, y], p2]; }
+      if (s1 === "t") { const y = Math.min(A.t, B.t) - d; return [p1, [x1, y], [x2, y], p2]; }
+      const x = s1 === "r" ? Math.max(A.r, B.r) + d : Math.min(A.l, B.l) - d;
+      return [p1, [x, y1], [x, y2], p2];
+    }
+    if (horiz(s1) && horiz(s2)) {
+      if (s1 === "r" ? x2 >= x1 + 8 : x2 <= x1 - 8) {
+        if (Math.abs(y1 - y2) < 3) return [p1, [x2, y1]];
+        if (Math.abs(y1 - y2) < 10) o._skew = Math.round(Math.abs(y1 - y2));
+        const mx = x1 + (x2 - x1) * at;
+        return [p1, [mx, y1], [mx, y2], p2];
+      }
+      const sx = s1 === "r" ? 1 : -1, apart = A.b < B.t || B.b < A.t; // retour en arrière : contourner
+      const my = apart ? (A.b < B.t ? (A.b + B.t) / 2 : (B.b + A.t) / 2) : Math.max(A.b, B.b) + d;
+      return [p1, [x1 + sx * d, y1], [x1 + sx * d, my], [x2 - sx * d, my], [x2 - sx * d, y2], p2];
+    }
+    if (!horiz(s1) && !horiz(s2)) {
+      if (s1 === "b" ? y2 >= y1 + 8 : y2 <= y1 - 8) {
+        if (Math.abs(x1 - x2) < 3) return [p1, [x1, y2]];
+        if (Math.abs(x1 - x2) < 10) o._skew = Math.round(Math.abs(x1 - x2));
+        const my = y1 + (y2 - y1) * at;
+        return [p1, [x1, my], [x2, my], p2];
+      }
+      const sy = s1 === "b" ? 1 : -1, apart = A.r < B.l || B.r < A.l;
+      const mx = apart ? (A.r < B.l ? (A.r + B.l) / 2 : (B.r + A.l) / 2) : Math.max(A.r, B.r) + d;
+      return [p1, [x1, y1 + sy * d], [mx, y1 + sy * d], [mx, y2 - sy * d], [x2, y2 - sy * d], p2];
+    }
+    return horiz(s1) ? [p1, [x2, y1], p2] : [p1, [x1, y2], p2];
+  }
+  function pathD(pts, both, R = RADIUS) {
+    const p = [];
+    for (const q of pts) { const l = p[p.length - 1]; if (!l || !(near(l[0], q[0]) && near(l[1], q[1]))) p.push(q); }
+    for (let i = p.length - 2; i > 0; i--) { // points alignés inutiles
+      const a = p[i - 1], b = p[i], c = p[i + 1];
+      if ((near(a[0], b[0]) && near(b[0], c[0])) || (near(a[1], b[1]) && near(b[1], c[1]))) p.splice(i, 1);
+    }
+    let d = `M${f1(p[0][0])},${f1(p[0][1])}`;
+    for (let i = 1; i < p.length - 1; i++) {
+      const a = p[i - 1], b = p[i], c = p[i + 1];
+      const l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]);
+      // les segments d’extrémité gardent une partie droite pour la pointe de flèche
+      const r = Math.max(0, Math.min(R, i === 1 ? l1 - (both ? 10 : 0) : l1 / 2, i === p.length - 2 ? l2 - 10 : l2 / 2));
+      const q1 = [b[0] - (b[0] - a[0]) / l1 * r, b[1] - (b[1] - a[1]) / l1 * r];
+      const q2 = [b[0] + (c[0] - b[0]) / l2 * r, b[1] + (c[1] - b[1]) / l2 * r];
+      d += ` L${f1(q1[0])},${f1(q1[1])} Q${f1(b[0])},${f1(b[1])} ${f1(q2[0])},${f1(q2[1])}`;
+    }
+    const e = p[p.length - 1];
+    return d + ` L${f1(e[0])},${f1(e[1])}`;
+  }
+
+  /* ── Dessin ── */
+  function add(tag, attrs, parent = svg) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    parent.appendChild(e);
+    return e;
+  }
+  const colorOf = o => o.color ? (PALETTE.includes(o.color) ? `var(--dg-${o.color})` : o.color) : o.accent ? "var(--accent-mark)" : "var(--dg-edge)";
+  let defs, markers;
+  function marker(color) {   // S1J : pointe ouverte, fine ; SJ : pointe pleine
+    const key = color + (SJ() ? ":sj" : "");
+    if (!markers.has(key)) {
+      const sj = SJ();
+      const m = add("marker", { id: "ah" + markers.size, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: sj ? 8.5 : 9, markerHeight: sj ? 8.5 : 9,
+        markerUnits: sj ? "strokeWidth" : "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
+      if (sj) add("path", { d: "M1,1.5 L9,5 L1,8.5 z", style: `fill:${color}` }, m);
+      else add("path", { d: "M1.5,1.5 L8.5,5 L1.5,8.5", style: `fill:none;stroke:${color};stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round` }, m);
+      markers.set(key, m.id);
+    }
+    return `url(#${markers.get(key)})`;
+  }
+  function label(L) { // texte nu : au-dessus d'un tronçon horizontal, à droite d'un tronçon vertical
+    const len = L.el.getTotalLength(), s = len * L.at, p = L.el.getPointAtLength(s);
+    const a = L.el.getPointAtLength(Math.max(0, s - 2)), b = L.el.getPointAtLength(Math.min(len, s + 2));
+    const side = L.side || (Math.abs(b.y - a.y) > Math.abs(b.x - a.x) ? "right" : "above");
+    const g = add("g", { class: "lbl" }), lines = L.text == null ? [] : String(L.text).split("\n"), n = lines.length, lh = 12.5;
+    let x = p.x + L.dx, y = p.y + L.dy, anchor = "middle";
+    const off = L.step != null ? 13 : 6;
+    if (L.step != null) {
+      add("circle", { cx: p.x, cy: p.y, r: 8.5, style: `fill:${L.color};stroke:var(--surface);stroke-width:1.5` }, g);
+      add("text", { x: p.x, y: p.y, class: "n", style: "text-anchor:middle" }, g).textContent = L.step;
+    }
+    let box = { l: p.x - 9, r: p.x + 9, t: p.y - 9, b: p.y + 9 };
+    if (n) {
+      if (side === "right") { x += off; anchor = "start"; }
+      else if (side === "left") { x -= off; anchor = "end"; }
+      else if (side === "below") y += off + n * lh / 2;
+      else y -= off + n * lh / 2;
+      const tx = add("text", { style: `text-anchor:${anchor}` }, g);
+      lines.forEach((t, i) => { add("tspan", { x, y: y + (i - (n - 1) / 2) * lh }, tx).textContent = t; });
+      const q = tx.getBBox();
+      box = { l: q.x, r: q.x + q.width, t: q.y, b: q.y + q.height };
+    }
+    return Object.assign(box, { text: n ? lines.join(" ") : "étape " + L.step });
+  }
+  function draw() {
+    svg.innerHTML = "";
+    defs = add("defs", {}); markers = new Map();
+    root.querySelector(".diagram-error")?.remove();
+    const wires = [], labels = [], errors = [];
+    links().forEach(([a, b, o = {}], i) => {
+      try {
+        const A = box(a), B = box(b), [d1, d2] = autoSides(A, B), s1 = o.from || d1, s2 = o.to || d2;
+        let p1 = anchor(A, s1, 0, o.fromAt), p2 = anchor(B, s2, o.plain ? 0 : GAP, o.toAt);
+        const isDec = x => x.el && x.el.classList.contains("decision");
+        if (o.fromAt == null && o.toAt == null && !o.via && !o.straight && !A.point && !B.point && horiz(s1) === horiz(s2) && s1 !== s2 && !isDec(A) && !isDec(B)) {
+          const k = horiz(s1) ? 1 : 0, lo = Math.max(k ? A.t : A.l, k ? B.t : B.l) + 12, hi = Math.min(k ? A.b : A.r, k ? B.b : B.r) - 12;
+          const narrow = (k ? A.b - A.t <= B.b - B.t : A.r - A.l <= B.r - B.l) ? A : B, c = k ? narrow.cy : narrow.cx;
+          // face à face : trait droit au centre du plus étroit, seulement si ce centre tombe en face de l'autre bloc
+          if (!near(p1[k], p2[k]) && c >= lo && c <= hi) p1[k] = p2[k] = c;
+        }
+        const pts = o.straight
+          ? [edgePoint(A, B.cx, B.cy, 0), edgePoint(B, A.cx, A.cy, o.plain ? 0 : GAP)]
+          : routePts(p1, s1, p2, s2, o, A, B);
+        const color = colorOf(o), m = o.plain ? null : marker(color);
+        const el = add("path", {
+          d: pathD(pts, o.both), class: "wire" + (o.dash ? " dash" : "") + (o.dot ? " dot" : ""),
+          style: `stroke:${color}` + (o.width != null || o.accent ? `;stroke-width:${o.width ?? 2}` : ""),
+          ...(m ? { "marker-end": m } : {}), ...(m && o.both ? { "marker-start": m } : {}),
+        });
+        wires.push({ a, b, el, skew: o._skew, name: `${Array.isArray(a) ? "point" : a} → ${Array.isArray(b) ? "point" : b}` });
+        delete o._skew;
+        if (o.label != null || o.step != null) {
+          labels.push({ text: o.label, step: o.step, color, wire: wires.length - 1, el, at: o.labelAt ?? .5, dx: o.labelDx || 0, dy: o.labelDy || 0, side: o.labelSide });
+        }
+      } catch (err) { errors.push(`lien n° ${i + 1} : ${err.message}`); console.error(err); }
+    });
+    const lrects = labels.map(L => Object.assign(label(L), { wire: L.wire }));
+    if (errors.length) {
+      const e = document.createElement("div");
+      e.className = "diagram-error"; e.textContent = "Schéma : " + errors.join(" · ");
+      root.appendChild(e);
+    }
+    if (/grid/.test(hash)) grid();
+    lint(wires, lrects, errors);
+  }
+  function grid() {
+    const W = root.scrollWidth, H = root.scrollHeight, g = add("g", {});
+    for (let x = 0; x <= W; x += 50) {
+      add("line", { x1: x, y1: 0, x2: x, y2: H, class: "gridline" }, g);
+      if (x % 100 === 0) add("text", { x: x + 2, y: 9, class: "gridtxt" }, g).textContent = x;
+    }
+    for (let y = 0; y <= H; y += 50) {
+      add("line", { x1: 0, y1: y, x2: W, y2: y, class: "gridline" }, g);
+      if (y % 100 === 0 && y) add("text", { x: 2, y: y - 2, class: "gridtxt" }, g).textContent = y;
+    }
+  }
+  function legend() {
+    const el = document.querySelector(".legend[data-auto]");
+    if (!el || el.dataset.done) return;
+    el.dataset.done = "1";
+    const L = legendCfg(), put = h => el.insertAdjacentHTML("beforeend", h);
+    for (const k in L.blocks || {}) // clé = teinte et/ou forme : "blue", "amber dashed", "rose diamond"
+      put(`<span class="${k.split(" ").map(w => PALETTE.includes(w) ? "k-" + w : w).join(" ")}"><i></i>${L.blocks[k]}</span>`);
+    if (L.line) put(`<span><i class="l"></i>${L.line}</span>`);
+    if (L.accent) put(`<span><i class="l a" style="--c:var(--accent-mark)"></i>${L.accent}</span>`);
+    for (const k in L.links || {}) { // clé = couleur, + " dashed" éventuel : "green", "rose dashed"
+      const [c, d] = k.split(" ");
+      put(`<span><i class="l${d ? " d" : ""}" style="--c:${PALETTE.includes(c) ? `var(--dg-${c})` : c}"></i>${L.links[k]}</span>`);
+    }
+    if (L.dash) put(`<span><i class="l d"></i>${L.dash}</span>`);
+  }
+
+  /* ── Contrôle automatique : ce que la checklist demandait de vérifier à l’œil ── */
+  function lint(wires, labels, errors) {
+    const issues = errors.slice(), seen = new Set();
+    const say = m => { if (!seen.has(m)) { seen.add(m); issues.push(m); } };
+    const name = el => "« " + (el.id || (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 28)) + " »";
+    const hit = (p, q, m = 0) => p.l < q.r - m && p.r > q.l + m && p.t < q.b - m && p.b > q.t + m;
+    const solids = [...root.querySelectorAll(".node, .note, .code, .pill, .group-label, .lane-label, .phase")].map(el => ({ el, r: rectOf(el.classList.contains("tile") ? el.querySelector(".ico") : el), diamond: el.classList.contains("decision") }));
+    const W = root.scrollWidth, H = root.scrollHeight;
+
+    for (const w of wires) { // liens qui passent sous un bloc
+      const len = w.el.getTotalLength();
+      if (w.skew) say(`lien ${w.name} : blocs presque alignés (écart de ${w.skew} px) → les aligner pour un lien droit`);
+      if (len < 12) say(`lien ${w.name} : trop court (${Math.round(len)} px), la flèche est illisible`);
+      for (let s = 0; s <= len; s += 4) {
+        const p = w.el.getPointAtLength(s);
+        for (const n of solids) {
+          const ends = n.el.id && (n.el.id === w.a || n.el.id === w.b);
+          if (ends && (s < 8 || s > len - 8)) continue;
+          if (p.x > n.r.l + 3 && p.x < n.r.r - 3 && p.y > n.r.t + 3 && p.y < n.r.b - 3 && (!n.diamond ||
+              Math.abs(p.x - (n.r.l + n.r.r) / 2) / ((n.r.r - n.r.l) / 2 - 3) + Math.abs(p.y - (n.r.t + n.r.b) / 2) / ((n.r.b - n.r.t) / 2 - 3) < 1))
+            say(ends ? `lien ${w.name} : repasse dans son propre bloc ${name(n.el)}` : `lien ${w.name} : traverse ${name(n.el)}`);
+        }
+      }
+    }
+    labels.forEach((L, i) => { // libellés
+      const what = `libellé « ${L.text} » (${wires[L.wire].name})`;
+      for (const n of solids) if (hit(L, n.r)) say(`${what} : chevauche ${name(n.el)}`);
+      for (let j = i + 1; j < labels.length; j++) if (hit(L, labels[j])) say(`${what} : chevauche le libellé « ${labels[j].text} »`);
+      wires.forEach((w, k) => { // un autre lien passe sous le libellé
+        if (k === L.wire) return;
+        const len = w.el.getTotalLength();
+        for (let s = 0; s <= len; s += 4) { const p = w.el.getPointAtLength(s); if (p.x > L.l + 2 && p.x < L.r - 2 && p.y > L.t + 2 && p.y < L.b - 2) { say(`${what} : posé sur le lien ${w.name}`); break; } }
+      });
+    });
+    const blocks = solids.filter(n => n.el.matches(".node, .note, .code"));
+    blocks.forEach((n, i) => { // blocs
+      for (let j = i + 1; j < blocks.length; j++) if (hit(n.r, blocks[j].r, 1) && !n.el.hasAttribute("data-over") && !blocks[j].el.hasAttribute("data-over")) say(`${name(n.el)} chevauche ${name(blocks[j].el)}`);
+      if (n.r.l < -1 || n.r.t < -1 || n.r.r > W + 1 || n.r.b > H + 1) say(`${name(n.el)} sort du schéma (agrandir la largeur / hauteur de .diagram)`);
+      if (n.el.scrollWidth > n.el.clientWidth + 1) say(`${name(n.el)} : contenu coupé en largeur`);
+    });
+    root.querySelectorAll(".node b, .node small").forEach(t => {
+      const lh = parseFloat(getComputedStyle(t).lineHeight) || 18, node = t.closest(".node");
+      if (t.getBoundingClientRect().height > lh * 1.6 && !node.classList.contains("wrap") && !node.classList.contains("decision") && !node.classList.contains("person") && !node.classList.contains("tile"))
+        say(`${name(node)} : ${t.tagName === "B" ? "nom" : "sous-titre"} sur 2 lignes (raccourcir, élargir la colonne, ou <p> pour un texte long)`);
+    });
+    root.querySelectorAll(".node.decision").forEach(n => {
+      const r = n.getBoundingClientRect(), t = Math.max(...[...n.querySelectorAll("b, small")].map(e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().width; }), 0);
+      if (t > r.width * .62) say(`${name(n)} : texte trop long pour le losange (3 mots max, ou élargir)`);
+    });
+    root.querySelectorAll("i[data-lucide]").forEach(i => say(`icône Lucide inconnue ou non chargée : « ${i.dataset.lucide} »`));
+    document.querySelectorAll("img[data-logo]").forEach(i => { if (i.complete && !i.naturalWidth) say(`logo non chargé : « ${i.dataset.logo} »`); });
+
+    const canvas = root.closest(".canvas"), cs = canvas ? getComputedStyle(canvas) : null, ps = getComputedStyle(document.querySelector(".page") || document.body);
+    const need = Math.ceil(W + (cs ? parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) * 2 : 0) + parseFloat(ps.paddingLeft) + parseFloat(ps.paddingRight));
+    const page = (document.querySelector(".page") || document.body).getBoundingClientRect();
+    let out = document.getElementById("diagram-report");
+    if (!out) { out = document.createElement("script"); out.type = "application/json"; out.id = "diagram-report"; document.body.appendChild(out); }
+    out.textContent = JSON.stringify({ issues, need, height: Math.ceil(page.height), blocks: root.querySelectorAll(".node").length, links: wires.length, chrome: [Math.max(0, outerWidth - innerWidth), Math.max(0, outerHeight - innerHeight)] }).replace(/</g, "\\u003c");
+    html.dataset.diagramIssues = issues.length;
+    window.__diagram = { issues };
+    if (issues.length) console.warn("Schéma — à corriger :\n- " + issues.join("\n- "));
+  }
+
+  loadFont(); hydrate(); legend();
+  addEventListener("load", draw);
+  addEventListener("resize", draw);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  draw();
+})();
+</script>
+</body>
+</html>

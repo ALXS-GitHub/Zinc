@@ -1,0 +1,53 @@
+<h1>Configuration</h1>
+<p class="zn-lead">Le fichier <code>config.toml</code> règle le serveur, la synchronisation, l'emplacement du coffre et l'éditeur. Chaque réglage a une valeur par défaut raisonnable : la plupart des gens n'y touchent jamais.</p>
+
+<p>La CLI cherche sa configuration dans le dossier standard de votre système : <code>~/.config/heron/</code> sous Linux, <code>~/Library/Application Support/heron/</code> sous macOS et <code>%APPDATA%\heron\</code> sous Windows. Le fichier est créé par <code>heron init</code> avec les valeurs ci-dessous. Il ne contient aucun secret : la clé d'appareil est rangée à part, dans le trousseau du système.</p>
+
+<h2>Le fichier complet</h2>
+<p>Voici le fichier tel que <code>heron init</code> l'écrit sur un portable sous Linux. Les sections sont décrites une à une dans la suite de la page.</p>
+
+<figure class="zn-code">
+  <figcaption class="zn-code-bar"><span>~/.config/heron/config.toml</span><span class="zn-code-lang">toml</span></figcaption>
+  <pre><code><span class="tok-t">[account]</span>
+<span class="tok-f">server</span> = <span class="tok-s">"https://sync.heron.example"</span>
+<span class="tok-f">device</span> = <span class="tok-s">"portable-camille"</span>
+
+<span class="tok-t">[sync]</span>
+<span class="tok-f">auto</span> = <span class="tok-k">true</span>
+<span class="tok-f">interval</span> = <span class="tok-s">"5m"</span>        <span class="tok-c"># entre deux synchros en mode continu</span>
+<span class="tok-f">batch_size</span> = <span class="tok-n">200</span>       <span class="tok-c"># versions par lot</span>
+
+<span class="tok-t">[vault]</span>
+<span class="tok-f">path</span> = <span class="tok-s">"~/.local/share/heron/coffre.db"</span>
+
+<span class="tok-t">[editor]</span>
+<span class="tok-f">command</span> = <span class="tok-s">"nvim"</span></code></pre>
+</figure>
+
+<h2>Compte</h2>
+<p>La section <code>[account]</code> désigne le serveur et le nom sous lequel l'appareil apparaît dans la liste de vos appareils. Changer de serveur revient à changer de compte : ne le faites que si vous hébergez votre propre instance de <code>héron-sync</code>.</p>
+
+<h2>Synchronisation</h2>
+<p>La section <code>[sync]</code> règle quand et comment la CLI parle au serveur. Les valeurs par défaut conviennent à un usage personnel ; on les ajuste surtout pour une machine qui écrit beaucoup de notes générées par un script.</p>
+
+<table class="zn-table">
+  <thead><tr><th>Clé</th><th>Rôle</th><th class="num">Défaut</th></tr></thead>
+  <tbody>
+    <tr><td><code>auto</code></td><td>synchronise après chaque commande qui modifie une note</td><td class="num"><code>true</code></td></tr>
+    <tr><td><code>interval</code></td><td>délai entre deux synchros en mode <code>--watch</code></td><td class="num">5 min</td></tr>
+    <tr><td><code>batch_size</code></td><td>nombre de versions envoyées par lot</td><td class="num">200</td></tr>
+    <tr><td><code>retry_max</code></td><td>délai maximal entre deux essais hors ligne</td><td class="num">5 min</td></tr>
+  </tbody>
+</table>
+
+<p>Augmenter <code>batch_size</code> accélère un premier envoi massif, mais un lot refusé pour conflit doit alors être repris en entier. Au-delà de 1 000, le serveur refuse le lot.</p>
+
+<h2>Variables d'environnement</h2>
+<p>Trois variables remplacent le fichier, ce qui est pratique dans un conteneur ou une tâche planifiée. Elles passent avant le fichier, mais après les options de la ligne de commande.</p>
+<dl class="zn-defs">
+  <dt><code>HERON_CONFIG</code></dt><dd>chemin d'un autre fichier de configuration</dd>
+  <dt><code>HERON_SERVER</code></dt><dd>adresse du serveur, à la place de <code>account.server</code></dd>
+  <dt><code>HERON_NO_COLOR</code></dt><dd>désactive les couleurs dans le terminal, quelle que soit sa valeur</dd>
+</dl>
+
+<div class="zn-callout zn-callout-note"><span class="zn-callout-title">Un coffre sur un disque réseau</span><p>Évitez de placer <code>vault.path</code> sur un dossier partagé ou synchronisé par un autre outil : deux écritures simultanées peuvent abîmer le coffre. Chaque appareil garde son propre coffre, c'est Héron qui les accorde.</p></div>

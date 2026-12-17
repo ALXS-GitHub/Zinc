@@ -1,0 +1,49 @@
+<h1>Installation</h1>
+<p class="zn-lead">Installer la CLI, créer son coffre local et relier l'appareil à votre compte Héron prend moins de cinq minutes.</p>
+
+<p>La CLI est un exécutable unique, sans dépendance, publié pour macOS, Linux et Windows. Elle peut s'utiliser seule, avec un coffre purement local, mais elle prend tout son sens une fois reliée à un compte : elle récupère alors vos notes existantes et se synchronise avec vos autres appareils.</p>
+
+<h2>Systèmes pris en charge</h2>
+<p>Les versions stables sont testées à chaque publication sur les systèmes ci-dessous. Les architectures marquées « bêta » fonctionnent, mais ne passent pas encore toute la batterie de tests de synchronisation.</p>
+
+<table class="zn-table">
+  <thead><tr><th>Système</th><th>Architecture</th><th>Paquet</th><th>État</th></tr></thead>
+  <tbody>
+    <tr><td>macOS 13 et plus</td><td>Apple Silicon, Intel</td><td>Homebrew</td><td><span class="zn-badge zn-badge-success">Stable</span></td></tr>
+    <tr><td>Linux (glibc 2.31 et plus)</td><td>x86-64</td><td>script, .deb, .rpm</td><td><span class="zn-badge zn-badge-success">Stable</span></td></tr>
+    <tr><td>Linux</td><td>ARM64</td><td>script</td><td><span class="zn-badge zn-badge-accent">Bêta</span></td></tr>
+    <tr><td>Windows 11</td><td>x86-64</td><td>winget</td><td><span class="zn-badge zn-badge-success">Stable</span></td></tr>
+    <tr><td>FreeBSD</td><td>x86-64</td><td>à compiler</td><td><span class="zn-badge">Communauté</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Installer l'exécutable</h2>
+<p>Choisissez l'onglet de votre système. Chaque commande installe la dernière version stable et ajoute <code>heron</code> au chemin de recherche ; une fois terminée, ouvrez un nouveau terminal pour qu'il soit pris en compte.</p>
+
+<div class="zn-codetabs">
+  <div class="zn-codetabs-list" role="tablist"><button role="tab" aria-selected="true">macOS</button><button role="tab" aria-selected="false">Linux</button><button role="tab" aria-selected="false">Windows</button></div>
+  <div role="tabpanel"><pre><code data-lang="bash">$ brew install atelier-lumen/tap/heron</code></pre></div>
+  <div role="tabpanel" hidden><pre><code data-lang="bash">$ curl -fsSL https://get.heron.example/install.sh | sh</code></pre></div>
+  <div role="tabpanel" hidden><pre><code data-lang="powershell">PS&gt; winget install AtelierLumen.Heron</code></pre></div>
+</div>
+
+<p>Pour vérifier l'installation, demandez la version. La deuxième ligne indique la version du cœur commun, utile si vous signalez un problème.</p>
+<figure class="zn-code zn-code-term">
+  <figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption>
+  <pre><code data-lang="bash">$ heron --version
+heron 2.4.1 (2026-12-08)
+heron-core 2.4.0 · protocole de synchro v3</code></pre>
+</figure>
+
+<h2>Relier l'appareil</h2>
+<p>La liaison crée une clé propre à cet appareil et la fait approuver par un appareil déjà connecté. C'est ce qui permet au serveur de ne jamais connaître votre clé principale : elle passe d'un appareil à l'autre, chiffrée, sans transiter en clair.</p>
+<ol>
+  <li><b>Créer le coffre local.</b> La commande <code>heron init</code> crée le coffre et la clé d'appareil dans le dossier de données de votre système.
+    <figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ heron init --name portable-camille
+Coffre créé : ~/.local/share/heron/coffre.db</code></pre></figure></li>
+  <li><b>Demander un code de liaison.</b> <code>heron login</code> affiche un code de six caractères, valable dix minutes.</li>
+  <li><b>Approuver sur un autre appareil.</b> Dans l'application mobile ou de bureau, ouvrez Réglages, puis Appareils, puis « Ajouter un appareil », et saisissez le code.</li>
+  <li><b>Laisser la première synchro se faire.</b> La CLI télécharge alors toutes vos notes ; comptez une minute pour un millier de notes.</li>
+</ol>
+
+<div class="zn-callout zn-callout-tip"><span class="zn-callout-title">Premier appareil</span><p>Si la CLI est votre tout premier appareil, <code>heron login --new-account</code> crée le compte et affiche votre phrase de récupération. Notez-la sur papier : sans elle et sans autre appareil, vos notes sont irrécupérables.</p></div>

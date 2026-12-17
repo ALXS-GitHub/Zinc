@@ -1,0 +1,52 @@
+<h1>Dépannage</h1>
+<p class="zn-lead">Les messages d'erreur les plus fréquents, ce qu'ils veulent dire et comment s'en sortir, du plus bénin au plus sérieux.</p>
+
+<p>La plupart des problèmes de synchronisation se règlent seuls : la CLI réessaie, et la file d'envoi protège tout ce que vous avez écrit. Cette page sert quand un message persiste. Avant toute chose, lancez <code>heron doctor</code> : il vérifie la configuration, la clé, le coffre et l'accès au serveur, et affiche le premier problème trouvé avec sa solution.</p>
+
+<figure class="zn-code zn-code-term">
+  <figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption>
+  <pre><code data-lang="bash">$ heron doctor
+Configuration   ~/.config/heron/config.toml          ok
+Clé d'appareil  portable-camille                     ok
+Coffre local    1 284 notes · 37,6 Mo · intègre      ok
+Serveur         sync.heron.example · 48 ms           ok
+Horloge         décalage de 3 min 12 s               à corriger</code></pre>
+</figure>
+
+<h2>Messages fréquents</h2>
+<p>Le tableau suivant reprend les messages tels que la CLI les affiche. La colonne « Gravité » dit s'il faut agir : un message « info » disparaît de lui-même.</p>
+
+<table class="zn-table">
+  <thead><tr><th>Message</th><th>Cause</th><th>Que faire</th><th>Gravité</th></tr></thead>
+  <tbody>
+    <tr><td><code>hors ligne, 3 versions en attente</code></td><td>pas de réseau</td><td>rien, l'envoi reprendra seul</td><td><span class="zn-badge zn-badge-info">Info</span></td></tr>
+    <tr><td><code>conflit fusionné</code></td><td>deux appareils ont modifié la même note</td><td>relire la note si la fusion vous surprend</td><td><span class="zn-badge zn-badge-info">Info</span></td></tr>
+    <tr><td><code>horloge décalée</code></td><td>l'heure système est fausse de plus de 2 min</td><td>activer la mise à l'heure automatique</td><td><span class="zn-badge zn-badge-warning">À corriger</span></td></tr>
+    <tr><td><code>appareil révoqué</code></td><td>l'appareil a été retiré depuis un autre</td><td>relier de nouveau l'appareil</td><td><span class="zn-badge zn-badge-warning">À corriger</span></td></tr>
+    <tr><td><code>coffre illisible</code></td><td>fichier du coffre abîmé</td><td>voir « Reconstruire le coffre »</td><td><span class="zn-badge zn-badge-danger">Bloquant</span></td></tr>
+  </tbody>
+</table>
+
+<h2>Un appareil révoqué</h2>
+<p>Quand vous retirez un appareil depuis l'application, sa clé est invalidée sur le serveur. La CLI le découvre à la synchronisation suivante et refuse alors toute écriture, pour éviter de produire des versions que personne ne pourrait lire. Les notes déjà présentes restent consultables. Pour repartir, relancez <code>heron login</code> et approuvez le code depuis un autre appareil, exactement comme lors de l'<a href="@installation#relier-l-appareil">installation</a>.</p>
+
+<h2>Reconstruire le coffre</h2>
+<p>Un coffre illisible vient presque toujours d'une coupure pendant une écriture, ou d'un disque plein. Comme le serveur détient toutes les versions déjà envoyées, on peut repartir d'un coffre vide sans rien perdre, à une exception près : la file d'envoi.</p>
+
+<div class="zn-callout zn-callout-danger"><span class="zn-callout-title">Avant de supprimer quoi que ce soit</span><p>Exportez d'abord la file d'envoi avec <code>heron queue export</code>. Les versions qui n'ont jamais quitté l'appareil n'existent nulle part ailleurs.</p></div>
+
+<div class="zn-steps">
+  <details class="zn-step">
+    <summary>Les commandes, dans l'ordre</summary>
+    <div class="zn-step-body">
+      <p>La reconstruction met le coffre abîmé de côté au lieu de l'effacer, puis télécharge tout de nouveau. Sur un millier de notes, elle prend environ une minute.</p>
+      <figure class="zn-code zn-code-term"><figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption><pre><code data-lang="bash">$ heron queue export &gt; file-envoi.heron
+$ heron vault rebuild           # renomme l'ancien coffre en coffre.db.bak
+$ heron queue import file-envoi.heron
+$ heron sync</code></pre></figure>
+    </div>
+  </details>
+</div>
+
+<h2>Signaler un problème</h2>
+<p>Si rien de tout cela ne suffit, ouvrez un ticket sur le dépôt du projet en joignant la sortie de <code>heron doctor --report</code>. Ce rapport ne contient ni le contenu de vos notes ni leurs titres : seulement les versions, les tailles et les horodatages. L'équipe d'Atelier Lumen, Camille Roux et Léo Martin en tête, répond en général sous deux jours ouvrés.</p>

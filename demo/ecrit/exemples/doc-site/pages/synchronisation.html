@@ -1,0 +1,57 @@
+<h1>Synchronisation</h1>
+<p class="zn-lead">Ce que fait <code>heron sync</code>, pourquoi rien ne se perd hors ligne, et comment un conflit de version se règle sur votre appareil plutôt que sur le serveur.</p>
+
+<p>Héron ne synchronise pas des fichiers mais des versions. Chaque modification d'une note produit une nouvelle version, chiffrée sur l'appareil puis rangée dans une file d'envoi. La synchronisation consiste à vider cette file vers le serveur, puis à récupérer les versions que vos autres appareils ont envoyées depuis la dernière fois. Le serveur ne compare jamais le contenu des notes : il ne compare que des numéros de version.</p>
+
+<h2>Le vocabulaire</h2>
+<p>Quatre mots reviennent dans les messages de la CLI. Ils désignent des choses précises, et les confondre rend les diagnostics plus difficiles.</p>
+<dl class="zn-defs">
+  <dt>Version</dt><dd>un état d'une note à un instant donné, chiffré, identifié par l'appareil qui l'a produit et un compteur</dd>
+  <dt>Lot</dt><dd>un groupe de versions envoyées ensemble, au plus 200 par défaut (réglage <code>batch_size</code>)</dd>
+  <dt>File d'envoi</dt><dd>les versions créées sur cet appareil et pas encore acceptées par le serveur ; elle survit au redémarrage</dd>
+  <dt>Conflit</dt><dd>deux appareils ont modifié la même note à partir de la même version ; le serveur refuse le second lot</dd>
+</dl>
+
+<h2>Un cycle de synchronisation</h2>
+<p>Un cycle se déroule toujours dans le même ordre. Dépliez une étape pour voir ce qui s'y passe et quel composant s'en charge.</p>
+
+<div class="zn-steps">
+  <details class="zn-step" open>
+    <summary><span class="zn-step-num">1</span>Chiffrer et mettre en file<span class="zn-step-meta">heron-core</span></summary>
+    <div class="zn-step-body"><p>Chaque enregistrement crée une version, chiffrée avec la clé de la note, et l'ajoute à la file d'envoi. Cette étape ne demande pas de réseau : vous pouvez écrire des jours entiers hors ligne.</p></div>
+  </details>
+  <details class="zn-step">
+    <summary><span class="zn-step-num">2</span>Envoyer le lot<span class="zn-step-meta">heron sync</span></summary>
+    <div class="zn-step-body"><p>Dès que le réseau est là, la CLI envoie la file par lots. Sans réseau, elle réessaie seule, avec un délai qui double à chaque échec jusqu'à cinq minutes.</p></div>
+  </details>
+  <details class="zn-step">
+    <summary><span class="zn-step-num">3</span>Contrôler la version<span class="zn-step-meta">héron-sync</span></summary>
+    <div class="zn-step-body"><p>Le serveur vérifie que chaque version part bien de la dernière version qu'il connaît. Si c'est le cas, il l'enregistre ; sinon, il répond par un conflit (code 409) et la CLI passe à l'étape suivante.</p></div>
+  </details>
+  <details class="zn-step">
+    <summary><span class="zn-step-num">4</span>Fusionner en local, si besoin<span class="zn-step-meta">heron-core</span></summary>
+    <div class="zn-step-body"><p>La CLI télécharge la version concurrente, la déchiffre et fusionne les deux textes paragraphe par paragraphe. Le résultat devient une nouvelle version, renvoyée aussitôt. Aucune modification n'est perdue : au pire, les deux paragraphes sont conservés l'un sous l'autre.</p></div>
+  </details>
+  <details class="zn-step">
+    <summary><span class="zn-step-num">5</span>Recevoir les autres appareils<span class="zn-step-meta">push</span></summary>
+    <div class="zn-step-body"><p>Une fois la file vide, la CLI récupère les versions des autres appareils et les applique au coffre local.</p></div>
+  </details>
+</div>
+
+<h2>Pourquoi la fusion se fait sur l'appareil</h2>
+<p>Le serveur pourrait sembler mieux placé pour régler un conflit, puisqu'il voit passer toutes les versions. Mais il ne sait pas les lire : elles sont chiffrées avec des clés qu'il ne possède pas. C'est le prix du chiffrement de bout en bout, et c'est aussi ce qui le rend fiable. Seul un appareil qui détient la clé de la note peut comparer deux textes et les réunir.</p>
+<p>En pratique, cela ne change rien pour vous. La fusion prend quelques millisecondes, et elle se produit sur le premier appareil qui se reconnecte. Si vous modifiez la même note sur votre téléphone dans le train et sur votre ordinateur au bureau, c'est l'appareil qui synchronise en second qui fait la fusion, puis la renvoie aux autres.</p>
+
+<h2>Lancer et surveiller</h2>
+<p>Par défaut, la CLI synchronise à chaque commande qui modifie une note. Pour un usage dans un script ou sur un serveur, on préfère souvent une synchronisation explicite, ou le mode continu, qui reste au premier plan et synchronise dès qu'une version arrive.</p>
+<figure class="zn-code zn-code-term">
+  <figcaption class="zn-code-bar"><span>Terminal</span><span class="zn-code-lang">bash</span></figcaption>
+  <pre><code data-lang="bash">$ heron sync
+Envoi       3 versions (1 lot)                 ok
+Conflit     1 note fusionnée en local          ok
+Réception   12 versions de 2 appareils         ok
+$ heron sync --watch          # reste au premier plan, Ctrl+C pour quitter</code></pre>
+</figure>
+<p>Le mode continu convient bien à un ordinateur toujours allumé. Sur un portable, la synchronisation automatique suffit : elle se déclenche à la reprise du réseau.</p>
+
+<div class="zn-callout zn-callout-info"><span class="zn-callout-title">Et si le serveur est indisponible ?</span><p>Rien n'est bloqué. Vous continuez d'écrire, la file grossit, et tout part au retour du serveur. La commande <code>heron status</code> indique combien de versions attendent.</p></div>
