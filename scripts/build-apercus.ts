@@ -2,7 +2,7 @@
  * Les images qui servent à choisir un style, faites avec les vrais composants :
  *
  *   styles/apercus/app.jpg     la démo dans chaque style d'app
- *   styles/apercus/ecrit.jpg   un document, une page et une présentation dans chaque style d'écrit
+ *   styles/apercus/ecrit.jpg   un document, en clair et en sombre, et une présentation dans chaque style d'écrit
  *
  *   bun run build:demo && bun run apercus     (Python 3 et Chrome requis)
  *
@@ -87,12 +87,13 @@ for (const s of styles.filter((x) => x.supports.includes("ecrit"))) {
   const note = s.id === DEFAULT_STYLE ? "par défaut" : `data-style="${s.id}"`;
   ecrit.push({ img: await shot(doc, 860, 640, 1, "window.scrollTo(0, 330)"), title: s.name, note });
   ecrit.push({ img: await shot(doc, 860, 640, 1, "const h=document.querySelectorAll('.zn-prose h2')[1]; window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 60)"), title: `${s.name}, dans le texte`, note: "" });
+  ecrit.push({ img: await shot(doc, 860, 640, 1, "document.documentElement.dataset.mode='dark'; const h=document.querySelectorAll('.zn-prose h2')[1]; window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 60)"), title: `${s.name}, en sombre`, note: "" });
   // Surligneur n'a pas de mise en page de slides.
   if (s.id !== "surligneur") {
     const deck = render("slides", "presentation.html");
     ecrit.push({ img: await shot(`${deck}`, 860, 640, 1, "document.documentElement.dataset.deckView = 'overview'"), title: `${s.name}, présentation`, note: "" });
   }
 }
-await sheet("ecrit.jpg", 1800, 3, ecrit);
+await sheet("ecrit.jpg", 2000, 4, ecrit);
 await browser.close();
 process.exit(0);

@@ -59,9 +59,9 @@ def static_check(html: str, themes: list, accents: list, known: set) -> list:
     issues = []
     m = re.search(r"<html\b[^>]*>", html)
     root = m.group(0) if m else ""
-    if 'data-mode="light"' not in root:
-        issues.append('<html> sans data-mode="light" : le deck doit rester clair sur un appareil en mode sombre '
-                      "(seuls les intercalaires sont sombres)")
+    if not re.search(r'data-mode="(light|dark)"', root):
+        issues.append('<html> sans data-mode : écrire data-mode="light" (ou "dark"), pour que le deck ne change pas '
+                      "tout seul avec l'appareil ; la bascule Clair / Sombre est posée par le moteur")
     accent = re.search(r'\bdata-accent="([^"]*)"', root)
     if accent and accent.group(1) not in accents:
         issues.append(f"accent inconnu : « {accent.group(1)} » (disponibles : {', '.join(accents)})")

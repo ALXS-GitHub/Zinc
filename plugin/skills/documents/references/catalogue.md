@@ -1,4 +1,4 @@
-<!-- Zinc · Écrit 1.0.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin -->
+<!-- Zinc · Écrit 1.1.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin -->
 
 # Catalogue des classes — Zinc · Écrit
 

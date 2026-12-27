@@ -7,6 +7,7 @@
   const html = document.documentElement;
   const hash = location.hash.slice(1);
   if (/(^|-)light($|-)/.test(hash)) html.dataset.mode = "light";
+  if (/(^|-)dark($|-)/.test(hash)) html.dataset.mode = "dark";
   const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   const doc = document.querySelector(".document");
   const kind = doc ? (["letter", "memo", "email"].find(k => doc.classList.contains(k)) || "redige") : "redige";
@@ -192,6 +193,22 @@
     document.body.append(rep);
   }
 
+  // Bascule Clair / Sombre, à l'écran seulement : l'impression et le PDF sont toujours clairs.
+  function modeToggle() {
+    // Une image a son propre fond, en général blanc : elle garde le thème clair quand le reste passe en sombre.
+    document.querySelectorAll(".zn-figure img, figure img").forEach(i => { if (!i.dataset.theme) i.dataset.theme = "light"; });
+    if ("noToggle" in html.dataset || kind === "email" || /(^|-)(check|shot)($|-)/.test(hash)) return;
+    const box = document.createElement("div");
+    box.className = "mode-fab"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Mode d'affichage");
+    const set = m => { html.dataset.mode = m; box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m))); };
+    [["light", "Clair"], ["dark", "Sombre"]].forEach(([m, label]) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.dataset.m = m;
+      b.addEventListener("click", () => set(m)); box.append(b);
+    });
+    document.body.append(box);
+    set(html.dataset.mode === "dark" ? "dark" : "light");
+  }
+
   function run() {
     if (kind === "redige") {
       footnotes();
@@ -202,6 +219,7 @@
       footnotes(); captions(); refs();
     }
     if (window.ecritInit) window.ecritInit();
+    modeToggle();
     if (/(^|-)check($|-)/.test(hash)) (document.fonts ? document.fonts.ready : Promise.resolve()).then(check);
   }
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", run); else run();

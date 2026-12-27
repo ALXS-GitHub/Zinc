@@ -65,6 +65,7 @@ import { Shell, Sidebar, NavItem, Panel, PageHeader, Button, useZincTheme } from
 | `bun run demo` | démo en local |
 | `bun run site` | démo publique dans `.site/` (Python 3 et Chrome requis ; `CHROME_PATH` sinon) — données fictives seulement |
 | `bun run shots [filtre]` | captures de la démo dans chaque style, avec contrôle des contrastes (après `build:demo`) dans `.showcase/shots/` |
+| `bun run shots:ecrit [filtre]` | captures de l'écrit : chaque style, chaque support, en clair et en sombre, avec contrôle des contrastes |
 | `bun run plugin` | recopie le paquet Écrit, les outils communs et les docs des apps dans les skills du plugin |
 | `bun run build` | tokens, styles, paquet Écrit et plugin à jour, typecheck, tests, build de la démo, vitrine |
 

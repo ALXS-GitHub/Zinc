@@ -166,6 +166,14 @@ a.ref { white-space: nowrap; }
 .email-sig::before { content: ""; display: block; width: 28px; height: 3px; margin-bottom: 8px; border-radius: 2px; background: var(--accent); }
 .email-sig > b { display: block; font-size: 14px; font-weight: 600; color: var(--text); }
 
+
+/* ── Bascule Clair / Sombre (posée par le moteur), à l'écran seulement ── */
+.mode-fab { position: fixed; top: 14px; right: 14px; z-index: 20; display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-muted); font-family: var(--font-sans); }
+.mode-fab button { all: unset; padding: 3px 10px; border-radius: calc(var(--radius-md) - 3px); font-size: 12px; line-height: 18px; font-weight: 500; color: var(--text-muted); cursor: pointer; }
+.mode-fab button[aria-pressed="true"] { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm); outline: 1px solid var(--border); }
+.mode-fab button:focus-visible { outline: 2px solid var(--focus-ring); }
+.zn-figure img { border-radius: var(--radius-xs); }
+
 /* ── Petits écrans : la feuille prend toute la largeur ── */
 @media screen and (max-width: 840px) {
   body { padding: 0; background: var(--surface); }
@@ -205,7 +213,7 @@ a.ref { white-space: nowrap; }
   .cover, .toc-page, .doc-main { min-height: 0; margin: 0; padding: 0; box-shadow: none; }
   .cover { height: 256mm; padding: 0 0 2mm; break-after: page; }
   .toc-page { break-after: page; }
-  .doc-run, .doc-end { display: none; }
+  .doc-run, .doc-end, .mode-fab { display: none; }
   .document .zn-prose .zn-figure.wide { margin-left: 0; margin-right: 0; }
   .annexes { break-before: page; margin-top: 0; }
   .document .zn-prose :where(h2, h3, h4) { break-after: avoid; }

@@ -1,4 +1,4 @@
-<!-- Zinc · Écrit 1.0.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin -->
+<!-- Zinc · Écrit 1.1.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin -->
 
 # Écrit — l'annexe de Zinc pour ce qui s'écrit
 
@@ -34,7 +34,7 @@ Tous partagent le même thème et les mêmes composants ; ce qui change, c'est l
 
 **L'accent se change** (`<html data-accent="bleu">`, ou n'importe quelle couleur par le moteur de thème) : tout ce qui est « à l'accent » suit, y compris la **note** (fond, filet, titre et icône), les étiquettes de titre, les en-têtes de tableau, les légendes, les puces et les chiffres clés. Le jaune reste l'accent par défaut.
 
-**Mode sombre** (doc-site et pages, à l'écran) : les valeurs sombres de Zinc (`bg` `#0a0c10`, `surface` `#15171b`, cartes `#181b1f`, filets `#292c30`, texte `#edeef0`) ; l'accent passe à `#facc15`, assez clair pour servir de texte. Les encadrés gardent leur couleur sur un fond teinté sombre ; le code est posé sur le plan le plus profond (`code-bg` = `surface-sunken`). Il suit le réglage de l'appareil, ou `<html data-mode="dark|light">`. **L'impression est toujours claire.**
+**Clair et sombre, toujours.** Tout écrit, dans tout style, se lit dans les deux modes à l'écran. Pages et doc-sites suivent l'appareil ; documents, présentations et lettres s'ouvrent en clair, avec une bascule Clair / Sombre. En sombre : les valeurs sombres de Zinc (`bg` `#0a0c10`, `surface` `#15171b`, cartes `#181b1f`, filets `#292c30`, texte `#edeef0`) ; l'accent passe à `#facc15`, assez clair pour servir de texte. Les encadrés gardent leur couleur sur un fond teinté sombre ; le code est posé sur le plan le plus profond (`code-bg` = `surface-sunken`). Il suit le réglage de l'appareil, ou `<html data-mode="dark|light">`. **L'impression est toujours claire.**
 
 **Écran étroit** (sous 640 px) : la navigation de la doc-site passe dans un tiroir, le sommaire de page se replie sous le titre, le panneau garde ses coins avec une marge de 6 px. Les pages passent sur une colonne, titres plus petits. Rien ne dépasse : le code revient à la ligne, les tableaux défilent dans leur cadre, les onglets passent sur deux lignes, un schéma S1J cède la place à sa version en cartes.
 
@@ -134,7 +134,7 @@ Une présentation est la page d'un document **à l'échelle 2**, projetée : cha
 
 - **Une idée par slide.** Ce que l'orateur dit en plus va dans les notes, pas sur la slide.
 - Pas de cartes pour présenter une liste, pas de gros chiffres dans des cases, pas de blocs colorés pleins.
-- Le deck reste clair, même sur un appareil en mode sombre ; seuls les intercalaires sont sombres. Pas de thème Surligneur.
+- Le deck s'ouvre en clair, même sur un appareil en mode sombre, avec ses intercalaires sombres ; la bascule ou la touche M le passe en sombre. Pas de style Surligneur.
 
 ## Autres formats
 

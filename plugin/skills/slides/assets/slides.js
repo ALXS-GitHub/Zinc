@@ -7,12 +7,14 @@
      #slide-4    la slide 4 seule, à l'échelle 1 (capture, lien direct)
      #overview   trois slides par ligne
      #notes      les slides avec les notes de l'orateur (.sl-notes) en dessous
+     #dark       le deck en sombre (aussi : bouton Sombre, ou touche M)
      #check      rapport de contrôle pour scripts/render.py (débordements, texte sous 24 px, structure)
    La vue peut aussi venir de <html data-deck-view="…">. Aucune couleur ni mesure ici : le style est dans slides.css. */
 (() => {
   const html = document.documentElement;
   const hash = location.hash.slice(1);
   const el = (t, c) => { const e = document.createElement(t); if (c) e.className = c; return e; };
+  if (/(^|-)dark($|-)/.test(hash)) html.dataset.mode = "dark";
   let slides = [], current = 0;
 
   function feet() {
@@ -87,6 +89,25 @@
       show(current + (e.clientX < innerWidth / 3 ? -1 : 1));
     });
     document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && html.dataset.deckView === "present") present(false); });
+  }
+
+  // Bascule Clair / Sombre, à l'écran seulement : l'impression et le PDF sont toujours clairs.
+  function modeToggle() {
+    // Une image a son propre fond, en général blanc : elle garde le thème clair quand le reste passe en sombre.
+    document.querySelectorAll(".sl-fig img, .zn-figure img").forEach(i => { if (!i.dataset.theme) i.dataset.theme = "light"; });
+    if ("noToggle" in html.dataset || /(^|-)(check|overview|slide)/.test(hash)) return;
+    const box = document.createElement("div");
+    box.className = "mode-fab"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Mode d'affichage");
+    const set = m => { html.dataset.mode = m; box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m))); };
+    [["light", "Clair"], ["dark", "Sombre"]].forEach(([m, label]) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.dataset.m = m;
+      b.addEventListener("click", () => set(m)); box.append(b);
+    });
+    document.body.append(box);
+    set(html.dataset.mode === "dark" ? "dark" : "light");
+    addEventListener("keydown", e => {
+      if ((e.key === "m" || e.key === "M") && !e.ctrlKey && !e.metaKey && !e.target.closest("input, textarea, [contenteditable]")) set(html.dataset.mode === "dark" ? "light" : "dark");
+    });
   }
 
   function button() {

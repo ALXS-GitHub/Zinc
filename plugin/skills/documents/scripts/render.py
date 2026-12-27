@@ -9,7 +9,8 @@
 Le fichier HTML est mis à jour sur place : les blocs ds-fonts, ds-theme, ds-components, doc-layout et doc-engine
 reçoivent la version courante du style et du moteur ; le contenu du document n'est jamais touché. Les images
 locales sont embarquées : le fichier devient autonome (hors ligne, partageable, artifact claude.ai).
-Un document A4 reste clair : <html data-mode="light"> est posé d'office.
+Un document s'ouvre en clair (<html data-mode="light"> est posé d'office), avec une bascule Clair / Sombre à l'écran ;
+<html data-mode="dark"> le fait s'ouvrir en sombre. L'impression et le PDF sont toujours clairs.
 Code de sortie : 0 = contrôle OK, 2 = problèmes listés (à corriger puis relancer).
 """
 import argparse
@@ -113,11 +114,12 @@ def process(src: Path, args, browser, b: dict, version: str, known: set, themes:
         html, found = dstools.inject(html, marker, content)
         if not found:
             issues.append(f'bloc <… id="{marker}"> absent : ce fichier ne vient pas d\'un modèle de templates/')
-    for attr, value in (("data-ds-version", version), ("data-mode", "light")):
-        if re.search(r"<html\b[^>]*\b" + attr + r"=", html):
-            html = re.sub(r"(<html\b[^>]*\b" + attr + r'=")[^"]*(")', r"\g<1>" + value + r"\2", html, count=1)
-        else:
-            html = re.sub(r"<html\b", f'<html {attr}="{value}"', html, count=1)
+    # Seulement la vraie balise <html> : les commentaires des feuilles en citent d'autres.
+    root = re.search(r"<html\b[^>]*>", html).group(0)
+    mode = "dark" if 'data-mode="dark"' in root else "light"
+    tag = re.sub(r'\s+data-(ds-version|mode)="[^"]*"', "", root)
+    tag = tag.replace("<html", f'<html data-ds-version="{version}" data-mode="{mode}"', 1)
+    html = html.replace(root, tag, 1)
     html, warn = dstools.inline_images(html, src.parent)
     # Éléments sur mesure : <style id="doc-custom">. Statiques et imprimables : ni animation, ni script.
     custom = "".join(re.findall(r'<style id="doc-custom">(.*?)</style>', html, flags=re.S))

@@ -1,4 +1,4 @@
-/* Zinc · Écrit 1.0.0 — style « Surligneur ». Généré par scripts/build-ecrit.ts depuis styles/surligneur/. Ne pas modifier. */
+/* Zinc · Écrit 1.1.0 — style « Surligneur ». Généré par scripts/build-ecrit.ts depuis styles/surligneur/. Ne pas modifier. */
 [data-style="surligneur"] {
   --radius-lg: 8px;
   --font-sans: "Figtree Variable", "Figtree", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
@@ -22,7 +22,7 @@
 }
 [data-style="surligneur"],
 [data-style="surligneur"] :is([data-theme], .dark) {
-  --ze-hl: color-mix(in srgb, var(--accent) 52%, var(--surface));
+  --ze-hl: light-dark(color-mix(in srgb, var(--accent) 52%, var(--surface)), color-mix(in srgb, var(--accent) 40%, var(--surface)));
   --ze-hl-soft: color-mix(in srgb, var(--accent) 22%, var(--surface));
 }
 [data-style="surligneur"] .zn-prose {

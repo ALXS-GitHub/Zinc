@@ -112,7 +112,8 @@ seulement si l'utilisateur les demande :
 | `data-style="autocollant"`, `"trame"` | un style expressif, sur demande (`references/styles.md`, images dans `references/styles-ecrit.jpg`) ; jamais pour un document formel |
 | `data-style="surligneur" data-neutral="chaud"` | style annexe Surligneur (Figtree, titres surlignés) : **seulement sur demande explicite** |
 
-Un document A4 reste **clair** : `render.py` pose `data-mode="light"`.
+Un document **s'ouvre en clair** et se lit aussi en **sombre** : bascule Clair / Sombre à l'écran, posée par le moteur
+(`data-mode="dark"` sur `<html>` pour l'ouvrir en sombre). L'impression et le PDF sont toujours clairs.
 
 ## 5. Relire le PNG (et le PDF)
 

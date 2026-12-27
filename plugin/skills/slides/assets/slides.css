@@ -177,6 +177,14 @@ html[data-deck-view="slide"] .sl { border-radius: 0; }
 .deck-present:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 html:is([data-deck-view="present"], [data-deck-view="slide"], [data-deck-view="overview"]) .deck-present { display: none; }
 
+
+/* ── Bascule Clair / Sombre (posée par le moteur), à l'écran seulement ── */
+.mode-fab { position: fixed; right: 118px; bottom: 20px; z-index: 20; display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-muted); font-family: var(--font-sans); }
+.mode-fab button { all: unset; padding: 3px 10px; border-radius: calc(var(--radius-md) - 3px); font-size: 12px; line-height: 18px; font-weight: 500; color: var(--text-muted); cursor: pointer; }
+.mode-fab button[aria-pressed="true"] { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: var(--shadow-sm); outline: 1px solid var(--border); }
+.mode-fab button:focus-visible { outline: 2px solid var(--focus-ring); }
+html:is([data-deck-view="present"], [data-deck-view="slide"], [data-deck-view="overview"]) .mode-fab { display: none; }
+
 /* ── Impression et PDF : une slide par page de 1920 × 1080 ── */
 @page { size: 1920px 1080px; margin: 0; }
 @media print {
@@ -184,5 +192,5 @@ html:is([data-deck-view="present"], [data-deck-view="slide"], [data-deck-view="o
   .deck { display: block; padding: 0; }
   .sl { zoom: 1; display: block !important; border-radius: 0; break-after: page; }
   .sl:last-child { break-after: auto; }
-  .sl-notes, .deck-present { display: none !important; }
+  .sl-notes, .deck-present, .mode-fab { display: none !important; }
 }

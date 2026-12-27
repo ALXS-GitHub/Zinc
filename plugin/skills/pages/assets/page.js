@@ -127,6 +127,8 @@
 
   // Bascule Auto / Clair / Sombre (sauf <html data-no-toggle>).
   function modeToggle() {
+    // Une image a son propre fond, en général blanc : elle garde le thème clair quand le reste passe en sombre.
+    document.querySelectorAll(".zn-figure img, figure img").forEach(i => { if (!i.dataset.theme) i.dataset.theme = "light"; });
     if ("noToggle" in html.dataset) return;
     const box = el("div", { className: "mode-fab" }); box.setAttribute("role", "group"); box.setAttribute("aria-label", "Mode d'affichage");
     const MODES = [["auto", "Auto"], ["light", "Clair"], ["dark", "Sombre"]];

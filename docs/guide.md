@@ -76,6 +76,8 @@ Zinc est un **socle** : composants, comportements, accessibilité, rôles de cou
 
 Le catalogue, `docs/styles.md`, dit à quoi sert chacun, quand l'éviter et ce qu'il change. Les valeurs de forme citées dans ce guide (coins de 6 / 8 / 12, contrôles de 32, bordures de 1 px, ombres rares) sont celles de Panneau : un style peut les redéfinir. Tout ce qui touche au sens, au contenu et à l'accessibilité vaut pour tous.
 
+**Clair et sombre, toujours** : chaque style existe dans les deux modes, pour les apps comme pour l'écrit, sans exception.
+
 Compromis assumé de Silent : le contour des champs passe sous 3:1, compensé par un focus bien visible. Une app qui doit tenir ce seuil partout prend un autre style.
 
 ## Donner une identité propre à une app

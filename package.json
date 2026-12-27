@@ -1,6 +1,6 @@
 {
   "name": "@zinc/ui",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Zinc, un socle de design système pour les apps et l'écrit : tokens, moteur de thème, composants React, couche shadcn, et des styles interchangeables.",
   "type": "module",
@@ -40,6 +40,7 @@
     "site": "bun scripts/build-site.ts",
     "build": "bun run tokens:check && bun run styles:check && bun run ecrit:check && bun run plugin:check && bun run typecheck && bun test && bun run build:demo && bun run build:showcase",
     "shots": "bun scripts/screenshots.ts",
+    "shots:ecrit": "bun scripts/shots-ecrit.ts",
     "apercus": "bun scripts/build-apercus.ts",
     "ecrit": "bun scripts/build-ecrit.ts",
     "ecrit:check": "bun scripts/build-ecrit.ts --check",

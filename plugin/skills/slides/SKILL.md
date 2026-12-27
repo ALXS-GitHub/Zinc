@@ -69,7 +69,8 @@ Le style est **Zinc · Écrit** à l'échelle d'une salle : on ne le redéfinit 
   des points numérotés, des chiffres en ligne sous un filet, des encadrés teintés.
 - **De la couleur qui a un sens** : l'accent pour les repères (étiquette, numéros, trait de la couverture, fin du
   grand énoncé), les tons d'état pour les encadrés (à retenir = l'accent, à faire vert, à éviter rouge).
-- **Les intercalaires sont sombres** (`data-theme="dark"`) : la rupture se voit. Le reste du deck est clair.
+- **Les intercalaires sont sombres** (`data-theme="dark"`) : la rupture se voit. Le reste du deck est clair
+  par défaut, et passe en **sombre** par la bascule, la touche M ou `data-mode="dark"`. Le PDF est toujours clair.
 - **Sur mesure, mais dans le thème** : `deck-custom` n'utilise que des tokens de Zinc (`var(--surface)`,
   `var(--accent-tint)`…). Une couleur écrite en dur est refusée par le contrôle.
 - **Options**, sur `<html>` : `data-accent="bleu"` (autre accent : `teal`, `bleu`, `violet`, `vert`, `rose`,

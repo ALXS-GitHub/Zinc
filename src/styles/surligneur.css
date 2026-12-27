@@ -26,7 +26,7 @@
 /* Texte rédigé dans une app (@zinc/ui/ecrit.css). */
 [data-style="surligneur"],
 [data-style="surligneur"] :is([data-theme], .dark) {
-  --ze-hl: color-mix(in srgb, var(--accent) 52%, var(--surface));
+  --ze-hl: light-dark(color-mix(in srgb, var(--accent) 52%, var(--surface)), color-mix(in srgb, var(--accent) 40%, var(--surface)));
   --ze-hl-soft: color-mix(in srgb, var(--accent) 22%, var(--surface));
 }
 @layer components {

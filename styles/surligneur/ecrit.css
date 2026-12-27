@@ -1,6 +1,7 @@
 /* Surligneur : Figtree, coins 4 · 6 · 8, l'accent en coup de surligneur. Avec le neutre « chaud ». */
 :style {
-  --ze-hl: color-mix(in srgb, var(--accent) 52%, var(--surface));
+  /* Plus léger en sombre : le texte clair posé dessus garde 4,5:1. */
+  --ze-hl: light-dark(color-mix(in srgb, var(--accent) 52%, var(--surface)), color-mix(in srgb, var(--accent) 40%, var(--surface)));
   --ze-hl-soft: color-mix(in srgb, var(--accent) 22%, var(--surface));
 }
 
