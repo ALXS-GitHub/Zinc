@@ -1,0 +1,243 @@
+/* Zinc · style « Gazette » — généré depuis styles/gazette/ par scripts/build-styles.ts. Ne pas modifier à la main.
+   la une d'un journal : romain de presse, lettrine, filets doubles, titres centrés.
+   À importer après zinc.css (et shadcn.css), puis poser data-style="gazette" sur <html> ou sur une zone. */
+@import "@fontsource-variable/newsreader/index.css";
+@import "@fontsource-variable/newsreader/wght-italic.css";
+[data-style="gazette"] {
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --font-sans: "Newsreader Variable", "Newsreader", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader Variable", "Newsreader", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --type-doc-title-size: 50px;
+  --type-doc-title-line: 53px;
+  --type-doc-title-weight: 600;
+  --type-doc-title-tracking: -0.03em;
+  --type-doc-section-size: 29px;
+  --type-doc-section-line: 34px;
+  --type-doc-section-weight: 600;
+  --type-doc-subsection-size: 21px;
+  --type-doc-subsection-line: 27px;
+  --type-doc-subsection-weight: 650;
+  --type-doc-lead-size: 21px;
+  --type-doc-lead-line: 30px;
+  --type-doc-body-size: 18px;
+  --type-doc-body-line: 28px;
+  --type-doc-small-size: 15px;
+  --type-print-body-size: 16.5px;
+  --type-print-body-line: 25px;
+  --type-print-section-size: 27px;
+  --type-print-section-line: 32px;
+  --type-body-size: 15.5px;
+  --type-caption-size: 14px;
+  --type-label-size: 15.5px;
+  --type-eyebrow-size: 15px;
+  --type-eyebrow-weight: 500;
+  --type-eyebrow-tracking: 0;
+  --type-display-family: var(--font-display);
+  --type-title-family: var(--font-sans);
+  --type-body-family: var(--font-sans);
+  --type-label-family: var(--font-sans);
+  --type-caption-family: var(--font-sans);
+  --type-eyebrow-family: var(--font-sans);
+  --type-code-family: var(--font-mono);
+  --type-doc-title-family: var(--font-display);
+  --type-doc-section-family: var(--font-sans);
+  --type-doc-subsection-family: var(--font-sans);
+  --type-doc-lead-family: var(--font-sans);
+  --type-doc-body-family: var(--font-sans);
+  --type-doc-small-family: var(--font-sans);
+  --type-doc-code-family: var(--font-mono);
+  --type-print-body-family: var(--font-sans);
+  --type-print-section-family: var(--font-sans);
+}
+/* Texte rédigé dans une app (@zinc/ui/ecrit.css). */
+[data-style="gazette"],
+[data-style="gazette"] :is([data-theme], .dark) {
+  --ze-mark: var(--text);
+  --ze-kicker: var(--text);
+  --ze-thead: transparent;
+  --ze-thead-line: var(--text);
+  --ze-current: var(--surface-subtle);
+  --ze-total: transparent;
+  --ze-rule: var(--text);
+  --gz-double: 4px double var(--text);
+  --gz-filet: 1px solid var(--text);
+}
+[data-style="gazette"]:root {
+  --dg-ink: var(--text);
+  --dg-node-r: 0px;
+  --dg-zone-r: 0px;
+}
+@layer components {
+  [data-style="gazette"] .zn-kicker {
+    display: block;
+    font-size: 17px;
+    line-height: 24px;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  [data-style="gazette"] .zn-kicker b {
+    color: inherit;
+  }
+  [data-style="gazette"] .zn-lead {
+    font-style: italic;
+  }
+  [data-style="gazette"] .zn-meta {
+    font-style: italic;
+  }
+  [data-style="gazette"] .zn-prose h2 .zn-num,
+  [data-style="gazette"] .zn-prose h3 .zn-num {
+    top: 0;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    font-style: italic;
+    font-weight: 500;
+  }
+  [data-style="gazette"] .zn-prose h2 {
+    letter-spacing: -0.018em;
+  }
+  [data-style="gazette"] .zn-prose h4 {
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text);
+  }
+  [data-style="gazette"] .zn-prose blockquote {
+    margin: 32px 6%;
+    padding: 16px 0;
+    border-top: var(--gz-filet);
+    border-bottom: var(--gz-filet);
+    text-align: center;
+  }
+  [data-style="gazette"] .zn-prose blockquote::before {
+    content: none;
+  }
+  [data-style="gazette"] .zn-prose blockquote p {
+    font-size: 23px;
+    line-height: 31px;
+    font-style: italic;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  [data-style="gazette"] .zn-callout {
+    padding-left: 0;
+    padding-right: 0;
+    border: 0;
+    border-top: 3px solid var(--zn-callout-ink, var(--text));
+    border-bottom: 1px solid var(--zn-callout-ink, var(--text));
+    background: none;
+  }
+  [data-style="gazette"] .zn-callout::before {
+    content: none;
+  }
+  [data-style="gazette"] .zn-callout-note {
+    border-top-color: var(--accent);
+    border-bottom-color: var(--text);
+  }
+  [data-style="gazette"] .zn-callout-title {
+    font-size: 1.08em;
+    font-style: italic;
+    font-weight: 650;
+  }
+  [data-style="gazette"] .zn-callout-note .zn-callout-title {
+    color: var(--text);
+  }
+  [data-style="gazette"] .zn-table:not(.zn-table-rules) {
+    border: 0;
+    border-top: var(--gz-double);
+    border-bottom: var(--gz-filet);
+    overflow: visible;
+  }
+  [data-style="gazette"] .zn-table :is(th, td) {
+    padding-left: 0;
+    padding-right: 14px;
+  }
+  [data-style="gazette"] .zn-table thead th {
+    background: none;
+    font-size: 15.5px;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--text);
+  }
+  [data-style="gazette"] .zn-table tr.is-current > td:first-child {
+    box-shadow: none;
+    font-weight: 700;
+  }
+  [data-style="gazette"] .zn-table > caption {
+    padding-bottom: 7px;
+  }
+  [data-style="gazette"] .zn-caption-num {
+    font-style: italic;
+  }
+  [data-style="gazette"] .zn-figures {
+    justify-content: space-between;
+    gap: 6px var(--space-4);
+    padding: 14px 0;
+    border-top: var(--gz-double);
+    border-bottom: var(--gz-filet);
+    font-size: 15px;
+    font-style: italic;
+  }
+  [data-style="gazette"] .zn-figures b {
+    font-size: 28px;
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: -0.02em;
+  }
+  [data-style="gazette"] .zn-code {
+    border-width: 1px 0;
+    border-color: var(--text);
+  }
+  [data-style="gazette"] .zn-code-bar {
+    background: none;
+    border-bottom-color: var(--border-strong);
+  }
+  [data-style="gazette"] .zn-codetabs {
+    border-width: 1px 0;
+    border-color: var(--text);
+  }
+  [data-style="gazette"] .zn-badge {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 1em;
+    font-style: italic;
+  }
+  [data-style="gazette"] .zn-steps {
+    border: 0;
+    border-top: var(--gz-double);
+    border-bottom: var(--gz-filet);
+  }
+  [data-style="gazette"] .zn-step > summary {
+    padding-left: 0;
+    font-size: 1.05em;
+  }
+  [data-style="gazette"] .zn-step-num,
+  [data-style="gazette"] .zn-step[open] .zn-step-num {
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 1.05em;
+    font-style: italic;
+  }
+  [data-style="gazette"] .zn-step[open] {
+    background: none;
+  }
+  [data-style="gazette"] .zn-flow-item,
+  [data-style="gazette"] .zn-flow-target {
+    border: var(--gz-filet);
+    background: none;
+  }
+}

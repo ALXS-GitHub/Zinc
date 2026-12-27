@@ -1,0 +1,359 @@
+/* Atelier à l'écrit : un dossier de plans. Repères cerclés, traits fins, cotes, cartouche. Le quadrillage reste sur le fond
+   et les couvertures, jamais sous un paragraphe. */
+:style {
+  --ze-mark: var(--text);
+  --ze-kicker: var(--text-soft);
+  --ze-thead: var(--surface-muted);
+  --ze-thead-line: var(--text);
+  --ep-t: 1px solid var(--text);
+  --ep-m: color-mix(in oklab, var(--border-strong) 45%, var(--surface));
+  --ep-grille: linear-gradient(var(--ep-m) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, var(--ep-m) 1px, transparent 1px) 0 0 / 20px 20px;
+  --ep-coupe: repeating-linear-gradient(-45deg, transparent 0 5px, color-mix(in oklab, var(--accent) 45%, light-dark(var(--surface), var(--text))) 5px 7px), var(--accent);
+  --ep-cote:
+    linear-gradient(var(--text), var(--text)) 0 50% / 100% 1px no-repeat,
+    linear-gradient(var(--text), var(--text)) 0 0 / 1px 100% no-repeat,
+    linear-gradient(var(--text), var(--text)) 100% 0 / 1px 100% no-repeat;
+  --ep-angles:
+    linear-gradient(var(--text), var(--text)) 0 0 / 15px 2px no-repeat, linear-gradient(var(--text), var(--text)) 0 0 / 2px 15px no-repeat,
+    linear-gradient(var(--text), var(--text)) 100% 0 / 15px 2px no-repeat, linear-gradient(var(--text), var(--text)) 100% 0 / 2px 15px no-repeat,
+    linear-gradient(var(--text), var(--text)) 0 100% / 15px 2px no-repeat, linear-gradient(var(--text), var(--text)) 0 100% / 2px 15px no-repeat,
+    linear-gradient(var(--text), var(--text)) 100% 100% / 15px 2px no-repeat, linear-gradient(var(--text), var(--text)) 100% 100% / 2px 15px no-repeat;
+}
+
+/* Texte */
+.zn-kicker {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.zn-prose strong,
+.zn-prose b {
+  font-weight: 600;
+}
+.zn-prose h2 {
+  align-items: center;
+  padding-bottom: 9px;
+  border-bottom: var(--ep-t);
+}
+.zn-prose h2 .zn-num {
+  top: 0;
+  width: auto;
+  min-width: 30px;
+  height: 30px;
+  border: var(--ep-t);
+  border-radius: 15px;
+  background: var(--ep-coupe);
+  color: var(--on-accent);
+}
+.zn-prose h3 .zn-num {
+  min-width: 34px;
+  height: 22px;
+  border: var(--ep-t);
+  border-radius: 11px;
+  background: none;
+  color: var(--text);
+}
+.zn-prose h4 {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+/* Blocs */
+.zn-callout {
+  border: 1px dashed var(--zn-callout-ink, var(--text));
+}
+.zn-callout-note {
+  border-color: var(--text);
+  background: var(--surface);
+}
+.zn-callout-title {
+  font-weight: 600;
+}
+.zn-table:not(.zn-table-rules) {
+  border: 0;
+  border-top: var(--ep-t);
+  border-left: var(--ep-t);
+  overflow: visible;
+}
+.zn-table:not(.zn-table-rules) :is(th, td) {
+  border-right: var(--ep-t);
+}
+.zn-table:not(.zn-table-rules) :is(thead, tbody, tfoot) tr > :is(th, td) {
+  border-bottom: var(--ep-t);
+}
+.zn-table > caption {
+  margin-left: -1px;
+}
+.zn-table thead th {
+  color: var(--text);
+  font-size: 14px;
+}
+.zn-figures {
+  border-top: 0;
+  padding-top: 14px;
+  background:
+    linear-gradient(var(--text), var(--text)) 0 3px / 100% 1px no-repeat,
+    linear-gradient(var(--text), var(--text)) 0 0 / 1px 7px no-repeat,
+    linear-gradient(var(--text), var(--text)) 100% 0 / 1px 7px no-repeat;
+}
+.zn-figures b {
+  font-size: 25px;
+  font-weight: 600;
+}
+.zn-code {
+  border: var(--ep-t);
+}
+.zn-code-bar {
+  border-bottom: var(--ep-t);
+}
+.zn-badge {
+  border-radius: 0;
+}
+.zn-steps {
+  border: var(--ep-t);
+}
+.zn-step + .zn-step {
+  border-top: var(--ep-t);
+}
+.zn-step-num,
+.zn-step[open] .zn-step-num {
+  border: var(--ep-t);
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--text);
+}
+.zn-step[open] .zn-step-num {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.zn-flow-item,
+.zn-flow-target {
+  border: var(--ep-t);
+}
+.zn-codetabs {
+  border: var(--ep-t);
+}
+
+/* Document A4 : la couverture est la planche, le pied est son cartouche */
+.cover {
+  background: linear-gradient(var(--surface), var(--surface)) 50% 46% / calc(100% - 36mm) 88mm no-repeat, var(--ep-grille), var(--surface);
+}
+.cover-brand > i {
+  border: 1.5px solid var(--text);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--text);
+}
+.cover-brand,
+.cover-tag {
+  background: var(--surface);
+}
+.cover-tag {
+  border: var(--ep-t);
+  color: var(--text);
+}
+.cover-title {
+  padding: 26px 28px 30px;
+  background: var(--ep-angles), var(--surface);
+}
+.cover-title h1 {
+  font-size: 50px;
+  letter-spacing: -0.015em;
+}
+.cover-title .zn-kicker {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.cover-title .zn-meta::before {
+  width: 100%;
+  height: 9px;
+  border-radius: 0;
+  background: var(--ep-cote);
+}
+.cover-foot {
+  padding: 0;
+  border: var(--ep-t);
+  background: var(--surface);
+  gap: 0;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.cover-foot > * {
+  flex: 1;
+  padding: 9px 12px;
+}
+.cover-foot > * + * {
+  border-left: var(--ep-t);
+}
+.doc-run {
+  border-bottom: var(--ep-t);
+}
+.doc-run > b::before {
+  border: var(--ep-t);
+  border-radius: 0;
+  background: var(--ep-coupe);
+}
+.doc-end {
+  border-top: var(--ep-t);
+}
+
+/* Pièces interactives des pages */
+.tabs,
+.accordion,
+.panel,
+.mock,
+.verdict {
+  border: var(--ep-t);
+}
+.tab-list,
+.switch,
+.mode-fab {
+  padding: 0;
+  gap: 0;
+  border: var(--ep-t);
+  border-radius: 0;
+  background: var(--surface);
+}
+.tab-list {
+  align-self: flex-start;
+  width: fit-content;
+}
+:is(.tab-list, .switch, .mode-fab) button {
+  border-radius: 0;
+  color: var(--text);
+}
+.tab-list button[aria-selected="true"],
+:is(.switch, .mode-fab) button[aria-pressed="true"] {
+  outline: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+.filters button {
+  border: var(--ep-t);
+  border-radius: 0;
+  color: var(--text);
+}
+.filters button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Page explicative et doc-site : la feuille sur le papier millimétré */
+body:has(> .page > .page-main),
+body:has(.site) {
+  background: var(--ep-grille), var(--surface-subtle);
+}
+.page-main,
+.site-panel {
+  border: 0;
+  background: var(--ep-angles), var(--surface);
+  box-shadow: none;
+}
+.nav-item {
+  border: 1px solid transparent;
+}
+.nav-item.active {
+  border: var(--ep-t);
+  background: var(--ep-coupe);
+  color: var(--on-accent);
+  box-shadow: none;
+  font-weight: 600;
+}
+.nav-label {
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
+.site-mark {
+  border: 1.5px solid var(--text);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--text);
+}
+.site-search-field {
+  border: var(--ep-t);
+  border-radius: 0;
+}
+
+/* Présentation : la planche entière */
+.sl {
+  background: linear-gradient(var(--ep-m) 2px, transparent 2px) 0 0 / 48px 48px, linear-gradient(90deg, var(--ep-m) 2px, transparent 2px) 0 0 / 48px 48px, var(--surface-subtle);
+  border-radius: 0;
+}
+.sl-panel {
+  border: 2px solid var(--text);
+  border-radius: 0;
+  box-shadow: none;
+}
+.sl h2,
+.sl-cover h1,
+.sl-part h1,
+.sl-big {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.sl-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 28px;
+  font-weight: 500;
+}
+.sl-tag {
+  border: 2px solid var(--text);
+  border-radius: 999px;
+}
+.sl-kicker {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--text-soft);
+}
+.sl-bar {
+  width: 640px;
+  height: 26px;
+  border-radius: 0;
+  background:
+    linear-gradient(var(--text), var(--text)) 0 50% / 100% 2px no-repeat,
+    linear-gradient(var(--text), var(--text)) 0 0 / 2px 100% no-repeat,
+    linear-gradient(var(--text), var(--text)) 100% 0 / 2px 100% no-repeat;
+}
+.sl-points > li::before,
+.sl-toc-num,
+.sl-figures b {
+  color: var(--text);
+  font-weight: 600;
+}
+.sl-part .sl-panel {
+  background: linear-gradient(var(--ep-m) 2px, transparent 2px) 0 0 / 48px 48px, linear-gradient(90deg, var(--ep-m) 2px, transparent 2px) 0 0 / 48px 48px, var(--surface);
+}
+
+@media (max-width: 640px) {
+  .page-main,
+  .site-panel {
+    background: var(--surface);
+  }
+}
+
+/* Schéma */
+:style:root {
+  --dg-ink: var(--text);
+  --dg-node-bw: 1.2px;
+  --dg-fill-bw: 1.2px;
+  --dg-wire: 1.1px;
+  --dg-node-r: 0px;
+  --dg-zone-r: 0px;
+  --dg-zone-bd: var(--text);
+}
+.zone {
+  border-style: dashed;
+}
+.node.hl {
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--text);
+}

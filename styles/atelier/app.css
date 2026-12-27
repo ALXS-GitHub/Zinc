@@ -1,0 +1,278 @@
+/* Atelier : le plan d'atelier. Des traits d'un pixel à l'encre, des équerres aux angles des zones, un fond millimétré, et
+   des hachures d'accent sur ce qui est actif. */
+:style {
+  --ep-trait: 1px solid var(--text);
+  --ep-maille: color-mix(in oklab, var(--border-strong) 45%, var(--surface));
+  --ep-papier: linear-gradient(var(--ep-maille) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, var(--ep-maille) 1px, transparent 1px) 0 0 / 20px 20px, var(--surface-subtle);
+  --ep-hachures: repeating-linear-gradient(-45deg, transparent 0 5px, color-mix(in oklab, var(--accent) 45%, light-dark(var(--surface), var(--text))) 5px 7px);
+  --ep-equerres:
+    linear-gradient(var(--text), var(--text)) 0 0 / 13px 2px no-repeat, linear-gradient(var(--text), var(--text)) 0 0 / 2px 13px no-repeat,
+    linear-gradient(var(--text), var(--text)) 100% 0 / 13px 2px no-repeat, linear-gradient(var(--text), var(--text)) 100% 0 / 2px 13px no-repeat,
+    linear-gradient(var(--text), var(--text)) 0 100% / 13px 2px no-repeat, linear-gradient(var(--text), var(--text)) 0 100% / 2px 13px no-repeat,
+    linear-gradient(var(--text), var(--text)) 100% 100% / 13px 2px no-repeat, linear-gradient(var(--text), var(--text)) 100% 100% / 2px 13px no-repeat;
+}
+
+/* Coquille : deux feuilles repérées sur le papier millimétré */
+.zn-shell {
+  gap: var(--shell-gap);
+  padding: var(--shell-gap);
+  box-sizing: border-box;
+  background: var(--ep-papier);
+  grid-template-columns: calc(var(--sidebar-width) - var(--shell-gap)) minmax(0, 1fr);
+}
+.zn-shell.is-framed {
+  border: var(--ep-trait);
+}
+.zn-sidebar {
+  padding: var(--space-4) var(--space-3);
+  background: var(--ep-equerres);
+}
+.zn-brand {
+  margin-bottom: var(--space-1);
+  padding-bottom: 10px;
+  border-bottom: var(--ep-trait);
+  font-weight: 600;
+}
+.zn-brand-mark {
+  border: 1.5px solid var(--text);
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--text);
+}
+.zn-eyebrow {
+  text-transform: none;
+  color: var(--text-muted);
+}
+.zn-nav {
+  border: 1px solid transparent;
+  color: var(--text);
+}
+.zn-nav:hover {
+  border: 1px dashed var(--text-muted);
+  background: none;
+}
+.zn-nav:is([aria-current="page"], [aria-current="true"]) {
+  border: var(--ep-trait);
+  background: var(--ep-hachures), var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+  font-weight: 600;
+}
+.zn-nav:is([aria-current="page"], [aria-current="true"]) svg {
+  color: inherit;
+}
+.zn-nav:is([aria-current="page"], [aria-current="true"]) .zn-count {
+  color: inherit;
+}
+.zn-sidebar-foot {
+  border-top: var(--ep-trait);
+}
+.zn-panel {
+  margin: 0;
+  border: 0;
+  background: var(--ep-equerres), var(--surface);
+  box-shadow: none;
+}
+/* La cote sous le titre : un trait entre deux butées */
+.zn-page-title {
+  position: relative;
+  padding-bottom: 9px;
+}
+.zn-page-title::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 7px;
+  background:
+    linear-gradient(var(--text-muted), var(--text-muted)) 0 50% / 100% 1px no-repeat,
+    linear-gradient(var(--text-muted), var(--text-muted)) 0 0 / 1px 100% no-repeat,
+    linear-gradient(var(--text-muted), var(--text-muted)) 100% 0 / 1px 100% no-repeat;
+}
+
+/* Boutons et champs */
+.zn-btn {
+  border: var(--ep-trait);
+  box-shadow: none;
+  font-weight: 600;
+}
+.zn-btn-secondary {
+  background: var(--surface);
+}
+.zn-btn-secondary:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+.zn-btn-ghost {
+  border-color: transparent;
+}
+.zn-btn-ghost:hover:not(:disabled) {
+  border: 1px dashed var(--text-muted);
+  background: none;
+}
+.zn-search,
+.zn-input {
+  border: var(--ep-trait);
+  border-radius: 0;
+  box-shadow: none;
+}
+.zn-search:focus-within {
+  border-color: var(--text);
+  outline: 1px dashed var(--text);
+  outline-offset: 3px;
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+.zn-input:is(:focus, :focus-visible, [data-state="open"], .is-focus) {
+  border-color: var(--text);
+  outline: 1px dashed var(--text);
+  outline-offset: 3px;
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+.zn-input:is([aria-invalid="true"], .is-invalid) {
+  border-color: var(--danger);
+}
+.zn-kbd {
+  border: 0;
+  background: none;
+}
+
+/* Onglets : des cases jointives */
+.zn-tabs-list {
+  align-self: flex-start;
+  padding: 0;
+  gap: 0;
+  border: var(--ep-trait);
+  background: var(--surface);
+}
+.zn-tab {
+  height: calc(var(--control-md) - 2px);
+  color: var(--text);
+}
+.zn-tab + .zn-tab {
+  border-left: var(--ep-trait);
+}
+.zn-tab:hover {
+  background: var(--surface-muted);
+}
+.zn-tab:is([data-state="active"], [data-state="on"], [aria-selected="true"], [data-active]) {
+  background: var(--ep-hachures), var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+  font-weight: 600;
+}
+.zn-tab .zn-count {
+  color: inherit;
+}
+
+/* Cartes : les lignes d'une nomenclature */
+.zn-card {
+  border: var(--ep-trait);
+  box-shadow: none;
+}
+.zn-card.is-clickable:hover {
+  border-color: var(--text);
+  background: var(--surface-subtle);
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+.zn-chip {
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.zn-chip::before {
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid var(--zn-chip-dot, var(--text-muted));
+  background: none;
+  box-sizing: border-box;
+}
+.zn-chip-progress::before {
+  background: linear-gradient(90deg, var(--zn-chip-dot) 50%, transparent 50%);
+}
+.zn-chip-done::before {
+  background: var(--zn-chip-dot);
+}
+.zn-chip-blocked::before {
+  background: linear-gradient(-45deg, transparent 42%, var(--zn-chip-dot) 42% 58%, transparent 58%);
+}
+.zn-tag {
+  padding: 0 6px;
+  border: 1px solid var(--border-control);
+  background: none;
+  color: var(--text-soft);
+  box-sizing: border-box;
+}
+
+/* Interrupteur et case */
+.zn-switch {
+  border: var(--ep-trait);
+  border-radius: 0;
+  background: var(--surface);
+}
+.zn-switch-thumb {
+  width: calc(var(--switch-height) - 6px);
+  height: calc(var(--switch-height) - 6px);
+  border-radius: 0;
+  background: var(--text);
+  box-shadow: none;
+}
+.zn-switch[data-state="checked"] {
+  border-color: var(--text);
+  background: var(--ep-hachures), var(--accent);
+}
+.zn-switch[data-state="checked"] .zn-switch-thumb {
+  background: var(--on-accent);
+}
+.zn-checkbox {
+  border: var(--ep-trait);
+}
+.zn-checkbox:is([data-state="checked"], [data-state="indeterminate"]) {
+  border-color: var(--text);
+}
+
+/* Ce qui flotte : une feuille détachée, double trait */
+.zn-menu {
+  padding: 0;
+  border: var(--ep-trait);
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--text);
+}
+.zn-menu-item[data-highlighted] {
+  background: var(--ep-hachures), var(--accent);
+  color: var(--on-accent);
+}
+.zn-menu-item[data-highlighted] svg {
+  color: inherit;
+}
+.zn-menu-item[data-highlighted] .zn-menu-shortcut {
+  color: inherit;
+}
+.zn-menu-item.is-danger[data-highlighted] {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+.zn-menu-label {
+  text-transform: none;
+}
+.zn-menu-separator {
+  margin: 0;
+  background: var(--text);
+}
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"] {
+  border: var(--ep-trait);
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--text);
+}
+
+/* Encadrés, code, badges */
+.zn-callout {
+  border: 1px dashed var(--zn-callout-ink, var(--text));
+}
+.zn-badge {
+  border-radius: 0;
+}
+.zn-code {
+  border: var(--ep-trait);
+}
+.zn-code-bar {
+  border-bottom: var(--ep-trait);
+  background: none;
+}

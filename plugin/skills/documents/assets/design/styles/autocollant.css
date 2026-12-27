@@ -1,4 +1,4 @@
-/* Zinc · Écrit 1.1.0 — style « Autocollant ». Généré par scripts/build-ecrit.ts depuis styles/autocollant/. Ne pas modifier. */
+/* Zinc · Écrit 1.2.0 — style « Autocollant ». Généré par scripts/build-ecrit.ts depuis styles/autocollant/. Ne pas modifier. */
 [data-style="autocollant"] {
   --radius-xs: 7px;
   --radius-sm: 11px;
@@ -57,22 +57,69 @@
   color: inherit;
 }
 [data-style="autocollant"] .zn-prose h2 {
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-[data-style="autocollant"] .zn-prose h2 .zn-num {
-  margin-right: 13px;
-  border-color: var(--st-e);
-  border-radius: var(--radius-xs);
+  width: fit-content;
+  max-width: calc(100% - 8px);
+  align-items: center;
+  gap: 12px;
+  padding: 5px 15px 6px 7px;
+  box-sizing: border-box;
+  border-radius: var(--radius-md);
   background: var(--st-e);
   color: var(--st-sur-e);
-  box-shadow: var(--st-tranche);
+  box-shadow: 0 0 0 3px var(--surface), 6px 6px 0 2px var(--accent);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+[data-style="autocollant"] .zn-prose h2:not(:has(.zn-num)) {
+  padding-left: 14px;
+}
+[data-style="autocollant"] .zn-prose h2 .zn-num {
+  top: 0;
+  height: 26px;
+  min-width: 28px;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 800;
 }
 [data-style="autocollant"] .zn-prose h3 .zn-num {
   border: 2px solid var(--st-e);
   border-radius: var(--radius-xs);
   background: none;
   color: var(--text);
+}
+[data-style="autocollant"] .zn-prose ul:not([class]) > li {
+  list-style-type: "■ ";
+}
+[data-style="autocollant"] .zn-prose ul:not([class]) > li::marker {
+  color: var(--st-e);
+  font-size: 0.72em;
+}
+[data-style="autocollant"] .zn-prose blockquote {
+  margin-right: 8px;
+  padding: 16px 20px 16px 54px;
+  border: 2px solid var(--st-e);
+  border-radius: var(--radius-lg);
+  box-shadow: 6px 6px 0 0 var(--st-e);
+}
+[data-style="autocollant"] .zn-prose blockquote::before {
+  left: 19px;
+  top: 19px;
+  background: var(--st-e);
+}
+[data-style="autocollant"] .zn-figures {
+  gap: 12px var(--space-6);
+}
+[data-style="autocollant"] .zn-figures b {
+  display: inline-block;
+  margin-right: 12px;
+  padding: 1px 10px 2px;
+  border-radius: var(--radius-xs);
+  background: var(--st-e);
+  color: var(--st-sur-e);
+  box-shadow: var(--st-tranche);
 }
 [data-style="autocollant"] .zn-callout {
   margin-right: 6px;
@@ -107,9 +154,9 @@
 }
 [data-style="autocollant"] .zn-table thead th {
   border-bottom: 2px solid var(--st-e);
-  background: var(--accent-tint);
-  color: var(--text);
-  font-weight: 800;
+  background: var(--st-e);
+  color: var(--st-sur-e);
+  font-weight: 700;
 }
 [data-style="autocollant"] .zn-code {
   border: 2px solid var(--st-e);
@@ -337,4 +384,7 @@
 [data-style="autocollant"] .node.hl {
   border-color: var(--text);
   box-shadow: 4px 4px 0 0 var(--accent);
+}
+[data-style="autocollant"] .zn-prose h2 .anchor {
+  color: inherit;
 }

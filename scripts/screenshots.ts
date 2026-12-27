@@ -102,7 +102,7 @@ for (const mode of ["light", "dark"]) {
   for (const [style, query] of STYLE_QUERIES) {
     shots.push({ name: `apercu-${style}-${mode}`, query: `view=apercu&mode=${mode}&${query}`, height: 860, check: checkContrast });
   }
-  for (const [style, query] of STYLE_QUERIES.filter(([id]) => /autocollant|trame/.test(id))) {
+  for (const [style, query] of STYLE_QUERIES.filter(([id]) => /autocollant|trame|atelier/.test(id))) {
     shots.push({ name: `composants-${style}-${mode}`, query: `view=composants&mode=${mode}&${query}`, height: 1560, check: checkContrast });
     shots.push({
       name: `menu-${style}-${mode}`,

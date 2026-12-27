@@ -71,8 +71,9 @@ Contour d'un contrôle : `border-control` (≥ 3:1 sur les quatre plans, une cas
 Zinc est un **socle** : composants, comportements, accessibilité, rôles de couleur. Un **style** en donne l'allure : contours, coins, relief, police, densité. Une app, ou une seule de ses zones, choisit le sien avec un attribut ; l'accent, le neutre et le mode se règlent à part.
 
 - **Calmes** : Panneau (par défaut, sans attribut), `net`, `tempere`, `silent`.
-- **Expressifs** : `autocollant` (avec une intensité `doux`), `trame`.
-- **Pour l'écrit seulement** : `surligneur`.
+- **Expressifs** : `autocollant` (avec une intensité `doux`), `trame`, `atelier`.
+- **Pour l'écrit seulement** : `gazette`, `croquis`, `surligneur`.
+- **En réserve** : des pistes dessinées, à construire seulement sur demande.
 
 Le catalogue, `docs/styles.md`, dit à quoi sert chacun, quand l'éviter et ce qu'il change. Les valeurs de forme citées dans ce guide (coins de 6 / 8 / 12, contrôles de 32, bordures de 1 px, ombres rares) sont celles de Panneau : un style peut les redéfinir. Tout ce qui touche au sens, au contenu et à l'accessibilité vaut pour tous.
 

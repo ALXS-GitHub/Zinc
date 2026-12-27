@@ -28,23 +28,74 @@
 .zn-kicker b {
   color: inherit;
 }
+/* Le titre de section est un autocollant entier : son numéro à l'accent, le titre sur l'encre */
 .zn-prose h2 {
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-.zn-prose h2 .zn-num {
-  margin-right: 13px;
-  border-color: var(--st-e);
-  border-radius: var(--radius-xs);
+  width: fit-content;
+  max-width: calc(100% - 8px);
+  align-items: center;
+  gap: 12px;
+  padding: 5px 15px 6px 7px;
+  box-sizing: border-box;
+  border-radius: var(--radius-md);
   background: var(--st-e);
   color: var(--st-sur-e);
-  box-shadow: var(--st-tranche);
+  box-shadow: 0 0 0 3px var(--surface), 6px 6px 0 2px var(--accent);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.zn-prose h2:not(:has(.zn-num)) {
+  padding-left: 14px;
+}
+.zn-prose h2 .zn-num {
+  top: 0;
+  height: 26px;
+  min-width: 28px;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 800;
 }
 .zn-prose h3 .zn-num {
   border: 2px solid var(--st-e);
   border-radius: var(--radius-xs);
   background: none;
   color: var(--text);
+}
+
+.zn-prose ul:not([class]) > li {
+  list-style-type: "■  ";
+}
+.zn-prose ul:not([class]) > li::marker {
+  color: var(--st-e);
+  font-size: 0.72em;
+}
+.zn-prose blockquote {
+  margin-right: 8px;
+  padding: 16px 20px 16px 54px;
+  border: 2px solid var(--st-e);
+  border-radius: var(--radius-lg);
+  box-shadow: 6px 6px 0 0 var(--st-e);
+}
+.zn-prose blockquote::before {
+  left: 19px;
+  top: 19px;
+  background: var(--st-e);
+}
+
+/* Chiffres clés : des étiquettes */
+.zn-figures {
+  gap: 12px var(--space-6);
+}
+.zn-figures b {
+  display: inline-block;
+  margin-right: 12px;
+  padding: 1px 10px 2px;
+  border-radius: var(--radius-xs);
+  background: var(--st-e);
+  color: var(--st-sur-e);
+  box-shadow: var(--st-tranche);
 }
 
 /* Blocs : contour encre, tranche à la couleur du bloc */
@@ -82,9 +133,9 @@
 }
 .zn-table thead th {
   border-bottom: 2px solid var(--st-e);
-  background: var(--accent-tint);
-  color: var(--text);
-  font-weight: 800;
+  background: var(--st-e);
+  color: var(--st-sur-e);
+  font-weight: 700;
 }
 .zn-code {
   border: 2px solid var(--st-e);
@@ -308,4 +359,7 @@ body:has(.site) {
 .node.hl {
   border-color: var(--text);
   box-shadow: 4px 4px 0 0 var(--accent);
+}
+.zn-prose h2 .anchor {
+  color: inherit;
 }

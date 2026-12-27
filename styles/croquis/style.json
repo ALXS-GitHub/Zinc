@@ -1,0 +1,34 @@
+{
+  "id": "croquis",
+  "name": "Croquis",
+  "order": 22,
+  "family": "annexe",
+  "supports": ["ecrit"],
+  "summary": "dessiné au feutre : traits irréguliers, numéros entourés, hachures, titres à la main.",
+  "for": "un atelier, un brouillon à discuter, un support de cours, une note d'idées",
+  "avoid": "un document formel ou définitif, un texte dense",
+  "fonts": [
+    {
+      "id": "patrick",
+      "package": "@fontsource/patrick-hand",
+      "family": "Patrick Hand",
+      "files": ["patrick-hand-latin-400-normal.woff2"]
+    }
+  ],
+  "tokens": {
+    "font-display": "{patrick}",
+    "type-doc-title-size": "56px",
+    "type-doc-title-line": "56px",
+    "type-doc-title-weight": "400",
+    "type-doc-title-tracking": "0",
+    "type-doc-section-size": "32px",
+    "type-doc-section-line": "38px",
+    "type-doc-section-weight": "400",
+    "type-doc-section-tracking": "0",
+    "type-doc-subsection-size": "24px",
+    "type-doc-subsection-line": "30px",
+    "type-doc-subsection-weight": "400",
+    "type-print-section-size": "31px",
+    "type-print-section-line": "36px"
+  }
+}

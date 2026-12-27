@@ -1,0 +1,52 @@
+{
+  "id": "gazette",
+  "name": "Gazette",
+  "order": 21,
+  "family": "annexe",
+  "supports": ["ecrit"],
+  "summary": "la une d'un journal : romain de presse, lettrine, filets doubles, titres centrés.",
+  "for": "un article, un rapport qui se lit d'une traite, un journal de version, un long texte",
+  "avoid": "une documentation technique, un texte plein de code ou de tableaux larges",
+  "fonts": [
+    {
+      "id": "newsreader",
+      "package": "@fontsource-variable/newsreader",
+      "imports": ["index.css", "wght-italic.css"],
+      "family": "Newsreader",
+      "files": ["newsreader-latin-wght-normal.woff2", "newsreader-latin-wght-italic.woff2"]
+    }
+  ],
+  "tokens": {
+    "radius-xs": "0px",
+    "radius-sm": "0px",
+    "radius-md": "0px",
+    "radius-lg": "0px",
+    "font-sans": "{newsreader}",
+    "font-display": "{newsreader}",
+    "type-doc-title-size": "50px",
+    "type-doc-title-line": "53px",
+    "type-doc-title-weight": "600",
+    "type-doc-title-tracking": "-0.03em",
+    "type-doc-section-size": "29px",
+    "type-doc-section-line": "34px",
+    "type-doc-section-weight": "600",
+    "type-doc-subsection-size": "21px",
+    "type-doc-subsection-line": "27px",
+    "type-doc-subsection-weight": "650",
+    "type-doc-lead-size": "21px",
+    "type-doc-lead-line": "30px",
+    "type-doc-body-size": "18px",
+    "type-doc-body-line": "28px",
+    "type-doc-small-size": "15px",
+    "type-print-body-size": "16.5px",
+    "type-print-body-line": "25px",
+    "type-print-section-size": "27px",
+    "type-print-section-line": "32px",
+    "type-body-size": "15.5px",
+    "type-caption-size": "14px",
+    "type-label-size": "15.5px",
+    "type-eyebrow-size": "15px",
+    "type-eyebrow-weight": "500",
+    "type-eyebrow-tracking": "0"
+  }
+}

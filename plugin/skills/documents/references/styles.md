@@ -1,4 +1,4 @@
-<!-- Zinc · Écrit 1.1.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin -->
+<!-- Zinc · Écrit 1.2.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin -->
 
 <!-- Généré depuis styles/ par scripts/build-styles.ts. Ne pas modifier : changer styles/<id>/, puis bun run styles -->
 
@@ -23,13 +23,16 @@ Le style par défaut est **Panneau**. Images pour choisir : `references/styles-a
 | --- | --- | --- | --- | --- |
 | **Autocollant** — chaque élément est un sticker : forme encre, liseré blanc épais, tranche d'accent décalée. | `autocollant` | app et écrit | une app perso qu'on ouvre avec plaisir, un outil autour du jeu, une présentation qui doit marquer | un document formel, un écran avec des dizaines de lignes serrées |
 | **Trame** — la BD imprimée : contour encre, trame de points, couleur qui déborde du trait. | `trame` | app et écrit | un projet créatif, un support de cours ou d'atelier, une app légère | un document formel, un écran plein de petits contrôles |
+| **Atelier** — le plan d'atelier : papier millimétré, trait fin, repères d'angle, et des hachures sur ce qui est actif. | `atelier` | app et écrit | un outil technique, une app de réglages ou de suivi, un dossier d'architecture, une notice | une app chaleureuse, un texte littéraire |
 
 Autocollant a une intensité de plus, `data-intensity="doux"` (Doux) : le panneau blanc de Zinc revient, l'effet se concentre sur ce qui est actif ou cliquable. Pour une app ouverte toute la journée.
 
-**Annexes** : pour l'écrit seulement, sur demande.
+**Pour l'écrit** seulement, sur demande.
 
 | Style | `data-style` | Supports | Pour | À éviter |
 | --- | --- | --- | --- | --- |
+| **Gazette** — la une d'un journal : romain de presse, lettrine, filets doubles, titres centrés. | `gazette` | écrit | un article, un rapport qui se lit d'une traite, un journal de version, un long texte | une documentation technique, un texte plein de code ou de tableaux larges |
+| **Croquis** — dessiné au feutre : traits irréguliers, numéros entourés, hachures, titres à la main. | `croquis` | écrit | un atelier, un brouillon à discuter, un support de cours, une note d'idées | un document formel ou définitif, un texte dense |
 | **Surligneur** — l'accent passe en coup de surligneur, en Figtree, sur neutre chaud. | `surligneur` | écrit | une note, une fiche de révision, un document qu'on veut plus manuel | tout, sauf demande explicite |
 
 ## Panneau
@@ -71,11 +74,62 @@ Une planche de BD imprimée un peu de travers.
 
 - **App** : page blanche, cases cernées de 2,5 px d'encre, trame de points qui monte du bas de la nav. Le contour d'un bouton est vide et sa couleur est posée à côté, décalée de 5 px ; elle se recale au survol. Onglets en intercalaires, statut « en cours » tramé.
 - **En sombre**, le trait passe au blanc, le reste suit.
-- **Écrit** : titres soulignés d'une bande tramée, encadrés en bulles, tableaux à traits épais.
+- **Écrit** : titres posés sur une bande tramée, citations en bulles, chiffres clés à la couleur décalée, tableaux à traits épais.
 - Bricolage Grotesque, 450 à 800.
 
 La trame sert au décor et aux grands aplats, jamais sous un paragraphe.
 
+## Atelier
+
+Une planche de dessin industriel.
+
+- **App** : fond en papier millimétré, zones marquées par des équerres aux quatre angles, traits d'un pixel à l'encre, aucun coin rond. Ce qui est actif est hachuré à l'accent, comme une pièce vue en coupe. Le titre de page est coté.
+- **En sombre**, le même plan passe en trait clair sur fond encre, comme un tirage.
+- **Écrit** : numéros de section cerclés comme les repères d'une nomenclature, encadrés en pointillés, tableaux quadrillés, cartouche au pied de la couverture.
+- IBM Plex Sans Condensed, 400 à 700.
+
+Le quadrillage reste sur le fond : jamais sous un paragraphe. Les hachures disent « actif », elles ne décorent pas.
+
+## Gazette
+
+Un texte mis en page comme un article de presse.
+
+- Titre centré sous un filet double, chapeau en italique, lettrine au premier paragraphe.
+- Aucune boîte : les encadrés, les citations et les tableaux tiennent entre des filets.
+- Numéros de section en italique. L'accent est une encre d'appoint, en trait épais sous le surtitre et le choix actif.
+- **En sombre**, le papier passe à l'encre, les filets au blanc.
+- Newsreader, romain et italique. Le code garde JetBrains Mono.
+
+La meilleure option pour lire longtemps. Moins à l'aise quand le code ou les tableaux prennent le dessus.
+
+## Croquis
+
+Une page de carnet, au feutre.
+
+- Tout ce qui s'annote est à la main : titres, surtitres, encadrés, légendes, en-têtes de tableau, slides. **Les paragraphes restent en Hanken Grotesk** : une page entière en manuscrit fatigue.
+- Contours irréguliers, numéros entourés, aplats hachurés, titre surligné d'un trait en biais.
+- **En sombre**, c'est un tableau noir : le feutre passe à la craie.
+- Patrick Hand pour la main, Hanken Grotesk pour le texte.
+
+Le style dit « c'est une ébauche ». À éviter dès que le document est définitif.
+
 ## Surligneur
 
 Titres soulignés d'un coup de surligneur, numéros sans étiquette, encadrés sans cadre, tableau à trait épais et total surligné. Figtree, coins 4 / 6 / 8. Aller avec le neutre `chaud`. Écrit seulement, et seulement sur demande explicite.
+
+## En réserve
+
+Des styles dessinés mais **pas intégrés** : ils n'ont ni feuille, ni `data-style`, et rien à entretenir. Images : `references/styles-reserve.jpg` (figées, avec les maquettes). Ne pas les proposer d'office ; les citer si la demande s'en approche, et les construire seulement si l'utilisateur le demande. Pour un besoin ponctuel (une app, une présentation), s'en inspirer dans le profil de l'app ou le bloc sur mesure du document suffit. Pour en faire un vrai style : `styles/README.md`, en partant de sa maquette dans `styles/reserve/maquettes/`.
+
+| Style | L'idée | Pour |
+| --- | --- | --- |
+| **Topo** | carte de randonnée : courbes de niveau, cadre gradué, étapes reliées par un sentier balisé | une app de suivi, de voyage ou de projet, un guide pas à pas. Le premier à ressortir |
+| **Affiche** | grille suisse : aucune boîte, filets épais, titres immenses | l'écrit : une présentation, une couverture |
+| **Laiton** | Art déco : filets doublés, losanges, éventail, tout centré | l'écrit : une invitation, une couverture |
+| **Couture** | pièces de tissu surpiquées, écussons, fermeture éclair | une app familiale ou un atelier |
+| **Formes** | Bauhaus : cercle, carré, quart de rond ; chaque état a sa forme | une affiche, une page d'accueil |
+| **Console** | interface en mode texte : cadres titrés, vidéo inverse, crochets | un outil qui doit ressembler à un terminal |
+| **Cartouche** | console 16 bits : angles en escalier, police matricielle | une app ou un support autour du jeu rétro |
+| **Oblique** | bandes inclinées, coupes en biais, énergie de menu de jeu | une app autour du jeu |
+| **Capsule** | tout en pilules, doux et compact | une petite app compagnon |
+| **Boîtier** | la façade d'un appareil : touches, voyants, gravures | un lecteur, un tableau de commande |

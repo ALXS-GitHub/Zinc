@@ -67,7 +67,7 @@ const inApp = (sel: string) => !sel.startsWith(":style") && [...sel.matchAll(/\.
 function sheet(s: Style): string {
   const app = parse(styleFile(s.id, "app.css"), `styles/${s.id}/app.css`);
   const ecrit = parse(styleFile(s.id, "ecrit.css"), `styles/${s.id}/ecrit.css`);
-  const parts = [banner(s), ...(s.fonts ?? []).map((f) => `@import "${f.package}";`), "", tokenBlock(s)];
+  const parts = [banner(s), ...(s.fonts ?? []).flatMap((f) => (f.imports ? f.imports.map((i) => `@import "${f.package}/${i}";`) : [`@import "${f.package}";`])), "", tokenBlock(s)];
   if (app.length) {
     // Les réglages du style (:style) sont hors couche, comme les tokens : une intensité peut redéfinir une hauteur.
     const vars = emit(app, s.id, "app", { map: (sel) => (sel.startsWith(":style") ? [sel] : []) });
@@ -104,7 +104,7 @@ outputs.push([
 const FAM: Record<string, string> = {
   calme: "**Calmes** : l'interface s'efface derrière le contenu.",
   expressif: "**Expressifs** : l'interface a du caractère et se remarque.",
-  annexe: "**Annexes** : pour l'écrit seulement, sur demande.",
+  annexe: "**Pour l'écrit** seulement, sur demande.",
 };
 const sup = (s: Style) => (s.supports.length === 2 ? "app et écrit" : s.supports[0] === "app" ? "app" : "écrit");
 const cat = [
@@ -126,6 +126,7 @@ for (const fam of Object.keys(FAM)) {
   for (const s of of) for (const it of s.intensities ?? []) cat.push(`${s.name} a une intensité de plus, \`data-intensity="${it.id}"\` (${it.name}) : ${it.summary}`, "");
 }
 for (const s of styles) cat.push(`## ${s.name}`, "", styleFile(s.id, "fiche.md").trim(), "");
+cat.push(readFileSync(join(ROOT, "styles/reserve/fiche.md"), "utf8").trim(), "");
 outputs.push(["docs/styles.md", `${cat.join("\n").trim()}\n`]);
 
 // --- Écriture ou vérification -------------------------------------------------------------------------------

@@ -56,7 +56,7 @@ const head = (open: string, close: string) =>
   `${open} Zinc · Écrit ${version} — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin ${close}\n`;
 const text = (p: string) => readFileSync(p, "utf8");
 /** Dans un skill, les images sont à côté du catalogue. */
-const catalogue = (md: string) => md.replace(/styles\/apercus\/(app|ecrit)\.jpg/g, "references/styles-$1.jpg");
+const catalogue = (md: string) => md.replace(/styles\/apercus\/(app|ecrit|reserve)\.jpg/g, "references/styles-$1.jpg");
 const generated: Record<string, Buffer> = {
   "theme.css": Buffer.from(head("/*", "*/") + bundle.get("theme.css")!.toString("utf8")),
   "zinc.css": Buffer.from(head("/*", "*/") + bundle.get("zinc.css")!.toString("utf8")),
@@ -73,7 +73,7 @@ const generated: Record<string, Buffer> = {
 const fonts = [...bundle].filter(([rel]) => rel.startsWith("fonts/"));
 const styles = [...bundle].filter(([rel]) => rel.startsWith("styles/"));
 // Les images pour choisir un style (bun run apercus), à côté du catalogue.
-const APERCUS: [string, Buffer][] = ["app", "ecrit"].map((n) => [`references/styles-${n}.jpg`, readFileSync(join(ROOT, `styles/apercus/${n}.jpg`))]);
+const APERCUS: [string, Buffer][] = ["app", "ecrit", "reserve"].map((n) => [`references/styles-${n}.jpg`, readFileSync(join(ROOT, `styles/apercus/${n}.jpg`))]);
 
 // --- Le skill app-ui : le guide et les fiches des apps, depuis docs/ ------------------------------
 const DOCS = join(ROOT, "docs");
@@ -126,7 +126,7 @@ for (const [skill, want] of Object.entries(CONSUMERS)) {
   for (const s of want.scripts ?? []) targets.push([join(root, "scripts", s), generated[s]!]);
   for (const r of want.references ?? []) targets.push([join(root, "references", r), generated[r]!]);
   targets.push([join(root, "assets/design/VERSION"), generated.VERSION!]);
-  targets.push([join(root, APERCUS[1]![0]), APERCUS[1]![1]]);
+  for (const a of APERCUS.slice(1)) targets.push([join(root, a[0]), a[1]]);
   for (const [path, data] of targets) {
     if (existsSync(path) && readFileSync(path).equals(data)) continue;
     stale.push(path.replace(`${ROOT}\\`, "").replace(`${ROOT}/`, ""));

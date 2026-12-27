@@ -79,7 +79,7 @@ Options de `render.py` : `--figure` (schéma seul, sans titre ni marge, à insé
 `documents`, `pages` et `doc-site`) : police Hanken Grotesk, couleurs et coins en tokens de Zinc.
 - **S1J par défaut**, partout : traits fins, sobre, fait pour l'écrit. Rien à écrire.
 - **SJ sur demande** (schéma à lire de loin, projeté) : `<html lang="fr" data-schema="sj">`.
-- **Même style que le livrable** qui le reçoit : `<html data-style="autocollant">` ou `"trame"` si le document ou le
+- **Même style que le livrable** qui le reçoit : `<html data-style="autocollant">` (ou `"trame"`, `"atelier"`, `"gazette"`, `"croquis"`) si le document ou le
   deck est dans ce style, puis `scripts/sync.py mon-schema.html` avant le rendu. Sinon rien (`references/styles.md`).
 - **L'accent se change** à la demande : `<html data-accent="bleu">` (`teal`, `violet`, `vert`, `rose`,
   `graphite`) ; jaune par défaut.

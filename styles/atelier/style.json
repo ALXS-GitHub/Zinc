@@ -1,0 +1,58 @@
+{
+  "id": "atelier",
+  "name": "Atelier",
+  "order": 12,
+  "family": "expressif",
+  "supports": ["app", "ecrit"],
+  "summary": "le plan d'atelier : papier millimétré, trait fin, repères d'angle, et des hachures sur ce qui est actif.",
+  "for": "un outil technique, une app de réglages ou de suivi, un dossier d'architecture, une notice",
+  "avoid": "une app chaleureuse, un texte littéraire",
+  "fonts": [
+    {
+      "id": "plex",
+      "package": "@fontsource/ibm-plex-sans-condensed",
+      "imports": ["400.css", "500.css", "600.css", "700.css"],
+      "family": "IBM Plex Sans Condensed",
+      "files": [
+        "ibm-plex-sans-condensed-latin-400-normal.woff2",
+        "ibm-plex-sans-condensed-latin-500-normal.woff2",
+        "ibm-plex-sans-condensed-latin-600-normal.woff2",
+        "ibm-plex-sans-condensed-latin-700-normal.woff2"
+      ]
+    }
+  ],
+  "tokens": {
+    "radius-xs": "0px",
+    "radius-sm": "0px",
+    "radius-md": "0px",
+    "radius-lg": "0px",
+    "control-sm": "30px",
+    "control-md": "36px",
+    "control-lg": "40px",
+    "checkbox-size": "18px",
+    "sidebar-width": "240px",
+    "shell-gap": "16px",
+    "font-sans": "{plex}",
+    "font-display": "{plex}",
+    "type-display-size": "30px",
+    "type-display-line": "36px",
+    "type-display-weight": "600",
+    "type-display-tracking": "-0.01em",
+    "type-title-size": "18px",
+    "type-title-weight": "600",
+    "type-body-size": "15px",
+    "type-label-size": "15px",
+    "type-label-weight": "500",
+    "type-caption-size": "13.5px",
+    "type-eyebrow-size": "14px",
+    "type-eyebrow-weight": "500",
+    "type-eyebrow-tracking": "0",
+    "type-doc-title-size": "38px",
+    "type-doc-title-line": "42px",
+    "type-doc-title-weight": "600",
+    "type-doc-section-weight": "600",
+    "type-doc-subsection-weight": "600",
+    "type-doc-body-size": "16.5px",
+    "type-print-body-size": "15.5px"
+  }
+}

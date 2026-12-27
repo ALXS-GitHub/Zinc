@@ -31,6 +31,10 @@ styles/<id>/
 
 La couche shadcn est générée à partir de `app.css` : une règle sur `.zn-btn-primary` vaut aussi pour le bouton shadcn.
 
+## La réserve
+
+`styles/reserve/` garde les pistes dessinées mais pas intégrées : `fiche.md` (repris à la fin du catalogue) et une maquette par style. Un style entre dans Zinc quand un vrai projet le demande, pas parce qu'il est joli : chacun s'entretient ensuite en clair et en sombre, sur tous ses supports.
+
 ## Ajouter un style
 
 1. Copier le dossier du style le plus proche, changer `id`, `name`, `order`, `family`, `supports`, `summary`, `for`, `avoid`.

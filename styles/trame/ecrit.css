@@ -26,12 +26,79 @@
 .zn-kicker b {
   color: inherit;
 }
+/* Titre de section : la bande tramée passe derrière le bas des lettres, un peu décalée */
 .zn-prose h2 {
+  position: relative;
+  z-index: 0;
+  width: fit-content;
+  align-items: center;
+  padding-right: 8px;
   font-weight: 800;
   letter-spacing: -0.025em;
 }
+.zn-prose h2::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -8px -1px 40px;
+  height: 0.42em;
+  background: var(--tr-bande);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.zn-prose h2:not(:has(.zn-num))::after {
+  left: 4px;
+}
+
+@sombre {
+  .zn-prose h2::after {
+    bottom: -5px;
+    height: 0.2em;
+  }
+}
+/* Chiffres clés : l'encre, et la couleur imprimée à côté */
+.zn-figures {
+  border-top: 2.5px solid var(--text);
+}
+.zn-figures b {
+  margin-right: 9px;
+  color: var(--text);
+  font-size: 27px;
+  text-shadow: 3px 3px 0 var(--accent);
+}
+@sombre {
+  .zn-figures b {
+    color: var(--accent);
+    text-shadow: none;
+  }
+}
+/* Citation : une bulle, avec sa pointe */
+.zn-prose blockquote {
+  padding: 15px 24px 17px;
+  margin-bottom: 38px;
+  border: var(--tr-e);
+  border-radius: 26px;
+  background: var(--surface);
+}
+.zn-prose blockquote::before {
+  top: auto;
+  left: 38px;
+  bottom: -14px;
+  width: 22px;
+  height: 22px;
+  border: solid var(--text);
+  border-width: 0 2.5px 2.5px 0;
+  background: var(--surface);
+  -webkit-mask: none;
+  mask: none;
+  transform: skewX(-22deg) rotate(45deg);
+  box-sizing: border-box;
+}
 .zn-prose h2 .zn-num {
-  border: 2px solid var(--text);
+  top: 0;
+  min-width: 34px;
+  height: 30px;
+  border: 2.5px solid var(--text);
   border-radius: var(--radius-full);
   background: var(--accent);
   color: var(--on-accent);
@@ -48,8 +115,15 @@
 
 /* Blocs */
 .zn-callout {
-  border: 2px solid var(--text);
+  margin-right: 6px;
+  border: var(--tr-e);
   border-radius: 16px;
+}
+/* La couleur déborde de la case, tramée */
+.zn-callout-note {
+  position: relative;
+  background: var(--surface);
+  box-shadow: 6px 6px 0 -1px var(--accent);
 }
 .zn-callout-title {
   font-weight: 800;
@@ -75,8 +149,8 @@
 }
 .zn-table thead th {
   border-bottom: 2px solid var(--text);
-  background: var(--accent-tint);
-  color: var(--text);
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 800;
 }
 .zn-code {

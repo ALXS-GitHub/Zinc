@@ -55,7 +55,7 @@ write("tokens.css", `/* Zinc — generated from tokens.json */\n${tokensCss}`);
 
 // --- Styles des composants ------------------------------------------------------
 const FONTS =
-  "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400..700&family=Outfit:wght@400..700&family=Bricolage+Grotesque:wght@400..800&display=swap";
+  "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400..700&family=Outfit:wght@400..700&family=Bricolage+Grotesque:wght@400..800&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=Newsreader:ital,wght@0,400..800;1,400..800&family=Patrick+Hand&display=swap";
 const bundleCss = [
   `@import url("${FONTS}");`,
   "/* Zinc — styles des composants, assemblés depuis src/socle/ et src/styles/",
@@ -116,7 +116,7 @@ for (const f of readdirSync(join(ROOT, "showcase/planches"))) {
 // Chaque source showcase/ecrit/<Nom>.html commence par <!-- @ecrit columns="…" … --> ; le corps est
 // répété dans une colonne par mode, avec ecrit/theme.css et ecrit/zinc.css en ligne.
 const ECRIT_FONTS =
-  "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400..700&family=Figtree:wght@400..900&family=Bricolage+Grotesque:wght@400..800&display=swap";
+  "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@400..700&family=Figtree:wght@400..900&family=Bricolage+Grotesque:wght@400..800&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=Newsreader:ital,wght@0,400..800;1,400..800&family=Patrick+Hand&display=swap";
 const chaud = (mode: "light" | "dark") =>
   Object.entries(buildTheme({ neutral: "chaud", accent: { preset: "jaune" }, mode }))
     .filter(([k]) => !k.startsWith("accent") && !["on-accent", "focus-ring"].includes(k))
@@ -128,10 +128,13 @@ const COLUMNS: Record<string, { label: string; attrs: string }> = {
   simple: { label: "Numéro simple · option", attrs: 'data-numbering="simple"' },
   autocollant: { label: "Autocollant", attrs: 'data-style="autocollant"' },
   trame: { label: "Trame", attrs: 'data-style="trame"' },
+  atelier: { label: "Atelier", attrs: 'data-style="atelier"' },
+  gazette: { label: "Gazette", attrs: 'data-style="gazette"' },
+  croquis: { label: "Croquis", attrs: 'data-style="croquis"' },
   surligneur: { label: "Surligneur · annexe", attrs: `data-style="surligneur" style="${chaud("light")}"` },
   sombre: { label: "Zinc · sombre", attrs: 'data-theme="dark"' },
 };
-const ecritCss = `${read("ecrit/theme.css")}\n${read("ecrit/zinc.css")}\n${["autocollant", "trame", "surligneur"].map((s) => read(`ecrit/styles/${s}.css`)).join("\n")}`;
+const ecritCss = `${read("ecrit/theme.css")}\n${read("ecrit/zinc.css")}\n${["autocollant", "trame", "atelier", "gazette", "croquis", "surligneur"].map((s) => read(`ecrit/styles/${s}.css`)).join("\n")}`;
 if (/<\/style/i.test(ecritCss)) throw new Error("ecrit/*.css contient </style");
 for (const f of readdirSync(join(ROOT, "showcase/ecrit")).filter((n) => n.endsWith(".html"))) {
   const src = read(`showcase/ecrit/${f}`);

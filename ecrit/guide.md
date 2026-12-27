@@ -27,8 +27,11 @@ Tous partagent le même thème et les mêmes composants ; ce qui change, c'est l
 | **Surligneur** (`data-style="surligneur"`, `data-neutral="chaud"`) | sur demande explicite | Figtree · JetBrains Mono | l'accent comme un surligneur : titres surlignés à mi-hauteur, total de tableau surligné, encadrés sans icône |
 | **Autocollant** (`data-style="autocollant"`) | sur demande | Hanken Grotesk · JetBrains Mono | étiquettes encre à tranche d'accent, encadrés et tableaux à contour encre, intercalaires de nuit |
 | **Trame** (`data-style="trame"`) | sur demande | Bricolage Grotesque · JetBrains Mono | la case de BD : contours encre, numéros en médaillon, bandes tramées sur les couvertures |
+| **Atelier** (`data-style="atelier"`) | sur demande | IBM Plex Sans Condensed · JetBrains Mono | le plan d'atelier : numéros cerclés, traits fins, cotes, cartouche de couverture ; pour un dossier technique |
+| **Gazette** (`data-style="gazette"`) | sur demande | Newsreader · JetBrains Mono | l'article de presse : filets doubles, lettrine, titres centrés, aucune boîte ; pour lire longtemps |
+| **Croquis** (`data-style="croquis"`) | sur demande | Patrick Hand · Hanken Grotesk · JetBrains Mono | au feutre : titres et annotations à la main, paragraphes en police normale ; pour une ébauche ou un atelier |
 
-**Le style ne se devine pas.** Par défaut, un écrit est en Panneau (le Zinc de ce guide), et tout ce qui est formel le reste : lettre, dossier, document envoyé à un client ou à une administration. Autocollant et Trame se prennent quand l'utilisateur les nomme, ou quand il demande quelque chose de plus marqué : lui montrer alors `styles/apercus/ecrit.jpg` et le laisser choisir. Dans les deux, l'effet va aux repères ; le texte reste posé sur du blanc.
+**Le style ne se devine pas.** Par défaut, un écrit est en Panneau (le Zinc de ce guide), et tout ce qui est formel le reste : lettre, dossier, document envoyé à un client ou à une administration. Les autres se prennent quand l'utilisateur les nomme, ou quand il demande quelque chose de plus marqué : lui montrer alors `styles/apercus/ecrit.jpg` et le laisser choisir. Dans tous, l'effet va aux repères ; le texte reste posé sur du blanc.
 
 **L'accent se change** (`<html data-accent="bleu">`, ou n'importe quelle couleur par le moteur de thème) : tout ce qui est « à l'accent » suit, y compris la **note** (fond, filet, titre et icône), les étiquettes de titre, les en-têtes de tableau, les légendes, les puces et les chiffres clés. Le jaune reste l'accent par défaut.
 

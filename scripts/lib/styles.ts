@@ -10,6 +10,8 @@ export interface StyleFont {
   id: string;
   /** Paquet @fontsource, importé par la feuille du style. */
   package: string;
+  /** Feuilles du paquet à importer, quand une seule ne suffit pas (graisses fixes, italique). */
+  imports?: string[];
   /** Nom de la police, sans « Variable ». */
   family: string;
   /** Fichiers latins embarqués dans les documents autonomes (styles d'écrit). */
@@ -38,7 +40,7 @@ export const DEFAULT_STYLE = "panneau";
 
 export function loadStyles(): Style[] {
   const styles = readdirSync(STYLES_DIR, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && d.name !== "apercus")
+    .filter((d) => d.isDirectory() && !["apercus", "reserve"].includes(d.name))
     .map((d) => {
       const file = join(STYLES_DIR, d.name, "style.json");
       const s = JSON.parse(readFileSync(file, "utf8")) as Style;

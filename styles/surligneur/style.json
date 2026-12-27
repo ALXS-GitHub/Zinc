@@ -1,7 +1,7 @@
 {
   "id": "surligneur",
   "name": "Surligneur",
-  "order": 20,
+  "order": 23,
   "family": "annexe",
   "supports": [
     "ecrit"

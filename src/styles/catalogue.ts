@@ -78,6 +78,40 @@ export const STYLES = [
     "neutral": null
   },
   {
+    "id": "atelier",
+    "name": "Atelier",
+    "family": "expressif",
+    "supports": [
+      "app",
+      "ecrit"
+    ],
+    "summary": "le plan d'atelier : papier millimétré, trait fin, repères d'angle, et des hachures sur ce qui est actif.",
+    "intensities": [],
+    "neutral": null
+  },
+  {
+    "id": "gazette",
+    "name": "Gazette",
+    "family": "annexe",
+    "supports": [
+      "ecrit"
+    ],
+    "summary": "la une d'un journal : romain de presse, lettrine, filets doubles, titres centrés.",
+    "intensities": [],
+    "neutral": null
+  },
+  {
+    "id": "croquis",
+    "name": "Croquis",
+    "family": "annexe",
+    "supports": [
+      "ecrit"
+    ],
+    "summary": "dessiné au feutre : traits irréguliers, numéros entourés, hachures, titres à la main.",
+    "intensities": [],
+    "neutral": null
+  },
+  {
     "id": "surligneur",
     "name": "Surligneur",
     "family": "annexe",

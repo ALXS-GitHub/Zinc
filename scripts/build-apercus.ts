@@ -85,7 +85,7 @@ for (const s of styles.filter((x) => x.supports.includes("ecrit"))) {
   };
   const doc = render("documents", "document.html");
   const note = s.id === DEFAULT_STYLE ? "par défaut" : `data-style="${s.id}"`;
-  ecrit.push({ img: await shot(doc, 860, 640, 1, "window.scrollTo(0, 330)"), title: s.name, note });
+  ecrit.push({ img: await shot(doc, 860, 640, 1, "window.scrollTo(0, 250)"), title: s.name, note });
   ecrit.push({ img: await shot(doc, 860, 640, 1, "const h=document.querySelectorAll('.zn-prose h2')[1]; window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 60)"), title: `${s.name}, dans le texte`, note: "" });
   ecrit.push({ img: await shot(doc, 860, 640, 1, "document.documentElement.dataset.mode='dark'; const h=document.querySelectorAll('.zn-prose h2')[1]; window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 60)"), title: `${s.name}, en sombre`, note: "" });
   // Surligneur n'a pas de mise en page de slides.

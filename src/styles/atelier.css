@@ -1,0 +1,572 @@
+/* Zinc · style « Atelier » — généré depuis styles/atelier/ par scripts/build-styles.ts. Ne pas modifier à la main.
+   le plan d'atelier : papier millimétré, trait fin, repères d'angle, et des hachures sur ce qui est actif.
+   À importer après zinc.css (et shadcn.css), puis poser data-style="atelier" sur <html> ou sur une zone. */
+@import "@fontsource/ibm-plex-sans-condensed/400.css";
+@import "@fontsource/ibm-plex-sans-condensed/500.css";
+@import "@fontsource/ibm-plex-sans-condensed/600.css";
+@import "@fontsource/ibm-plex-sans-condensed/700.css";
+[data-style="atelier"] {
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --control-sm: 30px;
+  --control-md: 36px;
+  --control-lg: 40px;
+  --checkbox-size: 18px;
+  --sidebar-width: 240px;
+  --shell-gap: 16px;
+  --font-sans: "IBM Plex Sans Condensed Variable", "IBM Plex Sans Condensed", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IBM Plex Sans Condensed Variable", "IBM Plex Sans Condensed", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --type-display-size: 30px;
+  --type-display-line: 36px;
+  --type-display-weight: 600;
+  --type-display-tracking: -0.01em;
+  --type-title-size: 18px;
+  --type-title-weight: 600;
+  --type-body-size: 15px;
+  --type-label-size: 15px;
+  --type-label-weight: 500;
+  --type-caption-size: 13.5px;
+  --type-eyebrow-size: 14px;
+  --type-eyebrow-weight: 500;
+  --type-eyebrow-tracking: 0;
+  --type-doc-title-size: 38px;
+  --type-doc-title-line: 42px;
+  --type-doc-title-weight: 600;
+  --type-doc-section-weight: 600;
+  --type-doc-subsection-weight: 600;
+  --type-doc-body-size: 16.5px;
+  --type-print-body-size: 15.5px;
+  --type-display-family: var(--font-display);
+  --type-title-family: var(--font-sans);
+  --type-body-family: var(--font-sans);
+  --type-label-family: var(--font-sans);
+  --type-caption-family: var(--font-sans);
+  --type-eyebrow-family: var(--font-sans);
+  --type-code-family: var(--font-mono);
+  --type-doc-title-family: var(--font-display);
+  --type-doc-section-family: var(--font-sans);
+  --type-doc-subsection-family: var(--font-sans);
+  --type-doc-lead-family: var(--font-sans);
+  --type-doc-body-family: var(--font-sans);
+  --type-doc-small-family: var(--font-sans);
+  --type-doc-code-family: var(--font-mono);
+  --type-print-body-family: var(--font-sans);
+  --type-print-section-family: var(--font-sans);
+}
+[data-style="atelier"],
+[data-style="atelier"] :is([data-theme], .dark) {
+  --ep-trait: 1px solid var(--text);
+  --ep-maille: color-mix(in oklab, var(--border-strong) 45%, var(--surface));
+  --ep-papier: linear-gradient(var(--ep-maille) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, var(--ep-maille) 1px, transparent 1px) 0 0 / 20px 20px, var(--surface-subtle);
+  --ep-hachures: repeating-linear-gradient(-45deg, transparent 0 5px, color-mix(in oklab, var(--accent) 45%, light-dark(var(--surface), var(--text))) 5px 7px);
+  --ep-equerres: linear-gradient(var(--text), var(--text)) 0 0 / 13px 2px no-repeat, linear-gradient(var(--text), var(--text)) 0 0 / 2px 13px no-repeat, linear-gradient(var(--text), var(--text)) 100% 0 / 13px 2px no-repeat, linear-gradient(var(--text), var(--text)) 100% 0 / 2px 13px no-repeat, linear-gradient(var(--text), var(--text)) 0 100% / 13px 2px no-repeat, linear-gradient(var(--text), var(--text)) 0 100% / 2px 13px no-repeat, linear-gradient(var(--text), var(--text)) 100% 100% / 13px 2px no-repeat, linear-gradient(var(--text), var(--text)) 100% 100% / 2px 13px no-repeat;
+}
+@layer components {
+  [data-style="atelier"] .zn-shell {
+    gap: var(--shell-gap);
+    padding: var(--shell-gap);
+    box-sizing: border-box;
+    background: var(--ep-papier);
+    grid-template-columns: calc(var(--sidebar-width) - var(--shell-gap)) minmax(0, 1fr);
+  }
+  [data-style="atelier"] .zn-shell.is-framed {
+    border: var(--ep-trait);
+  }
+  [data-style="atelier"] .zn-sidebar {
+    padding: var(--space-4) var(--space-3);
+    background: var(--ep-equerres);
+  }
+  [data-style="atelier"] .zn-brand {
+    margin-bottom: var(--space-1);
+    padding-bottom: 10px;
+    border-bottom: var(--ep-trait);
+    font-weight: 600;
+  }
+  [data-style="atelier"] .zn-brand-mark {
+    border: 1.5px solid var(--text);
+    border-radius: var(--radius-full);
+    background: none;
+    color: var(--text);
+  }
+  [data-style="atelier"] .zn-eyebrow {
+    text-transform: none;
+    color: var(--text-muted);
+  }
+  [data-style="atelier"] .zn-nav {
+    border: 1px solid transparent;
+    color: var(--text);
+  }
+  [data-style="atelier"] .zn-nav:hover {
+    border: 1px dashed var(--text-muted);
+    background: none;
+  }
+  [data-style="atelier"] .zn-nav:is([aria-current="page"], [aria-current="true"]) {
+    border: var(--ep-trait);
+    background: var(--ep-hachures), var(--accent);
+    color: var(--on-accent);
+    box-shadow: none;
+    font-weight: 600;
+  }
+  [data-style="atelier"] .zn-nav:is([aria-current="page"], [aria-current="true"]) svg {
+    color: inherit;
+  }
+  [data-style="atelier"] .zn-nav:is([aria-current="page"], [aria-current="true"]) .zn-count {
+    color: inherit;
+  }
+  [data-style="atelier"] .zn-sidebar-foot {
+    border-top: var(--ep-trait);
+  }
+  [data-style="atelier"] .zn-panel {
+    margin: 0;
+    border: 0;
+    background: var(--ep-equerres), var(--surface);
+    box-shadow: none;
+  }
+  [data-style="atelier"] .zn-page-title {
+    position: relative;
+    padding-bottom: 9px;
+  }
+  [data-style="atelier"] .zn-page-title::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 7px;
+    background: linear-gradient(var(--text-muted), var(--text-muted)) 0 50% / 100% 1px no-repeat, linear-gradient(var(--text-muted), var(--text-muted)) 0 0 / 1px 100% no-repeat, linear-gradient(var(--text-muted), var(--text-muted)) 100% 0 / 1px 100% no-repeat;
+  }
+  [data-style="atelier"] .zn-btn {
+    border: var(--ep-trait);
+    box-shadow: none;
+    font-weight: 600;
+  }
+  [data-style="atelier"] .zn-btn-secondary {
+    background: var(--surface);
+  }
+  [data-style="atelier"] .zn-btn-secondary:hover:not(:disabled) {
+    background: var(--surface-muted);
+  }
+  [data-style="atelier"] .zn-btn-ghost {
+    border-color: transparent;
+  }
+  [data-style="atelier"] .zn-btn-ghost:hover:not(:disabled) {
+    border: 1px dashed var(--text-muted);
+    background: none;
+  }
+  [data-style="atelier"] .zn-search,
+  [data-style="atelier"] .zn-input {
+    border: var(--ep-trait);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  [data-style="atelier"] .zn-search:focus-within {
+    border-color: var(--text);
+    outline: 1px dashed var(--text);
+    outline-offset: 3px;
+    box-shadow: inset 0 -3px 0 var(--accent);
+  }
+  [data-style="atelier"] .zn-input:is(:focus, :focus-visible, [data-state="open"], .is-focus) {
+    border-color: var(--text);
+    outline: 1px dashed var(--text);
+    outline-offset: 3px;
+    box-shadow: inset 0 -3px 0 var(--accent);
+  }
+  [data-style="atelier"] .zn-input:is([aria-invalid="true"], .is-invalid) {
+    border-color: var(--danger);
+  }
+  [data-style="atelier"] .zn-kbd {
+    border: 0;
+    background: none;
+  }
+  [data-style="atelier"] .zn-tabs-list {
+    align-self: flex-start;
+    padding: 0;
+    gap: 0;
+    border: var(--ep-trait);
+    background: var(--surface);
+  }
+  [data-style="atelier"] .zn-tab {
+    height: calc(var(--control-md) - 2px);
+    color: var(--text);
+  }
+  [data-style="atelier"] .zn-tab + .zn-tab {
+    border-left: var(--ep-trait);
+  }
+  [data-style="atelier"] .zn-tab:hover {
+    background: var(--surface-muted);
+  }
+  [data-style="atelier"] .zn-tab:is([data-state="active"], [data-state="on"], [aria-selected="true"], [data-active]) {
+    background: var(--ep-hachures), var(--accent);
+    color: var(--on-accent);
+    box-shadow: none;
+    font-weight: 600;
+  }
+  [data-style="atelier"] .zn-tab .zn-count {
+    color: inherit;
+  }
+  [data-style="atelier"] .zn-card {
+    border: var(--ep-trait);
+    box-shadow: none;
+  }
+  [data-style="atelier"] .zn-card.is-clickable:hover {
+    border-color: var(--text);
+    background: var(--surface-subtle);
+    box-shadow: inset 4px 0 0 var(--accent);
+  }
+  [data-style="atelier"] .zn-chip {
+    gap: 7px;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  [data-style="atelier"] .zn-chip::before {
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid var(--zn-chip-dot, var(--text-muted));
+    background: none;
+    box-sizing: border-box;
+  }
+  [data-style="atelier"] .zn-chip-progress::before {
+    background: linear-gradient(90deg, var(--zn-chip-dot) 50%, transparent 50%);
+  }
+  [data-style="atelier"] .zn-chip-done::before {
+    background: var(--zn-chip-dot);
+  }
+  [data-style="atelier"] .zn-chip-blocked::before {
+    background: linear-gradient(-45deg, transparent 42%, var(--zn-chip-dot) 42% 58%, transparent 58%);
+  }
+  [data-style="atelier"] .zn-tag {
+    padding: 0 6px;
+    border: 1px solid var(--border-control);
+    background: none;
+    color: var(--text-soft);
+    box-sizing: border-box;
+  }
+  [data-style="atelier"] .zn-switch {
+    border: var(--ep-trait);
+    border-radius: 0;
+    background: var(--surface);
+  }
+  [data-style="atelier"] .zn-switch-thumb {
+    width: calc(var(--switch-height) - 6px);
+    height: calc(var(--switch-height) - 6px);
+    border-radius: 0;
+    background: var(--text);
+    box-shadow: none;
+  }
+  [data-style="atelier"] .zn-switch[data-state="checked"] {
+    border-color: var(--text);
+    background: var(--ep-hachures), var(--accent);
+  }
+  [data-style="atelier"] .zn-switch[data-state="checked"] .zn-switch-thumb {
+    background: var(--on-accent);
+  }
+  [data-style="atelier"] .zn-checkbox {
+    border: var(--ep-trait);
+  }
+  [data-style="atelier"] .zn-checkbox:is([data-state="checked"], [data-state="indeterminate"]) {
+    border-color: var(--text);
+  }
+  [data-style="atelier"] .zn-menu {
+    padding: 0;
+    border: var(--ep-trait);
+    box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--text);
+  }
+  [data-style="atelier"] .zn-menu-item[data-highlighted] {
+    background: var(--ep-hachures), var(--accent);
+    color: var(--on-accent);
+  }
+  [data-style="atelier"] .zn-menu-item[data-highlighted] svg {
+    color: inherit;
+  }
+  [data-style="atelier"] .zn-menu-item[data-highlighted] .zn-menu-shortcut {
+    color: inherit;
+  }
+  [data-style="atelier"] .zn-menu-item.is-danger[data-highlighted] {
+    background: var(--danger);
+    color: var(--on-danger);
+  }
+  [data-style="atelier"] .zn-menu-label {
+    text-transform: none;
+  }
+  [data-style="atelier"] .zn-menu-separator {
+    margin: 0;
+    background: var(--text);
+  }
+  [data-style="atelier"] [data-slot="dialog-content"],
+  [data-style="atelier"] [data-slot="alert-dialog-content"] {
+    border: var(--ep-trait);
+    box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--text);
+  }
+  [data-style="atelier"] .zn-callout {
+    border: 1px dashed var(--zn-callout-ink, var(--text));
+  }
+  [data-style="atelier"] .zn-badge {
+    border-radius: 0;
+  }
+  [data-style="atelier"] .zn-code {
+    border: var(--ep-trait);
+  }
+  [data-style="atelier"] .zn-code-bar {
+    border-bottom: var(--ep-trait);
+    background: none;
+  }
+}
+/* Les mêmes règles pour les composants shadcn (data-slot), sans effet s'il n'y en a pas. */
+@layer zinc-shadcn {
+  [data-style="atelier"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant][data-size]:not([data-slot="select-trigger"])):not([data-variant="link"]) {
+    border: var(--ep-trait);
+    box-shadow: none;
+    font-weight: 600;
+  }
+  [data-style="atelier"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant][data-size]:not([data-slot="select-trigger"]))[data-variant="outline"] {
+    background: var(--surface);
+  }
+  [data-style="atelier"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant][data-size]:not([data-slot="select-trigger"]))[data-variant="outline"]:hover:not(:disabled) {
+    background: var(--surface-muted);
+  }
+  [data-style="atelier"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant][data-size]:not([data-slot="select-trigger"]))[data-variant="ghost"] {
+    border-color: transparent;
+  }
+  [data-style="atelier"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant][data-size]:not([data-slot="select-trigger"]))[data-variant="ghost"]:hover:not(:disabled) {
+    border: 1px dashed var(--text-muted);
+    background: none;
+  }
+  [data-style="atelier"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="input-group"]) {
+    border: var(--ep-trait);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  [data-style="atelier"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="input-group"]):is(:focus, :focus-visible, [data-state="open"], .is-focus),
+  [data-style="atelier"] [data-slot="input-group"]:focus-within {
+    border-color: var(--text);
+    outline: 1px dashed var(--text);
+    outline-offset: 3px;
+    box-shadow: inset 0 -3px 0 var(--accent);
+  }
+  [data-style="atelier"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="input-group"]):is([aria-invalid="true"], .is-invalid) {
+    border-color: var(--danger);
+  }
+  [data-style="atelier"] [data-slot="tabs-list"]:not([data-variant="line"]) {
+    align-self: flex-start;
+    padding: 0;
+    gap: 0;
+    border: var(--ep-trait);
+    background: var(--surface);
+  }
+  [data-style="atelier"] [data-slot="tabs-list"]:not([data-variant="line"]) [data-slot="tabs-trigger"] {
+    height: calc(var(--control-md) - 2px);
+    color: var(--text);
+  }
+  [data-style="atelier"] [data-slot="tabs-list"]:not([data-variant="line"]) [data-slot="tabs-trigger"] + [data-slot="tabs-list"]:not([data-variant="line"]) [data-slot="tabs-trigger"] {
+    border-left: var(--ep-trait);
+  }
+  [data-style="atelier"] [data-slot="tabs-list"]:not([data-variant="line"]) [data-slot="tabs-trigger"]:hover {
+    background: var(--surface-muted);
+  }
+  [data-style="atelier"] [data-slot="tabs-list"]:not([data-variant="line"]) [data-slot="tabs-trigger"]:is([data-state="active"], [data-state="on"], [aria-selected="true"], [data-active]) {
+    background: var(--ep-hachures), var(--accent);
+    color: var(--on-accent);
+    box-shadow: none;
+    font-weight: 600;
+  }
+  [data-style="atelier"] [data-slot="card"] {
+    border: var(--ep-trait);
+    box-shadow: none;
+  }
+  [data-style="atelier"] [data-slot="badge"] {
+    padding: 0 6px;
+    border: 1px solid var(--border-control);
+    background: none;
+    color: var(--text-soft);
+    box-sizing: border-box;
+  }
+  [data-style="atelier"] [data-slot="switch"] {
+    border: var(--ep-trait);
+    border-radius: 0;
+    background: var(--surface);
+  }
+  [data-style="atelier"] [data-slot="switch-thumb"] {
+    width: calc(var(--switch-height) - 6px);
+    height: calc(var(--switch-height) - 6px);
+    border-radius: 0;
+    background: var(--text);
+    box-shadow: none;
+  }
+  [data-style="atelier"] [data-slot="switch"][data-state="checked"] {
+    border-color: var(--text);
+    background: var(--ep-hachures), var(--accent);
+  }
+  [data-style="atelier"] [data-slot="switch"][data-state="checked"] [data-slot="switch-thumb"] {
+    background: var(--on-accent);
+  }
+  [data-style="atelier"] [data-slot="checkbox"] {
+    border: var(--ep-trait);
+  }
+  [data-style="atelier"] [data-slot="checkbox"]:is([data-state="checked"], [data-state="indeterminate"]) {
+    border-color: var(--text);
+  }
+  [data-style="atelier"] :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="context-menu-content"], [data-slot="context-menu-sub-content"], [data-slot="menubar-content"], [data-slot="select-content"], [data-slot="popover-content"], [data-slot="hover-card-content"], [data-slot="command"]) {
+    padding: 0;
+    border: var(--ep-trait);
+    box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--text);
+  }
+  [data-style="atelier"] :is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-checkbox-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="dropdown-menu-sub-trigger"], [data-slot="context-menu-item"], [data-slot="select-item"], [data-slot="command-item"])[data-highlighted] {
+    background: var(--ep-hachures), var(--accent);
+    color: var(--on-accent);
+  }
+  [data-style="atelier"] :is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-checkbox-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="dropdown-menu-sub-trigger"], [data-slot="context-menu-item"], [data-slot="select-item"], [data-slot="command-item"])[data-highlighted] svg {
+    color: inherit;
+  }
+  [data-style="atelier"] :is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-checkbox-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="dropdown-menu-sub-trigger"], [data-slot="context-menu-item"], [data-slot="select-item"], [data-slot="command-item"])[data-highlighted] :is([data-slot="dropdown-menu-shortcut"], [data-slot="context-menu-shortcut"], [data-slot="command-shortcut"]) {
+    color: inherit;
+  }
+  [data-style="atelier"] :is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-checkbox-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="dropdown-menu-sub-trigger"], [data-slot="context-menu-item"], [data-slot="select-item"], [data-slot="command-item"])[data-variant="destructive"][data-highlighted] {
+    background: var(--danger);
+    color: var(--on-danger);
+  }
+  [data-style="atelier"] :is([data-slot="dropdown-menu-label"], [data-slot="select-label"], [data-slot="context-menu-label"]) {
+    text-transform: none;
+  }
+  [data-style="atelier"] [data-slot="dialog-content"],
+  [data-style="atelier"] [data-slot="alert-dialog-content"] {
+    border: var(--ep-trait);
+    box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--text);
+  }
+}
+/* Texte rédigé dans une app (@zinc/ui/ecrit.css). */
+[data-style="atelier"],
+[data-style="atelier"] :is([data-theme], .dark) {
+  --ze-mark: var(--text);
+  --ze-kicker: var(--text-soft);
+  --ze-thead: var(--surface-muted);
+  --ze-thead-line: var(--text);
+  --ep-t: 1px solid var(--text);
+  --ep-m: color-mix(in oklab, var(--border-strong) 45%, var(--surface));
+  --ep-grille: linear-gradient(var(--ep-m) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, var(--ep-m) 1px, transparent 1px) 0 0 / 20px 20px;
+  --ep-coupe: repeating-linear-gradient(-45deg, transparent 0 5px, color-mix(in oklab, var(--accent) 45%, light-dark(var(--surface), var(--text))) 5px 7px), var(--accent);
+  --ep-cote: linear-gradient(var(--text), var(--text)) 0 50% / 100% 1px no-repeat, linear-gradient(var(--text), var(--text)) 0 0 / 1px 100% no-repeat, linear-gradient(var(--text), var(--text)) 100% 0 / 1px 100% no-repeat;
+  --ep-angles: linear-gradient(var(--text), var(--text)) 0 0 / 15px 2px no-repeat, linear-gradient(var(--text), var(--text)) 0 0 / 2px 15px no-repeat, linear-gradient(var(--text), var(--text)) 100% 0 / 15px 2px no-repeat, linear-gradient(var(--text), var(--text)) 100% 0 / 2px 15px no-repeat, linear-gradient(var(--text), var(--text)) 0 100% / 15px 2px no-repeat, linear-gradient(var(--text), var(--text)) 0 100% / 2px 15px no-repeat, linear-gradient(var(--text), var(--text)) 100% 100% / 15px 2px no-repeat, linear-gradient(var(--text), var(--text)) 100% 100% / 2px 15px no-repeat;
+}
+[data-style="atelier"]:root {
+  --dg-ink: var(--text);
+  --dg-node-bw: 1.2px;
+  --dg-fill-bw: 1.2px;
+  --dg-wire: 1.1px;
+  --dg-node-r: 0px;
+  --dg-zone-r: 0px;
+  --dg-zone-bd: var(--text);
+}
+@layer components {
+  [data-style="atelier"] .zn-kicker {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  [data-style="atelier"] .zn-prose strong,
+  [data-style="atelier"] .zn-prose b {
+    font-weight: 600;
+  }
+  [data-style="atelier"] .zn-prose h2 {
+    align-items: center;
+    padding-bottom: 9px;
+    border-bottom: var(--ep-t);
+  }
+  [data-style="atelier"] .zn-prose h2 .zn-num {
+    top: 0;
+    width: auto;
+    min-width: 30px;
+    height: 30px;
+    border: var(--ep-t);
+    border-radius: 15px;
+    background: var(--ep-coupe);
+    color: var(--on-accent);
+  }
+  [data-style="atelier"] .zn-prose h3 .zn-num {
+    min-width: 34px;
+    height: 22px;
+    border: var(--ep-t);
+    border-radius: 11px;
+    background: none;
+    color: var(--text);
+  }
+  [data-style="atelier"] .zn-prose h4 {
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-muted);
+  }
+  [data-style="atelier"] .zn-callout {
+    border: 1px dashed var(--zn-callout-ink, var(--text));
+  }
+  [data-style="atelier"] .zn-callout-note {
+    border-color: var(--text);
+    background: var(--surface);
+  }
+  [data-style="atelier"] .zn-callout-title {
+    font-weight: 600;
+  }
+  [data-style="atelier"] .zn-table:not(.zn-table-rules) {
+    border: 0;
+    border-top: var(--ep-t);
+    border-left: var(--ep-t);
+    overflow: visible;
+  }
+  [data-style="atelier"] .zn-table:not(.zn-table-rules) :is(th, td) {
+    border-right: var(--ep-t);
+  }
+  [data-style="atelier"] .zn-table:not(.zn-table-rules) :is(thead, tbody, tfoot) tr > :is(th, td) {
+    border-bottom: var(--ep-t);
+  }
+  [data-style="atelier"] .zn-table > caption {
+    margin-left: -1px;
+  }
+  [data-style="atelier"] .zn-table thead th {
+    color: var(--text);
+    font-size: 14px;
+  }
+  [data-style="atelier"] .zn-figures {
+    border-top: 0;
+    padding-top: 14px;
+    background: linear-gradient(var(--text), var(--text)) 0 3px / 100% 1px no-repeat, linear-gradient(var(--text), var(--text)) 0 0 / 1px 7px no-repeat, linear-gradient(var(--text), var(--text)) 100% 0 / 1px 7px no-repeat;
+  }
+  [data-style="atelier"] .zn-figures b {
+    font-size: 25px;
+    font-weight: 600;
+  }
+  [data-style="atelier"] .zn-code {
+    border: var(--ep-t);
+  }
+  [data-style="atelier"] .zn-code-bar {
+    border-bottom: var(--ep-t);
+  }
+  [data-style="atelier"] .zn-badge {
+    border-radius: 0;
+  }
+  [data-style="atelier"] .zn-steps {
+    border: var(--ep-t);
+  }
+  [data-style="atelier"] .zn-step + .zn-step {
+    border-top: var(--ep-t);
+  }
+  [data-style="atelier"] .zn-step-num,
+  [data-style="atelier"] .zn-step[open] .zn-step-num {
+    border: var(--ep-t);
+    border-radius: var(--radius-full);
+    background: none;
+    color: var(--text);
+  }
+  [data-style="atelier"] .zn-step[open] .zn-step-num {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  [data-style="atelier"] .zn-flow-item,
+  [data-style="atelier"] .zn-flow-target {
+    border: var(--ep-t);
+  }
+  [data-style="atelier"] .zn-codetabs {
+    border: var(--ep-t);
+  }
+}

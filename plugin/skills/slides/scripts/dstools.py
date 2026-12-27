@@ -1,4 +1,4 @@
-# Zinc · Écrit 1.1.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin
+# Zinc · Écrit 1.2.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin
 """Outils communs aux skills du plugin zinc (documents, pages, doc-site, diagrams, slides).
 
 Source : scripts/skills/dstools.py du dépôt Zinc, copié dans le dossier scripts/ de chaque skill par
@@ -35,7 +35,9 @@ FONT_FAMILIES = {"hanken-grotesk": "Hanken Grotesk", "jetbrains-mono": "JetBrain
 def _face(f: Path, family: str) -> str:
     style = "italic" if "-italic" in f.name else "normal"
     data = base64.b64encode(f.read_bytes()).decode()
-    return (f'@font-face{{font-family:"{family}";font-style:{style};font-weight:100 900;font-display:block;'
+    fixed = re.search(r"-(\d00)-", f.name)   # police à graisses fixes : un fichier par graisse
+    weight = fixed.group(1) if fixed else "100 900"
+    return (f'@font-face{{font-family:"{family}";font-style:{style};font-weight:{weight};font-display:block;'
             f'src:url(data:font/woff2;base64,{data}) format("woff2")}}')
 
 
