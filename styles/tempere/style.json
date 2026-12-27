@@ -13,12 +13,14 @@
     {
       "id": "jakarta",
       "package": "@fontsource-variable/plus-jakarta-sans",
-      "family": "Plus Jakarta Sans"
+      "family": "Plus Jakarta Sans",
+      "files": ["plus-jakarta-sans-latin-wght-normal.woff2", "plus-jakarta-sans-latin-wght-italic.woff2"]
     },
     {
       "id": "outfit",
       "package": "@fontsource-variable/outfit",
-      "family": "Outfit"
+      "family": "Outfit",
+      "files": ["outfit-latin-wght-normal.woff2"]
     }
   ],
   "tokens": {

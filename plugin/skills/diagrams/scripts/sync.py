@@ -4,6 +4,7 @@
     python sync.py                    # templates/ + examples/ du skill
     python sync.py mon-schema.html    # met un schéma existant au niveau du moteur et du thème courants
 
+render.py le fait déjà pour le schéma qu'il rend : ce script sert à en mettre plusieurs à niveau d'un coup.
 À lancer après toute modification du moteur, de la charte ou du style Zinc (dans le dépôt Zinc :
 bun run ecrit puis bun run plugin, qui recopie assets/design/). Les sources uniques restent assets/ et le dépôt Zinc.
 Un ancien schéma est mis à niveau au passage : bloc diagram-theme ajouté, data-theme="classique" retiré de
@@ -21,8 +22,6 @@ theme = (SKILL / "assets" / "design" / "theme.css").read_text(encoding="utf-8").
 css = (SKILL / "assets" / "diagram.css").read_text(encoding="utf-8").strip()
 js = (SKILL / "assets" / "diagram.js").read_text(encoding="utf-8").strip()
 version = (SKILL / "assets" / "design" / "VERSION").read_text(encoding="utf-8").strip()
-files = [Path(a) for a in sys.argv[1:]] or (
-    sorted((SKILL / "templates").glob("*.html")) + sorted((SKILL / "examples").glob("*.html")))
 
 
 def upgrade(s: str) -> str:
@@ -46,14 +45,24 @@ def upgrade(s: str) -> str:
     return re.sub(r"<div\b[^>]*>", main_zone, s)
 
 
-for f in files:
-    s = dstools.upgrade_style(upgrade(f.read_text(encoding="utf-8")))
-    style = dstools.style_parts(SKILL / "assets" / "design", dstools.style_of(s))[0].strip()   # vide pour Panneau
-    s, n0 = re.subn(r'(<style id="diagram-theme">).*?(</style>)',
-                    lambda m: m.group(1) + "\n" + theme + ("\n" + style if style else "") + "\n" + m.group(2), s, count=1, flags=re.S)
-    s, n1 = re.subn(r'(<style id="diagram-css">).*?(</style>)',
-                    lambda m: m.group(1) + "\n" + css + "\n" + m.group(2), s, count=1, flags=re.S)
-    s, n2 = re.subn(r'(<script id="diagram-engine">).*?(</script>)',
-                    lambda m: m.group(1) + "\n" + js + "\n" + m.group(2), s, count=1, flags=re.S)
-    f.write_text(s, encoding="utf-8", newline="\n")
-    print(("ok      " if n0 and n1 and n2 else "IGNORÉ (marqueurs absents)  ") + str(f))
+def apply(s: str) -> tuple[str, bool]:
+    """Thème, composants et moteur courants dans un schéma, avec la feuille de son style (<html data-style="…">)."""
+    s = dstools.upgrade_style(upgrade(s))
+    style = dstools.style_parts(SKILL / "assets" / "design", dstools.style_of(s), "schemas")[0].strip()   # vide pour Panneau
+    s, a = dstools.inject(s, "diagram-theme", theme)
+    s, b = dstools.inject(s, "diagram-css", css + ("\n" + style if style else ""))
+    s, c = dstools.inject(s, "diagram-engine", js)
+    return s, a and b and c
+
+
+def main() -> None:
+    files = [Path(a) for a in sys.argv[1:]] or (
+        sorted((SKILL / "templates").glob("*.html")) + sorted((SKILL / "examples").glob("*.html")))
+    for f in files:
+        s, ok = apply(f.read_text(encoding="utf-8"))
+        f.write_text(s, encoding="utf-8", newline="\n")
+        print(("ok      " if ok else "IGNORÉ (marqueurs absents)  ") + str(f))
+
+
+if __name__ == "__main__":
+    main()

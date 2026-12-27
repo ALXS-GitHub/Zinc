@@ -1,4 +1,4 @@
-/* Zinc · Écrit 1.2.0 — style « Surligneur ». Généré par scripts/build-ecrit.ts depuis styles/surligneur/. Ne pas modifier. */
+/* Zinc · Écrit 1.3.0 — style « Surligneur ». Généré par scripts/build-ecrit.ts depuis styles/surligneur/. Ne pas modifier. */
 [data-style="surligneur"] {
   --radius-lg: 8px;
   --font-sans: "Figtree Variable", "Figtree", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
@@ -209,5 +209,108 @@
   border-radius: var(--radius-xs);
 }
 [data-style="surligneur"] nav.toc li.l2 > a > .n {
+  color: var(--text);
+}
+[data-style="surligneur"] .zn-flow-item b::before {
+  content: none;
+}
+[data-style="surligneur"] .zn-flow-target {
+  border: 1.6px solid var(--text);
+  background: var(--surface);
+}
+[data-style="surligneur"] .zn-flow-target b {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0 4px;
+  background: linear-gradient(transparent 50%, var(--ze-hl) 50%);
+}
+[data-style="surligneur"] .zn-legend > *::before {
+  width: 18px;
+  height: 8px;
+  border-radius: 1px;
+}
+[data-style="surligneur"] .zn-bar-rail {
+  height: 11px;
+  border-radius: 1px;
+}
+[data-style="surligneur"] .zn-bar-rail::before {
+  border-radius: 1px;
+}
+[data-style="surligneur"] .zn-bar > :nth-child(2) {
+  font-weight: 800;
+}
+[data-style="surligneur"] .zn-split {
+  height: 14px;
+}
+[data-style="surligneur"] .zn-split > i {
+  border-radius: 1px;
+}
+[data-style="surligneur"] .zn-chart rect {
+  rx: 1px;
+}
+[data-style="surligneur"] .zn-chart .axis {
+  stroke: var(--text);
+}
+[data-style="surligneur"] .zn-formula-box {
+  border: 0;
+  background: var(--surface-subtle);
+}
+[data-style="surligneur"] .zn-formula-title {
+  width: fit-content;
+  padding: 0 4px;
+  background: var(--ze-hl);
+  font-weight: 800;
+}
+[data-style="surligneur"] .zn-codetabs-list > button[aria-selected="true"] {
+  background: var(--ze-hl);
+  outline: 0;
+  box-shadow: none;
+}
+[data-style="surligneur"] ol.milestones > li.done::before {
+  border-color: var(--text);
+  background: var(--accent);
+}
+[data-style="surligneur"] .sl h2,
+[data-style="surligneur"] .sl-cover h1,
+[data-style="surligneur"] .sl-part h1,
+[data-style="surligneur"] .sl-big {
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+[data-style="surligneur"] .sl h2 {
+  width: fit-content;
+  padding: 0 10px;
+  margin-left: -10px;
+  background: linear-gradient(transparent 58%, var(--ze-hl) 58%);
+}
+[data-style="surligneur"] .sl-kicker,
+[data-style="surligneur"] .sl-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-soft);
+}
+[data-style="surligneur"] .sl-tag {
+  border-radius: 6px;
+  background: var(--ze-hl);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+[data-style="surligneur"] .sl-bar {
+  width: 300px;
+  height: 26px;
+  border-radius: 2px;
+  background: var(--ze-hl);
+}
+[data-style="surligneur"] .sl-points > li::before,
+[data-style="surligneur"] .sl-toc-num {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 850;
+}
+[data-style="surligneur"] .sl-figures b {
+  width: fit-content;
+  padding: 0 8px;
+  background: linear-gradient(transparent 56%, var(--ze-hl) 56%);
   color: var(--text);
 }

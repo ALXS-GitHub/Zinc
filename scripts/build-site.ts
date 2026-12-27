@@ -72,18 +72,26 @@ await build({
 const ex = (f: string) => join(WORK, "exemples", f);
 
 for (const name of ["schema-architecture", "schema-process"]) {
-  run(py("diagrams", "sync.py", ex(`${name}.html`)), `Schéma ${name} : thème et moteur courants (diagrams sync)`);
   run(py("diagrams", "render.py", ex(`${name}.html`), "--no-png"), `Schéma ${name} (diagrams)`);
   cpSync(ex(`${name}.html`), join(OUT, "exemples", `${name}.html`));
 }
 // Le schéma d'architecture entre aussi dans le spécimen, en figure, comme le prévoit le skill pages.
-mkdirSync(join(WORK, "img"), { recursive: true });
-run(py("diagrams", "render.py", ex("schema-architecture.html"), "--figure", "-o", join(WORK, "img/schema-architecture.png")),
-  "Figure du schéma pour le spécimen (diagrams --figure)");
+// Le spécimen change de style : une paire claire et sombre par style d'écrit.
+const ecritStyles = Object.keys(JSON.parse(readFileSync(join(ROOT, "ecrit/styles/styles.json"), "utf8")));
+mkdirSync(join(OUT, "ecrit/schemas"), { recursive: true });
+for (const id of ecritStyles) {
+  const f = join(WORK, `schema-${id}.html`);
+  cpSync(ex("schema-architecture.html"), f);
+  for (const dark of [false, true])
+    run(py("diagrams", "render.py", f, "--style", id, "--figure", ...(dark ? ["--dark"] : []), "-o", join(OUT, `ecrit/schemas/${id}${dark ? "-dark" : ""}.png`)), `Schéma du spécimen, ${id}${dark ? ", sombre" : ""}`);
+}
 
-// La doc-site montre le même schéma en figure : refait aussi, pour rester à jour.
-run(py("diagrams", "render.py", ex("schema-architecture.html"), "--figure", "-o", ex("doc-site/pages/img/architecture.png")),
-  "Figure du schéma pour la doc-site (diagrams --figure)");
+// Le document, la présentation et la doc-site montrent le même schéma, au style de chacun (diagrams --pour).
+for (const [target, dir] of [["document.html", "."], ["presentation.html", "."], ["doc-site/site.json", "doc-site/pages"]] as const) {
+  mkdirSync(ex(`${dir}/img`), { recursive: true });
+  cpSync(ex("schema-architecture.html"), ex(`${dir}/img/schema-architecture.html`));
+  run(py("diagrams", "render.py", ex(`${dir}/img/schema-architecture.html`), "--pour", ex(target)), `Figure du schéma pour ${target}`);
+}
 
 run(py("documents", "render.py", ex("document.html"), "--pdf"), "Document A4 (documents)");
 for (const ext of ["html", "pdf"]) cpSync(ex(`document.${ext}`), join(OUT, "exemples", `document.${ext}`));
@@ -97,11 +105,13 @@ cpSync(ex("doc-site/dist/doc-site.html"), join(OUT, "exemples/doc-site.html"));
 /* ---- Spécimen de l'écrit et accueil (skill pages) ---------------------------------- */
 
 const specimen = join(WORK, "specimen.html");
+const schemaAlt = "Schéma d’architecture de Héron : applications, serveur de synchro, base et stockage";
+const pairs = ecritStyles.map((id) => `<span data-schema-style="${id}"${id === "panneau" ? "" : " hidden"}><img class="zn-jour" data-theme="light" loading="lazy" src="schemas/${id}.png" alt="${schemaAlt}"><img class="zn-nuit" data-theme="dark" loading="lazy" src="schemas/${id}-dark.png" alt="${schemaAlt}"></span>`);
 writeFileSync(
   specimen,
   readFileSync(specimen, "utf8").replace(
     "<!--SCHEMA-->",
-    `<figure class="zn-figure"><img src="img/schema-architecture.png" alt="Schéma d’architecture de Héron : applications, serveur de synchro, base et stockage"><figcaption class="zn-caption"><span class="zn-caption-num">Figure 1.</span>Schéma S1J produit par le skill diagrams (<a href="../exemples/schema-architecture.html">ouvrir le schéma</a>)</figcaption></figure>`,
+    `<figure class="zn-figure"><!--PAIRES--><figcaption class="zn-caption"><span class="zn-caption-num">Figure 1.</span>Le même schéma suit le style et le mode, produit par le skill diagrams (<a href="../exemples/schema-architecture.html">ouvrir le schéma</a>)</figcaption></figure>`,
   ),
 );
 run(py("pages", "render.py", specimen), "Spécimen de l'écrit (pages)");
@@ -134,7 +144,7 @@ const allStyles = Object.entries(styleIndex)
     return `${faces.join("\n")}\n${readFileSync(join(ROOT, `ecrit/styles/${id}.css`), "utf8")}`;
   })
   .join("\n");
-writeFileSync(spec, readFileSync(spec, "utf8").replace('<style id="page-custom">', () => `<style id="styles-tous">\n${allStyles}</style>\n<style id="page-custom">`).replace(/(<span data-version>)[^<]*/, `$1${ecrit.version}`));
+writeFileSync(spec, readFileSync(spec, "utf8").replace('<style id="page-custom">', () => `<style id="styles-tous">\n${allStyles}</style>\n<style id="page-custom">`).replace("<!--PAIRES-->", pairs.join("")).replace(/(<span data-version>)[^<]*/, `$1${ecrit.version}`));
 
 /* ---- Vignettes de l'accueil -------------------------------------------------------- */
 

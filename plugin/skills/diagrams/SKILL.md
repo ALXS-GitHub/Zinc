@@ -1,13 +1,13 @@
 ---
 name: "diagrams"
-description: "Crée des schémas d'architecture et de process en HTML autonome + PNG, dans le style Zinc (S1J : figure de document fine et sobre, Hanken Grotesk) : zones à titre en capitales, blocs trapus à contour net et texte centré, liens orthogonaux avec libellés, légende. À utiliser dès que l'utilisateur demande un schéma, un diagramme, une archi, un process, un logigramme, une figure pour un document, « dessine-moi », « fais un schéma de… » (qu'il le veuille simple ou détaillé), ou de toi-même quand tu expliques un système à plusieurs composants reliés (≈4 éléments ou plus) et qu'un dessin serait nettement plus clair qu'une liste. Pas pour des données chiffrées (graphique), ni pour un diagramme de séquence, ni pour un enchaînement linéaire trivial."
+description: "Crée des schémas d'architecture et de process en HTML autonome + PNG, dans le style Zinc (Panneau, sobre, par défaut ; ou celui du document qui le reçoit : Trame, Atelier, Croquis, Gazette…) : zones à titre en capitales, blocs trapus à contour net et texte centré, liens orthogonaux avec libellés, légende. À utiliser dès que l'utilisateur demande un schéma, un diagramme, une archi, un process, un logigramme, une figure pour un document, « dessine-moi », « fais un schéma de… » (qu'il le veuille simple ou détaillé), ou de toi-même quand tu expliques un système à plusieurs composants reliés (≈4 éléments ou plus) et qu'un dessin serait nettement plus clair qu'une liste. Pas pour des données chiffrées (graphique), ni pour un diagramme de séquence, ni pour un enchaînement linéaire trivial."
 ---
 
 # Schémas
 
 Un schéma est un fichier HTML écrit à partir du modèle `templates/schema.html`, puis finalisé et vérifié par
-`scripts/render.py`. Tous les schémas ont **le même style**, qu'ils aient 5 blocs ou 20 : seule la quantité
-de contenu change.
+`scripts/render.py`. Tous les schémas ont **la même construction**, qu'ils aient 5 blocs ou 20 : seule la quantité
+de contenu change. Leur allure vient d'un **style de Zinc** : Panneau par défaut, sinon celui du livrable (§2, Style).
 
 > **Le style commun.** `references/ecrit.md` est le guide de Zinc · Écrit, le même dans les skills d'écriture
 > (`documents`, `pages`, `doc-site`, `diagrams`, `slides`) : thèmes et options, accent, mode sombre, écran étroit, règles des
@@ -29,7 +29,7 @@ sa façon de relier) avant d'écrire quoi que ce soit.
 | `process` | Process : phases en colonnes, acteurs en couloirs, étapes numérotées, décision. |
 | `sj-archi-cloud` | Le même que `archi-cloud` en **SJ** (`data-schema="sj"`) : traits marqués, pour lire de loin. |
 
-Ce qui fait ce style, et qu'on retrouve dans chaque exemple :
+Ce qui fait cette construction, et qu'on retrouve dans chaque exemple :
 
 1. **Des zones** (poste, projet, plateforme, tiers…) avec un titre court en capitales, précédé d'une icône ou
    d'un logo. La zone principale a un fond blanc et un filet ; les zones autour sont gris clair ; une zone hors
@@ -71,19 +71,25 @@ longues phrases dans les blocs, flèches qui se croisent parce que les blocs son
 6. **Regarde le PNG** et relis-le avec la liste du §7, à côté du PNG de l'exemple choisi. Compte 2 à 4 tours.
 7. **Livre** (§8).
 
-Options de `render.py` : `--figure` (schéma seul, sans titre ni marge, à insérer dans un document) ·
-`--scale 3` (impression) · `--grid` (quadrillage de coordonnées) · `--dark` (capture en mode sombre) ·
-`-o fichier.png`.
+Options de `render.py` : `--style trame` (rendre dans un style de Zinc) · `--pour document.html` (figure pour ce
+livrable, voir ci-dessous) · `--figure` (schéma seul, sans titre ni marge) · `--scale 3` (impression) · `--grid`
+(quadrillage de coordonnées) · `--dark` (capture en mode sombre) · `-o fichier.png`.
 
-**Style.** Le style est celui de **Zinc · Écrit** (dépôt Zinc, dont ce skill fait partie, le même que les skills
-`documents`, `pages` et `doc-site`) : police Hanken Grotesk, couleurs et coins en tokens de Zinc.
-- **S1J par défaut**, partout : traits fins, sobre, fait pour l'écrit. Rien à écrire.
-- **SJ sur demande** (schéma à lire de loin, projeté) : `<html lang="fr" data-schema="sj">`.
-- **Même style que le livrable** qui le reçoit : `<html data-style="autocollant">` (ou `"trame"`, `"atelier"`, `"gazette"`, `"croquis"`) si le document ou le
-  deck est dans ce style, puis `scripts/sync.py mon-schema.html` avant le rendu. Sinon rien (`references/styles.md`).
+**Style.** Un schéma se fait dans **tous les styles de Zinc**, ceux d'app compris ; `references/styles-schemas.jpg` montre
+le même dans chacun, en clair et en sombre. Le HTML est identique d'un style à l'autre : seul `data-style` change.
+- **Schéma demandé seul** : Panneau, en S1J (traits fins, sobre). Rien à écrire, ne pas demander.
+- **Schéma dans un document, une page, une doc ou un deck** : toujours le style du livrable.
+  `render.py schema.html --pour document.html` (ou `site.json`) reprend son style, son accent et son neutre, et sort la
+  paire `schema-figure.png` et `schema-figure-dark.png`. N'écrire que la première dans le livrable : son rendu embarque
+  les deux et montre celle de son mode (le papier garde la claire). Si le livrable change de style, relancer `--pour`,
+  puis son rendu.
+- **Style nommé par l'utilisateur** : `--style trame` (`atelier`, `croquis`, `gazette`, `autocollant`, `surligneur`, `net`,
+  `tempere`, `silent` ; `panneau` pour revenir au défaut). Pour une app, le style de l'app.
+- Une police plus large peut faire passer un texte à la ligne : le contrôle le dit, élargir alors la colonne.
+- **SJ sur demande** (schéma à lire de loin, projeté) : `<html lang="fr" data-schema="sj">`, plus grand, dans tout style.
 - **L'accent se change** à la demande : `<html data-accent="bleu">` (`teal`, `violet`, `vert`, `rose`,
   `graphite`) ; jaune par défaut.
-- Le schéma suit le mode clair / sombre de l'appareil ; la capture PNG est en clair, sauf `--dark`.
+- Le schéma suit le mode clair / sombre de l'appareil ; la capture PNG est en clair, sauf `--dark` et `--pour`.
 - **Une idée simple dans une page** (quelques sources vers une seule cible) n'a pas besoin de ce skill : le
   composant **Cartes** de Zinc (`zn-flow`) s'écrit directement dans la page (skills `pages`, `doc-site`).
 
@@ -196,7 +202,7 @@ c'est elle qui garantit les alignements. Détails : `references/reference.md` §
 - **claude.ai** : lance `render.py` normalement (le bac à sable a un navigateur), puis présente le PNG et le
   HTML. Si aucune exécution de code n'est possible, relis le schéma contre `references/reference.md`
   § Contrôle et préviens que le rendu n'a pas pu être vérifié.
-- **Figure pour un document** : `render.py <fichier> --figure` donne un PNG ×2 du schéma seul.
+- **Figure pour un document** : `render.py <fichier> --pour <document>` (§2, Style).
 - **Dans la réponse** : 2 ou 3 phrases sur ce que montre le schéma, pas une description bloc par bloc.
 
 ## 9. Pièges
@@ -218,6 +224,9 @@ c'est elle qui garantit les alignements. Détails : `references/reference.md` §
 - **Le style** (tokens de couleur, polices, coins, ombres) ne se modifie **que** dans le dépôt Zinc
   (`bun run ecrit`), puis `bun run plugin` le recopie dans `assets/design/` (thème, polices Hanken Grotesk et
   JetBrains Mono, `dstools.py`) et `references/ecrit.md` (le guide commun).
+- **L'allure dans chaque style** : `styles/<id>/schema.css` dans le dépôt Zinc, jamais dans la copie de
+  `assets/design/schemas/`. Les variables `--dg-*` (trait, coins, pointe `--dg-arrow`, coude `--dg-elbow`, tracé à la main
+  `--dg-hand`) d'abord, des règles ensuite.
 - **Les composants et le moteur** ont une source unique : `assets/diagram.css` (uniquement des tokens
   `var(--…)`, aucune couleur en dur : `bun run plugin` le refuse) et `assets/diagram.js`. Les mesures
   de S1J et de SJ sont les variables `--dg-*` en tête de `diagram.css`.

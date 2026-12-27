@@ -13,7 +13,7 @@ Tous partagent le même thème et les mêmes composants ; ce qui change, c'est l
 | **Document** A4 | `documents` | texte plus petit (`print-body`, 14 px), page de garde, sommaire, en-tête et pied de page, sections numérotées, figures et tableaux légendés, notes, annexes. Toujours clair. |
 | **Page** explicative | `pages` | pour l'écran : plus large, texte plus grand (`doc-body`, 15 px), étapes qui se déplient, onglets de code, chiffres clés. Clair ou sombre. |
 | **Doc-site** | `doc-site` | la coquille de Zinc : navigation posée sur `bg`, contenu dans un panneau `surface` à `radius-lg`, séparé par `shell-gap` ; recherche en pilule ; sommaire de page à droite ; sélecteur Auto / Clair / Sombre. Titres de section sans numéro, en-tête de tableau sans teinte. Clair ou sombre. |
-| **Schéma** | `diagrams` | S1J par défaut (traits fins), SJ pour lire de loin (traits marqués, texte plus grand) ; **Hanken Grotesk** dans les deux. Cartes (`zn-flow`) pour une idée simple dans une page. |
+| **Schéma** | `diagrams` | **dans tous les styles**, celui du livrable qui le reçoit ; demandé seul, Panneau en S1J (traits fins). SJ pour lire de loin. Cartes (`zn-flow`) pour une idée simple dans une page. |
 | **Présentation** 16:9 | `slides` | la page à l'échelle 2 : slides de 1920 × 1080, panneau à coins de 24 px sur le fond, rien sous 24 px ; intercalaires sombres ; mode présentation, PDF une slide par page. Voir « Présentations ». Sur claude.ai, le type Slides suit les mêmes règles. |
 | **Lettre, fiche mémo, email** | `documents`, ou à la main | voir « Autres formats ». |
 
@@ -70,7 +70,7 @@ Le moteur de thème dérive de l'accent quatre tokens de plus que pour une app :
 | Métadonnées | jamais en rangée de cases : une ligne de texte (« Alexis Munch · 30 novembre 2026 · version 1.2 »), ou le pied de page |
 | Chiffres clés | jamais de grands chiffres dans des cases : une ligne sous un filet, « **22** tables protégées · **3** contrôles par requête », le chiffre en gras à l'accent |
 | Page de garde | sobre : marque et type en haut, titre, chapeau, petit filet d'accent, une ligne auteur · date · version ; diffusion et statut en pied de page |
-| Schémas | **S1J** par défaut, partout ; **SJ** pour un schéma à lire de loin ; **Cartes** en HTML pour une idée simple. Hanken Grotesk. Le bloc mis en avant prend `accent-tint` et `accent-line` ; les natures de bloc ont leurs tons propres, indépendants de l'accent : données `schema-data-*` (vert-sarcelle), modèle d'IA `schema-ai-*` (violet), à compléter `schema-todo-*` (ambre, en pointillé) ; la couleur d'accent se change à la demande |
+| Schémas | le **style du livrable**, en clair et en sombre (`diagrams --pour`) ; seul, Panneau en **S1J** ; **SJ** pour lire de loin ; **Cartes** en HTML pour une idée simple. Le bloc mis en avant prend `accent-tint` et `accent-line` ; les natures de bloc ont leurs tons propres, indépendants de l'accent : données `schema-data-*` (vert-sarcelle), modèle d'IA `schema-ai-*` (violet), à compléter `schema-todo-*` (ambre, en pointillé) ; la couleur d'accent se change à la demande |
 | Formules | en ligne, centrées et numérotées (1), ou dans un encadré pour une formule clé ; en **MathML** (affiché par le navigateur, sans script ni police à embarquer) |
 | Graphiques | voir plus bas |
 

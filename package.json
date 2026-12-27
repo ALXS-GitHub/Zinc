@@ -1,6 +1,6 @@
 {
   "name": "@zinc/ui",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "Zinc, un socle de design système pour les apps et l'écrit : tokens, moteur de thème, composants React, couche shadcn, et des styles interchangeables.",
   "type": "module",

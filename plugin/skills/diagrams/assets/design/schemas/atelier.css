@@ -1,0 +1,193 @@
+/* Zinc · Écrit 1.3.0 — schéma, style « Atelier ». Généré par scripts/build-ecrit.ts depuis styles/atelier/. Ne pas modifier. */
+[data-style="atelier"] {
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --control-sm: 30px;
+  --control-md: 36px;
+  --control-lg: 40px;
+  --checkbox-size: 18px;
+  --sidebar-width: 240px;
+  --shell-gap: 16px;
+  --font-sans: "IBM Plex Sans Condensed Variable", "IBM Plex Sans Condensed", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IBM Plex Sans Condensed Variable", "IBM Plex Sans Condensed", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --type-display-size: 30px;
+  --type-display-line: 36px;
+  --type-display-weight: 600;
+  --type-display-tracking: -0.01em;
+  --type-title-size: 18px;
+  --type-title-weight: 600;
+  --type-body-size: 15px;
+  --type-label-size: 15px;
+  --type-label-weight: 500;
+  --type-caption-size: 13.5px;
+  --type-eyebrow-size: 14px;
+  --type-eyebrow-weight: 500;
+  --type-eyebrow-tracking: 0;
+  --type-doc-title-size: 38px;
+  --type-doc-title-line: 42px;
+  --type-doc-title-weight: 600;
+  --type-doc-section-weight: 600;
+  --type-doc-subsection-weight: 600;
+  --type-doc-body-size: 16.5px;
+  --type-print-body-size: 15.5px;
+  --type-display-family: var(--font-display);
+  --type-title-family: var(--font-sans);
+  --type-body-family: var(--font-sans);
+  --type-label-family: var(--font-sans);
+  --type-caption-family: var(--font-sans);
+  --type-eyebrow-family: var(--font-sans);
+  --type-code-family: var(--font-mono);
+  --type-doc-title-family: var(--font-display);
+  --type-doc-section-family: var(--font-sans);
+  --type-doc-subsection-family: var(--font-sans);
+  --type-doc-lead-family: var(--font-sans);
+  --type-doc-body-family: var(--font-sans);
+  --type-doc-small-family: var(--font-sans);
+  --type-doc-code-family: var(--font-mono);
+  --type-print-body-family: var(--font-sans);
+  --type-print-section-family: var(--font-sans);
+}
+[data-style="atelier"],
+[data-style="atelier"] :is([data-theme], .dark) {
+  --dg-ink: var(--text);
+  --dg-node-bw: 1px;
+  --dg-fill-bw: 1px;
+  --dg-wire: 1px;
+  --dg-dash: 9 3 2 3;
+  --dg-node-r: 0px;
+  --dg-zone-r: 0px;
+  --dg-arrow: effilee;
+  --dg-arrow-size: 14;
+  --dg-elbow: 0;
+  --dg-title-size: 13.5px;
+  --dg-title-weight: 600;
+  --dg-title-track: 0;
+  --dg-name-size: 13.5px;
+  --dg-name-weight: 600;
+  --dg-small-size: 12px;
+  --dg-label-size: 12px;
+  --at-m: color-mix(in oklab, var(--border-strong) 42%, var(--surface));
+  --at-angles: linear-gradient(var(--text), var(--text)) 0 0 / 15px 2px no-repeat, linear-gradient(var(--text), var(--text)) 0 0 / 2px 15px no-repeat, linear-gradient(var(--text), var(--text)) 100% 0 / 15px 2px no-repeat, linear-gradient(var(--text), var(--text)) 100% 0 / 2px 15px no-repeat, linear-gradient(var(--text), var(--text)) 0 100% / 15px 2px no-repeat, linear-gradient(var(--text), var(--text)) 0 100% / 2px 15px no-repeat, linear-gradient(var(--text), var(--text)) 100% 100% / 15px 2px no-repeat, linear-gradient(var(--text), var(--text)) 100% 100% / 2px 15px no-repeat;
+}
+[data-style="atelier"] .canvas {
+  background: linear-gradient(var(--at-m) 1px, transparent 1px) 0 0 / 18px 18px, linear-gradient(90deg, var(--at-m) 1px, transparent 1px) 0 0 / 18px 18px;
+}
+[data-style="atelier"] h1 {
+  font-size: 22px;
+  font-weight: 600;
+}
+[data-style="atelier"] .sub {
+  font-size: 14px;
+}
+[data-style="atelier"] :is(.group, .box):not(.ext, .lane) {
+  border: 0;
+  background: var(--at-angles), color-mix(in oklab, var(--surface-muted) 55%, transparent);
+}
+[data-style="atelier"] .group.lane {
+  border: 1px solid var(--border-control);
+  background: none;
+}
+[data-style="atelier"] :is(.group, .box).main {
+  border: 1px solid var(--text);
+  background: var(--surface);
+}
+[data-style="atelier"] :is(.group, .box).ext {
+  border: 1px dashed var(--text);
+}
+[data-style="atelier"] .group-label,
+[data-style="atelier"] .lane-label,
+[data-style="atelier"] .phase {
+  text-transform: none;
+  color: var(--text);
+}
+[data-style="atelier"] .lane-label {
+  border-left: 1px solid var(--text);
+  letter-spacing: 0;
+  font-size: 13.5px;
+}
+[data-style="atelier"] .phase {
+  border: 0;
+  padding-bottom: 9px;
+  letter-spacing: 0;
+  font-size: 13.5px;
+  background: linear-gradient(var(--text), var(--text)) 0 calc(100% - 3px) / 100% 1px no-repeat, linear-gradient(var(--text), var(--text)) 0 100% / 1px 7px no-repeat, linear-gradient(var(--text), var(--text)) 100% 100% / 1px 7px no-repeat;
+}
+[data-style="atelier"] .pill {
+  border: 1px solid var(--bd, var(--text));
+  background: var(--surface);
+  color: var(--fg, var(--text));
+  font-size: 11.5px;
+}
+[data-style="atelier"] .node.fill {
+  --stroke: var(--text);
+}
+[data-style="atelier"] .node.k-accent.fill:not(.decision) {
+  background: linear-gradient(var(--surface), var(--surface)) 50% 50% / calc(100% - 22px) calc(100% - 22px) no-repeat, repeating-linear-gradient(-45deg, transparent 0 5px, color-mix(in oklab, var(--accent) 45%, light-dark(var(--surface), var(--text))) 5px 7px), linear-gradient(var(--accent), var(--accent)), var(--surface);
+}
+[data-style="atelier"] .node.dashed.fill {
+  --stroke: var(--bd);
+}
+[data-style="atelier"] .node.hl {
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--text);
+}
+[data-style="atelier"] .badge {
+  border: 1px solid var(--text);
+  border-radius: var(--radius-full);
+  padding: 3px 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11px;
+}
+[data-style="atelier"] .badge.soft {
+  border-color: var(--bd, var(--text));
+  box-shadow: none;
+}
+[data-style="atelier"] .stepno {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--text);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  box-shadow: none;
+}
+[data-style="atelier"] .note.plain {
+  font-size: 12px;
+}
+[data-style="atelier"] .lbl text {
+  fill: var(--text-soft);
+}
+[data-style="atelier"] .legend {
+  gap: 0;
+  width: fit-content;
+  max-width: calc(100% - 18px);
+  margin-left: 18px;
+  padding: 0;
+  border: 1px solid var(--text);
+  font-size: 12.5px;
+  color: var(--text-soft);
+  contain: none;
+}
+[data-style="atelier"] .legend span {
+  padding: 6px 13px;
+}
+[data-style="atelier"] .legend span + span {
+  border-left: 1px solid var(--text);
+}
+[data-style="atelier"] .legend i:not(.l) {
+  border-color: var(--text);
+  border-radius: 0;
+}
+[data-style="atelier"] .legend .dashed i:not(.l) {
+  border-color: var(--bd);
+}
+[data-style="atelier"] .legend .k-accent i {
+  background: repeating-linear-gradient(-45deg, transparent 0 3px, color-mix(in oklab, var(--accent) 45%, light-dark(var(--surface), var(--text))) 3px 4.5px), var(--accent);
+}
+[data-style="atelier"].figure .legend {
+  margin: 14px 28px 22px;
+  padding: 0;
+}

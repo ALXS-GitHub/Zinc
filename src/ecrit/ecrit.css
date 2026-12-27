@@ -914,3 +914,25 @@
     }
   }
 }
+
+/* ---- Figure en deux versions (schéma rendu par `diagrams --pour`) : celle du mode affiché, la claire sur papier.
+   Hors couche : la mise en page d'un support ne doit pas réafficher l'autre. ------------------------------------ */
+img.zn-nuit.zn-nuit {
+  display: none;
+}
+@media screen {
+  :is([data-mode="dark"], [data-theme="dark"], .dark) img.zn-jour.zn-jour {
+    display: none;
+  }
+  :is([data-mode="dark"], [data-theme="dark"], .dark) img.zn-nuit.zn-nuit {
+    display: block;
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-mode="light"], [data-theme]) img.zn-jour.zn-jour {
+    display: none;
+  }
+  :root:not([data-mode="light"], [data-theme]) img.zn-nuit.zn-nuit {
+    display: block;
+  }
+}

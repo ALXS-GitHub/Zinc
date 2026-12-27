@@ -135,6 +135,7 @@ Zinc, pour suivre l'accent, l'épuré, le sombre et l'impression.
 - Les classes de `page-custom` sont reconnues par le contrôle ; une couleur écrite en dur y est refusée.
 - Un schéma dessiné à la main en SVG prend ses couleurs dans des classes (`fill: var(--surface)`,
   `stroke: var(--text-soft)`, bloc mis en avant en `var(--accent-tint)` et `var(--accent-ink)`) et sa police en
-  `var(--font-sans)` : il suit alors le thème et le sombre. Pour un schéma d'architecture complet, utiliser plutôt
-  le skill `diagrams` (`render.py --figure`) dans une `figure.zn-figure`.
+  `var(--font-sans)` : il suit alors le thème et le sombre, mais pas
+  les formes du style. Pour un schéma d'architecture complet, utiliser plutôt
+  le skill `diagrams` (`render.py --pour <page>`) dans une `figure.zn-figure`.
 - Le JS d'une page reste dans une fonction immédiate, sans variable globale.

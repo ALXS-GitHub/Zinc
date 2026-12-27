@@ -41,12 +41,23 @@ Grille de `examples/archi-cloud.html` :
 
 ## Styles et couleurs
 
-**Deux styles, une police (Hanken Grotesk, celle de Zinc) :**
+**Le style** est celui de Zinc, sur `<html data-style="…">`, posé par `render.py --style` ou `--pour`. Sans attribut :
+Panneau. Le HTML du schéma ne change pas ; ce que chaque style en fait (`styles-schemas.jpg` les montre tous) :
 
-| Style | Quand | Comment |
-|---|---|---|
-| **S1J** (défaut) | partout : document, page, doc-site, schéma seul | rien à écrire. Zones `surface-muted` sans contour, blocs à trait fin (1,1px, coins 6px), flèches ouvertes, libellés 10,5px, titres de zone 10,5px en capitales espacées |
-| **SJ** | sur demande : un schéma à lire de loin, projeté | `<html data-schema="sj">`. Traits marqués (1,5px), coins 8px, ombre légère, flèches pleines, texte plus grand (`examples/sj-archi-cloud.html`) |
+| Style | Le schéma |
+|---|---|
+| Panneau (défaut) | S1J : zones `surface-muted` sans contour, blocs à trait fin, flèches ouvertes |
+| `net` | des filets seulement, titre de zone au-dessus d'un trait, coins de 4 px |
+| `tempere` | coins doux, ombre légère, coudes arrondis, titres en Outfit |
+| `silent` | aucun contour : des aplats, des liens discrets |
+| `autocollant` | blocs découpés et posés, titres de zone en étiquettes à tranche d'accent |
+| `trame` | cases de BD, titres en cartouches, trame, couleur imprimée à côté du trait |
+| `atelier` | papier millimétré, équerres, cotes effilées, coupe hachurée, légende en cartouche |
+| `gazette` | figure gravée : colonnes entre filets, italique, cadre double sur le bloc mis en avant |
+| `croquis` | au feutre : contours et liens à main levée, textes manuscrits, hachures |
+| `surligneur` | coup de surligneur sur les noms qui comptent, neutre chaud |
+
+**La taille** : S1J par défaut ; SJ (`<html data-schema="sj">`) sur demande, pour lire de loin (`examples/sj-archi-cloud.html`).
 
 **Couleurs : les tokens de Zinc, rien d'écrit en dur.** Un bloc est blanc ; il prend un ton seulement pour dire sa
 nature, et la légende le nomme. Convention, à reprendre sauf raison contraire :

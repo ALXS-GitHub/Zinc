@@ -1,0 +1,56 @@
+/* Silent : aucun contour. Des aplats sur des aplats, et des liens discrets. */
+:style {
+  --dg-ink: transparent;
+  --dg-node-r: 9px;
+  --dg-zone-r: 12px;
+  --dg-zone-bg: color-mix(in srgb, var(--text) 3%, var(--surface));
+  --dg-edge: var(--text-faint);
+  --dg-wire: 1.1px;
+  --dg-elbow: 8;
+  --dg-title-size: 12px;
+  --dg-title-weight: 500;
+  --dg-title-track: 0;
+  --dg-name-weight: 600;
+  --si-bloc: color-mix(in srgb, var(--text) 9%, var(--surface));
+}
+.group-label,
+.phase,
+.lane-label {
+  text-transform: none;
+}
+:is(.group, .box).main {
+  border-color: transparent;
+  background: var(--surface);
+  box-shadow: 0 0 0 0.5px var(--border-strong), var(--shadow-sm);
+}
+:is(.group, .box).ext {
+  border-color: transparent;
+  background: repeating-linear-gradient(-45deg, var(--dg-zone-bg) 0 6px, var(--surface) 6px 9px);
+}
+.node {
+  background: var(--fill, var(--si-bloc));
+}
+.node:is(.person, .tile, .decision) {
+  background: none;
+}
+.node.fill:not(.decision) {
+  border-color: transparent;
+  background: color-mix(in oklab, var(--bd) 13%, var(--surface));
+}
+.node:is(.dashed, .ext) {
+  border-color: var(--bd, var(--border-control));
+}
+.pill {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--text) 7%, var(--surface));
+}
+.legend i:not(.l) {
+  border-color: transparent;
+  background: color-mix(in oklab, var(--bd, var(--text)) 16%, var(--surface));
+}
+.legend .k-gray i:not(.l) {
+  background: var(--si-bloc);
+}
+.legend .dashed i:not(.l) {
+  border-color: var(--bd, var(--border-control));
+}

@@ -1,0 +1,44 @@
+/* Zinc · Écrit 1.3.0 — schéma, style « Net ». Généré par scripts/build-ecrit.ts depuis styles/net/. Ne pas modifier. */
+[data-style="net"] {
+  --radius-lg: 10px;
+}
+[data-style="net"],
+[data-style="net"] :is([data-theme], .dark) {
+  --dg-ink: var(--border-control);
+  --dg-node-bw: 1px;
+  --dg-fill-bw: 1px;
+  --dg-wire: 1px;
+  --dg-node-r: 4px;
+  --dg-zone-r: 4px;
+  --dg-zone-bg: var(--surface);
+  --dg-zone-bd: var(--border-strong);
+  --dg-elbow: 0;
+  --dg-edge: var(--text-muted);
+}
+[data-style="net"] :is(.group, .box):not(.ext) {
+  border-color: var(--border-strong);
+  background: linear-gradient(var(--border), var(--border)) 0 39px / 100% 1px no-repeat, var(--surface);
+}
+[data-style="net"] .box:not(.ext),
+[data-style="net"] .group.lane,
+[data-style="net"] .group.outer {
+  background: var(--surface);
+}
+[data-style="net"] .group-label {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12px;
+  color: var(--fg, var(--text));
+}
+[data-style="net"] .box > .group-label {
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border);
+}
+[data-style="net"] .node.k-accent.fill {
+  --bg: var(--accent-soft);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+[data-style="net"] .pill,
+[data-style="net"] .badge {
+  border-radius: 3px;
+}

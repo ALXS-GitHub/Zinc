@@ -32,7 +32,7 @@ const CONSUMERS: Record<string, Want> = {
   documents: { assets: ["theme.css", "zinc.css", "styles", "fonts", "ecrit.js", "highlight.js"], scripts: ["dstools.py"], references: ["catalogue.md", "ecrit.md", "styles.md"] },
   pages: { assets: ["theme.css", "zinc.css", "styles", "fonts", "ecrit.js", "highlight.js"], scripts: ["dstools.py"], references: ["catalogue.md", "ecrit.md", "styles.md"] },
   "doc-site": { assets: ["theme.css", "zinc.css", "styles", "fonts", "ecrit.js", "highlight.js"], scripts: ["dstools.py"], references: ["catalogue.md", "ecrit.md", "styles.md"] },
-  diagrams: { assets: ["theme.css", "styles", "fonts"], scripts: ["dstools.py"], references: ["ecrit.md", "styles.md"] },
+  diagrams: { assets: ["theme.css", "schemas", "fonts"], scripts: ["dstools.py"], references: ["ecrit.md", "styles.md"] },
   slides: { assets: ["theme.css", "zinc.css", "styles", "fonts", "ecrit.js", "highlight.js"], scripts: ["dstools.py"], references: ["catalogue.md", "ecrit.md", "styles.md"] },
 };
 // Copies laissées par les versions précédentes, à retirer.
@@ -56,7 +56,7 @@ const head = (open: string, close: string) =>
   `${open} Zinc · Écrit ${version} — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin ${close}\n`;
 const text = (p: string) => readFileSync(p, "utf8");
 /** Dans un skill, les images sont à côté du catalogue. */
-const catalogue = (md: string) => md.replace(/styles\/apercus\/(app|ecrit|reserve)\.jpg/g, "references/styles-$1.jpg");
+const catalogue = (md: string) => md.replace(/styles\/apercus\/(app|ecrit|schemas|reserve)\.jpg/g, "references/styles-$1.jpg");
 const generated: Record<string, Buffer> = {
   "theme.css": Buffer.from(head("/*", "*/") + bundle.get("theme.css")!.toString("utf8")),
   "zinc.css": Buffer.from(head("/*", "*/") + bundle.get("zinc.css")!.toString("utf8")),
@@ -72,8 +72,13 @@ const generated: Record<string, Buffer> = {
 };
 const fonts = [...bundle].filter(([rel]) => rel.startsWith("fonts/"));
 const styles = [...bundle].filter(([rel]) => rel.startsWith("styles/"));
+const schemas = [...bundle].filter(([rel]) => rel.startsWith("schemas/"));
+// Les polices des styles d'app ne servent qu'aux schémas : les autres skills ne les reçoivent pas.
+const fontsOf = (index: string) => new Set(Object.values(JSON.parse(bundle.get(index)!.toString("utf8")) as Record<string, { fonts: { file: string }[] }>).flatMap((s) => s.fonts.map((f) => `fonts/${f.file}`)));
+const written = fontsOf("styles/styles.json");
+const schemaOnly = new Set([...fontsOf("schemas/schemas.json")].filter((f) => !written.has(f)));
 // Les images pour choisir un style (bun run apercus), à côté du catalogue.
-const APERCUS: [string, Buffer][] = ["app", "ecrit", "reserve"].map((n) => [`references/styles-${n}.jpg`, readFileSync(join(ROOT, `styles/apercus/${n}.jpg`))]);
+const APERCUS: [string, Buffer][] = ["app", "ecrit", "schemas", "reserve"].map((n) => [`references/styles-${n}.jpg`, readFileSync(join(ROOT, `styles/apercus/${n}.jpg`))]);
 
 // --- Le skill app-ui : le guide et les fiches des apps, depuis docs/ ------------------------------
 const DOCS = join(ROOT, "docs");
@@ -119,8 +124,9 @@ for (const [skill, want] of Object.entries(CONSUMERS)) {
   const root = join(SKILLS, skill);
   const targets: [string, Buffer][] = [];
   for (const a of want.assets) {
-    if (a === "fonts") for (const [rel, data] of fonts) targets.push([join(root, "assets/design", rel), data]);
+    if (a === "fonts") for (const [rel, data] of fonts.filter(([r]) => skill === "diagrams" || !schemaOnly.has(r))) targets.push([join(root, "assets/design", rel), data]);
     else if (a === "styles") for (const [rel, data] of styles) targets.push([join(root, "assets/design", rel), data]);
+    else if (a === "schemas") for (const [rel, data] of schemas) targets.push([join(root, "assets/design", rel), data]);
     else targets.push([join(root, "assets/design", a), generated[a]!]);
   }
   for (const s of want.scripts ?? []) targets.push([join(root, "scripts", s), generated[s]!]);

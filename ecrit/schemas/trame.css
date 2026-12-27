@@ -1,0 +1,182 @@
+/* Zinc · Écrit 1.3.0 — schéma, style « Trame ». Généré par scripts/build-ecrit.ts depuis styles/trame/. Ne pas modifier. */
+[data-style="trame"] {
+  --radius-xs: 5px;
+  --radius-sm: 9px;
+  --radius-md: 10px;
+  --radius-lg: 6px;
+  --control-sm: 32px;
+  --control-md: 38px;
+  --control-lg: 42px;
+  --chip-height: 26px;
+  --tag-height: 22px;
+  --checkbox-size: 20px;
+  --switch-width: 44px;
+  --switch-height: 24px;
+  --sidebar-width: 238px;
+  --shell-gap: 12px;
+  --font-sans: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --type-display-size: 36px;
+  --type-display-line: 42px;
+  --type-display-weight: 800;
+  --type-display-tracking: -0.025em;
+  --type-title-size: 17px;
+  --type-title-weight: 750;
+  --type-body-size: 14px;
+  --type-body-weight: 450;
+  --type-label-size: 14px;
+  --type-label-weight: 650;
+  --type-caption-size: 12.5px;
+  --type-eyebrow-size: 13.5px;
+  --type-eyebrow-weight: 700;
+  --type-eyebrow-tracking: 0;
+  --type-display-family: var(--font-display);
+  --type-title-family: var(--font-sans);
+  --type-body-family: var(--font-sans);
+  --type-label-family: var(--font-sans);
+  --type-caption-family: var(--font-sans);
+  --type-eyebrow-family: var(--font-sans);
+  --type-code-family: var(--font-mono);
+  --type-doc-title-family: var(--font-display);
+  --type-doc-section-family: var(--font-sans);
+  --type-doc-subsection-family: var(--font-sans);
+  --type-doc-lead-family: var(--font-sans);
+  --type-doc-body-family: var(--font-sans);
+  --type-doc-small-family: var(--font-sans);
+  --type-doc-code-family: var(--font-mono);
+  --type-print-body-family: var(--font-sans);
+  --type-print-section-family: var(--font-sans);
+}
+[data-style="trame"],
+[data-style="trame"] :is([data-theme], .dark) {
+  --dg-ink: var(--text);
+  --dg-node-bw: 2.2px;
+  --dg-fill-bw: 2.2px;
+  --dg-wire: 2.2px;
+  --dg-dash: 7 4;
+  --dg-node-r: 16px;
+  --dg-zone-r: 4px;
+  --dg-zone-bg: var(--surface);
+  --dg-zone-bd: var(--text);
+  --dg-arrow: pleine;
+  --dg-arrow-size: 13;
+  --dg-elbow: 0;
+  --dg-title-size: 13px;
+  --dg-title-weight: 800;
+  --dg-title-track: 0;
+  --dg-name-size: 13px;
+  --dg-name-weight: 800;
+  --tr-pt: color-mix(in oklab, var(--border-strong) 80%, var(--surface));
+}
+[data-style="trame"] h1 {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+[data-style="trame"] :is(.group, .box) {
+  border-width: 2.5px;
+}
+[data-style="trame"] :is(.group, .box):not(.main, .ext, .lane, .outer) {
+  background: linear-gradient(var(--surface) 34%, transparent 135%), radial-gradient(var(--tr-pt) 30%, transparent 34%) 0 0 / 9px 9px, var(--surface);
+}
+[data-style="trame"] :is(.group, .box).main {
+  border-color: var(--text);
+}
+[data-style="trame"] :is(.group, .box).ext {
+  border: 2.5px dashed var(--border-control);
+}
+[data-style="trame"] .group-label {
+  margin: -6px 0 0 -8px;
+  padding: 3px 12px 4px 9px;
+  border: 2.2px solid var(--text);
+  background: var(--surface);
+  color: var(--text);
+  text-transform: none;
+}
+[data-style="trame"] .box > .group-label {
+  justify-self: start;
+}
+[data-style="trame"] .pill {
+  border: 1.8px solid var(--bd, var(--text));
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--fg, var(--text));
+}
+[data-style="trame"] .node.fill:not(.decision, .person, .tile, .dashed) {
+  --fill: transparent;
+  --stroke: transparent;
+  background: none;
+}
+[data-style="trame"] .node.fill:not(.decision, .person, .tile, .dashed)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--dg-fill-bw));
+  border: var(--dg-fill-bw) solid var(--text);
+  border-radius: var(--dg-node-r);
+}
+[data-style="trame"] .node.fill:not(.decision, .person, .tile, .dashed)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 3px -7px -7px 3px;
+  border-radius: 14px;
+  background: var(--bg);
+}
+[data-style="trame"] .node.k-accent.fill:not(.decision, .person, .tile)::before {
+  background: linear-gradient(100deg, var(--accent-tint) 78%, transparent 104%), radial-gradient(color-mix(in oklab, var(--accent) 80%, var(--accent-tint)) 32%, transparent 36%) 0 0 / 7px 7px, var(--accent-tint);
+}
+[data-style="trame"] .node.hl {
+  border-color: var(--text);
+  box-shadow: 6px 6px 0 -1px var(--accent);
+}
+[data-style="trame"] .badge {
+  padding: 4px 9px;
+  border: 2px solid var(--text);
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 10px;
+  font-weight: 800;
+}
+[data-style="trame"] .badge.soft {
+  border-color: var(--bd, var(--text));
+  background: var(--surface);
+  color: var(--fg, var(--text));
+  box-shadow: none;
+}
+[data-style="trame"] .stepno {
+  width: 26px;
+  height: 26px;
+  border: 2.2px solid var(--text);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 800;
+  box-shadow: none;
+}
+[data-style="trame"] .lbl text {
+  font-weight: 700;
+  fill: var(--text);
+}
+[data-style="trame"] .note:not(.plain) {
+  border: 2.2px solid var(--text);
+  border-radius: 16px;
+  background: var(--surface);
+}
+[data-style="trame"] .note.plain {
+  color: var(--text-soft);
+}
+[data-style="trame"] .phase {
+  border-bottom: 2.5px solid var(--text);
+  color: var(--text);
+  text-transform: none;
+  font-size: 13px;
+}
+[data-style="trame"] .legend i:not(.l) {
+  border-color: var(--text);
+  border-width: 1.8px;
+  border-radius: 5px;
+}
+[data-style="trame"] .legend .dashed i:not(.l) {
+  border-color: var(--bd);
+}

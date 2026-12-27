@@ -80,7 +80,8 @@ la prose ne peut pas dire aussi bien.
   écartées ; un constat, de ce qu'il implique.
 - **Un tableau** (`zn-table`) pour des faits comparables (modules, entités, mesures, actions avec responsable) —
   toujours légendé, annoncé avant et commenté après. Pour des comptes ou des montants : `zn-table zn-table-rules`.
-- **Une figure** pour une structure ou un flux à plus de quatre éléments (skill `diagrams`, schéma S1J) —
+- **Une figure** pour une structure ou un flux à plus de quatre éléments (skill `diagrams`, `render.py --pour <document>` : le schéma
+  prend le style du document, en clair et en sombre) —
   légendée, annoncée, commentée.
 - **Un encadré** (`zn-callout`) au plus par section, pour une conclusion, un avertissement, une décision. La note
   est à l'accent ; conseil vert, attention orange, important rouge. Jamais pour du contenu ordinaire.

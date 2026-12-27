@@ -1,0 +1,52 @@
+/* Tempéré : coins doux, ombre légère, coudes arrondis, titres en Outfit. */
+:style {
+  --dg-ink: var(--border-strong);
+  --dg-node-bw: 1px;
+  --dg-fill-bw: 1px;
+  --dg-wire: 1.4px;
+  --dg-node-r: 12px;
+  --dg-zone-r: 18px;
+  --dg-zone-bg: var(--surface-muted);
+  --dg-shadow: var(--shadow-sm);
+  --dg-edge: var(--text-muted);
+  --dg-elbow: 12;
+  --dg-title-size: 13.5px;
+  --dg-title-weight: 600;
+  --dg-title-track: 0;
+  --dg-name-size: 12px;
+  --dg-small-size: 10.5px;
+  --dg-label-size: 10px;
+}
+h1,
+.group-label,
+.phase {
+  font-family: var(--font-display);
+}
+h1 {
+  font-size: 20px;
+  font-weight: 600;
+}
+.group-label,
+.phase,
+.lane-label {
+  text-transform: none;
+  color: var(--fg, var(--text-soft));
+}
+:is(.group, .box).main {
+  border-color: transparent;
+  box-shadow: 0 0 0 1px var(--border), var(--shadow-pop);
+}
+.node.fill {
+  --stroke: color-mix(in oklab, var(--bd, var(--dg-ink)) 45%, var(--surface));
+}
+.pill,
+.badge,
+.chip {
+  border-radius: var(--radius-full);
+}
+.legend i {
+  border-radius: 5px;
+}
+.legend i.l {
+  border-radius: 0;
+}

@@ -1,0 +1,223 @@
+/* Zinc · Écrit 1.3.0 — schéma, style « Croquis ». Généré par scripts/build-ecrit.ts depuis styles/croquis/. Ne pas modifier. */
+[data-style="croquis"] {
+  --font-display: "Patrick Hand Variable", "Patrick Hand", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --type-doc-title-size: 56px;
+  --type-doc-title-line: 56px;
+  --type-doc-title-weight: 400;
+  --type-doc-title-tracking: 0;
+  --type-doc-section-size: 32px;
+  --type-doc-section-line: 38px;
+  --type-doc-section-weight: 400;
+  --type-doc-section-tracking: 0;
+  --type-doc-subsection-size: 24px;
+  --type-doc-subsection-line: 30px;
+  --type-doc-subsection-weight: 400;
+  --type-print-section-size: 31px;
+  --type-print-section-line: 36px;
+  --type-display-family: var(--font-display);
+  --type-title-family: var(--font-sans);
+  --type-body-family: var(--font-sans);
+  --type-label-family: var(--font-sans);
+  --type-caption-family: var(--font-sans);
+  --type-eyebrow-family: var(--font-sans);
+  --type-code-family: var(--font-mono);
+  --type-doc-title-family: var(--font-display);
+  --type-doc-section-family: var(--font-sans);
+  --type-doc-subsection-family: var(--font-sans);
+  --type-doc-lead-family: var(--font-sans);
+  --type-doc-body-family: var(--font-sans);
+  --type-doc-small-family: var(--font-sans);
+  --type-doc-code-family: var(--font-mono);
+  --type-print-body-family: var(--font-sans);
+  --type-print-section-family: var(--font-sans);
+}
+[data-style="croquis"],
+[data-style="croquis"] :is([data-theme], .dark) {
+  --dg-ink: var(--text);
+  --dg-node-bw: 2px;
+  --dg-fill-bw: 2px;
+  --dg-wire: 1.9px;
+  --dg-dash: 8 6;
+  --dg-arrow: main;
+  --dg-arrow-size: 14;
+  --dg-elbow: 14;
+  --dg-hand: 1.5;
+  --dg-zone-bg: transparent;
+  --dg-title-size: 19px;
+  --dg-title-weight: 400;
+  --dg-title-track: 0;
+  --dg-title-ico: 18px;
+  --dg-name-size: 17px;
+  --dg-name-weight: 400;
+  --dg-small-size: 11px;
+  --dg-label-size: 14.5px;
+  --cq-main: var(--font-display);
+  --cq-bloc: 18px 5px 20px 6px / 6px 20px 5px 18px;
+  --cq-bloc-b: 6px 19px 5px 17px / 18px 6px 21px 5px;
+  --cq-zone: 34px 11px 38px 12px / 12px 36px 11px 32px;
+  --cq-long: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --cq-rond: 55% 45% 60% 40% / 45% 60% 40% 55%;
+}
+[data-style="croquis"] .canvas {
+  background: radial-gradient(var(--border-strong) 1.1px, transparent 1.4px) 0 0 / 20px 20px;
+}
+[data-style="croquis"] h1,
+[data-style="croquis"] .group-label,
+[data-style="croquis"] .lane-label,
+[data-style="croquis"] .phase,
+[data-style="croquis"] .node b,
+[data-style="croquis"] .pill,
+[data-style="croquis"] .note,
+[data-style="croquis"] .badge,
+[data-style="croquis"] .lbl text,
+[data-style="croquis"] .lbl text.n,
+[data-style="croquis"] .stepno,
+[data-style="croquis"] .legend {
+  font-family: var(--cq-main);
+  font-weight: 400;
+}
+[data-style="croquis"] h1 {
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+[data-style="croquis"] :is(.group, .box) {
+  border: 2px solid var(--border-control);
+  border-radius: var(--cq-zone);
+  background: none;
+}
+[data-style="croquis"] :is(.group, .box).main {
+  border: 2.4px solid var(--text);
+  background: var(--surface);
+}
+[data-style="croquis"] :is(.group, .box).ext {
+  border: 2px dashed var(--border-control);
+}
+[data-style="croquis"] .group.lane {
+  border: 0;
+  border-bottom: 2px dashed var(--border-strong);
+  border-radius: 0;
+}
+[data-style="croquis"] .group-label,
+[data-style="croquis"] .lane-label,
+[data-style="croquis"] .phase {
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg, var(--text));
+}
+[data-style="croquis"] .lane-label,
+[data-style="croquis"] .phase {
+  font-size: 18px;
+}
+[data-style="croquis"] .lane-label {
+  border-left: 0;
+}
+[data-style="croquis"] .phase {
+  border-bottom: 2px solid var(--text);
+  border-radius: 0 0 60% 40% / 0 0 6px 4px;
+}
+[data-style="croquis"] .pill {
+  padding: 0 11px 1px;
+  border: 1.7px solid var(--bd, var(--text));
+  border-radius: var(--cq-long);
+  background: var(--surface);
+  color: var(--fg, var(--text));
+  font-size: 14px;
+  rotate: -1.5deg;
+}
+[data-style="croquis"] .node:not(.person, .tile, .decision, .terminal) {
+  border-radius: var(--cq-bloc);
+}
+[data-style="croquis"] .node:nth-of-type(even):not(.person, .tile, .decision, .terminal) {
+  border-radius: var(--cq-bloc-b);
+}
+[data-style="croquis"] .node b {
+  line-height: 1.15;
+}
+[data-style="croquis"] .node.decision b {
+  font-size: 16px;
+}
+[data-style="croquis"] .node.fill {
+  --stroke: var(--text);
+  --cq-h: color-mix(in oklab, var(--bd) 26%, var(--surface));
+}
+[data-style="croquis"] .node.dashed.fill {
+  --stroke: var(--bd);
+}
+[data-style="croquis"] .node.fill:not(.decision, .person, .tile) {
+  background: linear-gradient(var(--surface), var(--surface)) 50% 50% / calc(100% - 18px) calc(100% - 16px) no-repeat, repeating-linear-gradient(-52deg, var(--cq-h) 0 3px, var(--surface) 3px 7px);
+}
+[data-style="croquis"] .node.k-accent.fill {
+  --cq-h: var(--accent);
+}
+[data-style="croquis"] .node.k-accent.fill:not(.decision),
+[data-style="croquis"] .node.hl {
+  border-width: 2.8px;
+  border-color: var(--text);
+  box-shadow: none;
+}
+[data-style="croquis"] .badge {
+  top: -13px;
+  padding: 2px 10px 3px;
+  border: 1.8px solid var(--text);
+  border-radius: var(--cq-long);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14px;
+  line-height: 1.1;
+  rotate: 2deg;
+}
+[data-style="croquis"] .badge.soft {
+  border-color: var(--bd, var(--text));
+  background: var(--surface);
+  color: var(--fg, var(--text));
+  box-shadow: none;
+}
+[data-style="croquis"] .stepno {
+  width: 27px;
+  height: 26px;
+  border: 2px solid var(--text);
+  border-radius: var(--cq-rond);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 17px;
+  box-shadow: none;
+}
+[data-style="croquis"] .note:not(.plain) {
+  border: 2px solid var(--text);
+  border-radius: var(--cq-bloc);
+  background: var(--surface);
+  font-size: 15px;
+}
+[data-style="croquis"] .note.plain {
+  color: var(--text-soft);
+  font-size: 16px;
+  font-style: normal;
+}
+[data-style="croquis"] .lbl text {
+  fill: var(--text);
+}
+[data-style="croquis"] .legend {
+  color: var(--text-soft);
+  font-size: 16px;
+}
+[data-style="croquis"] .legend i:not(.l) {
+  width: 21px;
+  height: 14px;
+  border: 1.7px solid var(--text);
+  border-radius: 8px 3px 9px 3px / 3px 8px 3px 9px;
+  background: repeating-linear-gradient(-52deg, color-mix(in oklab, var(--bd, transparent) 34%, var(--surface)) 0 2px, var(--surface) 2px 4px);
+}
+[data-style="croquis"] .legend .k-gray i:not(.l) {
+  background: var(--surface);
+}
+[data-style="croquis"] .legend .k-accent i:not(.l) {
+  background: repeating-linear-gradient(-52deg, var(--accent) 0 2px, var(--surface) 2px 4px);
+}
+[data-style="croquis"] .legend .dashed i:not(.l) {
+  border-style: dashed;
+  border-color: var(--bd, var(--text));
+}
+[data-style="croquis"] .legend i.l {
+  border-top-width: 2px;
+}

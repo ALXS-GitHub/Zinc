@@ -200,4 +200,56 @@
   [data-style="surligneur"] .zn-codetabs-list {
     background: var(--surface-muted);
   }
+  [data-style="surligneur"] .zn-flow-item b::before {
+    content: none;
+  }
+  [data-style="surligneur"] .zn-flow-target {
+    border: 1.6px solid var(--text);
+    background: var(--surface);
+  }
+  [data-style="surligneur"] .zn-flow-target b {
+    width: fit-content;
+    margin-inline: auto;
+    padding: 0 4px;
+    background: linear-gradient(transparent 50%, var(--ze-hl) 50%);
+  }
+  [data-style="surligneur"] .zn-legend > *::before {
+    width: 18px;
+    height: 8px;
+    border-radius: 1px;
+  }
+  [data-style="surligneur"] .zn-bar-rail {
+    height: 11px;
+    border-radius: 1px;
+  }
+  [data-style="surligneur"] .zn-bar-rail::before {
+    border-radius: 1px;
+  }
+  [data-style="surligneur"] .zn-bar > :nth-child(2) {
+    font-weight: 800;
+  }
+  [data-style="surligneur"] .zn-split {
+    height: 14px;
+  }
+  [data-style="surligneur"] .zn-split > i {
+    border-radius: 1px;
+  }
+  [data-style="surligneur"] .zn-chart rect {
+    rx: 1px;
+  }
+  [data-style="surligneur"] .zn-formula-box {
+    border: 0;
+    background: var(--surface-subtle);
+  }
+  [data-style="surligneur"] .zn-formula-title {
+    width: fit-content;
+    padding: 0 4px;
+    background: var(--ze-hl);
+    font-weight: 800;
+  }
+  [data-style="surligneur"] .zn-codetabs-list > button[aria-selected="true"] {
+    background: var(--ze-hl);
+    outline: 0;
+    box-shadow: none;
+  }
 }

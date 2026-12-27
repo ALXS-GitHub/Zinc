@@ -79,7 +79,7 @@ contrôle refuse une page avec moins de 80 mots de texte rédigé, ou plus de bl
   il s'agit ; état ou disponibilité dans un tableau → `.zn-badge` ; contenu secondaire → dépliable
   `.zn-steps > details.zn-step`. Pas de chiffres clés ni de cartes pour présenter ce qui s'écrit en une phrase.
 - **La vue d'ensemble** dit ce qu'est le sujet, montre un schéma s'il y a 4 éléments reliés ou plus (skill
-  `diagrams`, `render.py --figure`, dans une `figure.zn-figure` légendée), ou un schéma en cartes (`.zn-flow`)
+  `diagrams`, `render.py --pour site.json`, dans une `figure.zn-figure` légendée), ou un schéma en cartes (`.zn-flow`)
   pour une idée simple, et oriente vers les pages principales par des liens dans le texte.
 - **Des éléments sur mesure, s'ils aident à comprendre ou à utiliser** — ou si l'utilisateur en demande : un
   schéma interactif, une petite animation qui montre un enchaînement, un sélecteur qui affiche la commande

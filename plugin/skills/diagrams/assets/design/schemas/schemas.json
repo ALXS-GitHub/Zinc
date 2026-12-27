@@ -1,0 +1,116 @@
+{
+  "panneau": {
+    "name": "Panneau",
+    "summary": "le Zinc classique : nav posée sur le fond, contenu dans un panneau surélevé.",
+    "neutral": null,
+    "fonts": []
+  },
+  "net": {
+    "name": "Net",
+    "summary": "bordures fines, aucune ombre, pas de panneau.",
+    "neutral": null,
+    "fonts": []
+  },
+  "tempere": {
+    "name": "Tempéré",
+    "summary": "coins plus doux, Plus Jakarta Sans et Outfit, ombres minimales.",
+    "neutral": null,
+    "fonts": [
+      {
+        "file": "plus-jakarta-sans-latin-wght-normal.woff2",
+        "family": "Plus Jakarta Sans"
+      },
+      {
+        "file": "plus-jakarta-sans-latin-wght-italic.woff2",
+        "family": "Plus Jakarta Sans"
+      },
+      {
+        "file": "outfit-latin-wght-normal.woff2",
+        "family": "Outfit"
+      }
+    ]
+  },
+  "silent": {
+    "name": "Silent",
+    "summary": "Panneau sans traits : aplats au lieu de contours, tout un peu plus petit.",
+    "neutral": null,
+    "fonts": []
+  },
+  "autocollant": {
+    "name": "Autocollant",
+    "summary": "chaque élément est un sticker : forme encre, liseré blanc épais, tranche d'accent décalée.",
+    "neutral": null,
+    "fonts": []
+  },
+  "trame": {
+    "name": "Trame",
+    "summary": "la BD imprimée : contour encre, trame de points, couleur qui déborde du trait.",
+    "neutral": null,
+    "fonts": [
+      {
+        "file": "bricolage-grotesque-latin-wght-normal.woff2",
+        "family": "Bricolage Grotesque"
+      }
+    ]
+  },
+  "atelier": {
+    "name": "Atelier",
+    "summary": "le plan d'atelier : papier millimétré, trait fin, repères d'angle, et des hachures sur ce qui est actif.",
+    "neutral": null,
+    "fonts": [
+      {
+        "file": "ibm-plex-sans-condensed-latin-400-normal.woff2",
+        "family": "IBM Plex Sans Condensed"
+      },
+      {
+        "file": "ibm-plex-sans-condensed-latin-500-normal.woff2",
+        "family": "IBM Plex Sans Condensed"
+      },
+      {
+        "file": "ibm-plex-sans-condensed-latin-600-normal.woff2",
+        "family": "IBM Plex Sans Condensed"
+      },
+      {
+        "file": "ibm-plex-sans-condensed-latin-700-normal.woff2",
+        "family": "IBM Plex Sans Condensed"
+      }
+    ]
+  },
+  "gazette": {
+    "name": "Gazette",
+    "summary": "la une d'un journal : romain de presse, lettrine, filets doubles, titres centrés.",
+    "neutral": null,
+    "fonts": [
+      {
+        "file": "newsreader-latin-wght-normal.woff2",
+        "family": "Newsreader"
+      },
+      {
+        "file": "newsreader-latin-wght-italic.woff2",
+        "family": "Newsreader"
+      }
+    ]
+  },
+  "croquis": {
+    "name": "Croquis",
+    "summary": "dessiné au feutre : traits irréguliers, numéros entourés, hachures, titres à la main.",
+    "neutral": null,
+    "fonts": [
+      {
+        "file": "patrick-hand-latin-400-normal.woff2",
+        "family": "Patrick Hand"
+      }
+    ]
+  },
+  "surligneur": {
+    "name": "Surligneur",
+    "summary": "l'accent passe en coup de surligneur, en Figtree, sur neutre chaud.",
+    "neutral": "chaud",
+    "fonts": [
+      {
+        "file": "figtree-latin-wght-normal.woff2",
+        "family": "Figtree"
+      }
+    ]
+  }
+}

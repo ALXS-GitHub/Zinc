@@ -17,7 +17,8 @@
    LEGEND = { blocks: { blue: "…", dashed: "…" }, line: "…", accent: "…", links: { rose: "…" }, dash: "…" }   (facultatif)
    Diagnostics : bandeau rouge (id introuvable) + rapport #diagram-report lu par scripts/render.py.
    URL : #figure (schéma seul, pour un livrable) · #grid (quadrillage de coordonnées) · #dark / #light (mode forcé).
-   Style : S1J par défaut ; <html data-schema="sj"> pour SJ (flèches pleines, traits marqués). */
+   Style : Panneau en S1J par défaut ; <html data-style="trame"> pour un autre style de Zinc (sa feuille règle aussi les
+   liens : --dg-arrow, --dg-arrow-size, --dg-elbow, --dg-hand) ; <html data-schema="sj"> pour lire de loin. */
 (function () {
   "use strict";
   const root = document.querySelector(".diagram");
@@ -27,11 +28,12 @@
   if (/dark/.test(hash)) html.dataset.mode = "dark";
   if (/light/.test(hash)) html.dataset.mode = "light";
   const NS = "http://www.w3.org/2000/svg", GAP = 2, PALETTE = ["accent", "blue", "green", "teal", "violet", "amber", "rose", "gray", "black"];
-  const SJ = () => html.dataset.schema === "sj";
+  // Réglages de trait posés par le style (styles/<id>/schema.css) : pointe, taille de pointe, arrondi des coudes, tracé à la main.
+  const look = (name, fallback) => getComputedStyle(root).getPropertyValue(name).trim() || fallback;
   let svg = root.querySelector("svg.wires");
   if (!svg) { svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "wires"); root.appendChild(svg); }
   const flow = root.dataset.flow || "lr";
-  const RADIUS = +(root.dataset.radius || 3);   // arrondi des coudes
+  const elbow = () => +(root.dataset.radius || parseFloat(look("--dg-elbow", "3")));   // arrondi des coudes
   const links = () => (typeof LINKS !== "undefined" && LINKS) || [];
   const legendCfg = () => (typeof LEGEND !== "undefined" && LEGEND) || {};
 
@@ -181,7 +183,7 @@
     }
     return horiz(s1) ? [p1, [x2, y1], p2] : [p1, [x1, y2], p2];
   }
-  function pathD(pts, both, R = RADIUS) {
+  function pathD(pts, both, R = elbow()) {
     const p = [];
     for (const q of pts) { const l = p[p.length - 1]; if (!l || !(near(l[0], q[0]) && near(l[1], q[1]))) p.push(q); }
     for (let i = p.length - 2; i > 0; i--) { // points alignés inutiles
@@ -211,23 +213,44 @@
   }
   const colorOf = o => o.color ? (PALETTE.includes(o.color) ? `var(--dg-${o.color})` : o.color) : o.accent ? "var(--accent-mark)" : "var(--dg-edge)";
   let defs, markers;
-  function marker(color) {   // S1J : pointe ouverte, fine ; SJ : pointe pleine
-    const key = color + (SJ() ? ":sj" : "");
-    if (!markers.has(key)) {
-      const sj = SJ();
-      const m = add("marker", { id: "ah" + markers.size, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: sj ? 8.5 : 9, markerHeight: sj ? 8.5 : 9,
-        markerUnits: sj ? "strokeWidth" : "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
-      if (sj) add("path", { d: "M1,1.5 L9,5 L1,8.5 z", style: `fill:${color}` }, m);
-      else add("path", { d: "M1.5,1.5 L8.5,5 L1.5,8.5", style: `fill:none;stroke:${color};stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round` }, m);
-      markers.set(key, m.id);
+  // Pointes : ouverte (défaut), pleine (SJ, styles à trait épais), effilee (cote de plan), main (feutre).
+  const HEADS = {
+    ouverte: c => ({ d: "M1.5,1.5 L8.5,5 L1.5,8.5", style: `fill:none;stroke:${c};stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round` }),
+    pleine: c => ({ d: "M1,1.5 L9,5 L1,8.5 z", style: `fill:${c}` }),
+    effilee: c => ({ d: "M0,3.1 L9.5,5 L0,6.9 z", style: `fill:${c}` }),
+    main: c => ({ d: "M1.2,1 Q5.4,3 8.8,5.1 Q4.6,6.4 1.9,9.2", style: `fill:none;stroke:${c};stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round` }),
+  };
+  function marker(color) {
+    if (!markers.has(color)) {
+      const size = parseFloat(look("--dg-arrow-size", "9"));
+      const m = add("marker", { id: "ah" + markers.size, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: size, markerHeight: size,
+        markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
+      add("path", (HEADS[look("--dg-arrow", "ouverte")] || HEADS.ouverte)(color), m);
+      markers.set(color, m.id);
     }
-    return `url(#${markers.get(key)})`;
+    return `url(#${markers.get(color)})`;
+  }
+  // Tracé à la main (--dg-hand, écart en px) : le même chemin, avec un léger flottement, toujours le même pour un lien donné.
+  function byHand(el, amp, seed) {
+    const len = el.getTotalLength(), n = Math.max(2, Math.round(len / 26));
+    let r = (seed + 1) * 9301 + 49297;
+    const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280 - .5) * 2 * amp;
+    const p = [];
+    for (let i = 0; i <= n; i++) {
+      const s = len * i / n, q = el.getPointAtLength(s), fixed = s < 9 || s > len - 12;
+      p.push([q.x + (fixed ? 0 : rnd()), q.y + (fixed ? 0 : rnd())]);
+    }
+    const e = el.getPointAtLength(len), k = el.getPointAtLength(Math.max(0, len - 11));   // la pointe garde sa direction
+    p.splice(-1, 1, [k.x, k.y]);
+    let d = `M${f1(p[0][0])},${f1(p[0][1])}`;
+    for (let i = 1; i < p.length - 1; i++) d += ` Q${f1(p[i][0])},${f1(p[i][1])} ${f1((p[i][0] + p[i + 1][0]) / 2)},${f1((p[i][1] + p[i + 1][1]) / 2)}`;
+    el.setAttribute("d", `${d} L${f1(k.x)},${f1(k.y)} L${f1(e.x)},${f1(e.y)}`);
   }
   function label(L) { // texte nu : au-dessus d'un tronçon horizontal, à droite d'un tronçon vertical
     const len = L.el.getTotalLength(), s = len * L.at, p = L.el.getPointAtLength(s);
     const a = L.el.getPointAtLength(Math.max(0, s - 2)), b = L.el.getPointAtLength(Math.min(len, s + 2));
     const side = L.side || (Math.abs(b.y - a.y) > Math.abs(b.x - a.x) ? "right" : "above");
-    const g = add("g", { class: "lbl" }), lines = L.text == null ? [] : String(L.text).split("\n"), n = lines.length, lh = 12.5;
+    const g = add("g", { class: "lbl" }), lines = L.text == null ? [] : String(L.text).split("\n"), n = lines.length, lh = parseFloat(look("--dg-label-size", "10.5")) * 1.19;
     let x = p.x + L.dx, y = p.y + L.dy, anchor = "middle";
     const off = L.step != null ? 13 : 6;
     if (L.step != null) {
@@ -272,6 +295,8 @@
           style: `stroke:${color}` + (o.width != null || o.accent ? `;stroke-width:${o.width ?? 2}` : ""),
           ...(m ? { "marker-end": m } : {}), ...(m && o.both ? { "marker-start": m } : {}),
         });
+        const hand = parseFloat(look("--dg-hand", "0"));
+        if (hand) byHand(el, hand, i);
         wires.push({ a, b, el, skew: o._skew, name: `${Array.isArray(a) ? "point" : a} → ${Array.isArray(b) ? "point" : b}` });
         delete o._skew;
         if (o.label != null || o.step != null) {
@@ -353,7 +378,10 @@
     blocks.forEach((n, i) => { // blocs
       for (let j = i + 1; j < blocks.length; j++) if (hit(n.r, blocks[j].r, 1) && !n.el.hasAttribute("data-over") && !blocks[j].el.hasAttribute("data-over")) say(`${name(n.el)} chevauche ${name(blocks[j].el)}`);
       if (n.r.l < -1 || n.r.t < -1 || n.r.r > W + 1 || n.r.b > H + 1) say(`${name(n.el)} sort du schéma (agrandir la largeur / hauteur de .diagram)`);
-      if (n.el.scrollWidth > n.el.clientWidth + 1) say(`${name(n.el)} : contenu coupé en largeur`);
+      // Le contenu, pas les décors qu'un style pose autour du bloc.
+      const parts = n.el.matches(".node") ? [...n.el.children].filter(c => !c.matches(".badge, .stepno")) : [n.el];
+      const edge = n.el.getBoundingClientRect();
+      if (parts.some(c => (c.matches("div, pre") && c.scrollWidth > c.clientWidth + 1) || c.getBoundingClientRect().right > edge.right + 1)) say(`${name(n.el)} : contenu coupé en largeur`);
     });
     root.querySelectorAll(".node b, .node small").forEach(t => {
       const lh = parseFloat(getComputedStyle(t).lineHeight) || 18, node = t.closest(".node");

@@ -340,20 +340,111 @@ body:has(.site) {
   }
 }
 
-/* Schéma */
-:style:root {
-  --dg-ink: var(--text);
-  --dg-node-bw: 1.2px;
-  --dg-fill-bw: 1.2px;
-  --dg-wire: 1.1px;
-  --dg-node-r: 0px;
-  --dg-zone-r: 0px;
-  --dg-zone-bd: var(--text);
+/* Schéma en cartes */
+.zn-flow-item b::before {
+  border: var(--ep-t);
+  border-radius: 0;
 }
-.zone {
-  border-style: dashed;
+.zn-flow-target {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 4px var(--surface), inset 0 0 0 5px var(--text);
 }
-.node.hl {
+.zn-flow-sources::after,
+.zn-flow-target::before {
   border-color: var(--text);
-  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--text);
+  border-radius: 0;
+}
+
+/* Graphiques : une règle graduée pour rail, trait fin autour de chaque part */
+.zn-legend > *::before {
+  width: 11px;
+  height: 11px;
+  border: var(--ep-t);
+  border-radius: 0;
+  box-sizing: border-box;
+}
+.zn-bar-rail {
+  height: 13px;
+  border-bottom: var(--ep-t);
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--text) 0 1px, transparent 1px 5%) 0 100% / 100% 5px no-repeat;
+}
+.zn-bar-rail::before {
+  bottom: 5px;
+  border: var(--ep-t);
+  border-radius: 0;
+}
+.zn-split {
+  gap: 0;
+  height: 18px;
+  border: var(--ep-t);
+}
+.zn-split > i {
+  border-radius: 0;
+}
+.zn-split > i + i {
+  border-left: var(--ep-t);
+}
+.zn-chart rect {
+  stroke: var(--text);
+  stroke-width: 1;
+  rx: 0;
+}
+.zn-chart .axis {
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+.zn-chart .grid {
+  stroke-dasharray: 9 3 2 3;
+  stroke: var(--border-strong);
+}
+.zn-chart text {
+  font-size: 12px;
+  fill: var(--text-soft);
+}
+
+/* Le reste du texte */
+.zn-prose kbd,
+.memo-row kbd {
+  border: var(--ep-t);
+  border-radius: 0;
+}
+.zn-formula-box {
+  border: 0;
+  border-radius: 0;
+  background: var(--ep-angles), var(--surface);
+}
+.zn-codetabs-list {
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  border-bottom: var(--ep-t);
+  background: none;
+}
+.zn-codetabs-list > button {
+  border-radius: 0;
+  border-right: var(--ep-t);
+}
+.zn-codetabs-list > button[aria-selected="true"] {
+  outline: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+ol.milestones > li::before {
+  border: var(--ep-t);
+}
+ol.milestones > li.done::before {
+  background: var(--ep-coupe);
+}
+ol.milestones > li:not(:last-child)::after {
+  background: var(--text);
+}
+.memo-top {
+  border-bottom: var(--ep-t);
+}
+.site-pager a,
+.search-results {
+  border: var(--ep-t);
+  border-radius: 0;
 }

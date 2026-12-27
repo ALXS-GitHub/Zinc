@@ -322,18 +322,123 @@ body:has(.site) {
     var(--surface);
 }
 
-/* Schéma : des cases à contour encre */
-:style:root {
-  --dg-ink: var(--text);
-  --dg-node-bw: 1.8px;
-  --dg-fill-bw: 1.8px;
-  --dg-wire: 1.6px;
-  --dg-node-r: 9px;
-  --dg-zone-r: 6px;
-  --dg-zone-bd: var(--text);
-  --dg-zone-bg: var(--surface);
+/* Schéma en cartes : des cases, la couleur imprimée à côté sur la cible */
+.zn-flow-item,
+.zn-flow-target {
+  border: 2px solid var(--text);
+  border-radius: 14px;
 }
-.node.hl {
+.zn-flow-item b::before {
+  border-radius: var(--radius-full);
+  border: 2px solid var(--text);
+  width: 9px;
+  height: 9px;
+}
+.zn-flow-target {
+  background: var(--surface);
+  box-shadow: 6px 6px 0 -1px var(--accent);
+}
+.zn-flow-sources::after,
+.zn-flow-target::before {
   border-color: var(--text);
-  box-shadow: 4px 4px 0 0 var(--accent);
+  border-width: 0 2px 2px;
+  border-radius: 0;
+}
+.zn-flow-target::before {
+  border-width: 0 0 0 2px;
+  margin-left: -1px;
+}
+
+/* Graphiques : trait d'encre, et le fond d'une barre est tramé */
+.zn-legend > *::before {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--text);
+  border-radius: var(--radius-full);
+  box-sizing: border-box;
+}
+.zn-bar-rail {
+  height: 16px;
+  border: 2px solid var(--text);
+  border-radius: 0;
+  background: radial-gradient(var(--border-strong) 30%, transparent 34%) 0 0 / 6px 6px, var(--surface);
+}
+.zn-bar-rail::before {
+  border-right: 2px solid var(--text);
+}
+.zn-bar > :nth-child(2) {
+  font-weight: 800;
+}
+.zn-split {
+  height: 24px;
+  gap: 0;
+  border: 2px solid var(--text);
+}
+.zn-split > i {
+  border-radius: 0;
+}
+.zn-split > i + i {
+  border-left: 2px solid var(--text);
+}
+.zn-chart rect {
+  stroke: var(--text);
+  stroke-width: 1.8;
+  rx: 0;
+}
+.zn-chart .axis {
+  stroke: var(--text);
+  stroke-width: 2.2;
+}
+.zn-chart .grid {
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+  stroke: var(--border-control);
+}
+.zn-chart text {
+  fill: var(--text-soft);
+  font-weight: 650;
+}
+.zn-chart polyline {
+  stroke-linejoin: round;
+}
+
+/* Le reste du texte */
+.zn-prose kbd,
+.memo-row kbd {
+  border: 1.8px solid var(--text);
+  border-bottom-width: 3px;
+  color: var(--text);
+}
+.zn-formula-box {
+  border: var(--tr-e);
+  background: var(--surface);
+  box-shadow: 6px 6px 0 -1px var(--accent);
+}
+.zn-codetabs {
+  border: 2px solid var(--text);
+}
+.zn-codetabs-list {
+  background: none;
+}
+.zn-codetabs-list > button[aria-selected="true"] {
+  outline: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+ol.milestones > li::before {
+  border: 2.5px solid var(--text);
+}
+ol.milestones > li.done::before {
+  background: var(--accent);
+}
+ol.milestones > li:not(:last-child)::after {
+  width: 2px;
+  background: var(--text);
+}
+.memo-top {
+  border-bottom: 2.5px solid var(--text);
+}
+.site-pager a,
+.search-results {
+  border: 2px solid var(--text);
 }

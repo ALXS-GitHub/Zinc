@@ -1,0 +1,110 @@
+/* Autocollant : chaque bloc est découpé et posé, avec son liseré et son ombre ; les titres de zone sont des étiquettes encre
+   à tranche d'accent. */
+:style {
+  --dg-ink: var(--text);
+  --dg-node-bw: 2px;
+  --dg-fill-bw: 2px;
+  --dg-wire: 2px;
+  --dg-dash: 6 4;
+  --dg-node-r: 11px;
+  --dg-zone-r: 18px;
+  --dg-zone-bg: light-dark(var(--border), var(--surface-muted));
+  --dg-arrow: pleine;
+  --dg-arrow-size: 12;
+  --dg-elbow: 9;
+  --dg-title-size: 12.5px;
+  --dg-title-weight: 750;
+  --dg-title-track: 0;
+  --dg-name-weight: 750;
+  
+  --sk-ombre: 0 3px 7px 3px color-mix(in srgb, var(--text) 20%, transparent);
+}
+h1 {
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -0.025em;
+}
+:is(.group, .box).main {
+  border: 2px solid var(--text);
+  background: var(--surface);
+}
+:is(.group, .box).ext {
+  border: 2px dashed var(--border-control);
+}
+.group-label {
+  align-self: center;
+  margin-left: -6px;
+  padding: 3px 12px 4px 10px;
+  border-radius: 9px;
+  background: var(--text);
+  color: var(--surface);
+  text-transform: none;
+  box-shadow: 4px 4px 0 0 var(--accent);
+}
+.box > .group-label {
+  justify-self: start;
+}
+.group-label small {
+  color: inherit;
+}
+.pill {
+  border: 2px solid var(--bd, var(--text));
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--fg, var(--text));
+}
+.node:not(.person, .tile, .decision) {
+  box-shadow: 0 0 0 3px var(--surface), var(--sk-ombre);
+}
+.node.k-accent.fill:not(.decision),
+.node.hl {
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px var(--surface), 7px 7px 0 0 var(--accent), 7px 7px 0 3px var(--surface), 7px 8px 7px 5px color-mix(in srgb, var(--text) 18%, transparent);
+}
+.node.k-accent.fill {
+  --stroke: var(--text);
+  --fill: var(--surface);
+}
+@sombre {
+  .node:not(.person, .tile, .decision) {
+    box-shadow: none;
+  }
+  .node.k-accent.fill:not(.decision),
+  .node.hl {
+    box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent);
+  }
+}
+.badge {
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--text);
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.badge.soft {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--bd, var(--text)), 0 0 0 2px var(--surface);
+}
+.stepno {
+  width: 25px;
+  height: 25px;
+  border-radius: 8px;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px var(--surface), 3px 3px 0 2px var(--accent);
+}
+.lbl text {
+  font-weight: 650;
+  fill: var(--text-soft);
+}
+.note:not(.plain) {
+  border: 2px solid var(--text);
+  background: var(--surface);
+}
+.legend i:not(.l) {
+  border-radius: 5px;
+}
+.legend .k-accent i {
+  border-color: var(--text);
+  background: var(--accent);
+}

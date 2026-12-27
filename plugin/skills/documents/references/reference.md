@@ -112,7 +112,8 @@ neutre (brouillon). À l'impression, la garde occupe la première page, sans en-
 - Toute figure a une légende. Un tableau légendé est numéroté et entre dans la liste « Figures et tableaux » du
   sommaire (`data-lists="false"` sur `nav.toc` pour l'en retirer) ; sans `<caption>`, il n'est pas numéroté.
 - Une figure ou un tableau est **annoncé dans le texte** avant d'apparaître, et **commenté** après.
-- Schéma : skill `diagrams` (S1J), `render.py --figure`, largeur ≤ 900 px pour rester lisible dans la feuille
+- Schéma : skill `diagrams`, `render.py schema.html --pour document.html` (il prend le style et l'accent du document) ;
+  écrire `<img src="schema-figure.png">`, la version sombre suit toute seule ; largeur ≤ 900 px pour rester lisible dans la feuille
   (sinon `.wide`). L'image locale est embarquée par `render.py`.
 
 ## Renvois

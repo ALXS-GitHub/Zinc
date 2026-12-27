@@ -539,13 +539,115 @@ body:has(.site) {
   }
 }
 
-/* Schéma : la gravure d'un article */
-:style:root {
-  --dg-ink: var(--text);
-  --dg-node-r: 0px;
-  --dg-zone-r: 0px;
+/* Schéma en cartes : entre filets */
+.zn-flow-item {
+  border: 0;
+  border-top: 1px solid var(--text);
+  border-bottom: 1px solid var(--text);
 }
-.node.hl {
+.zn-flow-item b::before {
+  content: none;
+}
+.zn-flow-target {
+  border: 5px double var(--text);
+  background: var(--surface);
+}
+.zn-flow-sources::after,
+.zn-flow-target::before {
   border-color: var(--text);
-  box-shadow: 0 -4px 0 var(--accent);
+  border-radius: 0;
+}
+
+/* Graphiques : la gravure d'un journal, filets et italique */
+.zn-legend {
+  font-size: 15px;
+  font-style: italic;
+}
+.zn-legend > *::before {
+  border-radius: 0;
+}
+.zn-bars {
+  gap: 0;
+  border-top: var(--gz-double);
+}
+.zn-bar {
+  padding: 9px 0 10px;
+  border-bottom: 1px solid var(--border-strong);
+  font-size: 16px;
+}
+.zn-bar > :first-child {
+  font-family: var(--font-sans);
+}
+.zn-bar-rail {
+  height: 5px;
+  border-radius: 0;
+  background: linear-gradient(var(--border-strong), var(--border-strong)) 0 50% / 100% 1px no-repeat;
+}
+.zn-split {
+  gap: 1px;
+  height: 16px;
+}
+.zn-split > i {
+  border-radius: 0;
+}
+.zn-chart rect {
+  rx: 0;
+}
+.zn-chart .axis {
+  stroke: var(--text);
+}
+.zn-chart .grid {
+  stroke-dasharray: 1 3;
+  stroke: var(--border-control);
+}
+.zn-chart text {
+  font-size: 13px;
+  font-style: italic;
+  fill: var(--text-soft);
+}
+
+/* Le reste du texte */
+.zn-formula-box {
+  border: 0;
+  border-top: var(--gz-double);
+  border-bottom: var(--gz-filet);
+  border-radius: 0;
+  background: none;
+  padding-inline: 0;
+}
+.zn-formula-title {
+  font-size: 16px;
+  font-style: italic;
+  text-align: center;
+}
+.zn-defs dt {
+  font-style: italic;
+}
+.zn-footnotes {
+  font-size: 14px;
+}
+.zn-codetabs-list {
+  background: none;
+  border-bottom: 1px solid var(--border-strong);
+}
+ol.milestones > li::before {
+  border: 1px solid var(--text);
+}
+ol.milestones > li.done::before {
+  background: var(--text);
+}
+ol.milestones > li > .when {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-style: italic;
+}
+.memo-top {
+  border-bottom: var(--gz-double);
+}
+.site-pager a {
+  border: 0;
+  border-top: var(--gz-filet);
+  border-bottom: var(--gz-filet);
+  border-radius: 0;
+  background: none;
 }

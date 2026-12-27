@@ -112,6 +112,19 @@ for (const f of readdirSync(join(ROOT, "showcase/planches"))) {
   write(`components/${basename(f, ".html")}/preview.html`, read(`showcase/planches/${f}`));
 }
 
+// --- Le même schéma dans tous les styles (image de bun run apercus) --------------------------------
+write(
+  "components/EcritSchemas/preview.html",
+  `<!-- @dsCard group="Écrit" width=1560 height=4133 subtitle="Un schéma se fait dans tous les styles, en clair et en sombre. Demandé seul, il est en Panneau." -->
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>EcritSchemas</title><style>body{margin:0}img{display:block;width:100%}</style></head>
+<body><img alt="Le même schéma d'architecture dans chaque style de Zinc" src="data:image/jpeg;base64,${readFileSync(join(ROOT, "styles/apercus/schemas.jpg")).toString("base64")}"></body>
+</html>
+`,
+);
+write("components/EcritSchemas/README.md", "Un schéma se fait dans tous les styles de Zinc, ceux d'app compris, en clair et en sombre : skill `diagrams`, `render.py --style <id>`, ou `--pour <livrable>` pour prendre le style du document qui le reçoit. Demandé seul, il est en Panneau (S1J).\n");
+
 // --- Planches de l'annexe écrite : les vraies feuilles du paquet ecrit/ ----------------------
 // Chaque source showcase/ecrit/<Nom>.html commence par <!-- @ecrit columns="…" … --> ; le corps est
 // répété dans une colonne par mode, avec ecrit/theme.css et ecrit/zinc.css en ligne.

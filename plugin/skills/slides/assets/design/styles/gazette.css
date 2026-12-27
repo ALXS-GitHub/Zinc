@@ -1,4 +1,4 @@
-/* Zinc · Écrit 1.2.0 — style « Gazette ». Généré par scripts/build-ecrit.ts depuis styles/gazette/. Ne pas modifier. */
+/* Zinc · Écrit 1.3.0 — style « Gazette ». Généré par scripts/build-ecrit.ts depuis styles/gazette/. Ne pas modifier. */
 [data-style="gazette"] {
   --radius-xs: 0px;
   --radius-sm: 0px;
@@ -574,12 +574,110 @@
     line-height: 40px;
   }
 }
-[data-style="gazette"]:root {
-  --dg-ink: var(--text);
-  --dg-node-r: 0px;
-  --dg-zone-r: 0px;
+[data-style="gazette"] .zn-flow-item {
+  border: 0;
+  border-top: 1px solid var(--text);
+  border-bottom: 1px solid var(--text);
 }
-[data-style="gazette"] .node.hl {
+[data-style="gazette"] .zn-flow-item b::before {
+  content: none;
+}
+[data-style="gazette"] .zn-flow-target {
+  border: 5px double var(--text);
+  background: var(--surface);
+}
+[data-style="gazette"] .zn-flow-sources::after,
+[data-style="gazette"] .zn-flow-target::before {
   border-color: var(--text);
-  box-shadow: 0 -4px 0 var(--accent);
+  border-radius: 0;
+}
+[data-style="gazette"] .zn-legend {
+  font-size: 15px;
+  font-style: italic;
+}
+[data-style="gazette"] .zn-legend > *::before {
+  border-radius: 0;
+}
+[data-style="gazette"] .zn-bars {
+  gap: 0;
+  border-top: var(--gz-double);
+}
+[data-style="gazette"] .zn-bar {
+  padding: 9px 0 10px;
+  border-bottom: 1px solid var(--border-strong);
+  font-size: 16px;
+}
+[data-style="gazette"] .zn-bar > :first-child {
+  font-family: var(--font-sans);
+}
+[data-style="gazette"] .zn-bar-rail {
+  height: 5px;
+  border-radius: 0;
+  background: linear-gradient(var(--border-strong), var(--border-strong)) 0 50% / 100% 1px no-repeat;
+}
+[data-style="gazette"] .zn-split {
+  gap: 1px;
+  height: 16px;
+}
+[data-style="gazette"] .zn-split > i {
+  border-radius: 0;
+}
+[data-style="gazette"] .zn-chart rect {
+  rx: 0;
+}
+[data-style="gazette"] .zn-chart .axis {
+  stroke: var(--text);
+}
+[data-style="gazette"] .zn-chart .grid {
+  stroke-dasharray: 1 3;
+  stroke: var(--border-control);
+}
+[data-style="gazette"] .zn-chart text {
+  font-size: 13px;
+  font-style: italic;
+  fill: var(--text-soft);
+}
+[data-style="gazette"] .zn-formula-box {
+  border: 0;
+  border-top: var(--gz-double);
+  border-bottom: var(--gz-filet);
+  border-radius: 0;
+  background: none;
+  padding-inline: 0;
+}
+[data-style="gazette"] .zn-formula-title {
+  font-size: 16px;
+  font-style: italic;
+  text-align: center;
+}
+[data-style="gazette"] .zn-defs dt {
+  font-style: italic;
+}
+[data-style="gazette"] .zn-footnotes {
+  font-size: 14px;
+}
+[data-style="gazette"] .zn-codetabs-list {
+  background: none;
+  border-bottom: 1px solid var(--border-strong);
+}
+[data-style="gazette"] ol.milestones > li::before {
+  border: 1px solid var(--text);
+}
+[data-style="gazette"] ol.milestones > li.done::before {
+  background: var(--text);
+}
+[data-style="gazette"] ol.milestones > li > .when {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-style: italic;
+}
+[data-style="gazette"] .memo-top {
+  border-bottom: var(--gz-double);
+}
+[data-style="gazette"] .site-pager a {
+  border: 0;
+  border-top: var(--gz-filet);
+  border-bottom: var(--gz-filet);
+  border-radius: 0;
+  background: none;
 }

@@ -12,19 +12,6 @@
 <style id="doc-layout"></style>
 <!-- Éléments sur mesure : le schéma de la figure 1, en SVG, aux tokens de Zinc seulement. -->
 <style id="doc-custom">
-.archi { font-family: var(--font-sans); }
-.archi text { fill: var(--text); font-size: 12px; }
-.archi .archi-zone { fill: var(--surface-subtle); stroke: var(--border); stroke-width: 1; }
-.archi .archi-zone-title { fill: var(--text-muted); font-size: 9.5px; font-weight: 700; letter-spacing: .08em; }
-.archi .archi-box { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1; }
-.archi .archi-box-key { fill: var(--accent-tint); stroke: var(--accent-line); }
-.archi .archi-box-data { fill: var(--schema-data-tint); stroke: var(--schema-data-line); }
-.archi .archi-name { font-weight: 700; }
-.archi .archi-sub { fill: var(--text-muted); font-size: 10.5px; }
-.archi .archi-link { fill: none; stroke: var(--text-soft); stroke-width: 1.2; }
-.archi .archi-arrow { fill: var(--text-soft); }
-.archi .archi-label { fill: var(--text-soft); font-size: 10px; }
-.archi .archi-key { stroke-width: 1; }
 </style>
 </head>
 <body>
@@ -74,52 +61,8 @@
       <section id="ensemble">
         <h2>Vue d'ensemble</h2>
         <p>L'architecture repose sur un principe : <strong>tout est chiffré sur l'appareil, le serveur ne fait que relayer</strong>. Chaque application garde une copie complète des notes dans une base locale et fonctionne entièrement hors ligne. Lorsqu'elle retrouve le réseau, elle échange avec le serveur héron-sync des opérations chiffrées, que celui-ci range sans les comprendre. La <a class="ref" href="#fig-ensemble"></a> montre ces trois étages.</p>
-        <figure class="zn-figure" id="fig-ensemble">
-          <svg class="archi" viewBox="0 0 680 290" role="img" aria-label="Les appareils envoient des opérations chiffrées au serveur héron-sync, qui range le journal dans Postgres et les blocs dans le stockage objet.">
-            <defs><marker id="archi-fleche" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="archi-arrow" d="M0,0 L8,4 L0,8 z"/></marker></defs>
-            <rect class="archi-zone" x="0.5" y="0.5" width="170" height="250" rx="8"/>
-            <text class="archi-zone-title" x="14" y="20">APPAREILS</text>
-            <rect class="archi-zone" x="250.5" y="0.5" width="180" height="250" rx="8"/>
-            <text class="archi-zone-title" x="264" y="20">SYNCHRONISATION</text>
-            <rect class="archi-zone" x="509.5" y="0.5" width="170" height="250" rx="8"/>
-            <text class="archi-zone-title" x="523" y="20">STOCKAGE</text>
-
-            <rect class="archi-box" x="14" y="38" width="142" height="44" rx="6"/>
-            <text class="archi-name" x="85" y="57" text-anchor="middle">App mobile</text>
-            <text class="archi-sub" x="85" y="72" text-anchor="middle">iOS · Android · SQLite</text>
-            <rect class="archi-box" x="14" y="102" width="142" height="44" rx="6"/>
-            <text class="archi-name" x="85" y="121" text-anchor="middle">App de bureau</text>
-            <text class="archi-sub" x="85" y="136" text-anchor="middle">Tauri · SQLite</text>
-            <rect class="archi-box" x="14" y="166" width="142" height="44" rx="6"/>
-            <text class="archi-name" x="85" y="185" text-anchor="middle">CLI heron</text>
-            <text class="archi-sub" x="85" y="200" text-anchor="middle">Rust · scripts, export</text>
-
-            <rect class="archi-box archi-box-key" x="272" y="96" width="136" height="56" rx="6"/>
-            <text class="archi-name" x="340" y="120" text-anchor="middle">héron-sync</text>
-            <text class="archi-sub" x="340" y="136" text-anchor="middle">Rust · Axum · 3 instances</text>
-
-            <rect class="archi-box archi-box-data" x="526" y="58" width="138" height="44" rx="6"/>
-            <text class="archi-name" x="595" y="77" text-anchor="middle">Postgres</text>
-            <text class="archi-sub" x="595" y="92" text-anchor="middle">comptes, journal</text>
-            <rect class="archi-box archi-box-data" x="526" y="146" width="138" height="44" rx="6"/>
-            <text class="archi-name" x="595" y="165" text-anchor="middle">Stockage objet S3</text>
-            <text class="archi-sub" x="595" y="180" text-anchor="middle">blocs chiffrés</text>
-
-            <path class="archi-link" d="M156,60 H206 V188 M156,124 H206 M156,188 H206"/>
-            <path class="archi-link" d="M206,124 H270" marker-end="url(#archi-fleche)"/>
-            <text class="archi-label" x="238" y="117" text-anchor="middle">HTTPS</text>
-            <path class="archi-link" d="M408,124 H466 V80 H524" marker-end="url(#archi-fleche)"/>
-            <path class="archi-link" d="M466,124 V168 H524" marker-end="url(#archi-fleche)"/>
-            <text class="archi-label" x="495" y="73" text-anchor="middle">journal</text>
-            <text class="archi-label" x="495" y="161" text-anchor="middle">blocs</text>
-
-            <rect class="archi-box archi-key" x="0.5" y="268" width="14" height="12" rx="3"/>
-            <text class="archi-sub" x="22" y="278">client, chiffre et déchiffre</text>
-            <rect class="archi-box archi-box-key archi-key" x="190.5" y="268" width="14" height="12" rx="3"/>
-            <text class="archi-sub" x="212" y="278">relais, sans aucune clé</text>
-            <rect class="archi-box archi-box-data archi-key" x="370.5" y="268" width="14" height="12" rx="3"/>
-            <text class="archi-sub" x="392" y="278">données, toujours chiffrées</text>
-          </svg>
+        <figure class="zn-figure wide" id="fig-ensemble">
+          <img src="img/schema-architecture-figure.png" alt="Les appareils envoient des opérations chiffrées au serveur héron-sync, qui range le journal dans Postgres et les blobs dans le stockage objet.">
           <figcaption>Les trois étages de Héron : appareils, relais de synchronisation, stockage</figcaption>
         </figure>
         <p>À gauche, les clients : l'application mobile, l'application de bureau et la ligne de commande partagent le même cœur écrit en Rust, qui chiffre, déchiffre et fusionne les notes. Au centre, héron-sync authentifie les appareils, ordonne les opérations et prévient les autres appareils d'un même coffre. À droite, le stockage sépare ce qui est petit et fréquent, le journal des opérations dans Postgres, de ce qui est gros et rare, les blocs de contenu dans un stockage objet compatible S3.</p>

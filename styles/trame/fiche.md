@@ -4,5 +4,6 @@ Une planche de BD imprimée un peu de travers.
 - **En sombre**, le trait passe au blanc, le reste suit.
 - **Écrit** : titres posés sur une bande tramée, citations en bulles, chiffres clés à la couleur décalée, tableaux à traits épais.
 - Bricolage Grotesque, 450 à 800.
+- **Schéma** : une page de cases, titres en cartouches, couleur décalée du trait.
 
 La trame sert au décor et aux grands aplats, jamais sous un paragraphe.

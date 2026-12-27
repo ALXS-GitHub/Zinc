@@ -7,6 +7,7 @@ styles/<id>/
   style.json   ce qu'il est, à quoi il sert, les tokens de forme qu'il redéfinit
   app.css      ses règles sur les composants zn-*        (s'il sert aux apps)
   ecrit.css    ses règles sur l'écrit                    (s'il sert à l'écrit)
+  schema.css   ses règles sur les schémas                (toujours : un schéma se fait dans tous les styles)
   fiche.md     ses idées, ses limites : repris dans le catalogue
 ```
 
@@ -19,6 +20,8 @@ styles/<id>/
 - **À l'écrit**, l'effet va aux repères (étiquettes, encadrés, tableaux, couvertures), jamais sous un paragraphe. Pas de barre d'accent sur le côté d'un bloc, pas de grand aplat d'accent, code sur fond clair.
 - **Un style doit se reconnaître sans lire son nom.** Des coins plus ronds et une autre police ne suffisent pas : c'est un réglage d'app, pas un style.
 
+- **Tout suit le style** : schémas, graphiques, cartes, jalons, touches, formules, présentation. Un élément qui garde l'allure de Panneau dans un autre style est un oubli.
+
 ## Raccourcis du CSS
 
 | Écrire | Pour |
@@ -27,6 +30,7 @@ styles/<id>/
 | `:style { --x: …; }` | une variable propre au style, redéclarée dans les zones claires et sombres |
 | `:style:root { … }` | seulement quand le style est posé sur `<html>` |
 | `@sombre { … }` | le mode sombre, qu'il vienne du thème, d'une zone ou de l'appareil |
+| `--dg-*` | dans `schema.css` : trait, coins, zones, et le dessin des liens (`--dg-arrow` ouverte, pleine, effilee ou main ; `--dg-arrow-size` ; `--dg-elbow` ; `--dg-hand`) |
 | `@intensite doux { … }` | un cran d'intensité, déclaré dans `style.json` › `intensities` |
 
 La couche shadcn est générée à partir de `app.css` : une règle sur `.zn-btn-primary` vaut aussi pour le bouton shadcn.

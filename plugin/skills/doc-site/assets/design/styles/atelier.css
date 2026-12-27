@@ -1,4 +1,4 @@
-/* Zinc · Écrit 1.2.0 — style « Atelier ». Généré par scripts/build-ecrit.ts depuis styles/atelier/. Ne pas modifier. */
+/* Zinc · Écrit 1.3.0 — style « Atelier ». Généré par scripts/build-ecrit.ts depuis styles/atelier/. Ne pas modifier. */
 [data-style="atelier"] {
   --radius-xs: 0px;
   --radius-sm: 0px;
@@ -363,19 +363,106 @@
     background: var(--surface);
   }
 }
-[data-style="atelier"]:root {
-  --dg-ink: var(--text);
-  --dg-node-bw: 1.2px;
-  --dg-fill-bw: 1.2px;
-  --dg-wire: 1.1px;
-  --dg-node-r: 0px;
-  --dg-zone-r: 0px;
-  --dg-zone-bd: var(--text);
+[data-style="atelier"] .zn-flow-item b::before {
+  border: var(--ep-t);
+  border-radius: 0;
 }
-[data-style="atelier"] .zone {
-  border-style: dashed;
+[data-style="atelier"] .zn-flow-target {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 4px var(--surface), inset 0 0 0 5px var(--text);
 }
-[data-style="atelier"] .node.hl {
+[data-style="atelier"] .zn-flow-sources::after,
+[data-style="atelier"] .zn-flow-target::before {
   border-color: var(--text);
-  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--text);
+  border-radius: 0;
+}
+[data-style="atelier"] .zn-legend > *::before {
+  width: 11px;
+  height: 11px;
+  border: var(--ep-t);
+  border-radius: 0;
+  box-sizing: border-box;
+}
+[data-style="atelier"] .zn-bar-rail {
+  height: 13px;
+  border-bottom: var(--ep-t);
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--text) 0 1px, transparent 1px 5%) 0 100% / 100% 5px no-repeat;
+}
+[data-style="atelier"] .zn-bar-rail::before {
+  bottom: 5px;
+  border: var(--ep-t);
+  border-radius: 0;
+}
+[data-style="atelier"] .zn-split {
+  gap: 0;
+  height: 18px;
+  border: var(--ep-t);
+}
+[data-style="atelier"] .zn-split > i {
+  border-radius: 0;
+}
+[data-style="atelier"] .zn-split > i + i {
+  border-left: var(--ep-t);
+}
+[data-style="atelier"] .zn-chart rect {
+  stroke: var(--text);
+  stroke-width: 1;
+  rx: 0;
+}
+[data-style="atelier"] .zn-chart .axis {
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+[data-style="atelier"] .zn-chart .grid {
+  stroke-dasharray: 9 3 2 3;
+  stroke: var(--border-strong);
+}
+[data-style="atelier"] .zn-chart text {
+  font-size: 12px;
+  fill: var(--text-soft);
+}
+[data-style="atelier"] .zn-prose kbd,
+[data-style="atelier"] .memo-row kbd {
+  border: var(--ep-t);
+  border-radius: 0;
+}
+[data-style="atelier"] .zn-formula-box {
+  border: 0;
+  border-radius: 0;
+  background: var(--ep-angles), var(--surface);
+}
+[data-style="atelier"] .zn-codetabs-list {
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  border-bottom: var(--ep-t);
+  background: none;
+}
+[data-style="atelier"] .zn-codetabs-list > button {
+  border-radius: 0;
+  border-right: var(--ep-t);
+}
+[data-style="atelier"] .zn-codetabs-list > button[aria-selected="true"] {
+  outline: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+[data-style="atelier"] ol.milestones > li::before {
+  border: var(--ep-t);
+}
+[data-style="atelier"] ol.milestones > li.done::before {
+  background: var(--ep-coupe);
+}
+[data-style="atelier"] ol.milestones > li:not(:last-child)::after {
+  background: var(--text);
+}
+[data-style="atelier"] .memo-top {
+  border-bottom: var(--ep-t);
+}
+[data-style="atelier"] .site-pager a,
+[data-style="atelier"] .search-results {
+  border: var(--ep-t);
+  border-radius: 0;
 }

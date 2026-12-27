@@ -1,5 +1,5 @@
-/* Zinc · Écrit 1.2.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin */
-/* Zinc · Écrit 1.2.0 — composants. Généré par scripts/build-ecrit.ts depuis src/socle/components.css
+/* Zinc · Écrit 1.3.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin */
+/* Zinc · Écrit 1.3.0 — composants. Généré par scripts/build-ecrit.ts depuis src/socle/components.css
    (cœur de Zinc) et src/ecrit/ecrit.css (annexe écrite). Ne pas modifier : modifier le dépôt Zinc. */
 /* Zinc — composants, style « Panneau » (défaut).
    Aucune valeur en dur : couleurs = tokens color, formes = radius / space /
@@ -1937,5 +1937,27 @@
     .zn-step-meta {
       display: none;
     }
+  }
+}
+
+/* ---- Figure en deux versions (schéma rendu par `diagrams --pour`) : celle du mode affiché, la claire sur papier.
+   Hors couche : la mise en page d'un support ne doit pas réafficher l'autre. ------------------------------------ */
+img.zn-nuit.zn-nuit {
+  display: none;
+}
+@media screen {
+  :is([data-mode="dark"], [data-theme="dark"], .dark) img.zn-jour.zn-jour {
+    display: none;
+  }
+  :is([data-mode="dark"], [data-theme="dark"], .dark) img.zn-nuit.zn-nuit {
+    display: block;
+  }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-mode="light"], [data-theme]) img.zn-jour.zn-jour {
+    display: none;
+  }
+  :root:not([data-mode="light"], [data-theme]) img.zn-nuit.zn-nuit {
+    display: block;
   }
 }

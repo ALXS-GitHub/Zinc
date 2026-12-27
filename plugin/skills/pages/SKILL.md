@@ -109,7 +109,8 @@ l'utilise. Les règles qui comptent le plus pour une page :
   composant »). La page suit ainsi l'accent, l'épuré, le sombre et l'impression. Une couleur écrite en dur est
   refusée par le contrôle.
 - **Schémas** : un schéma simple (plusieurs sources vers une cible) en cartes `.zn-flow` ; un schéma d'architecture
-  en S1J (skill `diagrams`, ou dessiné en SVG avec les tokens). Un S1J large a sa version en cartes pour le
+  avec le skill `diagrams` (`render.py --pour <page>` : il prend le style de la page), ou dessiné en SVG avec les
+  tokens. Un schéma large a sa version en cartes pour le
   téléphone : `.wide-only` sur le schéma, `.narrow-only` sur les cartes.
 - **Options**, sur `<html>` : `data-tone="epure"` (les touches jaunes passent au gris), `data-numbering="simple"`
   (« 1. » sans étiquette), `data-accent="bleu"` (autre accent : `teal`, `bleu`, `violet`, `vert`, `rose`,

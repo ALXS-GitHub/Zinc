@@ -1,4 +1,4 @@
-# Zinc · Écrit 1.2.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin
+# Zinc · Écrit 1.3.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin
 """Outils communs aux skills du plugin zinc (documents, pages, doc-site, diagrams, slides).
 
 Source : scripts/skills/dstools.py du dépôt Zinc, copié dans le dossier scripts/ de chaque skill par
@@ -50,9 +50,10 @@ def font_faces(fonts_dir: Path) -> str:
 
 # ── Styles : <html data-style="autocollant">. Panneau, le style par défaut, n'a pas d'attribut. ──
 
-def style_names(design: Path) -> dict:
-    """Styles disponibles à l'écrit, tirés de design/styles/styles.json : id → nom, résumé, neutre, polices."""
-    return json.loads((design / "styles" / "styles.json").read_text(encoding="utf-8"))
+def style_names(design: Path, kind: str = "styles") -> dict:
+    """Styles disponibles, id → nom, résumé, neutre, polices : à l'écrit (kind="styles"), ou pour un schéma
+    (kind="schemas" : tous les styles de Zinc, ceux d'app compris)."""
+    return json.loads((design / kind / f"{kind}.json").read_text(encoding="utf-8"))
 
 
 def upgrade_style(html: str) -> str:
@@ -66,12 +67,12 @@ def style_of(html: str) -> str:
     return m.group(1) if m else "panneau"
 
 
-def style_parts(design: Path, name: str) -> tuple[str, str, list[str]]:
+def style_parts(design: Path, name: str, kind: str = "styles") -> tuple[str, str, list[str]]:
     """(css, @font-face, problèmes) d'un style : à mettre après les composants. Vide pour Panneau."""
-    known = style_names(design)
+    known = style_names(design, kind)
     if name not in known:
-        return "", "", [f'data-style="{name}" inconnu à l\'écrit (styles : {", ".join(known)} ; references/styles.md)']
-    sheet = design / "styles" / f"{name}.css"
+        return "", "", [f'data-style="{name}" inconnu ici (styles : {", ".join(known)} ; references/styles.md)']
+    sheet = design / kind / f"{name}.css"
     if not sheet.exists():
         return "", "", []
     faces = "\n".join(_face(design / "fonts" / f["file"], f["family"]) for f in known[name]["fonts"])
@@ -91,25 +92,54 @@ def font_face(path: Path, family: str = "Inter") -> str:
             f'src:url(data:font/woff2;base64,{data}) format("woff2")}}')
 
 
+def _data_uri(f: Path) -> str:
+    mime = mimetypes.guess_type(f.name)[0] or "application/octet-stream"
+    return "data:" + mime + ";base64," + base64.b64encode(f.read_bytes()).decode()
+
+
 def inline_images(html: str, base: Path) -> tuple[str, list[str]]:
-    """Embarque les images locales (<img src="fichier.png">) en data: URI. Renvoie (html, avertissements)."""
+    """Embarque les images locales (<img src="fichier.png">) en data: URI. Renvoie (html, avertissements).
+
+    - Une image qui a sa version sombre à côté d'elle (fichier-dark.png : la paire de `diagrams --pour`) l'embarque
+      aussi : le livrable montre celle de son mode, et le papier garde la claire.
+    - Le nom du fichier reste dans data-fichier : au rendu suivant, l'image est relue si le fichier est toujours là.
+    """
     warn = []
+    night = re.compile(r'<img\b[^>]*\bclass="zn-nuit"[^>]*>')
+    kept_dark = {re.search(r'data-fichier="([^"]*)"', t).group(1): t for t in night.findall(html)}   # si les fichiers ont disparu
+    html = night.sub("", html)   # reposée plus bas
+
+    def attr(tag, name):
+        m = re.search(r'\s' + name + r'="([^"]*)"', tag)
+        return m.group(1) if m else None
 
     def repl(m):
-        src = m.group(2)
-        if src.startswith(("data:", "http:", "https:", "#")):
-            if src.startswith("http"):
-                warn.append(f"image distante (le document ne sera pas autonome) : {src}")
-            return m.group(0)
+        tag, src = m.group(0), attr(m.group(0), "src")
+        if src is None or src.startswith("#"):
+            return tag
+        if src.startswith("http"):
+            warn.append(f"image distante (le document ne sera pas autonome) : {src}")
+            return tag
+        kept = attr(tag, "data-fichier")
+        if src.startswith("data:"):
+            if not kept or not (base / kept).resolve().exists():
+                return tag + (kept_dark.get(kept) or "")
+            src = kept
         f = (base / src).resolve()
         if not f.exists():
             warn.append(f"image introuvable : {src}")
-            return m.group(0)
-        mime = mimetypes.guess_type(f.name)[0] or "application/octet-stream"
-        return m.group(1) + "data:" + mime + ";base64," + base64.b64encode(f.read_bytes()).decode() + m.group(3)
+            return tag
+        tag = re.sub(r'\s(?:data-fichier|src)="[^"]*"', "", tag)
+        tag = re.sub(r'\sclass="([^"]*)"', lambda c: (lambda k: f' class="{k}"' if k else "")(" ".join(x for x in c.group(1).split() if x != "zn-jour")), tag)
+        dark = f.with_name(f.stem + "-dark" + f.suffix)
+        put = f' data-fichier="{src}" src="{_data_uri(f)}"'
+        if not dark.exists():
+            return tag.replace("<img", "<img" + put, 1)
+        cls = attr(tag, "class")
+        light = re.sub(r'\sclass="[^"]*"', "", tag).replace("<img", f'<img class="{(cls + " ") if cls else ""}zn-jour"' + put, 1)
+        return light + f'<img class="zn-nuit" data-theme="dark" alt="{attr(tag, "alt") or ""}" data-fichier="{src}" src="{_data_uri(dark)}">'
 
-    html = re.sub(r'(<img\b[^>]*?\bsrc=")([^"]+)(")', repl, html)
-    return html, warn
+    return re.sub(r"<img\b[^>]*>", repl, html), warn
 
 
 def theme_names(theme_css: str) -> list[str]:

@@ -194,3 +194,110 @@
 nav.toc li.l2 > a > .n {
   color: var(--text);
 }
+
+/* Schéma en cartes et graphiques : le même coup de surligneur */
+.zn-flow-item b::before {
+  content: none;
+}
+.zn-flow-target {
+  border: 1.6px solid var(--text);
+  background: var(--surface);
+}
+.zn-flow-target b {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0 4px;
+  background: linear-gradient(transparent 50%, var(--ze-hl) 50%);
+}
+.zn-legend > *::before {
+  width: 18px;
+  height: 8px;
+  border-radius: 1px;
+}
+.zn-bar-rail {
+  height: 11px;
+  border-radius: 1px;
+}
+.zn-bar-rail::before {
+  border-radius: 1px;
+}
+.zn-bar > :nth-child(2) {
+  font-weight: 800;
+}
+.zn-split {
+  height: 14px;
+}
+.zn-split > i {
+  border-radius: 1px;
+}
+.zn-chart rect {
+  rx: 1px;
+}
+.zn-chart .axis {
+  stroke: var(--text);
+}
+.zn-formula-box {
+  border: 0;
+  background: var(--surface-subtle);
+}
+.zn-formula-title {
+  width: fit-content;
+  padding: 0 4px;
+  background: var(--ze-hl);
+  font-weight: 800;
+}
+.zn-codetabs-list > button[aria-selected="true"] {
+  background: var(--ze-hl);
+  outline: 0;
+  box-shadow: none;
+}
+ol.milestones > li.done::before {
+  border-color: var(--text);
+  background: var(--accent);
+}
+
+/* Présentation */
+.sl h2,
+.sl-cover h1,
+.sl-part h1,
+.sl-big {
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+.sl h2 {
+  width: fit-content;
+  padding: 0 10px;
+  margin-left: -10px;
+  background: linear-gradient(transparent 58%, var(--ze-hl) 58%);
+}
+.sl-kicker,
+.sl-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-soft);
+}
+.sl-tag {
+  border-radius: 6px;
+  background: var(--ze-hl);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+.sl-bar {
+  width: 300px;
+  height: 26px;
+  border-radius: 2px;
+  background: var(--ze-hl);
+}
+.sl-points > li::before,
+.sl-toc-num {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 850;
+}
+.sl-figures b {
+  width: fit-content;
+  padding: 0 8px;
+  background: linear-gradient(transparent 56%, var(--ze-hl) 56%);
+  color: var(--text);
+}

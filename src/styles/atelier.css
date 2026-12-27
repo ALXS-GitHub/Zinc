@@ -448,15 +448,6 @@
   --ep-cote: linear-gradient(var(--text), var(--text)) 0 50% / 100% 1px no-repeat, linear-gradient(var(--text), var(--text)) 0 0 / 1px 100% no-repeat, linear-gradient(var(--text), var(--text)) 100% 0 / 1px 100% no-repeat;
   --ep-angles: linear-gradient(var(--text), var(--text)) 0 0 / 15px 2px no-repeat, linear-gradient(var(--text), var(--text)) 0 0 / 2px 15px no-repeat, linear-gradient(var(--text), var(--text)) 100% 0 / 15px 2px no-repeat, linear-gradient(var(--text), var(--text)) 100% 0 / 2px 15px no-repeat, linear-gradient(var(--text), var(--text)) 0 100% / 15px 2px no-repeat, linear-gradient(var(--text), var(--text)) 0 100% / 2px 15px no-repeat, linear-gradient(var(--text), var(--text)) 100% 100% / 15px 2px no-repeat, linear-gradient(var(--text), var(--text)) 100% 100% / 2px 15px no-repeat;
 }
-[data-style="atelier"]:root {
-  --dg-ink: var(--text);
-  --dg-node-bw: 1.2px;
-  --dg-fill-bw: 1.2px;
-  --dg-wire: 1.1px;
-  --dg-node-r: 0px;
-  --dg-zone-r: 0px;
-  --dg-zone-bd: var(--text);
-}
 @layer components {
   [data-style="atelier"] .zn-kicker {
     font-size: 14px;
@@ -568,5 +559,82 @@
   }
   [data-style="atelier"] .zn-codetabs {
     border: var(--ep-t);
+  }
+  [data-style="atelier"] .zn-flow-item b::before {
+    border: var(--ep-t);
+    border-radius: 0;
+  }
+  [data-style="atelier"] .zn-flow-target {
+    background: var(--surface);
+    box-shadow: inset 0 0 0 4px var(--surface), inset 0 0 0 5px var(--text);
+  }
+  [data-style="atelier"] .zn-flow-sources::after,
+  [data-style="atelier"] .zn-flow-target::before {
+    border-color: var(--text);
+    border-radius: 0;
+  }
+  [data-style="atelier"] .zn-legend > *::before {
+    width: 11px;
+    height: 11px;
+    border: var(--ep-t);
+    border-radius: 0;
+    box-sizing: border-box;
+  }
+  [data-style="atelier"] .zn-bar-rail {
+    height: 13px;
+    border-bottom: var(--ep-t);
+    border-radius: 0;
+    background: repeating-linear-gradient(90deg, var(--text) 0 1px, transparent 1px 5%) 0 100% / 100% 5px no-repeat;
+  }
+  [data-style="atelier"] .zn-bar-rail::before {
+    bottom: 5px;
+    border: var(--ep-t);
+    border-radius: 0;
+  }
+  [data-style="atelier"] .zn-split {
+    gap: 0;
+    height: 18px;
+    border: var(--ep-t);
+  }
+  [data-style="atelier"] .zn-split > i {
+    border-radius: 0;
+  }
+  [data-style="atelier"] .zn-split > i + i {
+    border-left: var(--ep-t);
+  }
+  [data-style="atelier"] .zn-chart rect {
+    stroke: var(--text);
+    stroke-width: 1;
+    rx: 0;
+  }
+  [data-style="atelier"] .zn-chart text {
+    font-size: 12px;
+    fill: var(--text-soft);
+  }
+  [data-style="atelier"] .zn-prose kbd {
+    border: var(--ep-t);
+    border-radius: 0;
+  }
+  [data-style="atelier"] .zn-formula-box {
+    border: 0;
+    border-radius: 0;
+    background: var(--ep-angles), var(--surface);
+  }
+  [data-style="atelier"] .zn-codetabs-list {
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    border-bottom: var(--ep-t);
+    background: none;
+  }
+  [data-style="atelier"] .zn-codetabs-list > button {
+    border-radius: 0;
+    border-right: var(--ep-t);
+  }
+  [data-style="atelier"] .zn-codetabs-list > button[aria-selected="true"] {
+    outline: 0;
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: none;
   }
 }

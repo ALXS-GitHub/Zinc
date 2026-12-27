@@ -109,7 +109,7 @@ refuse un lien vers une page inconnue. Les liens externes s'écrivent normalemen
 ## Images et schémas
 
 `<img src="img/fichier.png">`, chemin relatif au dossier `pages/`. L'image est embarquée au build. Un schéma se
-fait avec le skill `diagrams` (`render.py --figure`), puis s'insère dans une `figure.zn-figure` avec sa légende
+fait avec le skill `diagrams` (`render.py schema.html --pour site.json` : style de la doc, version claire et version sombre), puis s'insère dans une `figure.zn-figure` avec sa légende
 `figcaption.zn-caption` (« Figure 1. »).
 
 ## Sorties

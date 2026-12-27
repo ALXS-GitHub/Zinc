@@ -9,7 +9,7 @@
 <p>Toutes les applications reposent sur la même bibliothèque, <code>heron-core</code>, écrite en Rust. C'est elle qui chiffre, qui range les notes dans le coffre local et qui fusionne les versions concurrentes. Le serveur, <code>héron-sync</code>, ne fait que stocker et diffuser des blobs qu'il ne sait pas lire.</p>
 
 <figure class="zn-figure">
-  <img src="img/architecture.png" alt="Les applications et la CLI passent par heron-core, qui parle à héron-sync par une passerelle ; héron-sync s'appuie sur Postgres et un stockage objet.">
+  <img src="img/schema-architecture-figure.png" alt="Les applications et la CLI passent par heron-core, qui parle à héron-sync par une passerelle ; héron-sync s'appuie sur Postgres et un stockage objet.">
   <figcaption class="zn-caption"><span class="zn-caption-num">Figure 1.</span>Les appareils chiffrent tout avant l'envoi ; le serveur ne voit jamais une note en clair.</figcaption>
 </figure>
 

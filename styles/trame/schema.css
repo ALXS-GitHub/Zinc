@@ -1,0 +1,135 @@
+/* Trame : une planche de BD. Les zones sont des cases, leur titre est le cartouche du récit, la trame monte du bas, et la
+   couleur d'un bloc teinté est imprimée à côté de son trait. */
+:style {
+  --dg-ink: var(--text);
+  --dg-node-bw: 2.2px;
+  --dg-fill-bw: 2.2px;
+  --dg-wire: 2.2px;
+  --dg-dash: 7 4;
+  --dg-node-r: 16px;
+  --dg-zone-r: 4px;
+  --dg-zone-bg: var(--surface);
+  --dg-zone-bd: var(--text);
+  --dg-arrow: pleine;
+  --dg-arrow-size: 13;
+  --dg-elbow: 0;
+  --dg-title-size: 13px;
+  --dg-title-weight: 800;
+  --dg-title-track: 0;
+  --dg-name-size: 13px;
+  --dg-name-weight: 800;
+  --tr-pt: color-mix(in oklab, var(--border-strong) 80%, var(--surface));
+}
+h1 {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+:is(.group, .box) {
+  border-width: 2.5px;
+}
+:is(.group, .box):not(.main, .ext, .lane, .outer) {
+  background: linear-gradient(var(--surface) 34%, transparent 135%), radial-gradient(var(--tr-pt) 30%, transparent 34%) 0 0 / 9px 9px, var(--surface);
+}
+:is(.group, .box).main {
+  border-color: var(--text);
+}
+:is(.group, .box).ext {
+  border: 2.5px dashed var(--border-control);
+}
+.group-label {
+  margin: -6px 0 0 -8px;
+  padding: 3px 12px 4px 9px;
+  border: 2.2px solid var(--text);
+  background: var(--surface);
+  color: var(--text);
+  text-transform: none;
+}
+.box > .group-label {
+  justify-self: start;
+}
+.pill {
+  border: 1.8px solid var(--bd, var(--text));
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--fg, var(--text));
+}
+.node.fill:not(.decision, .person, .tile, .dashed) {
+  --fill: transparent;
+  --stroke: transparent;
+  background: none;
+}
+/* Le trait passe au-dessus de la couleur */
+.node.fill:not(.decision, .person, .tile, .dashed)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--dg-fill-bw));
+  border: var(--dg-fill-bw) solid var(--text);
+  border-radius: var(--dg-node-r);
+}
+.node.fill:not(.decision, .person, .tile, .dashed)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 3px -7px -7px 3px;
+  border-radius: 14px;
+  background: var(--bg);
+}
+.node.k-accent.fill:not(.decision, .person, .tile)::before {
+  background: linear-gradient(100deg, var(--accent-tint) 78%, transparent 104%), radial-gradient(color-mix(in oklab, var(--accent) 80%, var(--accent-tint)) 32%, transparent 36%) 0 0 / 7px 7px, var(--accent-tint);
+}
+.node.hl {
+  border-color: var(--text);
+  box-shadow: 6px 6px 0 -1px var(--accent);
+}
+.badge {
+  padding: 4px 9px;
+  border: 2px solid var(--text);
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 10px;
+  font-weight: 800;
+}
+.badge.soft {
+  border-color: var(--bd, var(--text));
+  background: var(--surface);
+  color: var(--fg, var(--text));
+  box-shadow: none;
+}
+.stepno {
+  width: 26px;
+  height: 26px;
+  border: 2.2px solid var(--text);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 800;
+  box-shadow: none;
+}
+.lbl text {
+  font-weight: 700;
+  fill: var(--text);
+}
+.note:not(.plain) {
+  border: 2.2px solid var(--text);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.note.plain {
+  color: var(--text-soft);
+}
+.phase {
+  border-bottom: 2.5px solid var(--text);
+  color: var(--text);
+  text-transform: none;
+  font-size: 13px;
+}
+.legend i:not(.l) {
+  border-color: var(--text);
+  border-width: 1.8px;
+  border-radius: 5px;
+}
+.legend .dashed i:not(.l) {
+  border-color: var(--bd);
+}

@@ -30,35 +30,50 @@ const run = (...cmd: string[]) => {
 
 const browser = await puppeteer.launch({ executablePath: chrome, args: process.platform === "linux" ? ["--no-sandbox"] : [] });
 let failed = 0;
-for (const s of loadStyles().filter((x) => x.supports.includes("ecrit"))) {
+// Un schéma se fait dans tous les styles ; les autres supports, dans les styles d'écrit.
+for (const s of loadStyles()) {
   const attrs = s.id === DEFAULT_STYLE ? "" : ` data-style="${s.id}"${s.neutral ? ` data-neutral="${s.neutral}"` : ""}`;
-  const supports: Record<string, () => string> = {
+  /** Un schéma dans ce style. `pour` : la figure (claire et sombre) d'un livrable, à côté de lui. */
+  const schema = (example: string) => () => {
+    const f = join(tmp, `${s.id}-${example}.html`);
+    cpSync(join(EX, `${example}.html`), f);
+    run(join(SK, "diagrams/scripts/render.py"), f, "--style", s.id, "--no-png");
+    return f;
+  };
+  const figure = (target: string, dir: string) => {
+    mkdirSync(join(dir, "img"), { recursive: true });
+    const f = join(dir, "img/schema-architecture.html");
+    cpSync(join(EX, "schema-architecture.html"), f);
+    run(join(SK, "diagrams/scripts/render.py"), f, "--pour", target);
+  };
+  const ecrit: Record<string, () => string> = {
     documents: () => simple("documents", join(EX, "document.html")),
     pages: () => simple("pages", join(ROOT, "demo/ecrit/specimen.html")),
-    diagrams: () => {
-      const f = source("diagrams", join(EX, "schema-architecture.html"));
-      run(join(SK, "diagrams/scripts/sync.py"), f);
-      return f;
-    },
     "doc-site": () => {
       const dir = join(tmp, `${s.id}-doc-site`);
       cpSync(join(EX, "doc-site"), dir, { recursive: true });
       const site = JSON.parse(readFileSync(join(dir, "site.json"), "utf8"));
       site.options = { ...site.options, style: s.id };
       writeFileSync(join(dir, "site.json"), JSON.stringify(site));
+      figure(join(dir, "site.json"), join(dir, "pages"));
       run(join(SK, "doc-site/scripts/build.py"), dir, "--single");
       return join(dir, "dist", readdirSync(join(dir, "dist")).find((f) => f.endsWith(".html"))!);
     },
-    // Surligneur n'a pas de mise en page de slides.
-    ...(s.id === "surligneur" ? {} : { slides: () => simple("slides", join(EX, "presentation.html")) }),
+    slides: () => simple("slides", join(EX, "presentation.html")),
+  };
+  const supports: Record<string, () => string> = {
+    ...(s.supports.includes("ecrit") ? ecrit : {}),
+    schema: schema("schema-architecture"),
+    "schema-process": schema("schema-process"),
   };
   function source(skill: string, file: string) {
     const f = join(tmp, `${s.id}-${skill}.html`);
-    writeFileSync(f, readFileSync(file, "utf8").replace(/<html\b/, `<html${attrs}`).replace(/<img\b[^>]*>/g, ""));
+    writeFileSync(f, readFileSync(file, "utf8").replace(/<html\b/, `<html${attrs}`));
     return f;
   }
   function simple(skill: string, file: string) {
     const f = source(skill, file);
+    if (/<img\b/.test(readFileSync(f, "utf8"))) figure(f, tmp);
     run(join(SK, `${skill}/scripts/render.py`), f);
     return f;
   }

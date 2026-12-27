@@ -43,7 +43,7 @@ de la slide la plus proche.
 2. **Le plan.** Des parties (deux à neuf), chacune ouverte par un intercalaire sombre ; dans chaque partie, **une
    notion par slide**. Un sommaire après la couverture dès trois parties. Une fin qui ouvre la suite.
 3. **Chaque slide, sa forme** (`references/reference.md`) : une notion → titre, idée, deux à quatre points, un « À
-   retenir » ; du code → texte et code ; une architecture → schéma S1J (skill `diagrams`, PNG large) ; des chiffres
+   retenir » ; du code → texte et code ; une architecture → schéma (skill `diagrams`, `--pour <deck>`, large) ; des chiffres
    → chiffres clés ou graphique ; un choix → comparaison ; une conviction → grand énoncé ou citation. Ce que
    l'orateur dit en plus va dans les **notes** (`.sl-notes`), pas sur la slide.
 4. **Copie `templates/deck.html`** et écris. Le titre court du deck va dans `data-title` (il est repris dans le pied).
@@ -76,7 +76,7 @@ Le style est **Zinc · Écrit** à l'échelle d'une salle : on ne le redéfinit 
 - **Options**, sur `<html>` : `data-accent="bleu"` (autre accent : `teal`, `bleu`, `violet`, `vert`, `rose`,
   `graphite`), `data-tone="epure"` (touches d'accent au gris). Un autre **style** (`data-style="autocollant"`, `"trame"`, `"atelier"`, `"gazette"`, `"croquis"`), sur demande : si l'utilisateur veut quelque chose de
   plus marqué sans le nommer, montre-lui `references/styles-ecrit.jpg` et laisse-le choisir (`references/styles.md`).
-  Pas de Surligneur pour les slides.
+  Surligneur (`data-style="surligneur" data-neutral="chaud"`) seulement s'il le demande.
 - Tout en français, typographie française (espaces fines avant `: ; ! ?`, guillemets « »).
 
 ## 5. Relire

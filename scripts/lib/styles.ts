@@ -14,7 +14,7 @@ export interface StyleFont {
   imports?: string[];
   /** Nom de la police, sans « Variable ». */
   family: string;
-  /** Fichiers latins embarqués dans les documents autonomes (styles d'écrit). */
+  /** Fichiers latins embarqués dans les documents et les schémas autonomes. */
   files?: string[];
 }
 export interface Style {
@@ -52,6 +52,7 @@ export function loadStyles(): Style[] {
       if (!s.supports?.length) throw bad("supports vide");
       if (!existsSync(join(STYLES_DIR, d.name, "fiche.md"))) throw bad("fiche.md manquante");
       if (s.id !== DEFAULT_STYLE) {
+        if (!existsSync(join(STYLES_DIR, d.name, "schema.css"))) throw bad("schema.css manquante : un schéma se fait dans tous les styles");
         if (s.supports.includes("app") !== existsSync(join(STYLES_DIR, d.name, "app.css"))) throw bad("app.css et supports ne concordent pas");
         if (s.supports.includes("ecrit") !== existsSync(join(STYLES_DIR, d.name, "ecrit.css"))) throw bad("ecrit.css et supports ne concordent pas");
       }

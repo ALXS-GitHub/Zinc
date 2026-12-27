@@ -11,6 +11,7 @@
  *                    <html data-neutral="chaud"> ; <html data-accent="bleu|teal|…"> ; échelle et mesures.
  *   zinc.css         composants du cœur (classes zn-) puis l'annexe écrite (src/ecrit/ecrit.css).
  *   styles/<id>.css  un style autre que Panneau : <html data-style="autocollant">. styles.json les liste.
+ *   schemas/<id>.css le même style pour un schéma (skill diagrams), pour tous les styles, ceux d'app compris. schemas.json les liste.
  *   fonts/           Hanken Grotesk (droit, italique), JetBrains Mono, et les polices des styles : latin, variables.
  *   styles.md        le catalogue des styles (docs/styles.md).
  *   catalogue.md     le catalogue exact des classes, pour l'agent qui écrit (docs/ecrit/catalogue.md).
@@ -128,8 +129,22 @@ const styleSheets: [string, string][] = ecritStyles
     ].join("\n"),
   ]);
 for (const s of ecritStyles) for (const f of s.fonts ?? []) for (const file of f.files ?? []) FONTS.push([`${f.package}/files/${file}`, file]);
-const styleIndex = Object.fromEntries(
-  ecritStyles.map((s) => [
+// Un schéma se fait dans tous les styles : tokens du style, puis styles/<id>/schema.css.
+const allStyles = loadStyles();
+const schemaSheets: [string, string][] = allStyles
+  .filter((s) => s.id !== DEFAULT_STYLE)
+  .map((s) => [
+    s.id,
+    [
+      `/* Zinc · Écrit ${pkg.version} — schéma, style « ${s.name} ». Généré par scripts/build-ecrit.ts depuis styles/${s.id}/. Ne pas modifier. */`,
+      tokenBlock(s),
+      emit(parse(styleFile(s.id, "schema.css"), `styles/${s.id}/schema.css`), s.id, "ecrit"),
+      "",
+    ].join("\n"),
+  ]);
+for (const s of allStyles) for (const f of s.fonts ?? []) for (const file of f.files ?? []) if (!FONTS.some(([, n]) => n === file)) FONTS.push([`${f.package}/files/${file}`, file]);
+const indexOf = (list: typeof allStyles) => Object.fromEntries(
+  list.map((s) => [
     s.id,
     {
       name: s.name,
@@ -147,7 +162,9 @@ outputs.set("zinc.css", Buffer.from(zincCss));
 outputs.set("catalogue.md", Buffer.from(read("docs/ecrit/catalogue.md")));
 outputs.set("guide.md", Buffer.from(read("docs/ecrit/guide.md")));
 for (const [id, css] of styleSheets) outputs.set(`styles/${id}.css`, Buffer.from(css));
-outputs.set("styles/styles.json", Buffer.from(`${JSON.stringify(styleIndex, null, 2)}\n`));
+outputs.set("styles/styles.json", Buffer.from(`${JSON.stringify(indexOf(ecritStyles), null, 2)}\n`));
+for (const [id, css] of schemaSheets) outputs.set(`schemas/${id}.css`, Buffer.from(css));
+outputs.set("schemas/schemas.json", Buffer.from(`${JSON.stringify(indexOf(allStyles), null, 2)}\n`));
 outputs.set("styles.md", Buffer.from(read("docs/styles.md")));
 for (const [src, name] of FONTS) outputs.set(`fonts/${name}`, readFileSync(join(ROOT, "node_modules", src)));
 

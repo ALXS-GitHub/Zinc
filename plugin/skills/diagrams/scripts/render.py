@@ -6,9 +6,12 @@
     python render.py schema.html --grid           # PNG avec quadrillage de coordonnées (placement libre)
     python render.py schema.html --scale 3 -o fig.png
     python render.py schema.html --dark           # capture en mode sombre (schema-dark.png)
+    python render.py schema.html --style trame    # le rend dans un style de Zinc (panneau pour revenir au défaut)
+    python render.py schema.html --pour doc.html  # figure pour un livrable : prend son style, son accent et son neutre,
+                                                  # et sort la paire claire et sombre (schema-figure.png, schema-figure-dark.png)
     python render.py schema.html --no-png         # seulement embarquer + contrôler
 
-Le fichier HTML est mis à jour sur place : un bloc <script id="diagram-assets"> y embarque la police,
+Le fichier HTML est mis à jour sur place : thème, composants, moteur et feuille du style courants, puis un bloc <script id="diagram-assets"> y embarque la police,
 les icônes Lucide et les logos utilisés. Il devient autonome (aucune requête réseau), donc utilisable
 hors ligne, en artifact claude.ai et dans un Word. Relancer la commande après chaque modification.
 La taille de la capture est calculée d'après le schéma : rien à régler, rien n'est coupé.
@@ -31,6 +34,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dstools  # noqa: E402  (copie générée par bun run plugin, dépôt Zinc)
+import sync  # noqa: E402
 
 SKILL = Path(__file__).resolve().parent.parent
 CACHE = Path(os.environ.get("DIAGRAMS_CACHE", Path.home() / ".cache" / "claude-diagrams"))
@@ -129,6 +133,11 @@ def dark_logo(key: str) -> bool:
     """Logo presque noir (GitHub, Vercel…) : à inverser en mode sombre (classe logo-dark)."""
     src, _, rest = key.partition(":")
     name, _, variant = rest.partition(":")
+    if src == "devicon":   # noir si aucune couleur claire n'y est écrite (Rust, GitHub…)
+        svg = (fetch("devicon", f"{name}/{name}-{variant or 'original'}.svg") or b"").decode("utf-8", "replace")
+        shades = re.findall(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b", svg)
+        rgb = [[int(c * 2 if len(h) == 3 else c, 16) for c in re.findall("." * (len(h) // 3), h)] for h in shades]
+        return bool(svg) and "Gradient" not in svg and all(.2126 * r + .7152 * g + .0722 * b < 60 for r, g, b in rgb)
     color = variant or (si_color(name) if src == "si" else None) or ""
     m = re.fullmatch(r"#?([0-9a-fA-F]{6})", color)
     if not m:
@@ -159,12 +168,48 @@ def bundle(html: str):
     assets = {"icons": icons, "logos": logos, "logoDark": sorted(k for k in logos if dark_logo(k))}
     fonts = SKILL / "assets" / "design" / "fonts"   # copie générée par bun run plugin (polices de Zinc)
     if fonts.is_dir():
-        faces = dstools.style_parts(SKILL / "assets" / "design", dstools.style_of(html))[1]
+        faces = dstools.style_parts(SKILL / "assets" / "design", dstools.style_of(html), "schemas")[1]
         assets["fontFaces"] = dstools.font_faces(fonts) + faces
     block = ('<script id="diagram-assets">window.DIAGRAM_ASSETS='
              + json.dumps(assets, ensure_ascii=False).replace("</", "<\\/") + "</script>\n")
     html = re.sub(r'<script id="diagram-assets">.*?</script>\s*', "", html, flags=re.S)
     return html.replace('<script id="diagram-engine">', block + '<script id="diagram-engine">', 1), warn
+
+
+LOOK = ("data-style", "data-accent", "data-neutral")
+
+
+def dress(html: str, look: dict) -> str:
+    """Pose le style, l'accent et le neutre sur <html> (None : l'attribut est retiré)."""
+    root = re.search(r"<html\b[^>]*>", html).group(0)
+    tag = root
+    for name in LOOK:
+        tag = re.sub(r"\s+" + name + r'="[^"]*"', "", tag)
+        if look.get(name):
+            tag = tag.replace("<html", f'<html {name}="{look[name]}"', 1)
+    return html.replace(root, tag, 1)
+
+
+def look_of(target: Path) -> dict:
+    """Style, accent et neutre d'un livrable : la balise <html> d'un document, ou les options d'un site.json."""
+    text = target.read_text(encoding="utf-8")
+    if target.suffix == ".json":
+        o = json.loads(text).get("options") or {}
+        look = {"data-" + k: o.get(k) for k in ("style", "accent", "neutral")}
+    else:
+        root = re.search(r"<html\b[^>]*>", dstools.upgrade_style(text))
+        root = root.group(0) if root else ""
+        look = {n: (re.search(n + r'="([^"]*)"', root) or [None, None])[1] for n in LOOK}
+    return complete(look)
+
+
+def complete(look: dict) -> dict:
+    """Panneau n'a pas d'attribut ; un style peut avoir un neutre conseillé (Surligneur : chaud)."""
+    if look.get("data-style") == "panneau":
+        look["data-style"] = None
+    if look.get("data-style") and not look.get("data-neutral"):
+        look["data-neutral"] = (dstools.style_names(SKILL / "assets" / "design", "schemas").get(look["data-style"]) or {}).get("neutral")
+    return look
 
 
 def static_check(html: str) -> list:
@@ -182,7 +227,7 @@ def static_check(html: str) -> list:
         issues.append("<html data-theme=\"classique\"> : thème retiré, supprimer l'attribut (ou lancer scripts/sync.py)")
     if attr("data-schema") not in (None, "s1j", "sj"):
         issues.append(f'data-schema="{attr("data-schema")}" inconnu : rien (S1J, par défaut) ou "sj"')
-    issues += dstools.style_parts(SKILL / "assets" / "design", dstools.style_of(html))[2]
+    issues += dstools.style_parts(SKILL / "assets" / "design", dstools.style_of(html), "schemas")[2]
     accents = dstools.accent_names(theme)
     if attr("data-accent") not in (None, *accents):
         issues.append(f'data-accent="{attr("data-accent")}" inconnu (accents : {", ".join(accents)})')
@@ -213,12 +258,22 @@ def main() -> None:
     ap.add_argument("--dark", action="store_true", help="capture en mode sombre (le schéma suit sinon l'appareil)")
     ap.add_argument("--no-bundle", action="store_true", help="ne pas embarquer les ressources")
     ap.add_argument("--no-png", action="store_true", help="embarquer et contrôler seulement")
+    ap.add_argument("--style", help="style de Zinc : panneau (défaut), trame, atelier… (references/styles.md)")
+    ap.add_argument("--pour", metavar="LIVRABLE", help="document, page, deck (.html) ou site.json qui reçoit la figure")
     args = ap.parse_args()
 
     src = Path(args.html).resolve()
     warn = []
+    if args.pour or args.style:
+        html = src.read_text(encoding="utf-8")
+        accent = re.search(r'data-accent="([^"]*)"', re.search(r"<html\b[^>]*>", html).group(0))
+        look = look_of(Path(args.pour).resolve()) if args.pour else complete(
+            {"data-style": args.style, "data-accent": accent and accent.group(1)})
+        src.write_text(dress(html, look), encoding="utf-8", newline="\n")
+        if args.pour:
+            args.figure = True
     if not args.no_bundle:
-        html, warn = bundle(src.read_text(encoding="utf-8"))
+        html, warn = bundle(sync.apply(src.read_text(encoding="utf-8"))[0])
         src.write_text(html, encoding="utf-8", newline="\n")
     warn += static_check(src.read_text(encoding="utf-8"))
     browser = dstools.find_browser()
@@ -235,14 +290,24 @@ def main() -> None:
     issues = warn + [i for i in rep["issues"] if not (warn and i.startswith(("icône Lucide", "logo non chargé")))]
     print(f"Schéma : {rep['blocks']} blocs, {rep['links']} liens, {rep['need']} × {rep['height']} px")
     if not args.no_png:
-        out = Path(args.out).resolve() if args.out else src.with_name(src.stem + "".join("-" + k for k in modes) + ".png")
-        dw, dh = rep.get("chrome", [0, 0])  # place prise par la fenêtre simulée du mode headless
-        dstools.chrome(browser, url, f"--window-size={rep['need'] + dw},{rep['height'] + dh}",
-                       f"--force-device-scale-factor={args.scale:g}", f"--screenshot={out}", budget=6000)
-        if not out.exists():
-            sys.exit("render.py : la capture a échoué.")
-        dstools.crop_png(out, int(rep["height"] * args.scale))
-        print(f"PNG    : {out}  ({int(rep['need'] * args.scale)} × {int(rep['height'] * args.scale)} px, ×{args.scale:g})")
+        shots = [(url, "".join("-" + k for k in modes))]
+        if args.pour and not args.dark:   # la paire : le livrable montre celle de son mode
+            shots.append((src.as_uri() + "#" + "-".join([*modes, "dark"]), "".join("-" + k for k in [*modes, "dark"])))
+        for link, suffix in shots:
+            out = src.with_name(src.stem + suffix + ".png")
+            if args.out:
+                out = Path(args.out).resolve()
+                if link != url:
+                    out = out.with_name(out.stem + "-dark" + out.suffix)
+            dw, dh = rep.get("chrome", [0, 0])  # place prise par la fenêtre simulée du mode headless
+            dstools.chrome(browser, link, f"--window-size={rep['need'] + dw},{rep['height'] + dh}",
+                           f"--force-device-scale-factor={args.scale:g}", f"--screenshot={out}", budget=6000)
+            if not out.exists():
+                sys.exit("render.py : la capture a échoué.")
+            dstools.crop_png(out, int(rep["height"] * args.scale))
+            print(f"PNG    : {out}  ({int(rep['need'] * args.scale)} × {int(rep['height'] * args.scale)} px, ×{args.scale:g})")
+        if len(shots) > 1:
+            print("Paire claire et sombre : n'écrire que l'image claire dans le livrable, son rendu ajoute la sombre.")
     if issues:
         print(f"Contrôle : {len(issues)} point(s) à corriger")
         for i in issues:

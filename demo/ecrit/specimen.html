@@ -20,6 +20,7 @@
   .opts .opt-reset { all: unset; margin-left: auto; font-size: var(--type-label-size); color: var(--text-muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .opts .opt-reset:hover { color: var(--text); }
   .opts .opt-reset:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  [data-schema-style] > img { max-width: 100%; height: auto; }
   .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: var(--radius-full); background: var(--sw); vertical-align: -1px; }
   /* Démonstration des titres hors sommaire. */
   .demo-heads { padding: 4px 20px 8px; }
@@ -291,7 +292,7 @@ export HERON_ATTACHMENTS_MAX_MB=25</code></pre></div>
 
     <section>
       <h2>Schémas</h2>
-      <p class="section-lead">Les cartes pour une idée simple dans une page ; le schéma S1J pour des zones, des flux nommés et une légende.</p>
+      <p class="section-lead">Les cartes pour une idée simple dans une page ; le schéma du skill <code>diagrams</code> pour des zones, des flux nommés et une légende. Il prend le style de la page.</p>
       <div class="zn-flow">
         <div class="zn-flow-sources">
           <div class="zn-flow-item"><b>App mobile</b>iOS · Android</div>
@@ -444,6 +445,7 @@ export HERON_ATTACHMENTS_MAX_MB=25</code></pre></div>
     if (v) html.setAttribute(a, v); else html.removeAttribute(a);
     const g = groups.find(x => x.dataset.opt === opt);
     if (g) g.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+    if (opt === "style") document.querySelectorAll("[data-schema-style]").forEach(s => { s.hidden = s.dataset.schemaStyle !== (v || "panneau"); });
     if (opt === "style") {   // le style Surligneur va avec le neutre chaud
       if (v === "surligneur" && !html.getAttribute("data-neutral")) set("neutral", "chaud", false);
     }

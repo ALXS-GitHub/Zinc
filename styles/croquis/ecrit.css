@@ -534,20 +534,146 @@ body:has(.site) {
   }
 }
 
-/* Schéma */
-:style:root {
-  --dg-ink: var(--text);
-  --dg-node-bw: 1.8px;
-  --dg-fill-bw: 1.8px;
-  --dg-wire: 1.6px;
+/* Schéma en cartes */
+.zn-flow-item b::before {
+  width: 10px;
+  height: 9px;
+  border: 1.5px solid var(--text);
+  border-radius: var(--cq-rond);
 }
-.node {
-  border-radius: 18px 5px 20px 6px / 6px 20px 5px 18px;
+.zn-flow-target {
+  border-width: 2.4px;
+  background: var(--surface);
 }
-.zone {
-  border-radius: 24px 9px 26px 10px / 10px 26px 9px 24px;
-}
-.node.hl {
-  border-width: 2.5px;
+.zn-flow-sources::after,
+.zn-flow-target::before {
   border-color: var(--text);
+  border-width: 0 2px 2px;
+}
+.zn-flow-target::before {
+  border-width: 0 0 0 2px;
+  margin-left: -1px;
+}
+
+/* Graphiques : remplis au feutre, en hachures, cernés à la main */
+.zn-legend {
+  font-family: var(--cq-main);
+  font-size: 17px;
+}
+.zn-legend > *::before {
+  width: 15px;
+  height: 13px;
+  border: 1.7px solid var(--text);
+  border-radius: 6px 3px 7px 3px / 3px 6px 3px 7px;
+  background: repeating-linear-gradient(-52deg, var(--c, var(--series-1)) 0 3px, var(--surface) 3px 4.5px);
+}
+.zn-bar > :nth-child(2) {
+  font-family: var(--cq-main);
+  font-size: 18px;
+  font-weight: 400;
+}
+.zn-bar-rail {
+  height: 17px;
+  border: 1.8px solid var(--text);
+  border-radius: var(--cq-long);
+  background: var(--surface);
+}
+.zn-bar-rail::before {
+  border-right: 1.8px solid var(--text);
+  border-radius: 0;
+  background: repeating-linear-gradient(-52deg, var(--c, var(--series-1)) 0 5px, var(--surface) 5px 7.5px);
+}
+.zn-split {
+  height: 24px;
+  gap: 5px;
+}
+.zn-split > i {
+  border: 1.8px solid var(--text);
+  border-radius: 8px 3px 9px 3px / 3px 9px 3px 8px;
+  background: repeating-linear-gradient(-52deg, var(--c, var(--series-1)) 0 5px, var(--surface) 5px 7.5px);
+}
+.zn-chart rect {
+  stroke: var(--text);
+  stroke-width: 1.8;
+  rx: 4px;
+  ry: 2px;
+}
+.zn-chart .axis {
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.zn-chart .grid {
+  stroke-dasharray: 7 6;
+  stroke: var(--border-strong);
+}
+.zn-chart text {
+  font-family: var(--cq-main);
+  font-size: 15px;
+  fill: var(--text-soft);
+}
+.zn-chart polyline {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* Le reste du texte */
+.zn-prose kbd,
+.memo-row kbd {
+  border: 1.6px solid var(--text);
+  border-bottom-width: 2.6px;
+  border-radius: 6px 3px 7px 3px / 3px 6px 3px 7px;
+  color: var(--text);
+}
+.zn-formula-box {
+  border: var(--cq-trait);
+  border-radius: var(--cq-bloc);
+  background: var(--surface);
+}
+.zn-formula-title,
+.zn-defs dt {
+  font-family: var(--cq-main);
+  font-size: 20px;
+  font-weight: 400;
+}
+.zn-codetabs-list {
+  background: none;
+}
+.zn-codetabs-list > button {
+  font-family: var(--cq-main);
+  font-size: 16px;
+}
+.zn-codetabs-list > button[aria-selected="true"] {
+  outline: 0;
+  border-radius: var(--cq-rond);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+ol.milestones > li::before {
+  width: 13px;
+  height: 12px;
+  border-color: var(--text);
+  border-radius: var(--cq-rond);
+}
+ol.milestones > li.done::before {
+  background: var(--accent);
+}
+ol.milestones > li:not(:last-child)::after {
+  width: 0;
+  border-left: 2px dashed var(--border-control);
+  background: none;
+}
+ol.milestones > li > :is(.when, b) {
+  font-family: var(--cq-main);
+  font-size: 19px;
+  font-weight: 400;
+}
+.memo-top {
+  border-bottom: var(--cq-trait);
+}
+.site-pager a,
+.search-results {
+  border: var(--cq-trait);
+  border-radius: var(--cq-bloc);
 }

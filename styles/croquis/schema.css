@@ -1,0 +1,190 @@
+/* Croquis : au feutre sur une feuille à points. Contours et liens à main levée, tout ce qui s'annote est manuscrit. */
+:style {
+  --dg-ink: var(--text);
+  --dg-node-bw: 2px;
+  --dg-fill-bw: 2px;
+  --dg-wire: 1.9px;
+  --dg-dash: 8 6;
+  --dg-arrow: main;
+  --dg-arrow-size: 14;
+  --dg-elbow: 14;
+  --dg-hand: 1.5;
+  --dg-zone-bg: transparent;
+  --dg-title-size: 19px;
+  --dg-title-weight: 400;
+  --dg-title-track: 0;
+  --dg-title-ico: 18px;
+  --dg-name-size: 17px;
+  --dg-name-weight: 400;
+  --dg-small-size: 11px;
+  --dg-label-size: 14.5px;
+  --cq-main: var(--font-display);
+  --cq-bloc: 18px 5px 20px 6px / 6px 20px 5px 18px;
+  --cq-bloc-b: 6px 19px 5px 17px / 18px 6px 21px 5px;
+  --cq-zone: 34px 11px 38px 12px / 12px 36px 11px 32px;
+  --cq-long: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --cq-rond: 55% 45% 60% 40% / 45% 60% 40% 55%;
+}
+.canvas {
+  background: radial-gradient(var(--border-strong) 1.1px, transparent 1.4px) 0 0 / 20px 20px;
+}
+h1,
+.group-label,
+.lane-label,
+.phase,
+.node b,
+.pill,
+.note,
+.badge,
+.lbl text,
+.lbl text.n,
+.stepno,
+.legend {
+  font-family: var(--cq-main);
+  font-weight: 400;
+}
+h1 {
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+:is(.group, .box) {
+  border: 2px solid var(--border-control);
+  border-radius: var(--cq-zone);
+  background: none;
+}
+:is(.group, .box).main {
+  border: 2.4px solid var(--text);
+  background: var(--surface);
+}
+:is(.group, .box).ext {
+  border: 2px dashed var(--border-control);
+}
+.group.lane {
+  border: 0;
+  border-bottom: 2px dashed var(--border-strong);
+  border-radius: 0;
+}
+.group-label,
+.lane-label,
+.phase {
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg, var(--text));
+}
+.lane-label,
+.phase {
+  font-size: 18px;
+}
+.lane-label {
+  border-left: 0;
+}
+.phase {
+  border-bottom: 2px solid var(--text);
+  border-radius: 0 0 60% 40% / 0 0 6px 4px;
+}
+.pill {
+  padding: 0 11px 1px;
+  border: 1.7px solid var(--bd, var(--text));
+  border-radius: var(--cq-long);
+  background: var(--surface);
+  color: var(--fg, var(--text));
+  font-size: 14px;
+  rotate: -1.5deg;
+}
+.node:not(.person, .tile, .decision, .terminal) {
+  border-radius: var(--cq-bloc);
+}
+.node:nth-of-type(even):not(.person, .tile, .decision, .terminal) {
+  border-radius: var(--cq-bloc-b);
+}
+.node b {
+  line-height: 1.15;
+}
+.node.decision b {
+  font-size: 16px;
+}
+.node.fill {
+  --stroke: var(--text);
+  --cq-h: color-mix(in oklab, var(--bd) 26%, var(--surface));
+}
+.node.dashed.fill {
+  --stroke: var(--bd);
+}
+.node.fill:not(.decision, .person, .tile) {
+  background: linear-gradient(var(--surface), var(--surface)) 50% 50% / calc(100% - 18px) calc(100% - 16px) no-repeat, repeating-linear-gradient(-52deg, var(--cq-h) 0 3px, var(--surface) 3px 7px);
+}
+.node.k-accent.fill {
+  --cq-h: var(--accent);
+}
+.node.k-accent.fill:not(.decision),
+.node.hl {
+  border-width: 2.8px;
+  border-color: var(--text);
+  box-shadow: none;
+}
+.badge {
+  top: -13px;
+  padding: 2px 10px 3px;
+  border: 1.8px solid var(--text);
+  border-radius: var(--cq-long);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14px;
+  line-height: 1.1;
+  rotate: 2deg;
+}
+.badge.soft {
+  border-color: var(--bd, var(--text));
+  background: var(--surface);
+  color: var(--fg, var(--text));
+  box-shadow: none;
+}
+.stepno {
+  width: 27px;
+  height: 26px;
+  border: 2px solid var(--text);
+  border-radius: var(--cq-rond);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 17px;
+  box-shadow: none;
+}
+.note:not(.plain) {
+  border: 2px solid var(--text);
+  border-radius: var(--cq-bloc);
+  background: var(--surface);
+  font-size: 15px;
+}
+.note.plain {
+  color: var(--text-soft);
+  font-size: 16px;
+  font-style: normal;
+}
+.lbl text {
+  fill: var(--text);
+}
+.legend {
+  color: var(--text-soft);
+  font-size: 16px;
+}
+.legend i:not(.l) {
+  width: 21px;
+  height: 14px;
+  border: 1.7px solid var(--text);
+  border-radius: 8px 3px 9px 3px / 3px 8px 3px 9px;
+  background: repeating-linear-gradient(-52deg, color-mix(in oklab, var(--bd, transparent) 34%, var(--surface)) 0 2px, var(--surface) 2px 4px);
+}
+.legend .k-gray i:not(.l) {
+  background: var(--surface);
+}
+.legend .k-accent i:not(.l) {
+  background: repeating-linear-gradient(-52deg, var(--accent) 0 2px, var(--surface) 2px 4px);
+}
+.legend .dashed i:not(.l) {
+  border-style: dashed;
+  border-color: var(--bd, var(--text));
+}
+.legend i.l {
+  border-top-width: 2px;
+}

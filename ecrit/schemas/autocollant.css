@@ -1,0 +1,152 @@
+/* Zinc · Écrit 1.3.0 — schéma, style « Autocollant ». Généré par scripts/build-ecrit.ts depuis styles/autocollant/. Ne pas modifier. */
+[data-style="autocollant"] {
+  --radius-xs: 7px;
+  --radius-sm: 11px;
+  --radius-md: 13px;
+  --radius-lg: 18px;
+  --control-sm: 30px;
+  --control-md: 36px;
+  --control-lg: 42px;
+  --chip-height: 26px;
+  --tag-height: 22px;
+  --checkbox-size: 20px;
+  --switch-width: 42px;
+  --switch-height: 24px;
+  --sidebar-width: 246px;
+  --shell-gap: 10px;
+  --type-display-size: 32px;
+  --type-display-line: 38px;
+  --type-display-weight: 850;
+  --type-display-tracking: -0.025em;
+  --type-title-size: 16px;
+  --type-title-weight: 750;
+  --type-body-size: 14px;
+  --type-body-weight: 500;
+  --type-label-size: 14px;
+  --type-label-weight: 650;
+  --type-caption-size: 12.5px;
+  --type-eyebrow-size: 13px;
+  --type-eyebrow-weight: 700;
+  --type-eyebrow-tracking: 0;
+}
+[data-style="autocollant"],
+[data-style="autocollant"] :is([data-theme], .dark) {
+  --dg-ink: var(--text);
+  --dg-node-bw: 2px;
+  --dg-fill-bw: 2px;
+  --dg-wire: 2px;
+  --dg-dash: 6 4;
+  --dg-node-r: 11px;
+  --dg-zone-r: 18px;
+  --dg-zone-bg: light-dark(var(--border), var(--surface-muted));
+  --dg-arrow: pleine;
+  --dg-arrow-size: 12;
+  --dg-elbow: 9;
+  --dg-title-size: 12.5px;
+  --dg-title-weight: 750;
+  --dg-title-track: 0;
+  --dg-name-weight: 750;
+  --sk-ombre: 0 3px 7px 3px color-mix(in srgb, var(--text) 20%, transparent);
+}
+[data-style="autocollant"] h1 {
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -0.025em;
+}
+[data-style="autocollant"] :is(.group, .box).main {
+  border: 2px solid var(--text);
+  background: var(--surface);
+}
+[data-style="autocollant"] :is(.group, .box).ext {
+  border: 2px dashed var(--border-control);
+}
+[data-style="autocollant"] .group-label {
+  align-self: center;
+  margin-left: -6px;
+  padding: 3px 12px 4px 10px;
+  border-radius: 9px;
+  background: var(--text);
+  color: var(--surface);
+  text-transform: none;
+  box-shadow: 4px 4px 0 0 var(--accent);
+}
+[data-style="autocollant"] .box > .group-label {
+  justify-self: start;
+}
+[data-style="autocollant"] .group-label small {
+  color: inherit;
+}
+[data-style="autocollant"] .pill {
+  border: 2px solid var(--bd, var(--text));
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--fg, var(--text));
+}
+[data-style="autocollant"] .node:not(.person, .tile, .decision) {
+  box-shadow: 0 0 0 3px var(--surface), var(--sk-ombre);
+}
+[data-style="autocollant"] .node.k-accent.fill:not(.decision),
+[data-style="autocollant"] .node.hl {
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px var(--surface), 7px 7px 0 0 var(--accent), 7px 7px 0 3px var(--surface), 7px 8px 7px 5px color-mix(in srgb, var(--text) 18%, transparent);
+}
+[data-style="autocollant"] .node.k-accent.fill {
+  --stroke: var(--text);
+  --fill: var(--surface);
+}
+[data-style="autocollant"]:is([data-theme="dark"], .dark, [data-mode="dark"]) .node:not(.person, .tile, .decision),
+:is([data-theme="dark"], .dark) [data-style="autocollant"] .node:not(.person, .tile, .decision),
+[data-style="autocollant"] :is([data-theme="dark"], .dark) .node:not(.person, .tile, .decision) {
+  box-shadow: none;
+}
+[data-style="autocollant"]:is([data-theme="dark"], .dark, [data-mode="dark"]) .node.k-accent.fill:not(.decision),
+:is([data-theme="dark"], .dark) [data-style="autocollant"] .node.k-accent.fill:not(.decision),
+[data-style="autocollant"] :is([data-theme="dark"], .dark) .node.k-accent.fill:not(.decision),
+[data-style="autocollant"]:is([data-theme="dark"], .dark, [data-mode="dark"]) .node.hl,
+:is([data-theme="dark"], .dark) [data-style="autocollant"] .node.hl,
+[data-style="autocollant"] :is([data-theme="dark"], .dark) .node.hl {
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent);
+}
+@media screen and (prefers-color-scheme: dark) {
+  [data-style="autocollant"]:not([data-mode="light"]) .node:not(.person, .tile, .decision) {
+    box-shadow: none;
+  }
+  [data-style="autocollant"]:not([data-mode="light"]) .node.k-accent.fill:not(.decision),
+  [data-style="autocollant"]:not([data-mode="light"]) .node.hl {
+    box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent);
+  }
+}
+[data-style="autocollant"] .badge {
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--text);
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+[data-style="autocollant"] .badge.soft {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--bd, var(--text)), 0 0 0 2px var(--surface);
+}
+[data-style="autocollant"] .stepno {
+  width: 25px;
+  height: 25px;
+  border-radius: 8px;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px var(--surface), 3px 3px 0 2px var(--accent);
+}
+[data-style="autocollant"] .lbl text {
+  font-weight: 650;
+  fill: var(--text-soft);
+}
+[data-style="autocollant"] .note:not(.plain) {
+  border: 2px solid var(--text);
+  background: var(--surface);
+}
+[data-style="autocollant"] .legend i:not(.l) {
+  border-radius: 5px;
+}
+[data-style="autocollant"] .legend .k-accent i {
+  border-color: var(--text);
+  background: var(--accent);
+}

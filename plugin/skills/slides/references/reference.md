@@ -44,7 +44,7 @@ fait dans `<style id="deck-custom">`, avec les tokens seulement.
 | Notion | `sl` + `ol.sl-points` | titre, idée, 2 à 4 points, un encadré « À retenir » en bas |
 | Texte et code | `sl` + `.sl-duo` | points à gauche (4/10), code, tableau ou figure à droite (6/10) |
 | Grand énoncé | `sl` + `p.sl-big` | une phrase à 76 px, la fin dans `<em>` soulignée d'un trait d'accent |
-| Schéma | `sl` + `figure.sl-fig` | un schéma S1J en image (skill `diagrams`, PNG), légendé |
+| Schéma | `sl` + `figure.sl-fig` | un schéma en image, au style du deck (skill `diagrams`, `--pour`), légendé |
 | Graphique | `sl` + `.sl-chart` | un graphique de l'écrit (7/10) et deux points (4/10) |
 | Tableau | `sl` + `.sl-zn` | un `zn-table` Panneau, agrandi |
 | Comparaison | `sl` + `.sl-zn.sl-pair` | deux encadrés Bandeau côte à côte (à éviter / à faire) |
@@ -145,7 +145,7 @@ sous 24 px : le contrôle le signale).
 
 ```html
 <figure class="sl-fig">
-  <img src="img/cicd.png" alt="…">                 <!-- PNG du skill diagrams ; embarqué par render.py -->
+  <img src="img/cicd.png" alt="…">                 <!-- PNG du skill diagrams ; embarqué par render.py, avec sa version sombre -->
   <figcaption class="sl-cap"><b>Figure 3.</b>La légende, en une phrase.</figcaption>
 </figure>
 
@@ -158,7 +158,7 @@ sous 24 px : le contrôle le signale).
 </div>
 ```
 
-Un schéma se fait avec le skill `diagrams` (S1J), au format large ; son PNG entre dans `.sl-fig`. Un graphique suit
+Un schéma se fait avec le skill `diagrams` (`render.py schema.html --pour deck.html`), au format large ; son PNG clair entre dans `.sl-fig`. Un graphique suit
 les règles des graphiques de l'écrit (`references/ecrit.md`) : séries dans l'ordre, contexte en gris, pas de camembert.
 
 ## Les vues

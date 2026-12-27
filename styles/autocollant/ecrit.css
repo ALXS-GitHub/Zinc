@@ -345,21 +345,117 @@ body:has(.site) {
   color: var(--on-accent);
   box-shadow: 0 0 0 7px var(--surface-sunken), 0 0 0 13px var(--text);
 }
-
-/* Schéma : traits francs, une tranche grise sous les blocs, celle d'accent pour le bloc mis en avant */
-:style:root {
-  --dg-ink: var(--text);
-  --dg-node-bw: 1.8px;
-  --dg-fill-bw: 1.8px;
-  --dg-wire: 1.6px;
-  --dg-node-r: 8px;
-  --dg-zone-r: 14px;
-  --dg-shadow: 3px 3px 0 0 var(--border-strong);
-}
-.node.hl {
-  border-color: var(--text);
-  box-shadow: 4px 4px 0 0 var(--accent);
-}
 .zn-prose h2 .anchor {
   color: inherit;
+}
+
+/* Schéma en cartes : des stickers posés, la cible porte la tranche */
+.zn-flow-item,
+.zn-flow-target {
+  border: 2px solid var(--text);
+  border-radius: var(--radius-sm);
+}
+.zn-flow-item {
+  box-shadow: 0 0 0 3px var(--surface), 0 3px 7px 3px color-mix(in srgb, var(--text) 18%, transparent);
+}
+.zn-flow-item b::before {
+  border: 2px solid var(--text);
+  border-radius: 4px;
+  width: 9px;
+  height: 9px;
+}
+.zn-flow-target {
+  background: var(--surface);
+  box-shadow: 5px 5px 0 0 var(--accent);
+}
+.zn-flow-sources::after,
+.zn-flow-target::before {
+  border-color: var(--text);
+  border-width: 0 2px 2px;
+}
+.zn-flow-target::before {
+  border-width: 0 0 0 2px;
+  margin-left: -1px;
+}
+
+/* Graphiques : barres épaisses, cernées d'encre */
+.zn-legend > *::before {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--text);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.zn-bar-rail {
+  height: 14px;
+  border: 2px solid var(--text);
+  background: var(--surface);
+}
+.zn-bar-rail::before {
+  border-right: 2px solid var(--text);
+  border-radius: 0;
+}
+.zn-bar > :nth-child(2) {
+  font-weight: 800;
+}
+.zn-split {
+  height: 20px;
+  gap: 4px;
+}
+.zn-split > i {
+  border: 2px solid var(--text);
+  border-radius: 6px;
+}
+.zn-chart rect {
+  stroke: var(--text);
+  stroke-width: 1.6;
+  rx: 4px;
+}
+.zn-chart .axis {
+  stroke: var(--text);
+  stroke-width: 1.8;
+}
+.zn-chart text {
+  font-weight: 600;
+}
+
+/* Le reste du texte */
+.zn-prose kbd,
+.memo-row kbd {
+  border: 1.5px solid var(--text);
+  border-bottom-width: 3px;
+  color: var(--text);
+}
+.zn-formula-box {
+  border: 2px solid var(--text);
+  background: var(--surface);
+  box-shadow: 5px 5px 0 0 var(--accent);
+}
+.zn-codetabs {
+  border: 2px solid var(--text);
+}
+.zn-codetabs-list {
+  background: none;
+}
+.zn-codetabs-list > button[aria-selected="true"] {
+  outline: 0;
+  background: var(--text);
+  color: var(--surface);
+}
+ol.milestones > li::before {
+  border-color: var(--text);
+}
+ol.milestones > li.done::before {
+  background: var(--accent);
+}
+ol.milestones > li:not(:last-child)::after {
+  width: 2px;
+  background: var(--text);
+}
+.memo-top {
+  border-bottom-color: var(--text);
+}
+.site-pager a,
+.search-results {
+  border: 2px solid var(--text);
 }

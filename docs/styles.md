@@ -4,7 +4,9 @@
 
 Zinc est un socle : les mêmes composants, les mêmes comportements, les mêmes rôles de couleur. Un **style** en change l'allure (contours, coins, relief, police, densité) sans toucher au reste. L'accent, le neutre et le mode restent un réglage à part : tout style suit n'importe quel thème, en clair et en sombre.
 
-Le style par défaut est **Panneau**. Images pour choisir : `styles/apercus/app.jpg` et `styles/apercus/ecrit.jpg`.
+Le style par défaut est **Panneau**. Images pour choisir : `styles/apercus/app.jpg`, `styles/apercus/ecrit.jpg` et `styles/apercus/schemas.jpg`.
+
+**Un schéma se fait dans tous les styles**, ceux d'app compris : il prend le style du document, de la page ou de l'app qui le montre. Demandé seul, il est en Panneau (S1J).
 
 **Calmes** : l'interface s'efface derrière le contenu.
 
@@ -63,6 +65,7 @@ Le *sticker UI* des interfaces de jeu, tiré de la recette d'un curseur : une fo
 - **App, en sombre** : l'interface de jeu de nuit. Fond à points, panneau cerné de blanc, et l'accent réservé à ce qui est choisi : aplat, vide, puis liseré.
 - **Intensité `doux`** : le panneau blanc revient, contrôles de 34 px, statuts en texte. L'effet reste sur la nav, les boutons, les onglets et le survol.
 - **Écrit** : le texte reste posé sur du blanc ; l'effet va aux repères (étiquettes de section, encadrés, tableaux, intercalaires).
+- **Schéma** : blocs découpés et posés, titres de zone en étiquettes encre.
 
 La tranche suit l'accent du thème : teal, rose, violet, tout fonctionne. `--st-relief` et `--st-plat` portent la recette ; un élément signature d'app peut les réutiliser. Sur le fond gris, `text-muted`, `text-faint` et `accent-text` sont remontés d'un cran pour rester lisibles : un texte discret posé dans le panneau garde 4,5:1.
 
@@ -74,6 +77,7 @@ Une planche de BD imprimée un peu de travers.
 - **En sombre**, le trait passe au blanc, le reste suit.
 - **Écrit** : titres posés sur une bande tramée, citations en bulles, chiffres clés à la couleur décalée, tableaux à traits épais.
 - Bricolage Grotesque, 450 à 800.
+- **Schéma** : une page de cases, titres en cartouches, couleur décalée du trait.
 
 La trame sert au décor et aux grands aplats, jamais sous un paragraphe.
 
@@ -85,6 +89,7 @@ Une planche de dessin industriel.
 - **En sombre**, le même plan passe en trait clair sur fond encre, comme un tirage.
 - **Écrit** : numéros de section cerclés comme les repères d'une nomenclature, encadrés en pointillés, tableaux quadrillés, cartouche au pied de la couverture.
 - IBM Plex Sans Condensed, 400 à 700.
+- **Schéma** : la vraie planche. Équerres, cotes effilées, coupe hachurée sur le bloc mis en avant, légende en cartouche.
 
 Le quadrillage reste sur le fond : jamais sous un paragraphe. Les hachures disent « actif », elles ne décorent pas.
 
@@ -97,6 +102,7 @@ Un texte mis en page comme un article de presse.
 - Numéros de section en italique. L'accent est une encre d'appoint, en trait épais sous le surtitre et le choix actif.
 - **En sombre**, le papier passe à l'encre, les filets au blanc.
 - Newsreader, romain et italique. Le code garde JetBrains Mono.
+- **Schéma** : une gravure. Colonnes entre filets, italique, cadre double.
 
 La meilleure option pour lire longtemps. Moins à l'aise quand le code ou les tableaux prennent le dessus.
 
@@ -108,12 +114,13 @@ Une page de carnet, au feutre.
 - Contours irréguliers, numéros entourés, aplats hachurés, titre surligné d'un trait en biais.
 - **En sombre**, c'est un tableau noir : le feutre passe à la craie.
 - Patrick Hand pour la main, Hanken Grotesk pour le texte.
+- **Schéma** : le style le plus dessiné. Contours et liens à main levée, hachures, noms manuscrits.
 
 Le style dit « c'est une ébauche ». À éviter dès que le document est définitif.
 
 ## Surligneur
 
-Titres soulignés d'un coup de surligneur, numéros sans étiquette, encadrés sans cadre, tableau à trait épais et total surligné. Figtree, coins 4 / 6 / 8. Aller avec le neutre `chaud`. Écrit seulement, et seulement sur demande explicite.
+Titres soulignés d'un coup de surligneur, numéros sans étiquette, encadrés sans cadre, tableau à trait épais et total surligné. Figtree, coins 4 / 6 / 8. Aller avec le neutre `chaud`. Le schéma, les graphiques et les slides suivent. Écrit seulement, et seulement sur demande explicite.
 
 ## En réserve
 

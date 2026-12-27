@@ -1,1 +1,1 @@
-Titres soulignés d'un coup de surligneur, numéros sans étiquette, encadrés sans cadre, tableau à trait épais et total surligné. Figtree, coins 4 / 6 / 8. Aller avec le neutre `chaud`. Écrit seulement, et seulement sur demande explicite.
+Titres soulignés d'un coup de surligneur, numéros sans étiquette, encadrés sans cadre, tableau à trait épais et total surligné. Figtree, coins 4 / 6 / 8. Aller avec le neutre `chaud`. Le schéma, les graphiques et les slides suivent. Écrit seulement, et seulement sur demande explicite.

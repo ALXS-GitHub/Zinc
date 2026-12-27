@@ -2,6 +2,7 @@
  * Les images qui servent à choisir un style, faites avec les vrais composants :
  *
  *   styles/apercus/app.jpg     la démo dans chaque style d'app
+ *   styles/apercus/schemas.jpg un schéma dans chaque style, en clair et en sombre
  *   styles/apercus/ecrit.jpg   un document, en clair et en sombre, et une présentation dans chaque style d'écrit
  *
  *   bun run build:demo && bun run apercus     (Python 3 et Chrome requis)
@@ -77,9 +78,14 @@ const run = (...cmd: string[]) => {
 const ecrit: Tile[] = [];
 for (const s of styles.filter((x) => x.supports.includes("ecrit"))) {
   const attrs = s.id === DEFAULT_STYLE ? "" : ` data-style="${s.id}"${s.neutral ? ` data-neutral="${s.neutral}"` : ""}`;
+  const pour = join(tmp, `${s.id}-pour.html`);
+  mkdirSync(join(tmp, "img"), { recursive: true });
+  writeFileSync(pour, `<html${attrs}>`);
+  writeFileSync(join(tmp, "img/schema-architecture.html"), readFileSync(join(ROOT, "demo/ecrit/exemples/schema-architecture.html"), "utf8"));
+  run(join(ROOT, "plugin/skills/diagrams/scripts/render.py"), join(tmp, "img/schema-architecture.html"), "--pour", pour);
   const render = (skill: string, source: string) => {
     const file = join(tmp, `${s.id}-${skill}.html`);
-    writeFileSync(file, readFileSync(join(ROOT, "demo/ecrit/exemples", source), "utf8").replace(/<html\b/, `<html${attrs}`).replace(/<img\b[^>]*>/g, ""));
+    writeFileSync(file, readFileSync(join(ROOT, "demo/ecrit/exemples", source), "utf8").replace(/<html\b/, `<html${attrs}`));
     run(join(ROOT, `plugin/skills/${skill}/scripts/render.py`), file);
     return `file://${file}`;
   };
@@ -88,12 +94,21 @@ for (const s of styles.filter((x) => x.supports.includes("ecrit"))) {
   ecrit.push({ img: await shot(doc, 860, 640, 1, "window.scrollTo(0, 250)"), title: s.name, note });
   ecrit.push({ img: await shot(doc, 860, 640, 1, "const h=document.querySelectorAll('.zn-prose h2')[1]; window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 60)"), title: `${s.name}, dans le texte`, note: "" });
   ecrit.push({ img: await shot(doc, 860, 640, 1, "document.documentElement.dataset.mode='dark'; const h=document.querySelectorAll('.zn-prose h2')[1]; window.scrollTo(0, h.getBoundingClientRect().top + scrollY - 60)"), title: `${s.name}, en sombre`, note: "" });
-  // Surligneur n'a pas de mise en page de slides.
-  if (s.id !== "surligneur") {
-    const deck = render("slides", "presentation.html");
-    ecrit.push({ img: await shot(`${deck}`, 860, 640, 1, "document.documentElement.dataset.deckView = 'overview'"), title: `${s.name}, présentation`, note: "" });
-  }
+  const deck = render("slides", "presentation.html");
+  ecrit.push({ img: await shot(`${deck}`, 860, 640, 1, "document.documentElement.dataset.deckView = 'overview'"), title: `${s.name}, présentation`, note: "" });
 }
 await sheet("ecrit.jpg", 2000, 4, ecrit);
+/* ---- Schémas : le même, dans tous les styles ---- */
+const schemas: Tile[] = [];
+for (const s of styles) {
+  const file = join(tmp, `${s.id}-schema.html`);
+  for (const dark of [false, true]) {
+    writeFileSync(file, readFileSync(join(ROOT, "demo/ecrit/exemples/schema-architecture.html"), "utf8"));
+    const out = join(tmp, `${s.id}-schema${dark ? "-dark" : ""}.png`);
+    run(join(ROOT, "plugin/skills/diagrams/scripts/render.py"), file, "--style", s.id, "--scale", "1", "-o", out, ...(dark ? ["--dark"] : []));
+    schemas.push({ img: `data:image/png;base64,${readFileSync(out).toString("base64")}`, title: dark ? `${s.name}, en sombre` : s.name, note: dark ? "" : s.id === DEFAULT_STYLE ? "par défaut" : `data-style="${s.id}"` });
+  }
+}
+await sheet("schemas.jpg", 1560, 2, schemas);
 await browser.close();
 process.exit(0);

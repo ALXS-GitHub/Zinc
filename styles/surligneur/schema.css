@@ -1,0 +1,98 @@
+/* Surligneur : des blocs discrets, et un coup de surligneur sur les noms qui comptent. */
+:style {
+  --dg-ink: var(--border-control);
+  --dg-node-bw: 1px;
+  --dg-fill-bw: 1px;
+  --dg-wire: 1.2px;
+  --dg-node-r: 6px;
+  --dg-zone-r: 8px;
+  --dg-zone-bg: var(--surface-muted);
+  --dg-edge: var(--text-soft);
+  --dg-elbow: 6;
+  --dg-title-size: 13px;
+  --dg-title-weight: 800;
+  --dg-title-track: 0;
+  --dg-name-size: 13px;
+  --dg-name-weight: 750;
+  --su-hl: light-dark(color-mix(in srgb, var(--accent) 52%, var(--surface)), color-mix(in srgb, var(--accent) 40%, var(--surface)));
+}
+h1 {
+  width: fit-content;
+  padding: 0 4px;
+  margin-left: 14px;
+  background: linear-gradient(transparent 56%, var(--su-hl) 56%);
+  font-size: 22px;
+  font-weight: 850;
+  letter-spacing: -0.025em;
+  contain: none;
+}
+.group-label,
+.phase,
+.lane-label {
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+.phase {
+  border-bottom: 2.5px solid var(--accent);
+}
+.group.main ~ .group-label:not(.k-gray) {
+  color: var(--text);
+}
+.node.fill:not(.decision, .dashed) {
+  --stroke: var(--dg-ink);
+  --fill: var(--surface);
+}
+.node.fill > div:not(.ico) > b {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0 2px;
+  background: linear-gradient(transparent 46%, color-mix(in oklab, var(--bd) 24%, var(--surface)) 46%);
+}
+.node:is(.k-accent.fill, .hl) > div:not(.ico) > b {
+  background: linear-gradient(transparent 46%, var(--su-hl) 46%);
+}
+.node:is(.k-accent.fill, .hl):not(.decision) {
+  border: 1.6px solid var(--text);
+  box-shadow: none;
+}
+.pill {
+  border: 0;
+  padding: 0 5px;
+  background: var(--su-hl);
+  color: var(--text);
+}
+.badge {
+  background: var(--su-hl);
+  color: var(--text);
+  font-weight: 750;
+}
+.badge.soft {
+  background: var(--surface);
+}
+.stepno {
+  background: var(--su-hl);
+  color: var(--text);
+  font-weight: 800;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.legend i:not(.l) {
+  height: 8px;
+  border: 0;
+  border-radius: 1px;
+  background: color-mix(in oklab, var(--bd, var(--text)) 28%, var(--surface));
+}
+.legend .k-gray i:not(.l) {
+  height: 12px;
+  border: 1px solid var(--dg-ink);
+  border-radius: 3px;
+  background: var(--surface);
+}
+.legend .k-accent i:not(.l) {
+  background: var(--su-hl);
+}
+.legend .dashed i:not(.l) {
+  height: 12px;
+  border: 1px dashed var(--bd);
+  border-radius: 3px;
+}

@@ -1,0 +1,167 @@
+/* Gazette : la figure gravée d'un article. Pas de cases pour les zones, des colonnes entre deux filets ; titres centrés en
+   italique, trait fin. */
+:style {
+  --dg-ink: var(--text);
+  --dg-node-bw: 0.8px;
+  --dg-fill-bw: 0.8px;
+  --dg-wire: 0.9px;
+  --dg-node-r: 0px;
+  --dg-zone-r: 0px;
+  --dg-zone-bg: transparent;
+  --dg-arrow: effilee;
+  --dg-arrow-size: 11;
+  --dg-elbow: 0;
+  --dg-title-size: 16px;
+  --dg-title-weight: 600;
+  --dg-title-track: 0;
+  --dg-name-size: 14.5px;
+  --dg-name-weight: 650;
+  --dg-small-size: 12px;
+  --dg-label-size: 12.5px;
+}
+.page > h1,
+.page > .sub {
+  margin-inline: 0;
+  text-align: center;
+}
+h1 {
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.sub {
+  padding-bottom: 11px;
+  border-bottom: 4px double var(--text);
+  color: var(--text-soft);
+  font-size: 15px;
+  font-style: italic;
+}
+:is(.group, .box) {
+  border: 0;
+  border-top: 3px solid var(--text);
+  border-bottom: 1px solid var(--text);
+  background: none;
+}
+:is(.group, .box).main {
+  border: 0;
+  border-top: 5px double var(--text);
+  border-bottom: 5px double var(--text);
+  background: none;
+}
+:is(.group, .box).ext {
+  border: 0;
+  border-top: 1px dashed var(--text);
+  border-bottom: 1px dashed var(--text);
+}
+.group.lane {
+  border-top: 1px solid var(--border-control);
+  border-bottom: 0;
+}
+.group-label,
+.lane-label,
+.phase {
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text);
+}
+.group-label :is(svg, img) {
+  display: none;
+}
+.lane-label,
+.phase {
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.lane-label {
+  border-left: 0;
+  padding-left: 0;
+}
+.phase {
+  border-bottom: 1px solid var(--text);
+}
+.pill {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg, var(--text-soft));
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 500;
+}
+.node.fill {
+  --stroke: var(--text);
+}
+.node.dashed.fill {
+  --stroke: var(--bd);
+}
+.node.k-accent.fill:not(.decision) {
+  --fill: var(--surface);
+  border: 5px double var(--text);
+  box-shadow: inset 0 -5px 0 var(--accent);
+}
+.node.hl {
+  border-color: var(--text);
+  box-shadow: inset 0 -5px 0 var(--accent);
+}
+.badge {
+  border-radius: 0;
+  background: var(--text);
+  font-size: 11.5px;
+  font-style: italic;
+}
+.badge.soft {
+  background: var(--surface);
+}
+.stepno {
+  width: auto;
+  height: auto;
+  top: -11px;
+  left: 8px;
+  padding: 0 5px;
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 17px;
+  font-style: italic;
+  box-shadow: none;
+}
+.note.plain {
+  font-size: 13px;
+  text-align: center;
+  color: var(--text-soft);
+}
+.note:not(.plain) {
+  border: 0;
+  border-top: 1px solid var(--text);
+  border-bottom: 1px solid var(--text);
+  border-radius: 0;
+  background: var(--surface);
+  font-style: italic;
+}
+.lbl text {
+  fill: var(--text-soft);
+  font-style: italic;
+}
+.legend {
+  justify-content: center;
+  padding: 9px 0 0;
+  border-top: 1px solid var(--text);
+  color: var(--text-soft);
+  font-size: 13px;
+  font-style: italic;
+}
+.legend i:not(.l) {
+  border-color: var(--text);
+  border-radius: 0;
+}
+.legend .dashed i:not(.l) {
+  border-color: var(--bd);
+}
+.legend .k-accent i {
+  background: linear-gradient(var(--surface) 62%, var(--accent) 62%);
+}
+:style.figure .legend {
+  margin: 0 28px;
+  padding: 9px 0 20px;
+}

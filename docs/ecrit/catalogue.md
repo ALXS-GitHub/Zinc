@@ -167,7 +167,7 @@ Une formule se cite comme un tableau : « (1) ».
 
 ## Schéma en cartes
 
-Pour une idée simple dans une page : plusieurs sources vers une seule cible. Pour des zones, des flux nommés et une légende : un schéma S1J (skill `diagrams`).
+Pour une idée simple dans une page : plusieurs sources vers une seule cible. Pour des zones, des flux nommés et une légende : un schéma du skill `diagrams`, au style du document (`--pour`).
 
 ```html
 <div class="zn-flow">
@@ -193,6 +193,8 @@ Séries `--series-1` à `--series-5` dans cet ordre, `--series-context` pour le 
 
 <div class="zn-split"><i style="--v:52;--c:var(--series-1)"></i><i style="--v:38;--c:var(--series-2)"></i></div>   <!-- répartition -->
 ```
+
+Les graphiques suivent le style (contours, hachures, rails, police) : ne pas redéfinir ces formes.
 
 Colonnes, courbes, aires, nuages : en SVG, `class="zn-chart"` (texte en `text-muted`, `.grid` et `.axis` déjà stylés), couleurs par `style="fill:var(--series-1)"` ou `stroke:var(--…)`. Barres de 18 px au plus, `rx="3"` ; traits de 2 px ; la période qui compte en `series-1`, les autres en `series-context`.
 

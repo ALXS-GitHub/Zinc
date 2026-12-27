@@ -4,7 +4,7 @@
  *   bun scripts/build-styles.ts           écrit les fichiers
  *   bun scripts/build-styles.ts --check   échoue s'ils ne sont pas à jour
  *
- * Sources : styles/<id>/style.json (identité, tokens, polices), app.css, ecrit.css.
+ * Sources : styles/<id>/style.json (identité, tokens, polices), app.css, ecrit.css (schema.css va au paquet Écrit).
  * Sorties :
  *   src/styles/<id>.css      @zinc/ui/styles/<id>.css : polices, tokens, composants, miroir shadcn, écrit
  *   src/styles/index.css     @zinc/ui/styles.css : tous les styles d'app, pour en changer en direct
@@ -31,7 +31,7 @@ const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(/i;
 const NAMED = /:\s*(?:white|black|red|blue|green|gray|grey|yellow|orange|purple)\b/i;
 for (const s of styles) {
   for (const n of Object.keys(s.tokens)) if (!known.has(n)) throw new Error(`styles/${s.id} : token inconnu ${n}`);
-  for (const file of ["app.css", "ecrit.css"]) {
+  for (const file of ["app.css", "ecrit.css", "schema.css"]) {
     styleFile(s.id, file)
       .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ""))
       .replace(/url\("data:[^"]*"\)/g, "")
@@ -114,7 +114,7 @@ const cat = [
   "",
   "Zinc est un socle : les mêmes composants, les mêmes comportements, les mêmes rôles de couleur. Un **style** en change l'allure (contours, coins, relief, police, densité) sans toucher au reste. L'accent, le neutre et le mode restent un réglage à part : tout style suit n'importe quel thème, en clair et en sombre.",
   "",
-  `Le style par défaut est **${styles.find((s) => s.id === DEFAULT_STYLE)?.name}**. Images pour choisir : \`styles/apercus/app.jpg\` et \`styles/apercus/ecrit.jpg\`.`,
+  `Le style par défaut est **${styles.find((s) => s.id === DEFAULT_STYLE)?.name}**. Images pour choisir : \`styles/apercus/app.jpg\`, \`styles/apercus/ecrit.jpg\` et \`styles/apercus/schemas.jpg\`.\n\n**Un schéma se fait dans tous les styles**, ceux d'app compris : il prend le style du document, de la page ou de l'app qui le montre. Demandé seul, il est en Panneau (S1J).`,
   "",
 ];
 for (const fam of Object.keys(FAM)) {

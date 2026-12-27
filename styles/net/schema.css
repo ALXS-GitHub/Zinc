@@ -1,0 +1,40 @@
+/* Net : que des filets. Zones blanches et fermées, titre au-dessus d'un trait, aucun aplat gris. */
+:style {
+  --dg-ink: var(--border-control);
+  --dg-node-bw: 1px;
+  --dg-fill-bw: 1px;
+  --dg-wire: 1px;
+  --dg-node-r: 4px;
+  --dg-zone-r: 4px;
+  --dg-zone-bg: var(--surface);
+  --dg-zone-bd: var(--border-strong);
+  --dg-elbow: 0;
+  --dg-edge: var(--text-muted);
+}
+:is(.group, .box):not(.ext) {
+  border-color: var(--border-strong);
+  background: linear-gradient(var(--border), var(--border)) 0 39px / 100% 1px no-repeat, var(--surface);
+}
+.box:not(.ext),
+.group.lane,
+.group.outer {
+  background: var(--surface);
+}
+.group-label {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12px;
+  color: var(--fg, var(--text));
+}
+.box > .group-label {
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--border);
+}
+.node.k-accent.fill {
+  --bg: var(--accent-soft);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.pill,
+.badge {
+  border-radius: 3px;
+}
