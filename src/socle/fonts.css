@@ -1,0 +1,4 @@
+/* Zinc — polices du socle, auto-hébergées (@fontsource-variable). Un style qui a sa propre police l'importe
+   dans sa feuille. Secours Windows dans les piles de tokens.json : Segoe UI, Cascadia Mono, Consolas. */
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource-variable/jetbrains-mono";

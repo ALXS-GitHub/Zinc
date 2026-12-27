@@ -109,7 +109,8 @@ seulement si l'utilisateur les demande :
 | `data-tone="epure"` | les touches d'accent passent au gris (sauf l'étiquette de section) |
 | `data-numbering="simple"` | numéros de titre sans étiquette : « 4. Sauvegarde » |
 | `data-accent="bleu"` (`teal`, `violet`, `vert`, `rose`, `graphite`) | un autre accent ; tout ce qui est jaune le suit |
-| `data-variant="surligneur" data-neutral="chaud"` | thème annexe Surligneur (Figtree, titres surlignés) : **seulement sur demande explicite** |
+| `data-style="autocollant"`, `"trame"` | un style expressif, sur demande (`references/styles.md`, images dans `references/styles-ecrit.jpg`) ; jamais pour un document formel |
+| `data-style="surligneur" data-neutral="chaud"` | style annexe Surligneur (Figtree, titres surlignés) : **seulement sur demande explicite** |
 
 Un document A4 reste **clair** : `render.py` pose `data-mode="light"`.
 

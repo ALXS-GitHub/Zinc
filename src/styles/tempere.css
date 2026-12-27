@@ -1,0 +1,94 @@
+/* Zinc · style « Tempéré » — généré depuis styles/tempere/ par scripts/build-styles.ts. Ne pas modifier à la main.
+   coins plus doux, Plus Jakarta Sans et Outfit, ombres minimales.
+   À importer après zinc.css (et shadcn.css), puis poser data-style="tempere" sur <html> ou sur une zone. */
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/outfit";
+[data-style="tempere"] {
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit Variable", "Outfit", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --type-display-family: var(--font-display);
+  --type-title-family: var(--font-sans);
+  --type-body-family: var(--font-sans);
+  --type-label-family: var(--font-sans);
+  --type-caption-family: var(--font-sans);
+  --type-eyebrow-family: var(--font-sans);
+  --type-code-family: var(--font-mono);
+  --type-doc-title-family: var(--font-display);
+  --type-doc-section-family: var(--font-sans);
+  --type-doc-subsection-family: var(--font-sans);
+  --type-doc-lead-family: var(--font-sans);
+  --type-doc-body-family: var(--font-sans);
+  --type-doc-small-family: var(--font-sans);
+  --type-doc-code-family: var(--font-mono);
+  --type-print-body-family: var(--font-sans);
+  --type-print-section-family: var(--font-sans);
+}
+@layer components {
+  [data-style="tempere"] .zn-sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+  }
+  [data-style="tempere"] .zn-panel {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--bg);
+  }
+  [data-style="tempere"] .zn-nav {
+    border-radius: var(--radius-sm);
+  }
+  [data-style="tempere"] .zn-nav:hover {
+    background: var(--surface-muted);
+  }
+  [data-style="tempere"] .zn-nav:is([aria-current="page"], [aria-current="true"]) {
+    background: var(--accent-soft);
+    box-shadow: none;
+  }
+  [data-style="tempere"] .zn-card {
+    background: var(--surface);
+  }
+  [data-style="tempere"] .zn-card {
+    box-shadow: var(--shadow-sm);
+  }
+  [data-style="tempere"] .zn-card-title {
+    font-family: var(--font-display);
+  }
+  [data-style="tempere"] .zn-btn-secondary {
+    box-shadow: var(--shadow-sm);
+  }
+  [data-style="tempere"] .zn-tabs-list {
+    border-radius: var(--radius-sm);
+  }
+  [data-style="tempere"] .zn-tab {
+    border-radius: calc(var(--radius-sm) - 3px);
+  }
+  [data-style="tempere"] .zn-nav:is([aria-current="page"], [aria-current="true"]) .zn-count {
+    color: var(--text-muted);
+  }
+}
+/* Les mêmes règles pour les composants shadcn (data-slot), sans effet s'il n'y en a pas. */
+@layer zinc-shadcn {
+  [data-style="tempere"] [data-slot="card"] {
+    background: var(--surface);
+  }
+  [data-style="tempere"] [data-slot="card"] {
+    box-shadow: var(--shadow-sm);
+  }
+  [data-style="tempere"] [data-slot="card-title"] {
+    font-family: var(--font-display);
+  }
+  [data-style="tempere"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant][data-size]:not([data-slot="select-trigger"]))[data-variant="outline"] {
+    box-shadow: var(--shadow-sm);
+  }
+  [data-style="tempere"] [data-slot="tabs-list"]:not([data-variant="line"]) {
+    border-radius: var(--radius-sm);
+  }
+  [data-style="tempere"] [data-slot="tabs-list"]:not([data-variant="line"]) [data-slot="tabs-trigger"] {
+    border-radius: calc(var(--radius-sm) - 3px);
+  }
+}

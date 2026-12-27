@@ -73,7 +73,9 @@ Le style est **Zinc · Écrit** à l'échelle d'une salle : on ne le redéfinit 
 - **Sur mesure, mais dans le thème** : `deck-custom` n'utilise que des tokens de Zinc (`var(--surface)`,
   `var(--accent-tint)`…). Une couleur écrite en dur est refusée par le contrôle.
 - **Options**, sur `<html>` : `data-accent="bleu"` (autre accent : `teal`, `bleu`, `violet`, `vert`, `rose`,
-  `graphite`), `data-tone="epure"` (touches d'accent au gris). Pas de thème Surligneur pour les slides.
+  `graphite`), `data-tone="epure"` (touches d'accent au gris). Un autre **style** (`data-style="autocollant"`, `"trame"`), sur demande : si l'utilisateur veut quelque chose de
+  plus marqué sans le nommer, montre-lui `references/styles-ecrit.jpg` et laisse-le choisir (`references/styles.md`).
+  Pas de Surligneur pour les slides.
 - Tout en français, typographie française (espaces fines avant `: ; ! ?`, guillemets « »).
 
 ## 5. Relire

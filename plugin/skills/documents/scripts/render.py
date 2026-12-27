@@ -75,7 +75,7 @@ def static_check(html: str, known: set, themes: list, accents: list) -> list:
     if a and a.group(1) not in accents:
         issues.append(f'data-accent="{a.group(1)}" inconnu (accents : {", ".join(accents)})')
     if 'data-theme="' in root:
-        issues.append('data-theme sur <html> : retiré (le style Zinc n\'a pas de thème nommé ; options : data-tone, data-numbering, data-variant, data-accent)')
+        issues.append('data-theme sur <html> : retiré (le style Zinc n\'a pas de thème nommé ; options : data-style, data-tone, data-numbering, data-accent)')
     body = re.sub(r"<(style|script)\b.*?</\1>", "", html, flags=re.S)
     for t in sorted(set(re.findall(r'data-theme="([^"]*)"', body)) - set(themes)):
         issues.append(f'data-theme="{t}" inconnu sur un bloc (valeurs : {", ".join(themes)})')
@@ -99,8 +99,9 @@ def static_check(html: str, known: set, themes: list, accents: list) -> list:
 
 
 def process(src: Path, args, browser, b: dict, version: str, known: set, themes: list, accents: list) -> int:
-    html = src.read_text(encoding="utf-8")
-    issues = []
+    html = dstools.upgrade_style(src.read_text(encoding="utf-8"))
+    b, issues = dstools.with_style(b, html, ASSETS / "design")
+    known = known | dstools.css_classes(b["ds-components"])
     body = re.sub(r"<(style|script)\b.*?</\1>", "", html, flags=re.S)
     needs_code = bool(re.search(r"data-lang=|zn-code|zn-codetabs|zn-step", body))
     for marker in MARKERS:

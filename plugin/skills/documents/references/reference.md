@@ -9,7 +9,7 @@ sont dans `references/catalogue.md`, le catalogue Zinc · Écrit : dans un docum
 ## Squelette d'un document rédigé
 
 ```html
-<html lang="fr" data-mode="light">               <!-- options : data-tone, data-numbering, data-accent, data-variant -->
+<html lang="fr" data-mode="light">               <!-- options : data-tone, data-numbering, data-accent, data-style -->
 <head>
   <title>Type — Titre</title>
   … blocs ds-fonts, ds-theme, ds-components, doc-layout : vides, remplis par render.py …

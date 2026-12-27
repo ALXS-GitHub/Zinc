@@ -14,6 +14,8 @@ import re
 import sys
 from pathlib import Path
 
+import dstools
+
 SKILL = Path(__file__).resolve().parent.parent
 theme = (SKILL / "assets" / "design" / "theme.css").read_text(encoding="utf-8").strip()
 css = (SKILL / "assets" / "diagram.css").read_text(encoding="utf-8").strip()
@@ -45,9 +47,10 @@ def upgrade(s: str) -> str:
 
 
 for f in files:
-    s = upgrade(f.read_text(encoding="utf-8"))
+    s = dstools.upgrade_style(upgrade(f.read_text(encoding="utf-8")))
+    style = dstools.style_parts(SKILL / "assets" / "design", dstools.style_of(s))[0].strip()   # vide pour Panneau
     s, n0 = re.subn(r'(<style id="diagram-theme">).*?(</style>)',
-                    lambda m: m.group(1) + "\n" + theme + "\n" + m.group(2), s, count=1, flags=re.S)
+                    lambda m: m.group(1) + "\n" + theme + ("\n" + style if style else "") + "\n" + m.group(2), s, count=1, flags=re.S)
     s, n1 = re.subn(r'(<style id="diagram-css">).*?(</style>)',
                     lambda m: m.group(1) + "\n" + css + "\n" + m.group(2), s, count=1, flags=re.S)
     s, n2 = re.subn(r'(<script id="diagram-engine">).*?(</script>)',

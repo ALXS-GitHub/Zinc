@@ -103,8 +103,9 @@ def pdf_fill(pdf: Path, threshold: float = 0.7) -> str:
 
 
 def process(src: Path, args, browser, b: dict, version: str, themes: list, accents: list, known: set) -> int:
-    html = src.read_text(encoding="utf-8")
-    issues = []
+    html = dstools.upgrade_style(src.read_text(encoding="utf-8"))
+    b, issues = dstools.with_style(b, html, ASSETS / "design")
+    known = known | dstools.css_classes(b["ds-components"])
     has_code = "data-lang=" in NO_STYLE.sub("", html)
     for marker in MARKERS:
         content = b[marker]

@@ -28,22 +28,58 @@ def inject(html: str, marker: str, content: str) -> tuple[str, bool]:
     return html, bool(n)
 
 
-FONT_FAMILIES = {"hanken-grotesk": "Hanken Grotesk", "jetbrains-mono": "JetBrains Mono", "figtree": "Figtree"}
+FONT_FAMILIES = {"hanken-grotesk": "Hanken Grotesk", "jetbrains-mono": "JetBrains Mono"}
 
 
-def font_faces(fonts_dir: Path, families: tuple[str, ...] = ("hanken-grotesk", "jetbrains-mono", "figtree")) -> str:
-    """@font-face embarquées (base64) des polices de Zinc présentes dans fonts_dir : Hanken Grotesk (droit et
-    italique), JetBrains Mono, Figtree (thème Surligneur). Une police inutilisée ne coûte que son poids dans le fichier."""
-    out = []
-    for f in sorted(fonts_dir.glob("*.woff2")):
-        key = next((k for k in families if f.name.startswith(k)), None)
-        if not key:
-            continue
-        style = "italic" if "-italic" in f.name else "normal"
-        data = base64.b64encode(f.read_bytes()).decode()
-        out.append(f'@font-face{{font-family:"{FONT_FAMILIES[key]}";font-style:{style};font-weight:100 900;font-display:block;'
-                   f'src:url(data:font/woff2;base64,{data}) format("woff2")}}')
-    return "\n".join(out)
+def _face(f: Path, family: str) -> str:
+    style = "italic" if "-italic" in f.name else "normal"
+    data = base64.b64encode(f.read_bytes()).decode()
+    return (f'@font-face{{font-family:"{family}";font-style:{style};font-weight:100 900;font-display:block;'
+            f'src:url(data:font/woff2;base64,{data}) format("woff2")}}')
+
+
+def font_faces(fonts_dir: Path) -> str:
+    """@font-face embarquées (base64) des polices du socle : Hanken Grotesk (droit et italique), JetBrains Mono.
+    Celles d'un style viennent avec lui (style_parts)."""
+    return "\n".join(_face(f, FONT_FAMILIES[k]) for f in sorted(fonts_dir.glob("*.woff2"))
+                     for k in FONT_FAMILIES if f.name.startswith(k))
+
+
+# ── Styles : <html data-style="autocollant">. Panneau, le style par défaut, n'a pas d'attribut. ──
+
+def style_names(design: Path) -> dict:
+    """Styles disponibles à l'écrit, tirés de design/styles/styles.json : id → nom, résumé, neutre, polices."""
+    return json.loads((design / "styles" / "styles.json").read_text(encoding="utf-8"))
+
+
+def upgrade_style(html: str) -> str:
+    """Un document d'avant Zinc 1.0 disait data-variant="surligneur" : c'est devenu data-style."""
+    return re.sub(r'(<html\b[^>]*?)\bdata-variant="surligneur"', r'\1data-style="surligneur"', html, count=1)
+
+
+def style_of(html: str) -> str:
+    root = re.search(r"<html\b[^>]*>", html)
+    m = re.search(r'\bdata-style="([^"]*)"', root.group(0)) if root else None
+    return m.group(1) if m else "panneau"
+
+
+def style_parts(design: Path, name: str) -> tuple[str, str, list[str]]:
+    """(css, @font-face, problèmes) d'un style : à mettre après les composants. Vide pour Panneau."""
+    known = style_names(design)
+    if name not in known:
+        return "", "", [f'data-style="{name}" inconnu à l\'écrit (styles : {", ".join(known)} ; references/styles.md)']
+    sheet = design / "styles" / f"{name}.css"
+    if not sheet.exists():
+        return "", "", []
+    faces = "\n".join(_face(design / "fonts" / f["file"], f["family"]) for f in known[name]["fonts"])
+    return sheet.read_text(encoding="utf-8"), faces, []
+
+
+def with_style(blocks: dict, html: str, design: Path) -> tuple[dict, list[str]]:
+    """Les blocs communs, complétés par le style du document : lui seul est embarqué, avec ses polices."""
+    css, faces, issues = style_parts(design, style_of(html))
+    return {**blocks, "ds-fonts": blocks["ds-fonts"] + ("\n" + faces if faces else ""),
+            "ds-components": blocks["ds-components"] + ("\n" + css if css else "")}, issues
 
 
 def font_face(path: Path, family: str = "Inter") -> str:
@@ -84,7 +120,7 @@ def accent_names(theme_css: str) -> list[str]:
 
 
 # Options du style Zinc · Écrit (voir catalogue.md) : valeurs reconnues des attributs, pour les contrôles.
-OPTIONS = {"data-tone": {"epure"}, "data-numbering": {"simple"}, "data-variant": {"surligneur"},
+OPTIONS = {"data-tone": {"epure"}, "data-numbering": {"simple"},
            "data-mode": {"light", "dark"}, "data-neutral": {"ardoise", "pur", "chaud"}}
 
 

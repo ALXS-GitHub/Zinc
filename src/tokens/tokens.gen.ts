@@ -315,10 +315,7 @@ export type LayoutTokenName = keyof typeof layout;
 export const fontFamilies = {
   "sans": "\"Hanken Grotesk Variable\", \"Hanken Grotesk\", \"Segoe UI\", ui-sans-serif, system-ui, sans-serif",
   "display": "\"Hanken Grotesk Variable\", \"Hanken Grotesk\", \"Segoe UI\", ui-sans-serif, system-ui, sans-serif",
-  "mono": "\"JetBrains Mono Variable\", \"JetBrains Mono\", \"Cascadia Mono\", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace",
-  "sans-tempere": "\"Plus Jakarta Sans Variable\", \"Plus Jakarta Sans\", \"Segoe UI\", ui-sans-serif, system-ui, sans-serif",
-  "display-tempere": "\"Outfit Variable\", Outfit, \"Segoe UI\", ui-sans-serif, system-ui, sans-serif",
-  "surligneur": "\"Figtree Variable\", Figtree, \"Segoe UI\", ui-sans-serif, system-ui, sans-serif"
+  "mono": "\"JetBrains Mono Variable\", \"JetBrains Mono\", \"Cascadia Mono\", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace"
 } as const;
 export type FontFamilyName = keyof typeof fontFamilies;
 
@@ -437,53 +434,6 @@ export const typeStyles = {
   }
 } as const;
 export type TypeStyleName = keyof typeof typeStyles;
-
-/** Variantes de style et leurs surcharges de tokens. */
-export const variants = {
-  "net": {
-    "name": "Net",
-    "tokens": {
-      "radius-lg": "10px"
-    }
-  },
-  "tempere": {
-    "name": "Tempéré",
-    "tokens": {
-      "radius-xs": "6px",
-      "radius-sm": "8px",
-      "radius-md": "12px",
-      "radius-lg": "14px",
-      "font-sans": "{sans-tempere}",
-      "font-display": "{display-tempere}"
-    }
-  },
-  "silent": {
-    "name": "Silent",
-    "tokens": {
-      "radius-lg": "10px",
-      "control-sm": "24px",
-      "control-md": "28px",
-      "control-lg": "32px",
-      "sidebar-width": "208px",
-      "icon-md": "15px",
-      "type-display-size": "18px",
-      "type-display-line": "24px",
-      "type-body-size": "13px",
-      "type-eyebrow-size": "11.5px",
-      "type-eyebrow-weight": "500",
-      "type-eyebrow-tracking": "0"
-    }
-  },
-  "surligneur": {
-    "name": "Surligneur",
-    "tokens": {
-      "radius-lg": "8px",
-      "font-sans": "{surligneur}",
-      "font-display": "{surligneur}"
-    }
-  }
-} as const;
-export type VariantId = keyof typeof variants;
 
 export type TokenName =
   | ColorTokenName

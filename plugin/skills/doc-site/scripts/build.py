@@ -202,10 +202,12 @@ def icon(name: str) -> str:
 def option_attrs(site) -> str:
     """Options du style (site.json › options) → attributs de <html>."""
     o = site.get("options") or {}
-    attrs = {"data-accent": o.get("accent"), "data-tone": o.get("tone"), "data-variant": o.get("variant"),
+    attrs = {"data-accent": o.get("accent"), "data-tone": o.get("tone"), "data-style": o.get("style"),
              "data-numbering": o.get("numbering"), "data-neutral": o.get("neutral")}
-    if attrs["data-variant"] == "surligneur" and not attrs["data-neutral"]:
-        attrs["data-neutral"] = "chaud"
+    if attrs["data-style"] == "panneau":
+        attrs["data-style"] = None
+    elif attrs["data-style"] and not attrs["data-neutral"]:   # le neutre conseillé par le style (Surligneur : chaud)
+        attrs["data-neutral"] = (dstools.style_names(ASSETS / "design").get(attrs["data-style"]) or {}).get("neutral")
     if attrs["data-accent"] == "jaune":
         attrs["data-accent"] = None
     return "".join(f' {k}="{htmlmod.escape(v)}"' for k, v in attrs.items() if v)
@@ -286,15 +288,19 @@ def main():
     engine = (d / "ecrit.js").read_text(encoding="utf-8") + "\n" + (ASSETS / "site.js").read_text(encoding="utf-8")
     if any("data-lang=" in p["fragment"] for p in pages):
         engine = (d / "highlight.js").read_text(encoding="utf-8") + "\n" + engine
-    fonts = dstools.font_faces(d / "fonts", ("hanken-grotesk", "jetbrains-mono")
-                               + (("figtree",) if (site.get("options") or {}).get("variant") == "surligneur" else ()))
+    opts = site.get("options") or {}
+    if "variant" in opts:   # avant Zinc 1.0
+        opts["style"] = opts.pop("variant")
+    style_css, style_faces, more = dstools.style_parts(d, opts.get("style") or "panneau")
+    issues += more
+    fonts = dstools.font_faces(d / "fonts") + ("\n" + style_faces if style_faces else "")
+    comps += "\n" + style_css
     known_themes = dstools.theme_names(theme_css)
     if "theme" in site:
         issues.append("site.json : le champ « theme » n'existe plus (le style est Zinc · Écrit) — le retirer ; "
-                      "les variantes passent par « options »")
-    opts = site.get("options") or {}
+                      "le style passe par « options »")
     allowed = {"accent": set(dstools.accent_names(theme_css)), "tone": dstools.OPTIONS["data-tone"],
-               "variant": dstools.OPTIONS["data-variant"], "numbering": dstools.OPTIONS["data-numbering"],
+               "style": set(dstools.style_names(d)), "numbering": dstools.OPTIONS["data-numbering"],
                "neutral": dstools.OPTIONS["data-neutral"]}
     for k, v in opts.items():
         if k not in allowed:

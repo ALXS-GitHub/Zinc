@@ -1,0 +1,15 @@
+{
+  "id": "net",
+  "name": "Net",
+  "order": 1,
+  "family": "calme",
+  "supports": [
+    "app"
+  ],
+  "summary": "bordures fines, aucune ombre, pas de panneau.",
+  "for": "un outil très sobre, dense, où tout doit être rangé",
+  "avoid": "une app qu'on veut chaleureuse",
+  "tokens": {
+    "radius-lg": "10px"
+  }
+}

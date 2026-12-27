@@ -113,8 +113,9 @@ l'utilise. Les règles qui comptent le plus pour une page :
   téléphone : `.wide-only` sur le schéma, `.narrow-only` sur les cartes.
 - **Options**, sur `<html>` : `data-tone="epure"` (les touches jaunes passent au gris), `data-numbering="simple"`
   (« 1. » sans étiquette), `data-accent="bleu"` (autre accent : `teal`, `bleu`, `violet`, `vert`, `rose`,
-  `graphite`). Le thème **Surligneur** (`data-variant="surligneur" data-neutral="chaud"`) seulement si
-  l'utilisateur le demande explicitement. Par défaut : rien, c'est Zinc avec le jaune.
+  `graphite`). Un autre **style** (`data-style="autocollant"`, `"trame"`), sur demande : si l'utilisateur veut quelque chose de
+  plus marqué sans le nommer, montre-lui `references/styles-ecrit.jpg` et laisse-le choisir (`references/styles.md`).
+  **Surligneur** (`data-style="surligneur" data-neutral="chaud"`) seulement s'il le demande explicitement. Par défaut : rien, c'est Zinc avec le jaune.
 - Tout en français, typographie française (espaces fines avant `: ; ! ?`, guillemets « »).
 
 ## 5. Relire le PNG

@@ -63,12 +63,18 @@ import {
   ThemeSettings,
   type ThemeSeed,
   Textarea,
+  APP_STYLES,
+  DEFAULT_STYLE,
+  StyleSettings,
+  type StyleId,
   alphaOf,
+  applyStyle,
   applyTheme,
   blend,
   buildTheme,
   contrast,
   themeToCss,
+  useZincStyle,
   useZincTheme,
 } from "@zinc/ui";
 import {
@@ -99,22 +105,14 @@ import {
   ShTextarea,
 } from "./shadcn/ui";
 
-type Variant = "panneau" | "net" | "tempere" | "silent";
-type View = "apercu" | "composants" | "variantes" | "theme" | "shadcn";
+type View = "apercu" | "composants" | "styles" | "theme" | "shadcn";
 
 const VIEWS: { id: View; label: string; icon: ReactNode }[] = [
   { id: "apercu", label: "Aperçu", icon: <FolderKanban /> },
   { id: "composants", label: "Composants", icon: <Component /> },
-  { id: "variantes", label: "Variantes", icon: <Layers /> },
+  { id: "styles", label: "Styles", icon: <Layers /> },
   { id: "theme", label: "Thème", icon: <Palette /> },
   { id: "shadcn", label: "shadcn", icon: <Terminal /> },
-];
-
-const VARIANTS: { id: Variant; label: string }[] = [
-  { id: "panneau", label: "Panneau" },
-  { id: "net", label: "Net" },
-  { id: "tempere", label: "Tempéré" },
-  { id: "silent", label: "Silent" },
 ];
 
 const query = new URLSearchParams(location.search);
@@ -127,21 +125,15 @@ function initialView(): View {
   return VIEWS.some((x) => x.id === v) ? (v as View) : "apercu";
 }
 
-function initialVariant(): Variant {
-  const v = document.documentElement.getAttribute("data-variant");
-  return v === "net" || v === "tempere" || v === "silent" ? v : "panneau";
-}
-
 export function App() {
   const { seed, setSeed } = useZincTheme({ defaults: forcedMode ? { mode: forcedMode } : {} });
   const [view, setView] = useState<View>(initialView);
-  const [variant, setVariant] = useState<Variant>(initialVariant);
+  const { style, setStyle } = useZincStyle();
 
+  // La planche « Styles » les montre tous : elle se regarde depuis Panneau.
   useEffect(() => {
-    const root = document.documentElement;
-    if (variant === "panneau") root.removeAttribute("data-variant");
-    else root.setAttribute("data-variant", variant);
-  }, [variant]);
+    applyStyle(view === "styles" ? { id: DEFAULT_STYLE } : style);
+  }, [view, style]);
 
   return (
     <Shell>
@@ -170,19 +162,7 @@ export function App() {
           Exemples
         </NavItem>
         <SidebarFooter>
-          <SidebarGroupLabel>Style</SidebarGroupLabel>
-          <Select value={variant} onValueChange={(v) => setVariant(v as Variant)}>
-            <SelectTrigger aria-label="Style">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {VARIANTS.map((v) => (
-                <SelectItem key={v.id} value={v.id}>
-                  {v.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <StyleSettings value={style} onChange={setStyle} className="demo-style" />
           <NavItem
             href="#mode"
             icon={seed.mode === "dark" ? <Sun /> : <Moon />}
@@ -198,7 +178,7 @@ export function App() {
       <Panel>
         {view === "apercu" && <Overview />}
         {view === "composants" && <Components />}
-        {view === "variantes" && <Variants seed={seed} />}
+        {view === "styles" && <StylesView seed={seed} />}
         {view === "theme" && <ThemeView seed={seed} setSeed={setSeed} />}
         {view === "shadcn" && <ShadcnView />}
       </Panel>
@@ -462,7 +442,7 @@ function Components() {
   );
 }
 
-/* ---- Variantes et modes côte à côte ------------------------------------ */
+/* ---- Styles et modes côte à côte ------------------------------------ */
 
 /** Zone dont le thème est calculé par le moteur (pour montrer clair et sombre ensemble). */
 function ThemeZone({ seed, children }: { seed: ThemeSeed; children: ReactNode }) {
@@ -477,9 +457,9 @@ function ThemeZone({ seed, children }: { seed: ThemeSeed; children: ReactNode })
   );
 }
 
-function MiniApp({ variant }: { variant: Variant }) {
+function MiniApp({ id, intensity }: { id: StyleId; intensity?: string }) {
   return (
-    <div data-variant={variant === "panneau" ? undefined : variant}>
+    <div data-style={id === DEFAULT_STYLE ? undefined : id} data-intensity={intensity}>
       <Shell framed>
         <Sidebar aria-label="Navigation de l'exemple">
           <SidebarBrand>Héron</SidebarBrand>
@@ -520,22 +500,28 @@ function MiniApp({ variant }: { variant: Variant }) {
   );
 }
 
-function Variants({ seed }: { seed: ThemeSeed }) {
+function StylesView({ seed }: { seed: ThemeSeed }) {
+  const all = APP_STYLES.flatMap((s) => [
+    { key: s.id, id: s.id, name: s.name, summary: s.summary, intensity: undefined as string | undefined },
+    ...s.intensities.map((i) => ({ key: `${s.id}-${i.id}`, id: s.id, name: `${s.name}, ${i.name.toLowerCase()}`, summary: i.summary, intensity: i.id as string | undefined })),
+  ]);
   return (
     <>
-      <PageHeader title="Variantes" />
+      <PageHeader title="Styles" />
       <p className="zn-card-desc">
-        Même thème de couleur, seule la couche Style change. Chaque ligne est calculée par le moteur pour son mode.
+        Mêmes composants, même thème de couleur : seul <code>data-style</code> change. Chaque ligne est calculée par le moteur pour son mode.
       </p>
       {(["light", "dark"] as const).map((mode) => (
         <section key={mode} className="demo-section">
           <h2 className="zn-section-title">{mode === "light" ? "Clair" : "Sombre"}</h2>
           <ThemeZone seed={{ ...seed, mode }}>
             <div className="demo-trio" style={{ padding: "var(--space-3)" }}>
-              {VARIANTS.map((v) => (
-                <div key={v.id}>
-                  <p className="demo-caption">{v.label}</p>
-                  <MiniApp variant={v.id} />
+              {all.map((s) => (
+                <div key={s.key}>
+                  <p className="demo-caption">
+                    <b>{s.name}</b> : {s.summary}
+                  </p>
+                  <MiniApp id={s.id} intensity={s.intensity} />
                 </div>
               ))}
             </div>

@@ -11,7 +11,8 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: [
-      { find: /^@zinc\/ui\/(zinc|tokens|fonts)\.css$/, replacement: fileURLToPath(new URL("../src/styles/$1.css", import.meta.url)) },
+      { find: /^@zinc\/ui\/(zinc|tokens|fonts)\.css$/, replacement: fileURLToPath(new URL("../src/socle/$1.css", import.meta.url)) },
+      { find: /^@zinc\/ui\/styles\.css$/, replacement: fileURLToPath(new URL("../src/styles/index.css", import.meta.url)) },
       { find: /^@zinc\/ui\/shadcn\.css$/, replacement: fileURLToPath(new URL("../src/tailwind/shadcn.css", import.meta.url)) },
       { find: /^@zinc\/ui$/, replacement: fileURLToPath(new URL("../src/index.ts", import.meta.url)) },
     ],

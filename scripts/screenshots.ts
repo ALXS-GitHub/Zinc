@@ -1,5 +1,5 @@
 /**
- * Test visuel : captures de la démo dans les deux modes et les trois styles,
+ * Test visuel : captures de la démo dans les deux modes et tous les styles,
  * plus des états interactifs (menu et liste ouverts, focus clavier), avec le
  * Chrome ou l'Edge installé (puppeteer-core, aucun navigateur téléchargé).
  *
@@ -12,8 +12,11 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import puppeteer, { type Page } from "puppeteer-core";
 import { preview } from "vite";
+import { APP_STYLES } from "../src/theme/style";
 
 const out = join(import.meta.dir, "../.showcase/shots");
+/** `bun run shots apercu-trame` : seulement les captures dont le nom contient l'un des mots donnés. */
+const only = process.argv.slice(2);
 const executablePath =
   process.env.CHROME ??
   [
@@ -87,18 +90,86 @@ async function checkShadcnMetrics(page: Page): Promise<string[]> {
   }, SHADCN_METRICS);
 }
 
+/**
+ * Contraste réel de chaque texte affiché, sur le fond qu'il a derrière lui (aplats et transparences composés ; un
+ * dégradé ou une image ne se mesure pas, on garde l'aplat en dessous). Seuil 4,5:1. C'est le filet des styles, qui
+ * recombinent les tokens autrement que Panneau.
+ */
+async function checkContrast(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const cv = document.createElement("canvas").getContext("2d", { willReadFrequently: true }) as CanvasRenderingContext2D;
+    const rgba = (c: string): number[] => {
+      cv.clearRect(0, 0, 1, 1);
+      cv.fillStyle = "#000";
+      cv.fillStyle = c;
+      cv.fillRect(0, 0, 1, 1);
+      const d = cv.getImageData(0, 0, 1, 1).data;
+      return [d[0] as number, d[1] as number, d[2] as number, (d[3] as number) / 255];
+    };
+    const lum = (c: number[]) => {
+      const f = (x: number) => ((x /= 255) <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * f(c[0] as number) + 0.7152 * f(c[1] as number) + 0.0722 * f(c[2] as number);
+    };
+    const over = (top: number[], under: number[]) => [0, 1, 2].map((i) => (top[i] as number) * (top[3] as number) + (under[i] as number) * (1 - (top[3] as number)));
+    const ground = (el: Element | null): number[] => {
+      if (!el) return [255, 255, 255];
+      const bg = rgba(getComputedStyle(el).backgroundColor);
+      // Trame : l'aplat du bouton est posé par ::before, sous le texte.
+      const before = getComputedStyle(el, "::before");
+      const plate = el.matches("button, a.zn-btn") && before.content !== "none" && before.position === "absolute" && before.zIndex === "-1" ? rgba(before.backgroundColor) : null;
+      if (plate && (plate[3] as number) > 0.99) return plate;
+      return (bg[3] as number) > 0.99 ? bg : over(bg, ground(el.parentElement));
+    };
+    const out = new Set<string>();
+    for (const el of document.querySelectorAll<HTMLElement>("body *")) {
+      if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim())) continue;
+      if (el.closest("[disabled], [data-disabled], script, style") || !el.getClientRects().length) continue;
+      const g = ground(el);
+      const c = rgba(getComputedStyle(el).color);
+      const [a, b] = [lum(over(c, g)), lum(g)];
+      const r = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      if (r < 4.5) out.add(`contraste ${r.toFixed(2)} : « ${el.textContent?.trim().slice(0, 24)} » (${el.className || el.tagName})`);
+    }
+    return [...out];
+  });
+}
+
+/** Tous les styles d'app et leurs intensités : [nom du fichier, paramètres d'URL]. */
+const STYLE_QUERIES: [string, string][] = APP_STYLES.flatMap((s) => [
+  [s.id, `style=${s.id}`] as [string, string],
+  ...s.intensities.map((i) => [`${s.id}-${i.id}`, `style=${s.id}&intensite=${i.id}`] as [string, string]),
+]);
+
 const shots: Shot[] = [];
 for (const mode of ["light", "dark"]) {
-  for (const variant of ["panneau", "net", "tempere", "silent"]) {
-    shots.push({ name: `apercu-${variant}-${mode}`, query: `view=apercu&mode=${mode}&variant=${variant}`, height: 860 });
+  for (const [style, query] of STYLE_QUERIES) {
+    shots.push({ name: `apercu-${style}-${mode}`, query: `view=apercu&mode=${mode}&${query}`, height: 860, check: checkContrast });
   }
-  for (const view of ["composants", "variantes", "theme"]) {
+  for (const [style, query] of STYLE_QUERIES.filter(([id]) => /autocollant|trame/.test(id))) {
+    shots.push({ name: `composants-${style}-${mode}`, query: `view=composants&mode=${mode}&${query}`, height: 1560, check: checkContrast });
+    shots.push({
+      name: `menu-${style}-${mode}`,
+      query: `view=composants&mode=${mode}&${query}`,
+      height: 1560,
+      check: checkContrast,
+      step: async (p) => {
+        for (const b of await p.$$("button")) {
+          if ((await b.evaluate((e) => e.textContent))?.trim() === "Options") {
+            await b.focus();
+            await p.keyboard.press("Enter");
+          }
+        }
+        await p.waitForSelector('[role="menu"]');
+      },
+    });
+  }
+  for (const view of ["composants", "styles", "theme"]) {
     shots.push({ name: `${view}-${mode}`, query: `view=${view}&mode=${mode}` });
   }
-  for (const variant of ["panneau", "net", "tempere", "silent"]) {
+  for (const [style, query] of STYLE_QUERIES) {
     shots.push({
-      name: `shadcn-${variant}-${mode}`,
-      query: `view=shadcn&mode=${mode}&variant=${variant}`,
+      name: `shadcn-${style}-${mode}`,
+      query: `view=shadcn&mode=${mode}&${query}`,
       height: 1100,
       check: checkShadcnMetrics,
     });
@@ -153,11 +224,11 @@ for (const mode of ["light", "dark"]) {
 
 const server = await preview({ configFile: join(import.meta.dir, "../demo/vite.config.ts"), preview: { port: 4174, strictPort: false } });
 const base = server.resolvedUrls?.local[0] ?? "http://localhost:4174/";
-const browser = await puppeteer.launch({ executablePath, headless: true, args: ["--hide-scrollbars"] });
+const browser = await puppeteer.launch({ executablePath, headless: true, args: ["--hide-scrollbars", ...(process.platform === "linux" ? ["--no-sandbox"] : [])] });
 mkdirSync(out, { recursive: true });
 
 let failed = 0;
-for (const s of shots) {
+for (const s of shots.filter((x) => !only.length || only.some((o) => x.name.includes(o)))) {
   const context = await browser.createBrowserContext();
   const page = await context.newPage();
   const errors: string[] = [];

@@ -1,0 +1,43 @@
+/* Tempéré : la coquille de Net, coins plus doux, titres en Outfit, ombres minimales. */
+.zn-sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+.zn-panel {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--bg);
+}
+.zn-nav {
+  border-radius: var(--radius-sm);
+}
+.zn-nav:hover {
+  background: var(--surface-muted);
+}
+.zn-nav:is([aria-current="page"], [aria-current="true"]) {
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+.zn-card {
+  background: var(--surface);
+}
+.zn-card {
+  box-shadow: var(--shadow-sm);
+}
+.zn-card-title {
+  font-family: var(--font-display);
+}
+.zn-btn-secondary {
+  box-shadow: var(--shadow-sm);
+}
+.zn-tabs-list {
+  border-radius: var(--radius-sm);
+}
+.zn-tab {
+  border-radius: calc(var(--radius-sm) - 3px);
+}
+.zn-nav:is([aria-current="page"], [aria-current="true"]) .zn-count {
+  color: var(--text-muted);
+}

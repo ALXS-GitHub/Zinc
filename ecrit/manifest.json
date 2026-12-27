@@ -1,15 +1,21 @@
 {
   "name": "Zinc · Écrit",
-  "version": "0.4.0",
+  "version": "1.0.0",
   "about": "Paquet des documents autonomes, généré par scripts/build-ecrit.ts. Les skills le copient tel quel.",
   "files": {
-    "theme.css": "cb79c2756373b0cf",
-    "zinc.css": "ee3b4170c4bb66ac",
-    "catalogue.md": "1741200ef4fc07e8",
-    "guide.md": "c466777099f20186",
+    "theme.css": "ccee6deb23f3689e",
+    "zinc.css": "1d74489aa2de322c",
+    "catalogue.md": "4345b46bcb46e325",
+    "guide.md": "26fb101ec10826c7",
+    "styles/autocollant.css": "cdfd412d4abda8e6",
+    "styles/trame.css": "93f01e3cf3f2d2d9",
+    "styles/surligneur.css": "97d74fe677846952",
+    "styles/styles.json": "49782d084956fbaf",
+    "styles.md": "0208b331fa610ca2",
     "fonts/hanken-grotesk-latin-wght-normal.woff2": "e9201eddf1d41d0b",
     "fonts/hanken-grotesk-latin-wght-italic.woff2": "bb432642d7e97d11",
     "fonts/jetbrains-mono-latin-wght-normal.woff2": "18be452724bfdc23",
+    "fonts/bricolage-grotesque-latin-wght-normal.woff2": "4fe7c14e28d575bf",
     "fonts/figtree-latin-wght-normal.woff2": "4ba7d3d096695818"
   }
 }

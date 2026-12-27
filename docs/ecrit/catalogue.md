@@ -12,10 +12,9 @@ Sur `<html>` ou sur n'importe quel bloc :
 | --- | --- |
 | `data-tone="epure"` | les touches d'accent passent au gris (sauf l'étiquette de section) |
 | `data-numbering="simple"` | numéros de titre sans étiquette : « 4. » |
-| `data-variant="surligneur"` | thème annexe Surligneur (avec `data-neutral="chaud"` sur `<html>`) — sur demande explicite |
 | `data-theme="dark"` / `"light"` | un bloc dans l'autre mode (écran seulement) |
 
-Sur `<html>` seulement : `data-mode="dark|light"` (forcer le mode), `data-accent="teal|bleu|violet|vert|rose|graphite"` (autre accent), `data-neutral="pur|chaud"` (autre neutre).
+Sur `<html>` seulement : `data-style="autocollant|trame|surligneur"` (un autre style que Panneau, sur demande : voir `styles.md` ; Surligneur va avec `data-neutral="chaud"`), `data-mode="dark|light"` (forcer le mode), `data-accent="teal|bleu|violet|vert|rose|graphite"` (autre accent), `data-neutral="pur|chaud"` (autre neutre).
 
 ## En-tête
 

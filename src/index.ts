@@ -72,4 +72,5 @@ export {
   type ThemeSettingsLabels,
   type ThemeSettingsProps,
 } from "./components/ThemeSettings";
+export { StyleSettings, useZincStyle, type StyleSettingsProps } from "./components/StyleSettings";
 export * from "./theme";

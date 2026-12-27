@@ -51,7 +51,7 @@ ma-doc/
 |---|---|---|
 | `accent` | `teal`, `bleu`, `violet`, `vert`, `rose`, `graphite` | l'utilisateur veut une autre couleur ; tout ce qui est « à l'accent » suit |
 | `tone` | `epure` | repères à l'accent passés au gris, sur demande |
-| `variant` | `surligneur` | thème annexe Surligneur (Figtree, neutre chaud) : **seulement sur demande explicite** |
+| `style` | `autocollant`, `trame`, `surligneur` | un autre style que Panneau, sur demande (`references/styles.md`) ; Surligneur pose aussi le neutre chaud |
 | `neutral` | `pur`, `chaud` | température des gris, rarement |
 
 Le champ `theme` des anciennes docs n'existe plus : `build.py` le signale.

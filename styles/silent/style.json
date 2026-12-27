@@ -1,0 +1,26 @@
+{
+  "id": "silent",
+  "name": "Silent",
+  "order": 3,
+  "family": "calme",
+  "supports": [
+    "app"
+  ],
+  "summary": "Panneau sans traits : aplats au lieu de contours, tout un peu plus petit.",
+  "for": "une app de lecture ou d'écriture, qui doit se faire oublier",
+  "avoid": "une app qui doit tenir 3:1 sur le contour des champs",
+  "tokens": {
+    "radius-lg": "10px",
+    "control-sm": "24px",
+    "control-md": "28px",
+    "control-lg": "32px",
+    "sidebar-width": "208px",
+    "icon-md": "15px",
+    "type-display-size": "18px",
+    "type-display-line": "24px",
+    "type-body-size": "13px",
+    "type-eyebrow-size": "11.5px",
+    "type-eyebrow-weight": "500",
+    "type-eyebrow-tracking": "0"
+  }
+}

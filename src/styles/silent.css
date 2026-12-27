@@ -1,0 +1,157 @@
+/* Zinc · style « Silent » — généré depuis styles/silent/ par scripts/build-styles.ts. Ne pas modifier à la main.
+   Panneau sans traits : aplats au lieu de contours, tout un peu plus petit.
+   À importer après zinc.css (et shadcn.css), puis poser data-style="silent" sur <html> ou sur une zone. */
+
+[data-style="silent"] {
+  --radius-lg: 10px;
+  --control-sm: 24px;
+  --control-md: 28px;
+  --control-lg: 32px;
+  --sidebar-width: 208px;
+  --icon-md: 15px;
+  --type-display-size: 18px;
+  --type-display-line: 24px;
+  --type-body-size: 13px;
+  --type-eyebrow-size: 11.5px;
+  --type-eyebrow-weight: 500;
+  --type-eyebrow-tracking: 0;
+}
+[data-style="silent"],
+[data-style="silent"] :is([data-theme], .dark) {
+  --zn-silent-fill: color-mix(in srgb, var(--text) 4.5%, transparent);
+  --zn-silent-fill-strong: color-mix(in srgb, var(--text) 7%, transparent);
+  --zn-silent-hairline: color-mix(in srgb, var(--text) 9%, transparent);
+}
+@layer components {
+  [data-style="silent"] :is(.zn-nav, .zn-menu-item, .zn-search, .zn-btn, .zn-select-trigger) svg {
+    stroke-width: 1.6;
+  }
+  [data-style="silent"] .zn-shell.is-framed {
+    border-color: var(--zn-silent-hairline);
+  }
+  [data-style="silent"] .zn-panel {
+    border-color: transparent;
+    box-shadow: 0 0 0 0.5px var(--zn-silent-hairline), var(--shadow-sm);
+  }
+  [data-style="silent"] .zn-eyebrow {
+    text-transform: none;
+  }
+  [data-style="silent"] .zn-nav {
+    border-radius: var(--radius-sm);
+  }
+  [data-style="silent"] .zn-nav:hover {
+    background: var(--zn-silent-fill);
+  }
+  [data-style="silent"] .zn-nav:is([aria-current="page"], [aria-current="true"]) {
+    background: var(--zn-silent-fill-strong);
+    box-shadow: none;
+    font-weight: var(--type-title-weight);
+  }
+  [data-style="silent"] .zn-search {
+    border-color: transparent;
+    background: var(--zn-silent-fill);
+  }
+  [data-style="silent"] .zn-search:focus-within {
+    background: var(--surface);
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  [data-style="silent"] .zn-kbd {
+    border-color: transparent;
+    background: var(--zn-silent-fill);
+  }
+  [data-style="silent"] .zn-btn-secondary {
+    border-color: transparent;
+    background: var(--zn-silent-fill-strong);
+  }
+  [data-style="silent"] .zn-btn-secondary:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--text) 10%, transparent);
+  }
+  [data-style="silent"] .zn-tabs-list {
+    padding: 0;
+    background: transparent;
+  }
+  [data-style="silent"] .zn-tab {
+    height: calc(var(--control-md) - 2px);
+    border-radius: var(--radius-sm);
+  }
+  [data-style="silent"] .zn-tab:hover {
+    background: var(--zn-silent-fill);
+  }
+  [data-style="silent"] .zn-tab:is([data-state="active"], [data-state="on"], [aria-selected="true"]) {
+    background: var(--zn-silent-fill-strong);
+    box-shadow: none;
+  }
+  [data-style="silent"] .zn-card {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--text) 3%, transparent);
+  }
+  [data-style="silent"] .zn-card.is-clickable:hover {
+    border-color: transparent;
+    background: var(--zn-silent-fill-strong);
+  }
+  [data-style="silent"] .zn-chip {
+    border-color: transparent;
+    background: transparent;
+    padding: 0;
+    color: var(--text-muted);
+  }
+  [data-style="silent"] .zn-tag {
+    background: var(--zn-silent-fill);
+  }
+  [data-style="silent"] .zn-input {
+    border-color: color-mix(in srgb, var(--border-control) 45%, var(--surface));
+  }
+  [data-style="silent"] .zn-input:is(:focus, :focus-visible, [data-state="open"], .is-focus) {
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  [data-style="silent"] .zn-menu {
+    border-color: transparent;
+    box-shadow: 0 0 0 0.5px var(--zn-silent-hairline), var(--shadow-pop);
+  }
+}
+/* Les mêmes règles pour les composants shadcn (data-slot), sans effet s'il n'y en a pas. */
+@layer zinc-shadcn {
+  [data-style="silent"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant][data-size]:not([data-slot="select-trigger"]))[data-variant="outline"] {
+    border-color: transparent;
+    background: var(--zn-silent-fill-strong);
+  }
+  [data-style="silent"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant][data-size]:not([data-slot="select-trigger"]))[data-variant="outline"]:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--text) 10%, transparent);
+  }
+  [data-style="silent"] [data-slot="tabs-list"]:not([data-variant="line"]) {
+    padding: 0;
+    background: transparent;
+  }
+  [data-style="silent"] [data-slot="tabs-list"]:not([data-variant="line"]) [data-slot="tabs-trigger"] {
+    height: calc(var(--control-md) - 2px);
+    border-radius: var(--radius-sm);
+  }
+  [data-style="silent"] [data-slot="tabs-list"]:not([data-variant="line"]) [data-slot="tabs-trigger"]:hover {
+    background: var(--zn-silent-fill);
+  }
+  [data-style="silent"] [data-slot="tabs-list"]:not([data-variant="line"]) [data-slot="tabs-trigger"]:is([data-state="active"], [data-state="on"], [aria-selected="true"]) {
+    background: var(--zn-silent-fill-strong);
+    box-shadow: none;
+  }
+  [data-style="silent"] [data-slot="card"] {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--text) 3%, transparent);
+  }
+  [data-style="silent"] [data-slot="badge"] {
+    background: var(--zn-silent-fill);
+  }
+  [data-style="silent"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="input-group"]) {
+    border-color: color-mix(in srgb, var(--border-control) 45%, var(--surface));
+  }
+  [data-style="silent"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="input-group"]):is(:focus, :focus-visible, [data-state="open"], .is-focus),
+  [data-style="silent"] [data-slot="input-group"]:focus-within {
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+  [data-style="silent"] :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="context-menu-content"], [data-slot="context-menu-sub-content"], [data-slot="menubar-content"], [data-slot="select-content"], [data-slot="popover-content"], [data-slot="hover-card-content"], [data-slot="command"]) {
+    border-color: transparent;
+    box-shadow: 0 0 0 0.5px var(--zn-silent-hairline), var(--shadow-pop);
+  }
+}

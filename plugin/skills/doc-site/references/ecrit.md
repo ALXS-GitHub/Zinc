@@ -1,4 +1,4 @@
-<!-- Zinc · Écrit 0.4.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin -->
+<!-- Zinc · Écrit 1.0.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin -->
 
 # Écrit — l'annexe de Zinc pour ce qui s'écrit
 
@@ -26,7 +26,11 @@ Tous partagent le même thème et les mêmes composants ; ce qui change, c'est l
 | **Zinc** | par défaut | Hanken Grotesk · JetBrains Mono | numéros de section en étiquettes d'accent en mono, petits titres en capitales espacées, cadres à 8 px ; en-têtes de tableau, légendes et numéros à l'accent |
 | **Zinc épuré** (`data-tone="epure"`) | sur demande | idem | les mêmes formes ; numéros, légendes, en-têtes de tableau, puces et guillemet passent au gris. Seule l'étiquette de section garde l'accent |
 | **Numéro simple** (`data-numbering="simple"`) | option | idem | « 4. Sauvegarde » : numéro à l'accent suivi d'un point, sans étiquette |
-| **Surligneur** (`data-variant="surligneur"`, `data-neutral="chaud"`) | sur demande explicite | Figtree · JetBrains Mono | l'accent comme un surligneur : titres surlignés à mi-hauteur, total de tableau surligné, encadrés sans icône |
+| **Surligneur** (`data-style="surligneur"`, `data-neutral="chaud"`) | sur demande explicite | Figtree · JetBrains Mono | l'accent comme un surligneur : titres surlignés à mi-hauteur, total de tableau surligné, encadrés sans icône |
+| **Autocollant** (`data-style="autocollant"`) | sur demande | Hanken Grotesk · JetBrains Mono | étiquettes encre à tranche d'accent, encadrés et tableaux à contour encre, intercalaires de nuit |
+| **Trame** (`data-style="trame"`) | sur demande | Bricolage Grotesque · JetBrains Mono | la case de BD : contours encre, numéros en médaillon, bandes tramées sur les couvertures |
+
+**Le style ne se devine pas.** Par défaut, un écrit est en Panneau (le Zinc de ce guide), et tout ce qui est formel le reste : lettre, dossier, document envoyé à un client ou à une administration. Autocollant et Trame se prennent quand l'utilisateur les nomme, ou quand il demande quelque chose de plus marqué : lui montrer alors `styles/apercus/ecrit.jpg` et le laisser choisir. Dans les deux, l'effet va aux repères ; le texte reste posé sur du blanc.
 
 **L'accent se change** (`<html data-accent="bleu">`, ou n'importe quelle couleur par le moteur de thème) : tout ce qui est « à l'accent » suit, y compris la **note** (fond, filet, titre et icône), les étiquettes de titre, les en-têtes de tableau, les légendes, les puces et les chiffres clés. Le jaune reste l'accent par défaut.
 

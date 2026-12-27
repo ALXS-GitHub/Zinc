@@ -1,0 +1,57 @@
+/* Net : pas de panneau surélevé, bordures fines, aucune ombre, onglets rectangulaires collés. */
+.zn-sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+.zn-panel {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--bg);
+}
+.zn-nav {
+  border-radius: var(--radius-sm);
+}
+.zn-nav:hover {
+  background: var(--surface-muted);
+}
+.zn-nav:is([aria-current="page"], [aria-current="true"]) {
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+.zn-card {
+  background: var(--surface);
+}
+.zn-tabs-list {
+  padding: 0;
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+.zn-tab {
+  border-radius: 0;
+  height: calc(var(--control-md) - 2px);
+  border-right: 1px solid var(--border-strong);
+}
+.zn-tab:last-child {
+  border-right: 0;
+}
+.zn-tab:hover {
+  background: var(--surface-muted);
+}
+.zn-tab:is([data-state="active"], [data-state="on"], [aria-selected="true"]) {
+  background: var(--accent-soft);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.zn-tab:focus-visible {
+  outline-offset: -2px;
+}
+.zn-nav:is([aria-current="page"], [aria-current="true"]) .zn-count {
+  color: var(--text-muted);
+}
+.zn-tab:is([data-state="active"], [data-state="on"], [aria-selected="true"]) .zn-count {
+  color: var(--text-muted);
+}

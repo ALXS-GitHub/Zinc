@@ -1,0 +1,32 @@
+{
+  "id": "tempere",
+  "name": "Tempéré",
+  "order": 2,
+  "family": "calme",
+  "supports": [
+    "app"
+  ],
+  "summary": "coins plus doux, Plus Jakarta Sans et Outfit, ombres minimales.",
+  "for": "une app plus douce, plus personnelle",
+  "avoid": "un écran très dense",
+  "fonts": [
+    {
+      "id": "jakarta",
+      "package": "@fontsource-variable/plus-jakarta-sans",
+      "family": "Plus Jakarta Sans"
+    },
+    {
+      "id": "outfit",
+      "package": "@fontsource-variable/outfit",
+      "family": "Outfit"
+    }
+  ],
+  "tokens": {
+    "radius-xs": "6px",
+    "radius-sm": "8px",
+    "radius-md": "12px",
+    "radius-lg": "14px",
+    "font-sans": "{jakarta}",
+    "font-display": "{outfit}"
+  }
+}

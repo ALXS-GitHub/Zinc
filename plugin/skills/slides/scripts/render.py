@@ -77,8 +77,8 @@ def static_check(html: str, themes: list, accents: list, known: set) -> list:
         for v in sorted(set(re.findall(r"\b" + attr + r'="([^"]*)"', root + "".join(tags)))):
             if v not in allowed:
                 issues.append(f'{attr}="{v}" inconnu (valeurs : {", ".join(sorted(allowed))})')
-    if re.search(r'\bdata-variant="surligneur"', body):
-        issues.append("le thème Surligneur n'a pas de mise en page de slides : garder Zinc (ou Zinc épuré)")
+    if dstools.style_of(html) == "surligneur":
+        issues.append("le style Surligneur n'a pas de mise en page de slides : garder Panneau, ou un style expressif")
     unknown = set()
     for cls in re.findall(r'\bclass="([^"]*)"', body):
         unknown.update(c for c in cls.split() if c not in known)
@@ -98,8 +98,9 @@ def static_check(html: str, themes: list, accents: list, known: set) -> list:
 
 
 def process(src: Path, args, browser, b: dict, version: str, themes: list, accents: list, known: set) -> int:
-    html = src.read_text(encoding="utf-8")
-    issues = []
+    html = dstools.upgrade_style(src.read_text(encoding="utf-8"))
+    b, issues = dstools.with_style(b, html, ASSETS / "design")
+    known = known | dstools.css_classes(b["ds-components"])
     has_code = "data-lang=" in NO_STYLE.sub("", html)
     for marker in MARKERS:
         content = b[marker]

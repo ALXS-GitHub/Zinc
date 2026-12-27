@@ -1,0 +1,374 @@
+/* Trame : la BD imprimée. Un contour encre, une couleur posée à côté du trait comme une impression mal calée, et des
+   points de trame. Le trait suit --text : en sombre, il devient blanc et le reste ne change pas. */
+:style {
+  --tr-trait: 2.5px solid var(--text);
+  --tr-decalage: 5px;
+  --tr-point: color-mix(in oklab, var(--accent) 84%, var(--on-accent));
+  --tr-points: radial-gradient(var(--tr-point) 30%, transparent 33%) 0 0 / 7px 7px;
+  --tr-voile: color-mix(in oklab, var(--accent) 20%, var(--surface));
+}
+
+/* Coquille : une page blanche, deux cases, et la trame qui monte du bas de la nav. */
+.zn-shell {
+  gap: var(--shell-gap);
+  padding: var(--shell-gap);
+  box-sizing: border-box;
+  background: var(--surface);
+  grid-template-columns: calc(var(--sidebar-width) - var(--shell-gap)) minmax(0, 1fr);
+}
+.zn-shell.is-framed {
+  border: 3px solid var(--text);
+  border-radius: var(--radius-xs);
+}
+.zn-sidebar {
+  position: relative;
+  z-index: 0;
+  padding: var(--space-4) var(--space-3);
+  gap: 5px;
+  border: var(--tr-trait);
+  border-radius: var(--radius-lg);
+}
+/* Les points grossissent vers le bas, au-dessus du pied de nav. Ils occupent la place qui reste et se réduisent quand
+   la fenêtre est basse : jamais sous un texte. */
+.zn-sidebar > * {
+  flex: none;
+}
+.zn-sidebar::after {
+  content: "";
+  order: 1;
+  flex: 0 1 121px;
+  min-height: 0;
+  margin: auto calc(var(--space-3) * -1) -2px;
+  background: var(--accent);
+  -webkit-mask: linear-gradient(transparent, black 34px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='121'%3E%3Ccircle cx='0' cy='6' r='0.70'/%3E%3Ccircle cx='12' cy='6' r='0.70'/%3E%3Ccircle cx='24' cy='6' r='0.70'/%3E%3Ccircle cx='6' cy='17' r='1.22'/%3E%3Ccircle cx='18' cy='17' r='1.22'/%3E%3Ccircle cx='0' cy='28' r='1.74'/%3E%3Ccircle cx='12' cy='28' r='1.74'/%3E%3Ccircle cx='24' cy='28' r='1.74'/%3E%3Ccircle cx='6' cy='39' r='2.26'/%3E%3Ccircle cx='18' cy='39' r='2.26'/%3E%3Ccircle cx='0' cy='50' r='2.78'/%3E%3Ccircle cx='12' cy='50' r='2.78'/%3E%3Ccircle cx='24' cy='50' r='2.78'/%3E%3Ccircle cx='6' cy='61' r='3.30'/%3E%3Ccircle cx='18' cy='61' r='3.30'/%3E%3Ccircle cx='0' cy='72' r='3.82'/%3E%3Ccircle cx='12' cy='72' r='3.82'/%3E%3Ccircle cx='24' cy='72' r='3.82'/%3E%3Ccircle cx='6' cy='83' r='4.34'/%3E%3Ccircle cx='18' cy='83' r='4.34'/%3E%3Ccircle cx='0' cy='94' r='4.86'/%3E%3Ccircle cx='12' cy='94' r='4.86'/%3E%3Ccircle cx='24' cy='94' r='4.86'/%3E%3Ccircle cx='6' cy='105' r='5.38'/%3E%3Ccircle cx='18' cy='105' r='5.38'/%3E%3Ccircle cx='0' cy='116' r='5.90'/%3E%3Ccircle cx='12' cy='116' r='5.90'/%3E%3Ccircle cx='24' cy='116' r='5.90'/%3E%3C/svg%3E") 0 100% / 24px 121px repeat-x;
+  mask: linear-gradient(transparent, black 34px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='121'%3E%3Ccircle cx='0' cy='6' r='0.70'/%3E%3Ccircle cx='12' cy='6' r='0.70'/%3E%3Ccircle cx='24' cy='6' r='0.70'/%3E%3Ccircle cx='6' cy='17' r='1.22'/%3E%3Ccircle cx='18' cy='17' r='1.22'/%3E%3Ccircle cx='0' cy='28' r='1.74'/%3E%3Ccircle cx='12' cy='28' r='1.74'/%3E%3Ccircle cx='24' cy='28' r='1.74'/%3E%3Ccircle cx='6' cy='39' r='2.26'/%3E%3Ccircle cx='18' cy='39' r='2.26'/%3E%3Ccircle cx='0' cy='50' r='2.78'/%3E%3Ccircle cx='12' cy='50' r='2.78'/%3E%3Ccircle cx='24' cy='50' r='2.78'/%3E%3Ccircle cx='6' cy='61' r='3.30'/%3E%3Ccircle cx='18' cy='61' r='3.30'/%3E%3Ccircle cx='0' cy='72' r='3.82'/%3E%3Ccircle cx='12' cy='72' r='3.82'/%3E%3Ccircle cx='24' cy='72' r='3.82'/%3E%3Ccircle cx='6' cy='83' r='4.34'/%3E%3Ccircle cx='18' cy='83' r='4.34'/%3E%3Ccircle cx='0' cy='94' r='4.86'/%3E%3Ccircle cx='12' cy='94' r='4.86'/%3E%3Ccircle cx='24' cy='94' r='4.86'/%3E%3Ccircle cx='6' cy='105' r='5.38'/%3E%3Ccircle cx='18' cy='105' r='5.38'/%3E%3Ccircle cx='0' cy='116' r='5.90'/%3E%3Ccircle cx='12' cy='116' r='5.90'/%3E%3Ccircle cx='24' cy='116' r='5.90'/%3E%3C/svg%3E") 0 100% / 24px 121px repeat-x;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.zn-sidebar:not(:has(.zn-sidebar-foot))::after {
+  margin-bottom: calc(var(--space-4) * -1);
+}
+.zn-sidebar-foot {
+  order: 2;
+  margin: 0 calc(var(--space-3) * -1) calc(var(--space-4) * -1);
+  padding: var(--space-3) var(--space-3) var(--space-4);
+  border-top: var(--tr-trait);
+  background: var(--surface);
+}
+.zn-brand {
+  align-self: flex-start;
+  margin-bottom: var(--space-1);
+  padding: 3px 12px 4px 9px;
+  border: var(--tr-trait);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.zn-brand-mark {
+  background: var(--text);
+  color: var(--surface);
+  border-radius: var(--radius-full);
+}
+.zn-eyebrow {
+  text-transform: none;
+  color: var(--text-muted);
+}
+.zn-nav {
+  flex: none;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+}
+.zn-nav:hover {
+  background: var(--tr-voile);
+}
+.zn-nav:is([aria-current="page"], [aria-current="true"]) {
+  background: var(--text);
+  color: var(--surface);
+  box-shadow: none;
+  font-weight: 750;
+}
+.zn-nav:is([aria-current="page"], [aria-current="true"]) svg {
+  color: light-dark(var(--accent), var(--surface));
+}
+.zn-nav:is([aria-current="page"], [aria-current="true"]) .zn-count {
+  color: inherit;
+}
+.zn-panel {
+  margin: 0;
+  border: var(--tr-trait);
+  box-shadow: none;
+}
+.zn-page-title {
+  position: relative;
+  z-index: 0;
+  padding-right: 6px;
+}
+.zn-page-title::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -6px 4px 5px;
+  height: 0.44em;
+  background: var(--tr-points), var(--accent);
+}
+
+@sombre {
+  .zn-page-title::after {
+    inset: auto -6px 0 5px;
+    height: 0.2em;
+  }
+}
+
+/* Boutons : le contour est vide, la couleur est à côté ; elle se recale au survol. */
+.zn-btn {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: none;
+}
+.zn-btn::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: var(--tr-trait);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.zn-btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: inherit;
+  background: var(--border);
+  transform: translate(var(--tr-decalage), var(--tr-decalage));
+  transition: transform 0.12s;
+}
+.zn-btn-sm::before {
+  transform: translate(3px, 3px);
+}
+.zn-btn:hover:not(:disabled) {
+  background: none;
+}
+.zn-btn:hover:not(:disabled)::before {
+  transform: none;
+}
+.zn-btn-primary {
+  color: var(--on-accent);
+}
+.zn-btn-primary::before {
+  background: var(--accent);
+}
+.zn-btn-danger {
+  color: var(--on-danger);
+}
+.zn-btn-danger::before {
+  background: var(--danger);
+}
+.zn-btn-secondary {
+  color: var(--text);
+}
+.zn-btn-ghost {
+  color: var(--text);
+}
+.zn-btn-ghost::before,
+.zn-btn-ghost::after {
+  content: none;
+}
+.zn-btn-ghost:hover:not(:disabled) {
+  background: var(--tr-voile);
+}
+
+/* Champs */
+.zn-search,
+.zn-input {
+  border: var(--tr-trait);
+}
+.zn-search {
+  border-radius: var(--radius-sm);
+}
+.zn-search:focus-within {
+  border-color: var(--text);
+  box-shadow: 5px 5px 0 0 var(--accent);
+}
+.zn-input:is(:focus, :focus-visible, [data-state="open"], .is-focus) {
+  border-color: var(--text);
+  box-shadow: 5px 5px 0 0 var(--accent);
+}
+.zn-input:is([aria-invalid="true"], .is-invalid) {
+  border-color: var(--danger);
+}
+.zn-kbd {
+  border: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+/* Onglets : des intercalaires posés sur un trait. */
+.zn-tabs-list {
+  align-self: flex-start;
+  padding: 0;
+  gap: 0;
+  border-radius: 0;
+  border-bottom: var(--tr-trait);
+  background: none;
+}
+.zn-tab {
+  height: var(--control-md);
+  border: var(--tr-trait);
+  border-color: transparent;
+  border-bottom: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  color: var(--text);
+}
+.zn-tab:hover {
+  background: var(--tr-voile);
+}
+.zn-tab:is([data-state="active"], [data-state="on"], [aria-selected="true"], [data-active]) {
+  border-color: var(--text);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+  font-weight: 800;
+}
+.zn-tab .zn-count {
+  color: inherit;
+}
+
+/* Cartes et repères */
+.zn-card {
+  border: var(--tr-trait);
+  background: var(--surface);
+}
+.zn-card.is-clickable:hover {
+  border-color: var(--text);
+  background: radial-gradient(color-mix(in oklab, var(--accent) 42%, var(--surface)) 26%, transparent 29%) 0 0 / 9px 9px, var(--surface);
+  box-shadow: 5px 5px 0 0 var(--accent);
+}
+.zn-chip {
+  padding: 0 10px 0 8px;
+  border: 2px solid var(--text);
+  font-weight: 700;
+}
+.zn-chip::before {
+  width: 9px;
+  height: 9px;
+}
+.zn-chip-open {
+  background: var(--info-tint);
+}
+.zn-chip-progress {
+  background: radial-gradient(var(--warning-line) 32%, transparent 36%) 0 0 / 6px 6px, var(--warning-tint);
+}
+.zn-chip-done {
+  background: var(--success-tint);
+}
+.zn-chip-blocked {
+  background: var(--danger-tint);
+}
+.zn-tag {
+  padding: 0 7px;
+  border: 1.5px solid var(--text);
+  background: none;
+  color: var(--text);
+  font-weight: 600;
+  box-sizing: border-box;
+}
+.zn-card-meta {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+/* Interrupteur et case */
+.zn-switch {
+  border: var(--tr-trait);
+  background: var(--surface);
+}
+.zn-switch-thumb {
+  width: calc(var(--switch-height) - 10px);
+  height: calc(var(--switch-height) - 10px);
+  background: var(--text);
+}
+.zn-switch[data-state="checked"] {
+  border-color: var(--text);
+}
+.zn-switch[data-state="checked"] {
+  background: var(--accent);
+}
+.zn-switch[data-state="checked"] .zn-switch-thumb {
+  background: var(--on-accent);
+}
+.zn-checkbox {
+  border: var(--tr-trait);
+}
+.zn-checkbox:is([data-state="checked"], [data-state="indeterminate"]) {
+  border-color: var(--text);
+}
+
+/* Ce qui flotte */
+.zn-menu {
+  padding: 6px;
+  border: var(--tr-trait);
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 0 var(--accent);
+}
+.zn-menu-item {
+  font-weight: 600;
+}
+.zn-menu-item[data-highlighted] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.zn-menu-item[data-highlighted] svg {
+  color: inherit;
+}
+.zn-menu-item[data-highlighted] .zn-menu-shortcut {
+  color: inherit;
+}
+.zn-menu-item.is-danger[data-highlighted] {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+.zn-menu-shortcut {
+  font-family: var(--font-sans);
+}
+.zn-menu-label {
+  text-transform: none;
+}
+.zn-menu-separator {
+  height: 2px;
+  background: var(--text);
+}
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"] {
+  border: var(--tr-trait);
+  border-radius: 14px;
+  box-shadow: 7px 7px 0 0 var(--accent);
+}
+
+/* Texte : encadrés, code, badges */
+.zn-callout {
+  border: 2px solid var(--text);
+  border-radius: 14px;
+}
+.zn-callout-title {
+  font-weight: 800;
+}
+.zn-badge {
+  border: 1.5px solid var(--text);
+  border-radius: var(--radius-full);
+  color: var(--text);
+  font-weight: 700;
+}
+.zn-code {
+  border: 2px solid var(--text);
+}
+.zn-code-bar {
+  border-bottom: 2px solid var(--text);
+  background: none;
+  color: var(--text);
+}

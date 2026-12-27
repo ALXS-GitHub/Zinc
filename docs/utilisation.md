@@ -30,12 +30,13 @@ Une seule feuille d'entrée, dans cet ordre :
 ```css
 /* src/index.css */
 @import "tailwindcss";            /* si l'app utilise Tailwind */
-@import "@zinc/ui/zinc.css";      /* polices, tokens, base, composants, variantes */
+@import "@zinc/ui/zinc.css";      /* le socle : polices, tokens, base, composants, en Panneau */
 @import "@zinc/ui/shadcn.css";    /* si l'app a des composants shadcn/ui */
+@import "@zinc/ui/styles/autocollant.css"; /* si l'app prend un autre style que Panneau */
 @import "./profil.css";           /* le profil de l'app (facultatif, voir plus bas) */
 ```
 
-- `zinc.css` regroupe `fonts.css`, `tokens.css` (généré depuis `tokens.json`), la base, les composants `zn-` et les variantes. Les composants sont dans la couche `components` : un utilitaire Tailwind passé en `className` reste prioritaire.
+- `zinc.css` regroupe `fonts.css`, `tokens.css` (généré depuis `tokens.json`), la base et les composants `zn-`. Les composants sont dans la couche `components` : un utilitaire Tailwind passé en `className` reste prioritaire.
 - Sans Tailwind, importer seulement `zinc.css`. Pour charger les polices autrement, importer `tokens.css` à la place et fournir les polices soi-même.
 
 ## Thème : le réglage de l'utilisateur
@@ -108,15 +109,27 @@ Le comportement et l'accessibilité viennent de Radix ; le style vient uniquemen
 - Les tokens Zinc existent aussi sous leur nom en Tailwind : `bg-surface`, `bg-surface-subtle`, `text-text-muted`, `border-border-control`, `text-accent-text`, `h-control-md`, `w-sidebar`, `max-w-content`…
 - La variante `dark:` suit `.dark` et `[data-theme="dark"]`.
 
-## Variantes de style
+## Styles
 
 ```html
-<html data-variant="net">          <!-- toute l'app -->
-<section data-variant="tempere">   <!-- une zone -->
-<div data-variant="silent">        <!-- idem -->
+<html data-style="autocollant" data-intensity="doux">   <!-- toute l'app -->
+<section data-style="net">                              <!-- une zone -->
 ```
 
-Les coins et les polices suivent partout (composants Zinc et shadcn) ; les changements de coquille, de nav, d'onglets et de cartes s'appliquent aux composants Zinc.
+Sans attribut, c'est Panneau. Le catalogue est dans `docs/styles.md`. Un style vaut pour les composants Zinc **et** pour les composants shadcn (la couche est générée à partir des mêmes règles).
+
+`zinc.css` ne contient que le socle, en Panneau. Chaque autre style est une feuille à importer après, qui amène ses polices : `@zinc/ui/styles/autocollant.css`. `@zinc/ui/styles.css` les charge tous.
+
+Laisser l'utilisateur choisir (importer alors `styles.css`) :
+
+```tsx
+import { StyleSettings, initStyle } from "@zinc/ui";
+
+initStyle({ defaults: { style: "autocollant", intensity: "doux" } });   // au démarrage : le choix enregistré, sinon celui-ci
+<StyleSettings />                                                        // dans les réglages
+```
+
+`styleBootScript()`, dans un `<script>` en tête de page, applique le style avant le premier affichage.
 
 ## Le profil d'une app
 
@@ -127,7 +140,7 @@ Par défaut, une app applique Zinc tel quel. Son profil, quand il existe, est un
 :root {
   --font-display: "<Police display>", var(--font-sans);   /* titre de page et nom de l'app */
 }
-/* data-variant="net", "tempere" ou "silent" sur <html>, si besoin */
+/* data-style="…" sur <html>, si besoin */
 /* styles de l'élément signature, construits avec les tokens existants */
 ```
 
@@ -145,8 +158,19 @@ Tout se passe dans le dépôt `zinc`, puis `/design-sync` met la vitrine à jour
 | --- | --- | --- |
 | une valeur (espacement, coin, couleur par défaut, police) | `tokens.json` | `bun run tokens` |
 | un préréglage d'accent ou un neutre | `src/theme/engine.ts` (`ACCENT_PRESETS`, `NEUTRALS`) | `bun test` (contrastes) |
-| une variante | `tokens.json` › `variants` et `src/styles/variants.css` | `bun run shots` |
-| un composant | `src/components/*.tsx` et `src/styles/components.css` | `bun run shots` |
+| un style, ou un nouveau | `styles/<id>/` (contrat : `styles/README.md`) | `bun run generer`, `bun run shots <id>`, `bun run apercus` |
+| un composant | `src/components/*.tsx` et `src/socle/components.css` | `bun run shots` |
 | le guide | `docs/` | — |
 
 `bun run build` vérifie tout : tokens générés à jour, typecheck, tests de contraste, build de la démo, export de la vitrine. `bun run demo` lance la démo ; `bun run shots` en prend les captures (test visuel, `.showcase/shots/`).
+
+## Passer de Zinc 0.x à 1.0
+
+| Avant | Maintenant |
+| --- | --- |
+| `data-variant="net"` (`tempere`, `silent`) | `data-style="net"` (`tempere`, `silent`), **et** `@import "@zinc/ui/styles/net.css"` après `zinc.css` et `shadcn.css` |
+| écrit : `data-variant="surligneur"` ; doc-site : `"variant": "surligneur"` | `data-style="surligneur"` ; `"style": "surligneur"` (les scripts des skills convertissent seuls) |
+| `tokens.json` › `variants` | `styles/<id>/style.json` › `tokens` |
+| import direct d'un fichier de `src/styles/` | les entrées du paquet : `@zinc/ui/zinc.css`, `tokens.css`, `fonts.css`, `styles.css`, `styles/<id>.css`, `shadcn.css` |
+
+Rien ne change pour les composants React, le moteur de thème et les noms de tokens. `data-variant` n'est plus lu par Zinc : il entrait en conflit avec l'attribut du même nom que pose shadcn.

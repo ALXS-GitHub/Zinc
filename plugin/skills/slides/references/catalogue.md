@@ -1,4 +1,4 @@
-<!-- Zinc · Écrit 0.4.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin -->
+<!-- Zinc · Écrit 1.0.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin -->
 
 # Catalogue des classes — Zinc · Écrit
 
@@ -14,10 +14,9 @@ Sur `<html>` ou sur n'importe quel bloc :
 | --- | --- |
 | `data-tone="epure"` | les touches d'accent passent au gris (sauf l'étiquette de section) |
 | `data-numbering="simple"` | numéros de titre sans étiquette : « 4. » |
-| `data-variant="surligneur"` | thème annexe Surligneur (avec `data-neutral="chaud"` sur `<html>`) — sur demande explicite |
 | `data-theme="dark"` / `"light"` | un bloc dans l'autre mode (écran seulement) |
 
-Sur `<html>` seulement : `data-mode="dark|light"` (forcer le mode), `data-accent="teal|bleu|violet|vert|rose|graphite"` (autre accent), `data-neutral="pur|chaud"` (autre neutre).
+Sur `<html>` seulement : `data-style="autocollant|trame|surligneur"` (un autre style que Panneau, sur demande : voir `styles.md` ; Surligneur va avec `data-neutral="chaud"`), `data-mode="dark|light"` (forcer le mode), `data-accent="teal|bleu|violet|vert|rose|graphite"` (autre accent), `data-neutral="pur|chaud"` (autre neutre).
 
 ## En-tête
 

@@ -159,7 +159,8 @@ def bundle(html: str):
     assets = {"icons": icons, "logos": logos, "logoDark": sorted(k for k in logos if dark_logo(k))}
     fonts = SKILL / "assets" / "design" / "fonts"   # copie générée par bun run plugin (polices de Zinc)
     if fonts.is_dir():
-        assets["fontFaces"] = dstools.font_faces(fonts, ("hanken-grotesk", "jetbrains-mono"))
+        faces = dstools.style_parts(SKILL / "assets" / "design", dstools.style_of(html))[1]
+        assets["fontFaces"] = dstools.font_faces(fonts) + faces
     block = ('<script id="diagram-assets">window.DIAGRAM_ASSETS='
              + json.dumps(assets, ensure_ascii=False).replace("</", "<\\/") + "</script>\n")
     html = re.sub(r'<script id="diagram-assets">.*?</script>\s*', "", html, flags=re.S)
@@ -181,6 +182,7 @@ def static_check(html: str) -> list:
         issues.append("<html data-theme=\"classique\"> : thème retiré, supprimer l'attribut (ou lancer scripts/sync.py)")
     if attr("data-schema") not in (None, "s1j", "sj"):
         issues.append(f'data-schema="{attr("data-schema")}" inconnu : rien (S1J, par défaut) ou "sj"')
+    issues += dstools.style_parts(SKILL / "assets" / "design", dstools.style_of(html))[2]
     accents = dstools.accent_names(theme)
     if attr("data-accent") not in (None, *accents):
         issues.append(f'data-accent="{attr("data-accent")}" inconnu (accents : {", ".join(accents)})')

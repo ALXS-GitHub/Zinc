@@ -1,0 +1,55 @@
+{
+  "id": "trame",
+  "name": "Trame",
+  "order": 11,
+  "family": "expressif",
+  "supports": [
+    "app",
+    "ecrit"
+  ],
+  "summary": "la BD imprimée : contour encre, trame de points, couleur qui déborde du trait.",
+  "for": "un projet créatif, un support de cours ou d'atelier, une app légère",
+  "avoid": "un document formel, un écran plein de petits contrôles",
+  "fonts": [
+    {
+      "id": "bricolage",
+      "package": "@fontsource-variable/bricolage-grotesque",
+      "family": "Bricolage Grotesque",
+      "files": [
+        "bricolage-grotesque-latin-wght-normal.woff2"
+      ]
+    }
+  ],
+  "tokens": {
+    "radius-xs": "5px",
+    "radius-sm": "9px",
+    "radius-md": "10px",
+    "radius-lg": "6px",
+    "control-sm": "32px",
+    "control-md": "38px",
+    "control-lg": "42px",
+    "chip-height": "26px",
+    "tag-height": "22px",
+    "checkbox-size": "20px",
+    "switch-width": "44px",
+    "switch-height": "24px",
+    "sidebar-width": "238px",
+    "shell-gap": "12px",
+    "font-sans": "{bricolage}",
+    "font-display": "{bricolage}",
+    "type-display-size": "36px",
+    "type-display-line": "42px",
+    "type-display-weight": "800",
+    "type-display-tracking": "-0.025em",
+    "type-title-size": "17px",
+    "type-title-weight": "750",
+    "type-body-size": "14px",
+    "type-body-weight": "450",
+    "type-label-size": "14px",
+    "type-label-weight": "650",
+    "type-caption-size": "12.5px",
+    "type-eyebrow-size": "13.5px",
+    "type-eyebrow-weight": "700",
+    "type-eyebrow-tracking": "0"
+  }
+}

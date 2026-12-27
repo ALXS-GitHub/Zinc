@@ -1,0 +1,7 @@
+/* Zinc — le socle : polices, tokens, base, composants, en style Panneau. À importer une fois, avant les styles
+   de l'app (et après `tailwindcss` si l'app utilise Tailwind), puis `@zinc/ui/shadcn.css`, puis la feuille d'un
+   autre style si l'app en change (`@zinc/ui/styles/<id>.css`). */
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";

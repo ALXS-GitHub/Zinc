@@ -82,9 +82,11 @@
           <button type="button" data-v="simple">Simple</button>
         </div>
       </div>
-      <div class="opt-group"><span class="opt-label">Thème</span>
-        <div class="switch" data-opt="variant">
-          <button type="button" data-v="" aria-pressed="true">Zinc</button>
+      <div class="opt-group"><span class="opt-label">Style</span>
+        <div class="switch" data-opt="style">
+          <button type="button" data-v="" aria-pressed="true">Panneau</button>
+          <button type="button" data-v="autocollant">Autocollant</button>
+          <button type="button" data-v="trame">Trame</button>
           <button type="button" data-v="surligneur">Surligneur</button>
         </div>
       </div>
@@ -420,7 +422,7 @@ export HERON_ATTACHMENTS_MAX_MB=25</code></pre></div>
         <li><a href="../exemples/presentation.html">Présentation</a><p>Deck 16:9 avec intercalaires sombres et mode présentation.</p></li>
         <li><a href="../exemples/schema-architecture.html">Schéma d’architecture</a><p>S1J : zones, liens libellés, légende.</p></li>
         <li><a href="../exemples/schema-process.html">Schéma de process</a><p>Le parcours d’une note, avec décision et erreurs.</p></li>
-        <li><a href="../app/">Interfaces d’app</a><p>Composants React, variantes Panneau, Net, Tempéré, Silent, moteur de thème.</p></li>
+        <li><a href="../app/">Interfaces d’app</a><p>Composants React, six styles, moteur de thème.</p></li>
       </ul>
     </section>
 
@@ -431,7 +433,7 @@ export HERON_ATTACHMENTS_MAX_MB=25</code></pre></div>
 <script id="page-script">
 (() => {
   const html = document.documentElement;
-  const ATTR = { accent: "data-accent", neutral: "data-neutral", tone: "data-tone", numbering: "data-numbering", variant: "data-variant" };
+  const ATTR = { accent: "data-accent", neutral: "data-neutral", tone: "data-tone", numbering: "data-numbering", style: "data-style" };
   const groups = [...document.querySelectorAll(".opts [data-opt]")];
   const params = new URLSearchParams(location.search);
   function set(opt, v, push) {
@@ -439,13 +441,13 @@ export HERON_ATTACHMENTS_MAX_MB=25</code></pre></div>
     if (v) html.setAttribute(a, v); else html.removeAttribute(a);
     const g = groups.find(x => x.dataset.opt === opt);
     if (g) g.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
-    if (opt === "variant") {   // le thème Surligneur va avec le neutre chaud
+    if (opt === "style") {   // le style Surligneur va avec le neutre chaud
       if (v === "surligneur" && !html.getAttribute("data-neutral")) set("neutral", "chaud", false);
     }
     if (push) {
       const q = new URLSearchParams(location.search);
       if (v) q.set(opt, v); else q.delete(opt);
-      if (opt === "variant" && v === "surligneur" && !q.get("neutral")) q.set("neutral", "chaud");
+      if (opt === "style" && v === "surligneur" && !q.get("neutral")) q.set("neutral", "chaud");
       const s = q.toString();
       history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
     }

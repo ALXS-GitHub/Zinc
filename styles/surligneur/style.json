@@ -1,0 +1,28 @@
+{
+  "id": "surligneur",
+  "name": "Surligneur",
+  "order": 20,
+  "family": "annexe",
+  "supports": [
+    "ecrit"
+  ],
+  "summary": "l'accent passe en coup de surligneur, en Figtree, sur neutre chaud.",
+  "for": "une note, une fiche de révision, un document qu'on veut plus manuel",
+  "avoid": "tout, sauf demande explicite",
+  "neutral": "chaud",
+  "fonts": [
+    {
+      "id": "figtree",
+      "package": "@fontsource-variable/figtree",
+      "family": "Figtree",
+      "files": [
+        "figtree-latin-wght-normal.woff2"
+      ]
+    }
+  ],
+  "tokens": {
+    "radius-lg": "8px",
+    "font-sans": "{figtree}",
+    "font-display": "{figtree}"
+  }
+}

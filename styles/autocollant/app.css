@@ -1,0 +1,475 @@
+/* Autocollant : la recette du curseur. Une forme encre, un liseré blanc épais, une tranche d'accent décalée, un second
+   liseré, une ombre douce. En sombre, le liseré fait tout le travail et l'accent marque ce qui est choisi. */
+:style {
+  --st-texte-doux: var(--text-muted);
+  --st-texte-faible: var(--text-faint);
+  --st-lien: var(--accent-text);
+  --st-encre: light-dark(var(--text), var(--surface-sunken));
+  --st-sur-encre: light-dark(var(--surface), var(--text));
+  --st-lisere: light-dark(var(--surface), var(--text));
+  --st-fond: light-dark(oklab(from var(--border-strong) 0.805 calc(a * 3.4) calc(b * 3.4)), var(--surface-sunken));
+  --st-pose: light-dark(var(--surface-muted), var(--surface-sunken));
+  --st-ombre: light-dark(color-mix(in srgb, var(--text) 26%, transparent), transparent);
+  --st-actif: var(--st-encre);
+  --st-sur-actif: var(--st-sur-encre);
+  --st-icone-active: var(--accent);
+  --st-relief: 0 0 0 3px var(--st-lisere), 7px 7px 0 0 var(--accent), 7px 7px 0 3px var(--st-lisere), 0 12px 12px 1px var(--st-ombre);
+  --st-relief-sm: 0 0 0 2px var(--st-lisere), 5px 5px 0 0 var(--accent), 5px 5px 0 2px var(--st-lisere), 0 8px 8px 0 var(--st-ombre);
+  --st-plat: 0 0 0 3px var(--st-lisere), 0 4px 9px 2px var(--st-ombre);
+  --st-plat-sm: 0 0 0 2px var(--st-lisere), 0 2px 5px 1px var(--st-ombre);
+}
+@sombre {
+  :style {
+    --st-actif: var(--accent);
+    --st-sur-actif: var(--on-accent);
+    --st-icone-active: var(--on-accent);
+    --st-relief: 0 0 0 3px var(--surface-sunken), 0 0 0 5.5px var(--st-lisere);
+    --st-relief-sm: 0 0 0 2px var(--surface-sunken), 0 0 0 4px var(--st-lisere);
+    --st-plat: 0 0 0 2.5px var(--st-lisere);
+    --st-plat-sm: 0 0 0 2px var(--st-lisere);
+  }
+}
+
+/* Coquille : une planche gris soutenu, sans panneau. Sur ce fond, les textes discrets montent d'un cran. */
+.zn-shell {
+  background: var(--st-fond);
+  --text-muted: light-dark(var(--text-soft), var(--st-texte-doux));
+  --text-faint: light-dark(var(--text-soft), var(--st-texte-faible));
+  --accent-text: light-dark(var(--text), var(--st-lien));
+}
+.zn-card,
+.zn-menu,
+.zn-search,
+.zn-input,
+.zn-btn-secondary {
+  --text-muted: var(--st-texte-doux);
+  --text-faint: var(--st-texte-faible);
+  --accent-text: var(--st-lien);
+}
+.zn-shell.is-framed {
+  border: 0;
+}
+.zn-sidebar {
+  padding: var(--space-5);
+  gap: 6px;
+}
+.zn-brand {
+  align-self: flex-start;
+  margin: 0 0 var(--space-2);
+  padding: 5px 13px 5px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--st-plat);
+  transform: rotate(-3deg);
+  font-weight: 800;
+}
+.zn-brand-mark {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+.zn-eyebrow {
+  text-transform: none;
+}
+.zn-nav {
+  padding: 0 var(--space-3);
+  flex: none;
+}
+.zn-nav:hover {
+  background: color-mix(in srgb, var(--st-lisere) 26%, transparent);
+}
+.zn-nav:is([aria-current="page"], [aria-current="true"]) {
+  margin: 4px 5px 12px 0;
+  background: var(--st-actif);
+  color: var(--st-sur-actif);
+  box-shadow: var(--st-relief);
+  font-weight: 750;
+}
+.zn-nav:is([aria-current="page"], [aria-current="true"]) svg {
+  color: var(--st-icone-active);
+}
+.zn-nav:is([aria-current="page"], [aria-current="true"]) .zn-count {
+  padding: 0 7px;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 800;
+}
+.zn-panel {
+  margin-left: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+@sombre {
+  .zn-shell {
+    background: radial-gradient(var(--surface-muted) 1.5px, transparent 1.9px) 0 0 / 12px 12px var(--st-fond);
+  }
+  .zn-panel {
+    background: var(--surface);
+    box-shadow: inset 0 0 0 2.5px var(--st-lisere);
+  }
+  .zn-nav:is([aria-current="page"], [aria-current="true"]) {
+    margin: 5px;
+    width: calc(100% - 10px);
+  }
+  .zn-nav:is([aria-current="page"], [aria-current="true"]) .zn-count {
+    padding: 0;
+  }
+}
+
+/* Boutons */
+.zn-btn {
+  border: 0;
+  transition: transform 0.12s, box-shadow 0.12s, background-color 0.12s;
+}
+.zn-btn-primary {
+  background: var(--st-actif);
+  color: var(--st-sur-actif);
+  box-shadow: var(--st-relief);
+  margin-right: 7px;
+}
+.zn-btn-primary svg {
+  color: var(--st-icone-active);
+}
+.zn-btn-primary:hover:not(:disabled) {
+  background: light-dark(var(--text-soft), var(--accent-hover));
+}
+.zn-btn-primary:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: var(--st-plat);
+}
+.zn-btn-primary.zn-btn-sm {
+  box-shadow: var(--st-relief-sm);
+}
+.zn-btn-primary:disabled {
+  box-shadow: none;
+}
+.zn-btn-secondary {
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--st-lisere), 4px 4px 0 3px light-dark(var(--border-control), transparent);
+}
+.zn-btn-secondary:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+.zn-btn-secondary:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 3px var(--st-lisere);
+}
+.zn-btn-ghost:hover:not(:disabled) {
+  background: var(--st-encre);
+  color: var(--st-sur-encre);
+}
+.zn-btn-danger {
+  box-shadow: var(--st-plat);
+}
+@sombre {
+  .zn-btn-primary {
+    margin: 0 6px;
+  }
+  .zn-btn-secondary,
+  .zn-btn-danger {
+    box-shadow: inset 0 0 0 2.5px var(--st-lisere);
+  }
+  .zn-btn-secondary:active:not(:disabled) {
+    box-shadow: inset 0 0 0 2.5px var(--st-lisere);
+  }
+}
+
+/* Champs */
+.zn-search {
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--st-plat);
+}
+.zn-search:focus-within {
+  box-shadow: 0 0 0 2.5px var(--focus-ring), 7px 7px 0 2.5px var(--accent);
+}
+.zn-input {
+  border: 0;
+  box-shadow: 0 0 0 2px var(--border-control);
+}
+.zn-input:is(:focus, :focus-visible, [data-state="open"], .is-focus) {
+  box-shadow: 0 0 0 2.5px var(--text), 6px 6px 0 2.5px var(--accent);
+}
+.zn-input:is([aria-invalid="true"], .is-invalid) {
+  box-shadow: 0 0 0 2.5px var(--danger);
+}
+@sombre {
+  .zn-search {
+    box-shadow: inset 0 0 0 2px var(--border-control);
+  }
+}
+/* Une erreur est rouge : sur la planche grise, elle prend son étiquette. */
+.zn-field-error {
+  align-self: flex-start;
+  margin-top: 3px;
+  padding: 1px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  font-weight: 600;
+}
+.zn-kbd {
+  padding: 1px 7px;
+  border: 0;
+  background: var(--st-encre);
+  color: var(--st-sur-encre);
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+@sombre {
+  .zn-kbd {
+    background: var(--surface-muted);
+  }
+}
+
+/* Onglets */
+.zn-tabs-list {
+  align-self: flex-start;
+  padding: 4px;
+  background: var(--st-encre);
+  box-shadow: var(--st-plat);
+}
+.zn-tab {
+  color: var(--st-sur-encre);
+}
+.zn-tab .zn-count {
+  color: inherit;
+}
+.zn-tab:hover {
+  background: light-dark(var(--text-soft), var(--surface-muted));
+  color: var(--st-sur-encre);
+}
+.zn-tab:is([data-state="active"], [data-state="on"], [aria-selected="true"], [data-active]) {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+  font-weight: 750;
+}
+
+/* Cartes et repères */
+.zn-card {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--st-pose);
+  box-shadow: var(--st-plat);
+}
+.zn-card.is-clickable {
+  transition: transform 0.12s, box-shadow 0.12s, background-color 0.12s;
+}
+.zn-card.is-clickable:hover {
+  background: light-dark(var(--surface), var(--st-pose));
+  box-shadow: var(--st-relief);
+  transform: translate(-2px, -2px);
+}
+@sombre {
+  .zn-card {
+    box-shadow: 0 0 0 2px var(--border-strong);
+  }
+  .zn-card.is-clickable:hover {
+    box-shadow: 0 0 0 2.5px var(--st-lisere), 6px 6px 0 2.5px var(--accent);
+  }
+}
+.zn-chip {
+  padding: 0 10px 0 8px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: var(--zn-chip-dot, var(--text-faint));
+  color: light-dark(var(--surface), var(--surface-sunken));
+  box-shadow: var(--st-plat-sm);
+  font-weight: 750;
+}
+.zn-chip::before {
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentcolor;
+  background: none;
+}
+.zn-chip-progress::before {
+  background: linear-gradient(currentcolor, currentcolor) left / 50% 100% no-repeat;
+}
+.zn-chip-done::before {
+  background: currentcolor;
+}
+@sombre {
+  .zn-chip {
+    box-shadow: none;
+  }
+}
+.zn-tag {
+  padding: 0 7px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 650;
+}
+@sombre {
+  .zn-tag {
+    background: var(--surface-muted);
+  }
+}
+.zn-card-meta {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+/* Interrupteur et case */
+.zn-switch {
+  border: 0;
+  background: var(--border-control);
+  box-shadow: var(--st-plat-sm);
+}
+.zn-switch-thumb {
+  width: calc(var(--switch-height) - 8px);
+  height: calc(var(--switch-height) - 8px);
+  background: var(--surface);
+}
+.zn-switch[data-state="checked"] {
+  background: var(--st-actif);
+}
+.zn-switch[data-state="checked"] .zn-switch-thumb {
+  background: light-dark(var(--accent), var(--on-accent));
+}
+.zn-checkbox {
+  border: 0;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2.5px var(--border-control), var(--st-plat-sm);
+}
+.zn-checkbox:is([data-state="checked"], [data-state="indeterminate"]) {
+  background: var(--st-actif);
+  color: var(--st-icone-active);
+  box-shadow: var(--st-plat-sm);
+}
+
+/* Ce qui flotte */
+.zn-menu {
+  padding: 7px;
+  border: 0;
+  background: var(--st-encre);
+  color: var(--st-sur-encre);
+  box-shadow: var(--st-relief);
+}
+.zn-menu-item {
+  color: var(--st-sur-encre);
+  font-weight: 600;
+}
+.zn-menu-item svg {
+  color: inherit;
+}
+.zn-menu-item[data-highlighted] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.zn-menu-item.is-danger {
+  color: light-dark(var(--danger-line), var(--danger));
+}
+.zn-menu-item.is-danger svg {
+  color: inherit;
+}
+.zn-menu-item.is-danger[data-highlighted] {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+.zn-menu-item-indicator {
+  color: inherit;
+}
+.zn-menu-shortcut,
+.zn-menu-label {
+  color: inherit;
+  text-transform: none;
+}
+.zn-menu-separator {
+  background: color-mix(in srgb, var(--st-sur-encre) 22%, transparent);
+}
+[data-slot="dialog-content"],
+[data-slot="alert-dialog-content"] {
+  border: 0;
+  background: var(--surface);
+  box-shadow: var(--st-relief);
+}
+@sombre {
+  .zn-menu {
+    box-shadow: 0 0 0 2.5px var(--st-lisere), 6px 6px 0 2.5px var(--accent);
+  }
+  [data-slot="dialog-content"],
+  [data-slot="alert-dialog-content"] {
+    box-shadow: 0 0 0 2.5px var(--st-lisere), 6px 6px 0 2.5px var(--accent);
+  }
+}
+
+/* Texte : encadrés, code, badges */
+.zn-callout {
+  border: 0;
+  box-shadow: 0 0 0 2px var(--zn-callout-ink, var(--text)), 5px 5px 0 2px var(--zn-callout-line, var(--border-strong));
+  margin: 0 5px 7px 2px;
+}
+.zn-callout-title {
+  font-weight: 750;
+}
+.zn-badge {
+  border-width: 2px;
+  border-color: var(--zn-badge-ink, var(--text-muted));
+  border-radius: var(--radius-xs);
+  font-weight: 750;
+}
+.zn-code {
+  border: 2px solid var(--text);
+}
+.zn-code-bar {
+  border-bottom: 2px solid var(--text);
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Doux : la coquille Panneau revient ; l'effet reste sur la nav, les boutons, les onglets et le survol. */
+@intensite doux {
+  :style {
+    --st-fond: light-dark(oklab(from var(--border) 0.915 calc(a * 1.8) calc(b * 1.8)), var(--surface-sunken));
+    --st-pose: light-dark(var(--surface-subtle), var(--surface-sunken));
+    --control-sm: 28px;
+    --control-md: 34px;
+    --control-lg: 38px;
+    --type-display-size: 25px;
+    --type-display-line: 32px;
+    --type-label-size: 13.5px;
+    --type-title-size: 15px;
+  }
+  .zn-panel {
+    border: 0;
+    background: var(--surface);
+    box-shadow: 0 0 0 3px var(--st-lisere), 0 3px 9px 2px var(--st-ombre);
+  }
+  .zn-card {
+    box-shadow: 0 0 0 2px var(--border-strong);
+  }
+  .zn-card.is-clickable:hover {
+    box-shadow: 0 0 0 2px var(--text), 6px 6px 0 2px var(--accent);
+  }
+  .zn-search {
+    box-shadow: 0 0 0 2px var(--border-control);
+  }
+  .zn-search:focus-within {
+    box-shadow: 0 0 0 2px var(--text), 6px 6px 0 2px var(--accent);
+  }
+  .zn-btn-secondary {
+    box-shadow: inset 0 0 0 2px var(--border-control);
+  }
+  .zn-tabs-list {
+    box-shadow: none;
+  }
+  .zn-chip {
+    padding: 0;
+    background: none;
+    color: var(--text);
+    box-shadow: none;
+    font-weight: 650;
+  }
+  .zn-chip::before {
+    border-color: var(--zn-chip-dot, var(--text-faint));
+    color: var(--zn-chip-dot, var(--text-faint));
+  }
+  .zn-tag {
+    background: var(--surface-muted);
+    color: var(--text-muted);
+  }
+}

@@ -21,11 +21,11 @@ d'avance.
 
 | Fichier | Quand le lire |
 | --- | --- |
-| `references/utilisation.md` | **toujours, avant de brancher** : installation, feuilles CSS, thème, composants, couche shadcn, variantes, profil |
+| `references/utilisation.md` | **toujours, avant de brancher** : installation, feuilles CSS, thème, composants, couche shadcn, styles, profil |
 | `references/guide.md` | avant de dessiner un écran : principes, couleur, typographie, coquille, identité d'une app, densité, états |
-| `references/composants/<Nom>.md` | avant d'utiliser ou d'imiter ce composant (Button, Field, Menu, Shell, Tabs, Card, Badge, Switch, Couleurs, Variantes) |
+| `references/composants/<Nom>.md` | avant d'utiliser ou d'imiter ce composant (Button, Field, Menu, Shell, Tabs, Card, Badge, Switch, Couleurs, Styles) |
 | `references/planches/Dispositions.md` | pour disposer le contenu d'un panneau (grille de cartes, tableau, formulaire, liste et détail) |
-| `references/planches/Style*.md`, `Directions.md` | pour choisir ou comprendre une variante (Panneau, Net, Tempéré, Silent) |
+| `references/styles.md`, avec l'image `references/styles-app.jpg` | pour choisir un style : à quoi sert chacun, quand l'éviter, ce qu'il change |
 | `references/catalogue.md` | seulement pour du texte rédigé dans l'app (aide, changelog) : classes de l'annexe écrite, sous `.zn-prose` |
 
 Une fois le paquet installé, les mêmes documents sont aussi dans `node_modules/@zinc/ui/docs/`.
@@ -51,10 +51,15 @@ Une fois le paquet installé, les mêmes documents sont aussi dans `node_modules
    page existante plutôt que l'emballer ; la disposition dans le panneau reste libre.
 6. **Composants** : remplacer les composants maison ou shadcn sans `data-slot` par leur équivalent Zinc (tableau
    de `utilisation.md`) ; les composants shadcn v4 restent et prennent les mesures Zinc par la couche.
-7. **Profil**, seulement si l'utilisateur veut une identité propre à l'app : `profil.css` après Zinc
-   (`--font-display`, variante, élément signature fait de tokens) et graines par défaut du thème. Sinon, Zinc tel
+7. **Style.** Si l'utilisateur en a nommé un, le poser (`data-style` sur `<html>`, et sa feuille
+   `@zinc/ui/styles/<id>.css` importée après `shadcn.css`). Sinon, pour une **nouvelle** app,
+   lui montrer `references/styles-app.jpg`, dire en une phrase lequel irait et pourquoi (`references/styles.md`), et le
+   laisser choisir ; sans réponse, Panneau. Pour une app **existante**, garder son style : ne proposer que s'il en
+   parle. Changer d'avis plus tard ne coûte qu'un attribut et une ligne d'import.
+8. **Profil**, seulement si l'utilisateur veut une identité propre à l'app : `profil.css` après Zinc
+   (`--font-display`, élément signature fait de tokens) et graines par défaut du thème. Sinon, Zinc tel
    quel.
-8. **Noter dans le `CLAUDE.md` de l'app** (le créer s'il n'existe pas, sinon ajouter la section), pour que les
+9. **Noter dans le `CLAUDE.md` de l'app** (le créer s'il n'existe pas, sinon ajouter la section), pour que les
    sessions suivantes le sachent sans ce skill :
 
    ```md
@@ -62,11 +67,11 @@ Une fois le paquet installé, les mêmes documents sont aussi dans `node_modules
 
    Cette app utilise le design système Zinc (`@zinc/ui`, dépôt ALXS-GitHub/Zinc). Toute interface passe par les
    composants Zinc (ou shadcn v4, que la couche `@zinc/ui/shadcn.css` aligne) et les tokens : aucune couleur, aucun
-   coin, aucune taille en dur. Profil de l'app : `<chemin du profil, ou « aucun, Zinc tel quel »>`.
+   coin, aucune taille en dur. Style : `<panneau, autocollant…>`. Profil de l'app : `<chemin du profil, ou « aucun, Zinc tel quel »>`.
    Référence : skill `zinc:app-ui`, sinon `node_modules/@zinc/ui/docs/utilisation.md` et `docs/composants/`.
    ```
 
-9. **Vérifier** (section 4).
+10. **Vérifier** (section 4).
 
 ## 3. Travailler dans une app Zinc
 
@@ -85,7 +90,7 @@ Les règles qui comptent le plus ; le détail est dans `guide.md`.
 - **Ne jamais** : redéfinir un token de couleur, changer les hauteurs de contrôle ou les seuils de contraste,
   copier un composant Zinc pour le modifier, ajouter dégradés, verre dépoli, emoji en guise d'icônes ou cartes à
   bordure gauche colorée.
-- **Il manque quelque chose à Zinc** (un composant, un token, une variante) : le construire dans l'app avec les
+- **Il manque quelque chose à Zinc** (un composant, un token, un style) : le construire dans l'app avec les
   tokens existants, et signaler à l'utilisateur qu'il pourrait rejoindre le dépôt Zinc. Ne pas modifier
   `node_modules`.
 - Une app ne mélange pas les langues : libellés de `ThemeSettings` compris.

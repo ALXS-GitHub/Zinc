@@ -1,0 +1,7 @@
+/* Zinc — tous les styles d'app, pour en changer en direct. Généré par scripts/build-styles.ts.
+   Une app qui n'en utilise qu'un importe plutôt @zinc/ui/styles/<id>.css. */
+@import "./net.css";
+@import "./tempere.css";
+@import "./silent.css";
+@import "./autocollant.css";
+@import "./trame.css";

@@ -1,0 +1,98 @@
+/* Silent : la coquille Panneau sans traits (inspirée du navigateur Dia). Les contrôles secondaires deviennent
+   des aplats tirés de --text. Champs : contour adouci, sous 3:1, compensé par un focus bien marqué. */
+:style {
+  --zn-silent-fill: color-mix(in srgb, var(--text) 4.5%, transparent);
+  --zn-silent-fill-strong: color-mix(in srgb, var(--text) 7%, transparent);
+  --zn-silent-hairline: color-mix(in srgb, var(--text) 9%, transparent);
+}
+:is(.zn-nav, .zn-menu-item, .zn-search, .zn-btn, .zn-select-trigger) svg {
+  stroke-width: 1.6;
+}
+.zn-shell.is-framed {
+  border-color: var(--zn-silent-hairline);
+}
+.zn-panel {
+  border-color: transparent;
+  box-shadow:
+    0 0 0 0.5px var(--zn-silent-hairline),
+    var(--shadow-sm);
+}
+.zn-eyebrow {
+  text-transform: none;
+}
+.zn-nav {
+  border-radius: var(--radius-sm);
+}
+.zn-nav:hover {
+  background: var(--zn-silent-fill);
+}
+.zn-nav:is([aria-current="page"], [aria-current="true"]) {
+  background: var(--zn-silent-fill-strong);
+  box-shadow: none;
+  font-weight: var(--type-title-weight);
+}
+.zn-search {
+  border-color: transparent;
+  background: var(--zn-silent-fill);
+}
+.zn-search:focus-within {
+  background: var(--surface);
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.zn-kbd {
+  border-color: transparent;
+  background: var(--zn-silent-fill);
+}
+.zn-btn-secondary {
+  border-color: transparent;
+  background: var(--zn-silent-fill-strong);
+}
+.zn-btn-secondary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+.zn-tabs-list {
+  padding: 0;
+  background: transparent;
+}
+.zn-tab {
+  height: calc(var(--control-md) - 2px);
+  border-radius: var(--radius-sm);
+}
+.zn-tab:hover {
+  background: var(--zn-silent-fill);
+}
+.zn-tab:is([data-state="active"], [data-state="on"], [aria-selected="true"]) {
+  background: var(--zn-silent-fill-strong);
+  box-shadow: none;
+}
+.zn-card {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--text) 3%, transparent);
+}
+.zn-card.is-clickable:hover {
+  border-color: transparent;
+  background: var(--zn-silent-fill-strong);
+}
+.zn-chip {
+  border-color: transparent;
+  background: transparent;
+  padding: 0;
+  color: var(--text-muted);
+}
+.zn-tag {
+  background: var(--zn-silent-fill);
+}
+.zn-input {
+  border-color: color-mix(in srgb, var(--border-control) 45%, var(--surface));
+}
+.zn-input:is(:focus, :focus-visible, [data-state="open"], .is-focus) {
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.zn-menu {
+  border-color: transparent;
+  box-shadow:
+    0 0 0 0.5px var(--zn-silent-hairline),
+    var(--shadow-pop);
+}

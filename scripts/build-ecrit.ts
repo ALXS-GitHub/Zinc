@@ -10,17 +10,22 @@
  *                    seulement : l'impression reste claire) ; bloc local data-theme="light|dark" ;
  *                    <html data-neutral="chaud"> ; <html data-accent="bleu|teal|…"> ; échelle et mesures.
  *   zinc.css         composants du cœur (classes zn-) puis l'annexe écrite (src/ecrit/ecrit.css).
- *   fonts/           Hanken Grotesk (droit, italique), JetBrains Mono, Figtree : latin, variables.
+ *   styles/<id>.css  un style autre que Panneau : <html data-style="autocollant">. styles.json les liste.
+ *   fonts/           Hanken Grotesk (droit, italique), JetBrains Mono, et les polices des styles : latin, variables.
+ *   styles.md        le catalogue des styles (docs/styles.md).
  *   catalogue.md     le catalogue exact des classes, pour l'agent qui écrit (docs/ecrit/catalogue.md).
  *   guide.md         le guide de l'écrit : thèmes, options, accent, sombre, écran étroit, règles (docs/ecrit/guide.md).
  *   manifest.json    version, empreintes.
  *
- * Tout vient du dépôt : tokens.json (par le moteur de thème), src/styles/components.css,
+ * Tout vient du dépôt : tokens.json (par le moteur de thème), src/socle/components.css,
  * src/ecrit/ecrit.css, docs/ecrit/catalogue.md, docs/ecrit/guide.md. Rien n'est recopié à la main.
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { tokenBlock } from "./build-styles";
+import { emit, parse } from "./lib/css";
+import { DEFAULT_STYLE, loadStyles, styleFile } from "./lib/styles";
 import { ACCENT_PRESETS, type ThemeMode, type ThemeSeed, buildTheme } from "../src/theme/engine";
 
 const ROOT = join(import.meta.dir, "..");
@@ -65,19 +70,6 @@ for (const g of tokens.type.groups) {
     flat.push(`  --type-${s.name}-tracking: ${s.letterSpacing ?? "0"};`);
   }
 }
-const variantBlocks: string[] = [];
-for (const [id, v] of Object.entries(tokens.variants as Record<string, { tokens?: Record<string, string> }>)) {
-  if (typeof v !== "object" || !v.tokens) continue;
-  const lines = Object.entries(v.tokens).map(([n, val]) => {
-    const fam = /^\{(.+)\}$/.exec(val)?.[1];
-    return `  --${n}: ${fam ? `var(--font-${fam})` : val};`;
-  });
-  for (const g of tokens.type.groups) {
-    for (const s of g.styles) lines.push(`  --type-${s.name}-family: var(--font-${s.family ?? g.family});`);
-  }
-  variantBlocks.push(`[data-variant="${id}"] {\n${lines.join("\n")}\n}\n`);
-}
-
 const L = { ...theme("light"), ...themedShadows("light") };
 const D = { ...theme("dark"), ...themedShadows("dark") };
 const presets = ACCENT_PRESETS.filter((p) => p.id !== "jaune");
@@ -106,13 +98,12 @@ const themeCss = [
   "",
   "/* Style : espacements, coins, hauteurs, mesures, polices, échelles typographiques. */",
   `:root {\n${flat.join("\n")}\n}\n`,
-  ...variantBlocks,
 ].join("\n");
 
 // --- zinc.css ------------------------------------------------------------------------
 const zincCss = [
-  `/* Zinc · Écrit ${pkg.version} — composants. Généré par scripts/build-ecrit.ts depuis src/styles/components.css\n   (cœur de Zinc) et src/ecrit/ecrit.css (annexe écrite). Ne pas modifier : modifier le dépôt Zinc. */`,
-  read("src/styles/components.css"),
+  `/* Zinc · Écrit ${pkg.version} — composants. Généré par scripts/build-ecrit.ts depuis src/socle/components.css\n   (cœur de Zinc) et src/ecrit/ecrit.css (annexe écrite). Ne pas modifier : modifier le dépôt Zinc. */`,
+  read("src/socle/components.css"),
   read("src/ecrit/ecrit.css"),
 ].join("\n");
 
@@ -121,8 +112,33 @@ const FONTS: [string, string][] = [
   ["@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2", "hanken-grotesk-latin-wght-normal.woff2"],
   ["@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-italic.woff2", "hanken-grotesk-latin-wght-italic.woff2"],
   ["@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2", "jetbrains-mono-latin-wght-normal.woff2"],
-  ["@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2", "figtree-latin-wght-normal.woff2"],
 ];
+
+// --- Styles : une feuille chacun, à la suite des composants. Un document n'embarque que la sienne et ses polices. ------
+const ecritStyles = loadStyles().filter((s) => s.supports.includes("ecrit"));
+const styleSheets: [string, string][] = ecritStyles
+  .filter((s) => s.id !== DEFAULT_STYLE)
+  .map((s) => [
+    s.id,
+    [
+      `/* Zinc · Écrit ${pkg.version} — style « ${s.name} ». Généré par scripts/build-ecrit.ts depuis styles/${s.id}/. Ne pas modifier. */`,
+      tokenBlock(s),
+      emit(parse(styleFile(s.id, "ecrit.css"), `styles/${s.id}/ecrit.css`), s.id, "ecrit"),
+      "",
+    ].join("\n"),
+  ]);
+for (const s of ecritStyles) for (const f of s.fonts ?? []) for (const file of f.files ?? []) FONTS.push([`${f.package}/files/${file}`, file]);
+const styleIndex = Object.fromEntries(
+  ecritStyles.map((s) => [
+    s.id,
+    {
+      name: s.name,
+      summary: s.summary,
+      neutral: s.neutral ?? null,
+      fonts: (s.fonts ?? []).flatMap((f) => (f.files ?? []).map((file) => ({ file, family: f.family }))),
+    },
+  ]),
+);
 
 // --- Sorties ------------------------------------------------------------------------------
 const outputs = new Map<string, Buffer>();
@@ -130,6 +146,9 @@ outputs.set("theme.css", Buffer.from(themeCss));
 outputs.set("zinc.css", Buffer.from(zincCss));
 outputs.set("catalogue.md", Buffer.from(read("docs/ecrit/catalogue.md")));
 outputs.set("guide.md", Buffer.from(read("docs/ecrit/guide.md")));
+for (const [id, css] of styleSheets) outputs.set(`styles/${id}.css`, Buffer.from(css));
+outputs.set("styles/styles.json", Buffer.from(`${JSON.stringify(styleIndex, null, 2)}\n`));
+outputs.set("styles.md", Buffer.from(read("docs/styles.md")));
 for (const [src, name] of FONTS) outputs.set(`fonts/${name}`, readFileSync(join(ROOT, "node_modules", src)));
 
 // Garde-fou : l'annexe ne lit que des tokens.

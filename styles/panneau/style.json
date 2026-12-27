@@ -1,0 +1,14 @@
+{
+  "id": "panneau",
+  "name": "Panneau",
+  "order": 0,
+  "family": "calme",
+  "supports": [
+    "app",
+    "ecrit"
+  ],
+  "summary": "le Zinc classique : nav posée sur le fond, contenu dans un panneau surélevé.",
+  "for": "tout, par défaut : outils, tableaux de bord, documents, lettres",
+  "avoid": "rien",
+  "tokens": {}
+}

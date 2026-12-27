@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@zinc/ui/zinc.css";
 @import "@zinc/ui/shadcn.css";
+@import "@zinc/ui/styles.css";
 
 /* Mise en page propre à la démo (pas au système). */
 .demo-section {
@@ -35,8 +36,14 @@
   gap: var(--space-4);
 }
 .demo-trio .zn-shell {
-  height: 340px;
-  grid-template-columns: 168px minmax(0, 1fr);
+  height: 360px;
+  --sidebar-width: 176px;
+}
+.demo-style {
+  margin-bottom: var(--space-3);
+}
+.demo-style .zn-theme-row {
+  align-items: stretch;
 }
 .demo-caption {
   font-size: var(--type-caption-size);
@@ -87,6 +94,6 @@
   color: var(--text-muted);
 }
 .demo-terminal b {
-  color: var(--accent-text);
+  color: var(--text);
   font-weight: 500;
 }

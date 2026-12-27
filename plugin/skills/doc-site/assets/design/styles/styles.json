@@ -1,0 +1,36 @@
+{
+  "panneau": {
+    "name": "Panneau",
+    "summary": "le Zinc classique : nav posée sur le fond, contenu dans un panneau surélevé.",
+    "neutral": null,
+    "fonts": []
+  },
+  "autocollant": {
+    "name": "Autocollant",
+    "summary": "chaque élément est un sticker : forme encre, liseré blanc épais, tranche d'accent décalée.",
+    "neutral": null,
+    "fonts": []
+  },
+  "trame": {
+    "name": "Trame",
+    "summary": "la BD imprimée : contour encre, trame de points, couleur qui déborde du trait.",
+    "neutral": null,
+    "fonts": [
+      {
+        "file": "bricolage-grotesque-latin-wght-normal.woff2",
+        "family": "Bricolage Grotesque"
+      }
+    ]
+  },
+  "surligneur": {
+    "name": "Surligneur",
+    "summary": "l'accent passe en coup de surligneur, en Figtree, sur neutre chaud.",
+    "neutral": "chaud",
+    "fonts": [
+      {
+        "file": "figtree-latin-wght-normal.woff2",
+        "family": "Figtree"
+      }
+    ]
+  }
+}

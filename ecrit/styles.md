@@ -1,0 +1,79 @@
+<!-- Généré depuis styles/ par scripts/build-styles.ts. Ne pas modifier : changer styles/<id>/, puis bun run styles -->
+
+# Les styles de Zinc
+
+Zinc est un socle : les mêmes composants, les mêmes comportements, les mêmes rôles de couleur. Un **style** en change l'allure (contours, coins, relief, police, densité) sans toucher au reste. L'accent, le neutre et le mode restent un réglage à part : tout style suit n'importe quel thème, en clair et en sombre.
+
+Le style par défaut est **Panneau**. Images pour choisir : `styles/apercus/app.jpg` et `styles/apercus/ecrit.jpg`.
+
+**Calmes** : l'interface s'efface derrière le contenu.
+
+| Style | `data-style` | Supports | Pour | À éviter |
+| --- | --- | --- | --- | --- |
+| **Panneau** — le Zinc classique : nav posée sur le fond, contenu dans un panneau surélevé. | aucun (défaut) | app et écrit | tout, par défaut : outils, tableaux de bord, documents, lettres | rien |
+| **Net** — bordures fines, aucune ombre, pas de panneau. | `net` | app | un outil très sobre, dense, où tout doit être rangé | une app qu'on veut chaleureuse |
+| **Tempéré** — coins plus doux, Plus Jakarta Sans et Outfit, ombres minimales. | `tempere` | app | une app plus douce, plus personnelle | un écran très dense |
+| **Silent** — Panneau sans traits : aplats au lieu de contours, tout un peu plus petit. | `silent` | app | une app de lecture ou d'écriture, qui doit se faire oublier | une app qui doit tenir 3:1 sur le contour des champs |
+
+**Expressifs** : l'interface a du caractère et se remarque.
+
+| Style | `data-style` | Supports | Pour | À éviter |
+| --- | --- | --- | --- | --- |
+| **Autocollant** — chaque élément est un sticker : forme encre, liseré blanc épais, tranche d'accent décalée. | `autocollant` | app et écrit | une app perso qu'on ouvre avec plaisir, un outil autour du jeu, une présentation qui doit marquer | un document formel, un écran avec des dizaines de lignes serrées |
+| **Trame** — la BD imprimée : contour encre, trame de points, couleur qui déborde du trait. | `trame` | app et écrit | un projet créatif, un support de cours ou d'atelier, une app légère | un document formel, un écran plein de petits contrôles |
+
+Autocollant a une intensité de plus, `data-intensity="doux"` (Doux) : le panneau blanc de Zinc revient, l'effet se concentre sur ce qui est actif ou cliquable. Pour une app ouverte toute la journée.
+
+**Annexes** : pour l'écrit seulement, sur demande.
+
+| Style | `data-style` | Supports | Pour | À éviter |
+| --- | --- | --- | --- | --- |
+| **Surligneur** — l'accent passe en coup de surligneur, en Figtree, sur neutre chaud. | `surligneur` | écrit | une note, une fiche de révision, un document qu'on veut plus manuel | tout, sauf demande explicite |
+
+## Panneau
+
+Le Zinc classique, défini dans le socle : une app ou un document sans `data-style` est en Panneau.
+
+- **App** : nav posée directement sur `bg`, contenu dans un panneau `surface` à coins de 12 px ; contrôles de 32 px ; item actif en petite carte ; onglets segmentés ; Hanken Grotesk.
+- **Écrit** : numéros de section en étiquettes d'accent, en-têtes de tableau teintés, encadrés à la couleur de leur ton.
+- À garder pour tout ce qui est formel : lettre, dossier, document envoyé à une administration ou à un client.
+
+## Net
+
+Pas de panneau surélevé : la nav a son fond `surface` et un filet, le contenu est posé sur `bg`. Coins 6 / 8 / 10, item actif en `accent-soft`, onglets rectangulaires collés, cartes `surface` sans ombre.
+
+## Tempéré
+
+La coquille de Net, avec des coins 8 / 12 / 14, le texte en Plus Jakarta Sans et les titres en Outfit. Cartes et bouton secondaire portent `shadow-sm`.
+
+## Silent
+
+La coquille Panneau sans traits, inspirée du navigateur Dia : panneau tenu par un filet d'ombre de 0,5 px, titres de groupe en casse normale, nav de 208 px, contrôles de 28 (recherche 32), texte de 13. Recherche, bouton secondaire, onglets et cartes deviennent des aplats tirés de `text` à 3–10 %. Les statuts se réduisent à un point et un mot.
+
+Compromis assumé : le contour des champs est à 45 % de `border-control` et passe sous 3:1. Le focus, lui, est très visible (contour `focus-ring` et halo d'accent de 3 px).
+
+## Autocollant
+
+Le *sticker UI* des interfaces de jeu, tiré de la recette d'un curseur : une forme encre, un liseré blanc de 3 px, une tranche d'accent décalée de 7 px, un second liseré, une ombre douce.
+
+- **App, en clair** : une planche gris soutenu, sans panneau (le liseré blanc a besoin d'un fond plus foncé que lui). Item de nav actif et bouton principal en encre avec la tranche d'accent ; cartes découpées qui se soulèvent au survol ; statuts en autocollants pleins, chacun avec son symbole.
+- **App, en sombre** : l'interface de jeu de nuit. Fond à points, panneau cerné de blanc, et l'accent réservé à ce qui est choisi : aplat, vide, puis liseré.
+- **Intensité `doux`** : le panneau blanc revient, contrôles de 34 px, statuts en texte. L'effet reste sur la nav, les boutons, les onglets et le survol.
+- **Écrit** : le texte reste posé sur du blanc ; l'effet va aux repères (étiquettes de section, encadrés, tableaux, intercalaires).
+
+La tranche suit l'accent du thème : teal, rose, violet, tout fonctionne. `--st-relief` et `--st-plat` portent la recette ; un élément signature d'app peut les réutiliser. Sur le fond gris, `text-muted`, `text-faint` et `accent-text` sont remontés d'un cran pour rester lisibles : un texte discret posé dans le panneau garde 4,5:1.
+
+## Trame
+
+Une planche de BD imprimée un peu de travers.
+
+- **App** : page blanche, cases cernées de 2,5 px d'encre, trame de points qui monte du bas de la nav. Le contour d'un bouton est vide et sa couleur est posée à côté, décalée de 5 px ; elle se recale au survol. Onglets en intercalaires, statut « en cours » tramé.
+- **En sombre**, le trait passe au blanc, le reste suit.
+- **Écrit** : titres soulignés d'une bande tramée, encadrés en bulles, tableaux à traits épais.
+- Bricolage Grotesque, 450 à 800.
+
+La trame sert au décor et aux grands aplats, jamais sous un paragraphe.
+
+## Surligneur
+
+Titres soulignés d'un coup de surligneur, numéros sans étiquette, encadrés sans cadre, tableau à trait épais et total surligné. Figtree, coins 4 / 6 / 8. Aller avec le neutre `chaud`. Écrit seulement, et seulement sur demande explicite.

@@ -1,0 +1,50 @@
+{
+  "id": "autocollant",
+  "name": "Autocollant",
+  "order": 10,
+  "family": "expressif",
+  "supports": [
+    "app",
+    "ecrit"
+  ],
+  "summary": "chaque élément est un sticker : forme encre, liseré blanc épais, tranche d'accent décalée.",
+  "for": "une app perso qu'on ouvre avec plaisir, un outil autour du jeu, une présentation qui doit marquer",
+  "avoid": "un document formel, un écran avec des dizaines de lignes serrées",
+  "intensities": [
+    {
+      "id": "doux",
+      "name": "Doux",
+      "summary": "le panneau blanc de Zinc revient, l'effet se concentre sur ce qui est actif ou cliquable. Pour une app ouverte toute la journée."
+    }
+  ],
+  "tokens": {
+    "radius-xs": "7px",
+    "radius-sm": "11px",
+    "radius-md": "13px",
+    "radius-lg": "18px",
+    "control-sm": "30px",
+    "control-md": "36px",
+    "control-lg": "42px",
+    "chip-height": "26px",
+    "tag-height": "22px",
+    "checkbox-size": "20px",
+    "switch-width": "42px",
+    "switch-height": "24px",
+    "sidebar-width": "246px",
+    "shell-gap": "10px",
+    "type-display-size": "32px",
+    "type-display-line": "38px",
+    "type-display-weight": "850",
+    "type-display-tracking": "-0.025em",
+    "type-title-size": "16px",
+    "type-title-weight": "750",
+    "type-body-size": "14px",
+    "type-body-weight": "500",
+    "type-label-size": "14px",
+    "type-label-weight": "650",
+    "type-caption-size": "12.5px",
+    "type-eyebrow-size": "13px",
+    "type-eyebrow-weight": "700",
+    "type-eyebrow-tracking": "0"
+  }
+}

@@ -166,13 +166,6 @@ a.ref { white-space: nowrap; }
 .email-sig::before { content: ""; display: block; width: 28px; height: 3px; margin-bottom: 8px; border-radius: 2px; background: var(--accent); }
 .email-sig > b { display: block; font-size: 14px; font-weight: 600; color: var(--text); }
 
-/* ── Thème annexe Surligneur : marque surlignée, pas de carré d'accent ── */
-[data-variant="surligneur"] .doc-run { border-bottom: 1px solid var(--border); }
-[data-variant="surligneur"] .doc-run > b { padding: 0 4px; background: var(--ze-hl); }
-[data-variant="surligneur"] .doc-run > b::before { content: none; }
-[data-variant="surligneur"] .cover-brand > i { border-radius: var(--radius-xs); }
-[data-variant="surligneur"] nav.toc li.l2 > a > .n { color: var(--text); }
-
 /* ── Petits écrans : la feuille prend toute la largeur ── */
 @media screen and (max-width: 840px) {
   body { padding: 0; background: var(--surface); }

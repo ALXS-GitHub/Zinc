@@ -1,0 +1,97 @@
+/* Zinc · style « Net » — généré depuis styles/net/ par scripts/build-styles.ts. Ne pas modifier à la main.
+   bordures fines, aucune ombre, pas de panneau.
+   À importer après zinc.css (et shadcn.css), puis poser data-style="net" sur <html> ou sur une zone. */
+
+[data-style="net"] {
+  --radius-lg: 10px;
+}
+@layer components {
+  [data-style="net"] .zn-sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+  }
+  [data-style="net"] .zn-panel {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--bg);
+  }
+  [data-style="net"] .zn-nav {
+    border-radius: var(--radius-sm);
+  }
+  [data-style="net"] .zn-nav:hover {
+    background: var(--surface-muted);
+  }
+  [data-style="net"] .zn-nav:is([aria-current="page"], [aria-current="true"]) {
+    background: var(--accent-soft);
+    box-shadow: none;
+  }
+  [data-style="net"] .zn-card {
+    background: var(--surface);
+  }
+  [data-style="net"] .zn-tabs-list {
+    padding: 0;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+  }
+  [data-style="net"] .zn-tab {
+    border-radius: 0;
+    height: calc(var(--control-md) - 2px);
+    border-right: 1px solid var(--border-strong);
+  }
+  [data-style="net"] .zn-tab:last-child {
+    border-right: 0;
+  }
+  [data-style="net"] .zn-tab:hover {
+    background: var(--surface-muted);
+  }
+  [data-style="net"] .zn-tab:is([data-state="active"], [data-state="on"], [aria-selected="true"]) {
+    background: var(--accent-soft);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+  [data-style="net"] .zn-tab:focus-visible {
+    outline-offset: -2px;
+  }
+  [data-style="net"] .zn-nav:is([aria-current="page"], [aria-current="true"]) .zn-count {
+    color: var(--text-muted);
+  }
+  [data-style="net"] .zn-tab:is([data-state="active"], [data-state="on"], [aria-selected="true"]) .zn-count {
+    color: var(--text-muted);
+  }
+}
+/* Les mêmes règles pour les composants shadcn (data-slot), sans effet s'il n'y en a pas. */
+@layer zinc-shadcn {
+  [data-style="net"] [data-slot="card"] {
+    background: var(--surface);
+  }
+  [data-style="net"] [data-slot="tabs-list"]:not([data-variant="line"]) {
+    padding: 0;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+  }
+  [data-style="net"] [data-slot="tabs-list"]:not([data-variant="line"]) [data-slot="tabs-trigger"] {
+    border-radius: 0;
+    height: calc(var(--control-md) - 2px);
+    border-right: 1px solid var(--border-strong);
+  }
+  [data-style="net"] [data-slot="tabs-list"]:not([data-variant="line"]) [data-slot="tabs-trigger"]:last-child {
+    border-right: 0;
+  }
+  [data-style="net"] [data-slot="tabs-list"]:not([data-variant="line"]) [data-slot="tabs-trigger"]:hover {
+    background: var(--surface-muted);
+  }
+  [data-style="net"] [data-slot="tabs-list"]:not([data-variant="line"]) [data-slot="tabs-trigger"]:is([data-state="active"], [data-state="on"], [aria-selected="true"]) {
+    background: var(--accent-soft);
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+  [data-style="net"] [data-slot="tabs-list"]:not([data-variant="line"]) [data-slot="tabs-trigger"]:focus-visible {
+    outline-offset: -2px;
+  }
+}

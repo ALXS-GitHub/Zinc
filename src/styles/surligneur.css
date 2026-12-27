@@ -1,0 +1,203 @@
+/* Zinc · style « Surligneur » — généré depuis styles/surligneur/ par scripts/build-styles.ts. Ne pas modifier à la main.
+   l'accent passe en coup de surligneur, en Figtree, sur neutre chaud.
+   À importer après zinc.css (et shadcn.css), puis poser data-style="surligneur" sur <html> ou sur une zone. */
+@import "@fontsource-variable/figtree";
+[data-style="surligneur"] {
+  --radius-lg: 8px;
+  --font-sans: "Figtree Variable", "Figtree", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Figtree Variable", "Figtree", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --type-display-family: var(--font-display);
+  --type-title-family: var(--font-sans);
+  --type-body-family: var(--font-sans);
+  --type-label-family: var(--font-sans);
+  --type-caption-family: var(--font-sans);
+  --type-eyebrow-family: var(--font-sans);
+  --type-code-family: var(--font-mono);
+  --type-doc-title-family: var(--font-display);
+  --type-doc-section-family: var(--font-sans);
+  --type-doc-subsection-family: var(--font-sans);
+  --type-doc-lead-family: var(--font-sans);
+  --type-doc-body-family: var(--font-sans);
+  --type-doc-small-family: var(--font-sans);
+  --type-doc-code-family: var(--font-mono);
+  --type-print-body-family: var(--font-sans);
+  --type-print-section-family: var(--font-sans);
+}
+/* Texte rédigé dans une app (@zinc/ui/ecrit.css). */
+[data-style="surligneur"],
+[data-style="surligneur"] :is([data-theme], .dark) {
+  --ze-hl: color-mix(in srgb, var(--accent) 52%, var(--surface));
+  --ze-hl-soft: color-mix(in srgb, var(--accent) 22%, var(--surface));
+}
+@layer components {
+  [data-style="surligneur"] .zn-prose {
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+  [data-style="surligneur"] :is(.zn-prose h1, .zn-title) {
+    font-weight: 850;
+    letter-spacing: -0.03em;
+  }
+  [data-style="surligneur"] .zn-kicker {
+    font-size: 12.5px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  [data-style="surligneur"] .zn-kicker b {
+    padding: 0 4px;
+    background: var(--ze-hl);
+    color: var(--text);
+    font-weight: 750;
+  }
+  [data-style="surligneur"] .zn-prose :is(h2, h3) {
+    display: block;
+    width: fit-content;
+    padding: 0 3px;
+    margin-left: -3px;
+    background: linear-gradient(transparent 58%, var(--ze-hl) 58%);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  [data-style="surligneur"] .zn-prose h2 {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.022em;
+  }
+  [data-style="surligneur"] .zn-prose h3 {
+    font-size: 18.5px;
+    font-weight: 750;
+    background: linear-gradient(transparent 62%, var(--ze-hl-soft) 62%);
+  }
+  [data-style="surligneur"] .zn-num,
+  [data-style="surligneur"] .zn-prose h3 .zn-num {
+    top: 0;
+    min-width: 0;
+    height: auto;
+    margin-right: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+  [data-style="surligneur"] .zn-prose h4 {
+    color: var(--text);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  [data-style="surligneur"] .zn-prose ol > li::marker {
+    color: var(--text);
+    font-weight: 800;
+  }
+  [data-style="surligneur"] .zn-callout {
+    padding: 13px var(--space-4) 14px;
+    border: 0;
+  }
+  [data-style="surligneur"] .zn-callout::before {
+    content: none;
+  }
+  [data-style="surligneur"] .zn-callout-title {
+    display: inline;
+    margin-right: 6px;
+    padding: 0 4px;
+    background: var(--zn-callout-line, var(--ze-hl));
+    color: var(--text);
+    font-weight: 800;
+  }
+  [data-style="surligneur"] .zn-callout-title + p {
+    display: inline;
+  }
+  [data-style="surligneur"] .zn-callout-band {
+    background: var(--zn-callout-tint, var(--surface-subtle));
+  }
+  [data-style="surligneur"] .zn-callout-band > .zn-callout-title {
+    padding: 0 4px;
+    border: 0;
+    font-size: inherit;
+  }
+  [data-style="surligneur"] .zn-callout-band > :not(.zn-callout-title) {
+    padding: 0;
+  }
+  [data-style="surligneur"] .zn-callout-note {
+    --zn-callout-line: var(--ze-hl);
+  }
+  [data-style="surligneur"] .zn-badge {
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: var(--zn-badge-line, var(--surface-muted));
+    color: var(--text);
+    font-weight: 750;
+  }
+  [data-style="surligneur"] .zn-badge-accent {
+    --zn-badge-line: var(--ze-hl);
+  }
+  [data-style="surligneur"] .zn-prose blockquote {
+    padding-left: 18px;
+  }
+  [data-style="surligneur"] .zn-prose blockquote::before {
+    top: 4px;
+    bottom: 4px;
+    width: 6px;
+    height: auto;
+    border-radius: 3px;
+    background: var(--ze-hl);
+    transform: none;
+    -webkit-mask: none;
+    mask: none;
+  }
+  [data-style="surligneur"] .zn-prose blockquote p {
+    font-size: 17px;
+  }
+  [data-style="surligneur"] .zn-caption-num {
+    padding: 0 4px;
+    background: var(--ze-hl);
+    color: var(--text);
+  }
+  [data-style="surligneur"] .zn-figures b {
+    padding: 0 3px;
+    background: linear-gradient(transparent 55%, var(--ze-hl) 55%);
+    color: var(--text);
+  }
+  [data-style="surligneur"] .zn-table {
+    border: 0;
+    border-radius: 0;
+  }
+  [data-style="surligneur"] .zn-table thead th {
+    background: none;
+    color: var(--text);
+    font-weight: 750;
+    border-bottom: 2.5px solid var(--accent);
+  }
+  [data-style="surligneur"] .zn-table :is(tfoot td, tr.is-total > td) {
+    background: var(--ze-hl);
+  }
+  [data-style="surligneur"] .zn-table tr:last-child > td {
+    border-bottom: 1px solid var(--border);
+  }
+  [data-style="surligneur"] .zn-table :is(tfoot tr:last-child > td, tr.is-total:last-child > td) {
+    border-bottom: 0;
+  }
+  [data-style="surligneur"] .zn-step[open] .zn-step-num,
+  [data-style="surligneur"] .zn-step-num {
+    border: 0;
+    background: var(--ze-hl-soft);
+    color: var(--text);
+  }
+  [data-style="surligneur"] .zn-step[open] .zn-step-num {
+    background: var(--ze-hl);
+  }
+  [data-style="surligneur"] .zn-step[open] {
+    background: none;
+  }
+  [data-style="surligneur"] .zn-steps {
+    border-width: 1px 0;
+    border-radius: 0;
+  }
+  [data-style="surligneur"] .zn-codetabs-list {
+    background: var(--surface-muted);
+  }
+}

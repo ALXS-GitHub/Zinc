@@ -1,12 +1,13 @@
 # Zinc
 
-Le design système des interfaces d'app, et son **annexe écrite** pour les documents, pages, petites docs, schémas et présentations. Ce dépôt en est la **source de vérité** : tokens, moteur de thème, variantes de style, composants React, styles de l'écrit et guides. La vitrine (artefact Design System sur claude.ai) est générée depuis ce dépôt par `/design-sync` et ne se modifie pas à la main.
+Un **socle de design système** : des composants, un moteur de thème et des règles communes, sur lesquels se posent plusieurs **styles**. Il sert aux interfaces d'app et à tout ce qui s'écrit : documents, pages, petites docs, schémas, présentations. Ce dépôt en est la **source de vérité** : tokens, moteur de thème, styles, composants React, styles de l'écrit et guides. La vitrine (artefact Design System sur claude.ai) est générée depuis ce dépôt par `/design-sync` et ne se modifie pas à la main.
 
-- **Guide** : [docs/guide.md](docs/guide.md) (principes, couleur, typographie, coquille, variantes, identité d'une app).
+- **Guide** : [docs/guide.md](docs/guide.md) (principes, couleur, typographie, coquille, identité d'une app).
+- **Styles** : [docs/styles.md](docs/styles.md), le catalogue pour choisir ; [styles/README.md](styles/README.md) pour en écrire un.
 - **Utiliser Zinc dans une app** : [docs/utilisation.md](docs/utilisation.md) (installation, styles, thème, couche shadcn, profil d'app).
 - **Composants** : [docs/composants/](docs/composants/).
 - **Écrit** (documents, pages, doc-site, schémas) : [docs/ecrit/guide.md](docs/ecrit/guide.md) et le [catalogue des classes](docs/ecrit/catalogue.md).
-- **Démo publique** : https://alxs-github.github.io/Zinc/ (composants d'app et variantes, spécimen de l'écrit, un exemple par skill), reconstruite à chaque poussée sur `main`.
+- **Démo publique** : https://alxs-github.github.io/Zinc/ (composants d'app et styles, spécimen de l'écrit, un exemple par skill), reconstruite à chaque poussée sur `main`.
 
 ## En bref
 
@@ -29,12 +30,15 @@ import { Shell, Sidebar, NavItem, Panel, PageHeader, Button, useZincTheme } from
 | Chemin | Contenu |
 | --- | --- |
 | `tokens.json` | toutes les valeurs (source unique) |
-| `scripts/build-tokens.ts` | génère `src/styles/tokens.css` et `src/tokens/tokens.gen.ts` |
+| `scripts/build-tokens.ts` | génère `src/socle/tokens.css` et `src/tokens/tokens.gen.ts` |
 | `src/theme/` | moteur de thème : trois graines → tokens `color`, application sur `:root`, persistance |
-| `src/styles/` | polices, base, composants `zn-`, variantes Net, Tempéré et Silent |
+| `src/socle/` | polices, base, composants `zn-` : ce que tous les styles partagent |
+| `styles/<id>/` | **un dossier par style** : fiche, tokens de forme, règles pour les apps et pour l'écrit |
+| `scripts/build-styles.ts` | génère `src/styles/` (CSS et miroir shadcn), le catalogue TypeScript et `docs/styles.md` |
+| `styles/apercus/` | les images pour choisir, faites avec les vrais composants (`bun run apercus`) |
 | `src/tailwind/shadcn.css` | couche qui branche Zinc sur shadcn/ui et Tailwind v4 |
 | `src/components/` | composants React (Radix pour le comportement, tokens pour le style) |
-| `src/ecrit/ecrit.css` | annexe écrite : titres numérotés, listes, citation, notes, légendes, tableaux, chiffres clés, formules, étapes, graphiques simples ; options épuré et Surligneur |
+| `src/ecrit/ecrit.css` | annexe écrite : titres numérotés, listes, citation, notes, légendes, tableaux, chiffres clés, formules, étapes, graphiques simples ; option épuré |
 | `scripts/build-ecrit.ts` | génère le paquet `ecrit/` (thème autonome, composants, polices, catalogue) que reçoivent les skills |
 | `ecrit/` | **généré** : le paquet Écrit, la référence commune des skills d'écriture (thème, composants, polices, catalogue, guide) ; aussi exporté par le paquet npm, `@zinc/ui/ecrit/*` |
 | `plugin/` | le **plugin Claude `zinc`** : les skills d'écriture `documents`, `pages`, `doc-site`, `diagrams`, `slides`, et `app-ui` pour les apps, sur demande (`plugin/skills/`) |
@@ -52,14 +56,17 @@ import { Shell, Sidebar, NavItem, Panel, PageHeader, Button, useZincTheme } from
 
 | Commande | Effet |
 | --- | --- |
+| `bun run generer` | régénère tout, dans l'ordre : tokens, styles, paquet Écrit, plugin |
+| `bun run styles` | régénère les styles après une modification de `styles/` |
+| `bun run apercus` | refait les images de choix (après `build:demo`) |
 | `bun run tokens` | régénère les tokens après une modification de `tokens.json` |
 | `bun test` | tests du moteur de thème (contrastes, tons de l'écrit, coloration du code) |
 | `bun run ecrit` | régénère le paquet `ecrit/` après une modification des tokens, des composants ou de l'écrit |
 | `bun run demo` | démo en local |
 | `bun run site` | démo publique dans `.site/` (Python 3 et Chrome requis ; `CHROME_PATH` sinon) — données fictives seulement |
-| `bun run shots` | captures de la démo (après `build:demo`) dans `.showcase/shots/` |
+| `bun run shots [filtre]` | captures de la démo dans chaque style, avec contrôle des contrastes (après `build:demo`) dans `.showcase/shots/` |
 | `bun run plugin` | recopie le paquet Écrit, les outils communs et les docs des apps dans les skills du plugin |
-| `bun run build` | tokens, paquet Écrit et plugin à jour, typecheck, tests, build de la démo, vitrine |
+| `bun run build` | tokens, styles, paquet Écrit et plugin à jour, typecheck, tests, build de la démo, vitrine |
 
 ## Le plugin des skills
 

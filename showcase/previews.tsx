@@ -4,6 +4,7 @@
  * components/<nom>/preview.html dans l'artefact.
  */
 import { Copy, FolderKanban, MoreHorizontal, Pencil, Play, Plus, Settings, Terminal, Ticket, Trash2 } from "lucide-react";
+import { APP_STYLES, DEFAULT_STYLE } from "../src/theme/style";
 import type { ReactNode } from "react";
 import {
   Button,
@@ -84,10 +85,10 @@ function ProjectCard({ name, path, status, label, tags }: { name: string; path: 
   );
 }
 
-function MiniApp({ variant, height = 340, compact = false }: { variant?: "net" | "tempere" | "silent"; height?: number; compact?: boolean }) {
+function MiniApp({ look, intensity, height = 340, compact = false }: { look?: string; intensity?: string; height?: number; compact?: boolean }) {
   return (
-    <div data-variant={variant}>
-      <Shell framed style={{ height, gridTemplateColumns: compact ? "150px minmax(0, 1fr)" : undefined }}>
+    <div data-style={look} data-intensity={intensity}>
+      <Shell framed style={{ height, gridTemplateColumns: compact ? "188px minmax(0, 1fr)" : undefined }}>
         <Sidebar aria-label="Navigation de l'exemple">
           <SidebarBrand>Zorg</SidebarBrand>
           <SidebarGroupLabel>Espace</SidebarGroupLabel>
@@ -367,26 +368,22 @@ export const previews: Record<string, Preview> = {
     ),
   },
 
-  Variantes: {
+  Styles: {
     group: "Styles",
-    height: 440,
+    height: 1330,
     width: 1960,
-    subtitle: "Les mêmes composants, le même thème : seul data-variant change.",
+    subtitle: "Les mêmes composants, le même thème : seul data-style change. Catalogue : styles.md.",
     element: (
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: "var(--space-4)", width: "100%" }}>
-        {(
-          [
-            [undefined, "Panneau (défaut)"],
-            ["net", "Net · data-variant=\"net\""],
-            ["tempere", "Tempéré · data-variant=\"tempere\""],
-            ["silent", "Silent · data-variant=\"silent\""],
-          ] as const
-        ).map(([v, label]) => (
-          <div key={label} style={{ display: "flex", flexDirection: "column", gap: "var(--space-2)" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "var(--space-4)", width: "100%" }}>
+        {APP_STYLES.flatMap((s) => [
+          { key: s.id, look: s.id === DEFAULT_STYLE ? undefined : s.id, intensity: undefined as string | undefined, label: s.id === DEFAULT_STYLE ? `${s.name} (défaut)` : s.name },
+          ...s.intensities.map((i) => ({ key: `${s.id}-${i.id}`, look: s.id as string | undefined, intensity: i.id as string | undefined, label: `${s.name}, ${i.name.toLowerCase()}` })),
+        ]).map((v) => (
+          <div key={v.key} style={{ display: "flex", flexDirection: "column", gap: "var(--space-2)" }}>
             <span className="zn-label-sm" style={{ width: "auto" }}>
-              {label}
+              {v.label}
             </span>
-            <MiniApp variant={v} height={380} compact />
+            <MiniApp look={v.look} intensity={v.intensity} height={380} compact />
           </div>
         ))}
       </div>

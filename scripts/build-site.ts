@@ -125,7 +125,16 @@ run(py("pages", "render.py", home), "Accueil (pages)");
 cpSync(home, join(OUT, "index.html"));
 // Le spécimen affiche la version du paquet Écrit.
 const spec = join(OUT, "ecrit/index.html");
-writeFileSync(spec, readFileSync(spec, "utf8").replace(/(<span data-version>)[^<]*/, `$1${ecrit.version}`));
+// Le spécimen permet de changer de style : il les embarque tous (un document, lui, n'embarque que le sien).
+const styleIndex = JSON.parse(readFileSync(join(ROOT, "ecrit/styles/styles.json"), "utf8")) as Record<string, { fonts: { file: string; family: string }[] }>;
+const allStyles = Object.entries(styleIndex)
+  .filter(([id]) => id !== "panneau")
+  .map(([id, s]) => {
+    const faces = s.fonts.map((f) => `@font-face{font-family:"${f.family}";font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,${readFileSync(join(ROOT, "ecrit/fonts", f.file)).toString("base64")}) format("woff2")}`);
+    return `${faces.join("\n")}\n${readFileSync(join(ROOT, `ecrit/styles/${id}.css`), "utf8")}`;
+  })
+  .join("\n");
+writeFileSync(spec, readFileSync(spec, "utf8").replace('<style id="page-custom">', () => `<style id="styles-tous">\n${allStyles}</style>\n<style id="page-custom">`).replace(/(<span data-version>)[^<]*/, `$1${ecrit.version}`));
 
 /* ---- Vignettes de l'accueil -------------------------------------------------------- */
 
@@ -142,7 +151,7 @@ const server = Bun.serve({
 const base = `http://localhost:${server.port}/`;
 const SHOTS: Record<string, string> = {
   app: "app/",
-  variantes: "app/?view=variantes",
+  styles: "app/?view=styles",
   ecrit: "ecrit/#light",
   document: "exemples/document.html",
   presentation: "exemples/presentation.html",
