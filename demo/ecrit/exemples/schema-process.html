@@ -1,12 +1,12 @@
 <!doctype html>
-<html data-ds-version="0.4.0" data-schema="sj" lang="fr">
+<html data-ds-version="1.0.0" data-schema="sj" lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Parcours d'une note · Schéma</title>
 <style id="diagram-theme">
-/* Zinc · Écrit 0.4.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin */
-/* Zinc · Écrit 0.4.0 — thème des documents autonomes. Généré par scripts/build-ecrit.ts depuis tokens.json
+/* Zinc · Écrit 1.0.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin */
+/* Zinc · Écrit 1.0.0 — thème des documents autonomes. Généré par scripts/build-ecrit.ts depuis tokens.json
    et le moteur de thème. Ne pas modifier : modifier le dépôt Zinc. */
 
 /* Clair : neutre ardoise, accent jaune. */
@@ -566,9 +566,6 @@
   --font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Hanken Grotesk Variable", "Hanken Grotesk", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-sans-tempere: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  --font-display-tempere: "Outfit Variable", Outfit, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
-  --font-surligneur: "Figtree Variable", Figtree, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --type-display-family: var(--font-display);
   --type-display-size: 22px;
   --type-display-line: 28px;
@@ -649,104 +646,6 @@
   --type-print-section-line: 1.25;
   --type-print-section-weight: 700;
   --type-print-section-tracking: -0.015em;
-}
-
-[data-variant="net"] {
-  --radius-lg: 10px;
-  --type-display-family: var(--font-display);
-  --type-title-family: var(--font-sans);
-  --type-body-family: var(--font-sans);
-  --type-label-family: var(--font-sans);
-  --type-caption-family: var(--font-sans);
-  --type-eyebrow-family: var(--font-sans);
-  --type-code-family: var(--font-mono);
-  --type-doc-title-family: var(--font-display);
-  --type-doc-section-family: var(--font-sans);
-  --type-doc-subsection-family: var(--font-sans);
-  --type-doc-lead-family: var(--font-sans);
-  --type-doc-body-family: var(--font-sans);
-  --type-doc-small-family: var(--font-sans);
-  --type-doc-code-family: var(--font-mono);
-  --type-print-body-family: var(--font-sans);
-  --type-print-section-family: var(--font-sans);
-}
-
-[data-variant="tempere"] {
-  --radius-xs: 6px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 14px;
-  --font-sans: var(--font-sans-tempere);
-  --font-display: var(--font-display-tempere);
-  --type-display-family: var(--font-display);
-  --type-title-family: var(--font-sans);
-  --type-body-family: var(--font-sans);
-  --type-label-family: var(--font-sans);
-  --type-caption-family: var(--font-sans);
-  --type-eyebrow-family: var(--font-sans);
-  --type-code-family: var(--font-mono);
-  --type-doc-title-family: var(--font-display);
-  --type-doc-section-family: var(--font-sans);
-  --type-doc-subsection-family: var(--font-sans);
-  --type-doc-lead-family: var(--font-sans);
-  --type-doc-body-family: var(--font-sans);
-  --type-doc-small-family: var(--font-sans);
-  --type-doc-code-family: var(--font-mono);
-  --type-print-body-family: var(--font-sans);
-  --type-print-section-family: var(--font-sans);
-}
-
-[data-variant="silent"] {
-  --radius-lg: 10px;
-  --control-sm: 24px;
-  --control-md: 28px;
-  --control-lg: 32px;
-  --sidebar-width: 208px;
-  --icon-md: 15px;
-  --type-display-size: 18px;
-  --type-display-line: 24px;
-  --type-body-size: 13px;
-  --type-eyebrow-size: 11.5px;
-  --type-eyebrow-weight: 500;
-  --type-eyebrow-tracking: 0;
-  --type-display-family: var(--font-display);
-  --type-title-family: var(--font-sans);
-  --type-body-family: var(--font-sans);
-  --type-label-family: var(--font-sans);
-  --type-caption-family: var(--font-sans);
-  --type-eyebrow-family: var(--font-sans);
-  --type-code-family: var(--font-mono);
-  --type-doc-title-family: var(--font-display);
-  --type-doc-section-family: var(--font-sans);
-  --type-doc-subsection-family: var(--font-sans);
-  --type-doc-lead-family: var(--font-sans);
-  --type-doc-body-family: var(--font-sans);
-  --type-doc-small-family: var(--font-sans);
-  --type-doc-code-family: var(--font-mono);
-  --type-print-body-family: var(--font-sans);
-  --type-print-section-family: var(--font-sans);
-}
-
-[data-variant="surligneur"] {
-  --radius-lg: 8px;
-  --font-sans: var(--font-surligneur);
-  --font-display: var(--font-surligneur);
-  --type-display-family: var(--font-display);
-  --type-title-family: var(--font-sans);
-  --type-body-family: var(--font-sans);
-  --type-label-family: var(--font-sans);
-  --type-caption-family: var(--font-sans);
-  --type-eyebrow-family: var(--font-sans);
-  --type-code-family: var(--font-mono);
-  --type-doc-title-family: var(--font-display);
-  --type-doc-section-family: var(--font-sans);
-  --type-doc-subsection-family: var(--font-sans);
-  --type-doc-lead-family: var(--font-sans);
-  --type-doc-body-family: var(--font-sans);
-  --type-doc-small-family: var(--font-sans);
-  --type-doc-code-family: var(--font-mono);
-  --type-print-body-family: var(--font-sans);
-  --type-print-section-family: var(--font-sans);
 }
 </style>
 <style id="diagram-css">
