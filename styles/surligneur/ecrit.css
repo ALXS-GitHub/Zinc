@@ -301,3 +301,86 @@ ol.milestones > li.done::before {
   background: linear-gradient(transparent 56%, var(--ze-hl) 56%);
   color: var(--text);
 }
+
+/* Lettre, fiche mémo, email */
+.letter-from > b {
+  width: fit-content;
+  padding: 0 4px;
+  margin-left: -4px;
+  background: linear-gradient(transparent 52%, var(--ze-hl) 52%);
+  font-size: 18px;
+  font-weight: 800;
+}
+.letter-obj dt,
+.letter-pj > b {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.letter-obj dd:not(.ref) {
+  width: fit-content;
+  padding: 0 4px;
+  margin-left: -4px;
+  background: var(--ze-hl);
+}
+.letter-sig::before {
+  content: none;
+}
+.letter-sig > b {
+  padding: 0 4px;
+  background: linear-gradient(transparent 52%, var(--ze-hl) 52%);
+  font-weight: 750;
+}
+.memo-top {
+  border-bottom: 1px solid var(--border-strong);
+}
+.memo-top h1 {
+  width: fit-content;
+  padding: 0 4px;
+  margin-left: -4px;
+  background: linear-gradient(transparent 56%, var(--ze-hl) 56%);
+  font-size: 28px;
+  font-weight: 850;
+}
+.memo-cols h3 {
+  width: fit-content;
+  padding: 0 4px;
+  margin-left: -4px;
+  background: linear-gradient(transparent 58%, var(--ze-hl) 58%);
+  font-size: 15.5px;
+  font-weight: 800;
+}
+.memo-cols h3 > .zn-num {
+  min-width: 0;
+  height: auto;
+  margin-right: 0;
+  font: inherit;
+}
+.memo-cols .zn-callout {
+  padding: 9px 12px 10px;
+}
+.document.email {
+  box-shadow: none;
+}
+.email-head > .email-subject {
+  width: fit-content;
+  padding: 0 4px;
+  margin-left: -4px;
+  background: linear-gradient(transparent 52%, var(--ze-hl) 52%);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.email-sig::before {
+  content: none;
+}
+.email-sig > b {
+  width: fit-content;
+  padding: 0 4px;
+  margin-left: -4px;
+  background: linear-gradient(transparent 52%, var(--ze-hl) 52%);
+}
+:style {
+  --pg-line: 1px solid var(--border-strong);
+  --pg-mark: var(--ze-hl);
+}

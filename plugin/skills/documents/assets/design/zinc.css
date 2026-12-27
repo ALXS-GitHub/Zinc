@@ -1,5 +1,5 @@
-/* Zinc · Écrit 1.3.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin */
-/* Zinc · Écrit 1.3.0 — composants. Généré par scripts/build-ecrit.ts depuis src/socle/components.css
+/* Zinc · Écrit 1.4.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin */
+/* Zinc · Écrit 1.4.0 — composants. Généré par scripts/build-ecrit.ts depuis src/socle/components.css
    (cœur de Zinc) et src/ecrit/ecrit.css (annexe écrite). Ne pas modifier : modifier le dépôt Zinc. */
 /* Zinc — composants, style « Panneau » (défaut).
    Aucune valeur en dur : couleurs = tokens color, formes = radius / space /
@@ -1154,6 +1154,7 @@
     letter-spacing: var(--type-doc-section-tracking);
     text-wrap: balance;
     break-after: avoid;
+    break-inside: avoid;
   }
   .zn-prose h3 {
     display: flex;
@@ -1164,6 +1165,7 @@
     line-height: var(--type-doc-subsection-line);
     font-weight: var(--type-doc-subsection-weight);
     break-after: avoid;
+    break-inside: avoid;
   }
   .zn-prose h4 {
     margin: 24px 0 8px;
@@ -1174,6 +1176,7 @@
     text-transform: uppercase;
     color: var(--ze-eyebrow, var(--accent-text));
     break-after: avoid;
+    break-inside: avoid;
   }
   .zn-num {
     flex: none;

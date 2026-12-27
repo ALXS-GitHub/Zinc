@@ -730,6 +730,10 @@
   --st-fond-e: light-dark(oklab(from var(--border-strong) 0.835 calc(a * 3.2) calc(b * 3.2)), var(--surface-sunken));
   --st-tranche: 0 0 0 2px var(--surface), 4px 4px 0 1px var(--accent);
 }
+[data-style="autocollant"],
+[data-style="autocollant"] :is([data-theme], .dark) {
+  --pg-line: 2px solid var(--text);
+}
 @layer components {
   [data-style="autocollant"] .zn-prose h1,
   [data-style="autocollant"] .zn-title {

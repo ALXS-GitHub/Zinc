@@ -1,4 +1,4 @@
-/* Zinc · Écrit 1.3.0 — style « Surligneur ». Généré par scripts/build-ecrit.ts depuis styles/surligneur/. Ne pas modifier. */
+/* Zinc · Écrit 1.4.0 — style « Surligneur ». Généré par scripts/build-ecrit.ts depuis styles/surligneur/. Ne pas modifier. */
 [data-style="surligneur"] {
   --radius-lg: 8px;
   --font-sans: "Figtree Variable", "Figtree", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
@@ -313,4 +313,86 @@
   padding: 0 8px;
   background: linear-gradient(transparent 56%, var(--ze-hl) 56%);
   color: var(--text);
+}
+[data-style="surligneur"] .letter-from > b {
+  width: fit-content;
+  padding: 0 4px;
+  margin-left: -4px;
+  background: linear-gradient(transparent 52%, var(--ze-hl) 52%);
+  font-size: 18px;
+  font-weight: 800;
+}
+[data-style="surligneur"] .letter-obj dt,
+[data-style="surligneur"] .letter-pj > b {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+[data-style="surligneur"] .letter-obj dd:not(.ref) {
+  width: fit-content;
+  padding: 0 4px;
+  margin-left: -4px;
+  background: var(--ze-hl);
+}
+[data-style="surligneur"] .letter-sig::before {
+  content: none;
+}
+[data-style="surligneur"] .letter-sig > b {
+  padding: 0 4px;
+  background: linear-gradient(transparent 52%, var(--ze-hl) 52%);
+  font-weight: 750;
+}
+[data-style="surligneur"] .memo-top {
+  border-bottom: 1px solid var(--border-strong);
+}
+[data-style="surligneur"] .memo-top h1 {
+  width: fit-content;
+  padding: 0 4px;
+  margin-left: -4px;
+  background: linear-gradient(transparent 56%, var(--ze-hl) 56%);
+  font-size: 28px;
+  font-weight: 850;
+}
+[data-style="surligneur"] .memo-cols h3 {
+  width: fit-content;
+  padding: 0 4px;
+  margin-left: -4px;
+  background: linear-gradient(transparent 58%, var(--ze-hl) 58%);
+  font-size: 15.5px;
+  font-weight: 800;
+}
+[data-style="surligneur"] .memo-cols h3 > .zn-num {
+  min-width: 0;
+  height: auto;
+  margin-right: 0;
+  font: inherit;
+}
+[data-style="surligneur"] .memo-cols .zn-callout {
+  padding: 9px 12px 10px;
+}
+[data-style="surligneur"] .document.email {
+  box-shadow: none;
+}
+[data-style="surligneur"] .email-head > .email-subject {
+  width: fit-content;
+  padding: 0 4px;
+  margin-left: -4px;
+  background: linear-gradient(transparent 52%, var(--ze-hl) 52%);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+[data-style="surligneur"] .email-sig::before {
+  content: none;
+}
+[data-style="surligneur"] .email-sig > b {
+  width: fit-content;
+  padding: 0 4px;
+  margin-left: -4px;
+  background: linear-gradient(transparent 52%, var(--ze-hl) 52%);
+}
+[data-style="surligneur"],
+[data-style="surligneur"] :is([data-theme], .dark) {
+  --pg-line: 1px solid var(--border-strong);
+  --pg-mark: var(--ze-hl);
 }

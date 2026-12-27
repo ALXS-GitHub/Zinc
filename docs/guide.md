@@ -72,7 +72,7 @@ Zinc est un **socle** : composants, comportements, accessibilité, rôles de cou
 
 - **Calmes** : Panneau (par défaut, sans attribut), `net`, `tempere`, `silent`.
 - **Expressifs** : `autocollant` (avec une intensité `doux`), `trame`, `atelier`.
-- **Pour l'écrit seulement** : `gazette`, `croquis`, `surligneur`.
+- **Pour l'écrit seulement** : `gazette`, `croquis`, `surligneur`. Tous les autres styles servent aux apps et à l'écrit.
 - **En réserve** : des pistes dessinées, à construire seulement sur demande.
 
 Le catalogue, `docs/styles.md`, dit à quoi sert chacun, quand l'éviter et ce qu'il change. Les valeurs de forme citées dans ce guide (coins de 6 / 8 / 12, contrôles de 32, bordures de 1 px, ombres rares) sont celles de Panneau : un style peut les redéfinir. Tout ce qui touche au sens, au contenu et à l'accessibilité vaut pour tous.

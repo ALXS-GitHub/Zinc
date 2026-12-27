@@ -1,4 +1,4 @@
-<!-- Zinc · Écrit 1.3.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin -->
+<!-- Zinc · Écrit 1.4.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin -->
 
 # Écrit — l'annexe de Zinc pour ce qui s'écrit
 
@@ -27,6 +27,9 @@ Tous partagent le même thème et les mêmes composants ; ce qui change, c'est l
 | **Zinc épuré** (`data-tone="epure"`) | sur demande | idem | les mêmes formes ; numéros, légendes, en-têtes de tableau, puces et guillemet passent au gris. Seule l'étiquette de section garde l'accent |
 | **Numéro simple** (`data-numbering="simple"`) | option | idem | « 4. Sauvegarde » : numéro à l'accent suivi d'un point, sans étiquette |
 | **Surligneur** (`data-style="surligneur"`, `data-neutral="chaud"`) | sur demande explicite | Figtree · JetBrains Mono | l'accent comme un surligneur : titres surlignés à mi-hauteur, total de tableau surligné, encadrés sans icône |
+| **Net** (`data-style="net"`) | sur demande | Hanken Grotesk · JetBrains Mono | des filets d'un pixel, tableaux quadrillés, aucune ombre |
+| **Tempéré** (`data-style="tempere"`) | sur demande | Outfit · Plus Jakarta Sans · JetBrains Mono | coins doux, ombres légères, encadrés sans contour |
+| **Silent** (`data-style="silent"`) | sur demande | Hanken Grotesk · JetBrains Mono | aucun contour, numéros gris sans étiquette, l'accent en un seul point |
 | **Autocollant** (`data-style="autocollant"`) | sur demande | Hanken Grotesk · JetBrains Mono | étiquettes encre à tranche d'accent, encadrés et tableaux à contour encre, intercalaires de nuit |
 | **Trame** (`data-style="trame"`) | sur demande | Bricolage Grotesque · JetBrains Mono | la case de BD : contours encre, numéros en médaillon, bandes tramées sur les couvertures |
 | **Atelier** (`data-style="atelier"`) | sur demande | IBM Plex Sans Condensed · JetBrains Mono | le plan d'atelier : numéros cerclés, traits fins, cotes, cartouche de couverture ; pour un dossier technique |

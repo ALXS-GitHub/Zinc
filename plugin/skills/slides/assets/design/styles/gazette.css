@@ -1,4 +1,4 @@
-/* Zinc · Écrit 1.3.0 — style « Gazette ». Généré par scripts/build-ecrit.ts depuis styles/gazette/. Ne pas modifier. */
+/* Zinc · Écrit 1.4.0 — style « Gazette ». Généré par scripts/build-ecrit.ts depuis styles/gazette/. Ne pas modifier. */
 [data-style="gazette"] {
   --radius-xs: 0px;
   --radius-sm: 0px;
@@ -680,4 +680,122 @@
   border-bottom: var(--gz-filet);
   border-radius: 0;
   background: none;
+}
+[data-style="gazette"] .document.letter {
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+[data-style="gazette"] .letter-from {
+  padding-bottom: 12px;
+  border-bottom: var(--gz-double);
+  font-size: 14.5px;
+  font-style: italic;
+  text-align: center;
+}
+[data-style="gazette"] .letter-from > b {
+  font-size: 27px;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: -0.02em;
+}
+[data-style="gazette"] .letter-to {
+  margin-top: 8mm;
+}
+[data-style="gazette"] .letter-date {
+  font-style: italic;
+}
+[data-style="gazette"] .letter-obj dt,
+[data-style="gazette"] .letter-pj > b {
+  font-size: 14.5px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
+[data-style="gazette"] .letter-obj {
+  grid-template-columns: 16mm 1fr;
+}
+[data-style="gazette"] .letter-sig::before {
+  width: 40mm;
+  height: 4px;
+  border-radius: 0;
+  background: linear-gradient(var(--text), var(--text)) 0 0 / 100% 1px no-repeat, linear-gradient(var(--text), var(--text)) 0 100% / 100% 1px no-repeat;
+}
+[data-style="gazette"] .letter-pj {
+  border-top: var(--gz-filet);
+  font-size: 14px;
+}
+[data-style="gazette"] .document.memo {
+  font-size: 14px;
+}
+[data-style="gazette"] .memo-top .zn-kicker {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+[data-style="gazette"] .memo-top h1 {
+  font-size: 33px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+[data-style="gazette"] .memo-top .memo-version {
+  font-size: 13.5px;
+  font-style: italic;
+}
+[data-style="gazette"] .memo-cols {
+  column-rule: 1px solid var(--border-strong);
+}
+[data-style="gazette"] .memo-cols h3 {
+  padding-bottom: 5px;
+  border-bottom: var(--gz-filet);
+  font-size: 18px;
+  font-weight: 600;
+}
+[data-style="gazette"] .memo-cols h3 > .zn-num {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-style: italic;
+}
+[data-style="gazette"] .memo-cols .zn-callout {
+  padding: 8px 0 9px;
+  font-size: 13.5px;
+}
+[data-style="gazette"] .memo-foot {
+  border-top: var(--gz-filet);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-style: italic;
+}
+[data-style="gazette"] .document.email {
+  border: 0;
+  border-top: var(--gz-double);
+  border-bottom: var(--gz-double);
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-style="gazette"] .email-head {
+  border-bottom: var(--gz-filet);
+}
+[data-style="gazette"] .email-head > .email-subject {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+[data-style="gazette"] .email-sig::before {
+  width: 110px;
+  height: 4px;
+  border-radius: 0;
+  background: linear-gradient(var(--text), var(--text)) 0 0 / 100% 1px no-repeat, linear-gradient(var(--text), var(--text)) 0 100% / 100% 1px no-repeat;
+}
+[data-style="gazette"] .email-body li::marker {
+  color: var(--text);
+}
+[data-style="gazette"],
+[data-style="gazette"] :is([data-theme], .dark) {
+  --pg-line: 1px solid var(--text);
 }

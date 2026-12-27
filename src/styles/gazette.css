@@ -65,6 +65,10 @@
   --gz-double: 4px double var(--text);
   --gz-filet: 1px solid var(--text);
 }
+[data-style="gazette"],
+[data-style="gazette"] :is([data-theme], .dark) {
+  --pg-line: 1px solid var(--text);
+}
 @layer components {
   [data-style="gazette"] .zn-kicker {
     display: block;

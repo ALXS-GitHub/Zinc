@@ -448,3 +448,121 @@ ol.milestones > li:not(:last-child)::after {
   border: var(--ep-t);
   border-radius: 0;
 }
+
+/* Lettre, fiche mémo, email */
+.document.letter,
+.document.memo {
+  background: var(--ep-angles), var(--surface);
+  background-origin: content-box, content-box, content-box, content-box, content-box, content-box, content-box, content-box, border-box;
+  background-clip: border-box;
+}
+.document.letter {
+  border: 9mm solid transparent;
+  padding: 12mm 13mm 7mm;
+  background-origin: padding-box;
+}
+.document.memo {
+  border: 6mm solid transparent;
+  padding: 8mm 8mm 5mm;
+  background-origin: padding-box;
+}
+.letter-from > b {
+  font-size: 19px;
+  font-weight: 600;
+}
+.letter-to {
+  padding: 9px 13px;
+  border: var(--ep-t);
+}
+.letter-obj {
+  grid-template-columns: 18mm 1fr;
+  gap: 0;
+  border: var(--ep-t);
+  align-items: stretch;
+}
+.letter-obj > * {
+  padding: 6px 11px;
+}
+.letter-obj dt {
+  border-right: var(--ep-t);
+}
+.letter-obj dt ~ dt,
+.letter-obj dd ~ dd {
+  border-top: var(--ep-t);
+}
+.letter-obj dt,
+.letter-pj > b {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.letter-sig {
+  min-width: 52mm;
+}
+.letter-sig::before {
+  width: 100%;
+  height: 9px;
+  border-radius: 0;
+  background: var(--ep-cote);
+}
+.letter-pj {
+  border-top: var(--ep-t);
+}
+.memo-top h1 {
+  font-size: 28px;
+  font-weight: 600;
+}
+.memo-cols h3 {
+  padding-bottom: 6px;
+  border-bottom: var(--ep-t);
+  font-size: 16px;
+  font-weight: 600;
+}
+.memo-cols h3 > .zn-num {
+  min-width: 24px;
+  height: 24px;
+  border: var(--ep-t);
+  border-radius: 12px;
+  background: var(--ep-coupe);
+}
+.memo-foot {
+  border-top: var(--ep-t);
+  color: var(--text-muted);
+}
+.document.email {
+  border: var(--ep-t);
+  border-radius: 0;
+  box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--text);
+}
+.email-head {
+  border-bottom: var(--ep-t);
+}
+.email-head > .email-subject {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+}
+.email-sig::before {
+  width: 150px;
+  height: 9px;
+  border-radius: 0;
+  background: var(--ep-cote);
+}
+:style {
+  --pg-line: 1px solid var(--text);
+}
+@media screen and (max-width: 840px) {
+  .document.letter,
+  .document.memo {
+    border: 0;
+    background: var(--surface);
+  }
+}
+@media print {
+  .document.letter,
+  .document.memo {
+    min-height: 296mm;
+  }
+}

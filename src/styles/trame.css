@@ -583,6 +583,10 @@
   --tr-point-e: color-mix(in oklab, var(--accent) 84%, var(--on-accent));
   --tr-bande: radial-gradient(var(--tr-point-e) 30%, transparent 33%) 0 0 / 7px 7px, linear-gradient(var(--accent), var(--accent));
 }
+[data-style="trame"],
+[data-style="trame"] :is([data-theme], .dark) {
+  --pg-line: 2.5px solid var(--text);
+}
 @layer components {
   [data-style="trame"] .zn-prose h1,
   [data-style="trame"] .zn-title {

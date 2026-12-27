@@ -5,6 +5,37 @@
     "neutral": null,
     "fonts": []
   },
+  "net": {
+    "name": "Net",
+    "summary": "bordures fines, aucune ombre, pas de panneau.",
+    "neutral": null,
+    "fonts": []
+  },
+  "tempere": {
+    "name": "Tempéré",
+    "summary": "coins plus doux, Plus Jakarta Sans et Outfit, ombres minimales.",
+    "neutral": null,
+    "fonts": [
+      {
+        "file": "plus-jakarta-sans-latin-wght-normal.woff2",
+        "family": "Plus Jakarta Sans"
+      },
+      {
+        "file": "plus-jakarta-sans-latin-wght-italic.woff2",
+        "family": "Plus Jakarta Sans"
+      },
+      {
+        "file": "outfit-latin-wght-normal.woff2",
+        "family": "Outfit"
+      }
+    ]
+  },
+  "silent": {
+    "name": "Silent",
+    "summary": "Panneau sans traits : aplats au lieu de contours, tout un peu plus petit.",
+    "neutral": null,
+    "fonts": []
+  },
   "autocollant": {
     "name": "Autocollant",
     "summary": "chaque élément est un sticker : forme encre, liseré blanc épais, tranche d'accent décalée.",

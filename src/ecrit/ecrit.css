@@ -129,6 +129,7 @@
     letter-spacing: var(--type-doc-section-tracking);
     text-wrap: balance;
     break-after: avoid;
+    break-inside: avoid;
   }
   .zn-prose h3 {
     display: flex;
@@ -139,6 +140,7 @@
     line-height: var(--type-doc-subsection-line);
     font-weight: var(--type-doc-subsection-weight);
     break-after: avoid;
+    break-inside: avoid;
   }
   .zn-prose h4 {
     margin: 24px 0 8px;
@@ -149,6 +151,7 @@
     text-transform: uppercase;
     color: var(--ze-eyebrow, var(--accent-text));
     break-after: avoid;
+    break-inside: avoid;
   }
   .zn-num {
     flex: none;

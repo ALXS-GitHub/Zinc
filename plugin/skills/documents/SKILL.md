@@ -110,7 +110,7 @@ seulement si l'utilisateur les demande :
 | `data-tone="epure"` | les touches d'accent passent au gris (sauf l'étiquette de section) |
 | `data-numbering="simple"` | numéros de titre sans étiquette : « 4. Sauvegarde » |
 | `data-accent="bleu"` (`teal`, `violet`, `vert`, `rose`, `graphite`) | un autre accent ; tout ce qui est jaune le suit |
-| `data-style="autocollant"`, `"trame"`, `"atelier"`, `"gazette"`, `"croquis"` | un autre style, sur demande (`references/styles.md`, images dans `references/styles-ecrit.jpg`) ; jamais pour un document formel |
+| `data-style="net"`, `"tempere"`, `"silent"`, `"autocollant"`, `"trame"`, `"atelier"`, `"gazette"`, `"croquis"` | un autre style, sur demande (`references/styles.md`, images dans `references/styles-ecrit.jpg`) ; jamais pour un document formel |
 | `data-style="surligneur" data-neutral="chaud"` | style annexe Surligneur (Figtree, titres surlignés) : **seulement sur demande explicite** |
 
 Un document **s'ouvre en clair** et se lit aussi en **sombre** : bascule Clair / Sombre à l'écran, posée par le moteur

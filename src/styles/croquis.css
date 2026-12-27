@@ -48,6 +48,10 @@
   --cq-surligne: linear-gradient(-1.2deg, transparent 46%, var(--accent) 47% 56%, transparent 57%) 0 100% / 100% 0.52em no-repeat;
   --cq-points: radial-gradient(var(--border-strong) 1.2px, transparent 1.5px) 0 0 / 22px 22px;
 }
+[data-style="croquis"],
+[data-style="croquis"] :is([data-theme], .dark) {
+  --pg-line: 2px solid var(--text);
+}
 @layer components {
   [data-style="croquis"] .zn-kicker {
     display: inline-block;

@@ -1,4 +1,4 @@
-/* Zinc · Écrit 1.3.0 — style « Croquis ». Généré par scripts/build-ecrit.ts depuis styles/croquis/. Ne pas modifier. */
+/* Zinc · Écrit 1.4.0 — style « Croquis ». Généré par scripts/build-ecrit.ts depuis styles/croquis/. Ne pas modifier. */
 [data-style="croquis"] {
   --font-display: "Patrick Hand Variable", "Patrick Hand", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
   --type-doc-title-size: 56px;
@@ -332,8 +332,9 @@
   font-weight: 400;
 }
 [data-style="croquis"] nav.toc li.l2 > a {
+  margin-top: 3px;
   font-family: var(--cq-main);
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 400;
 }
 [data-style="croquis"] nav.toc li.l2 > a > .n {
@@ -690,4 +691,113 @@
 [data-style="croquis"] .search-results {
   border: var(--cq-trait);
   border-radius: var(--cq-bloc);
+}
+[data-style="croquis"] .letter-from > b {
+  font-family: var(--cq-main);
+  font-size: 31px;
+  line-height: 36px;
+  font-weight: 400;
+}
+[data-style="croquis"] .letter-to > b,
+[data-style="croquis"] .letter-date {
+  font-family: var(--cq-main);
+  font-size: 18px;
+  font-weight: 400;
+}
+[data-style="croquis"] .letter-obj {
+  padding: 10px 16px;
+  border: var(--cq-trait);
+  border-radius: var(--cq-bloc);
+}
+[data-style="croquis"] .letter-obj dt,
+[data-style="croquis"] .letter-pj > b {
+  font-family: var(--cq-main);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-soft);
+}
+[data-style="croquis"] .letter-sig::before {
+  width: 130px;
+  height: 14px;
+  border-radius: 0;
+  background: linear-gradient(-2deg, transparent 30%, var(--accent) 33% 67%, transparent 70%);
+}
+[data-style="croquis"] .letter-sig > b {
+  font-family: var(--cq-main);
+  font-size: 27px;
+  line-height: 32px;
+  font-weight: 400;
+}
+[data-style="croquis"] .letter-pj {
+  align-items: baseline;
+  border-top: 2px dashed var(--border-control);
+}
+[data-style="croquis"] .memo-top .zn-kicker {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+[data-style="croquis"] .memo-top h1 {
+  font-family: var(--cq-main);
+  margin-top: 8px;
+  font-size: 40px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+[data-style="croquis"] .memo-top .memo-version {
+  font-family: var(--cq-main);
+  font-size: 16px;
+}
+[data-style="croquis"] .memo-cols > section {
+  padding: 12px 15px 8px;
+  border: var(--cq-trait);
+  border-radius: var(--cq-bloc);
+}
+[data-style="croquis"] .memo-cols h3 {
+  font-family: var(--cq-main);
+  font-size: 22px;
+  font-weight: 400;
+}
+[data-style="croquis"] .memo-cols h3 > .zn-num {
+  min-width: 29px;
+  height: 27px;
+  border: 1.8px solid var(--text);
+  border-radius: var(--cq-rond);
+  background: var(--cq-hachures);
+  font-family: var(--cq-main);
+  font-size: 18px;
+  font-weight: 400;
+}
+[data-style="croquis"] .memo-row {
+  border-bottom: 1.5px dashed var(--border-strong);
+}
+[data-style="croquis"] .memo-foot {
+  border-top: 2px dashed var(--border-control);
+  color: var(--text-muted);
+  font-family: var(--cq-main);
+  font-size: 15px;
+}
+[data-style="croquis"] .document.email {
+  border: 2.4px solid var(--text);
+  border-radius: 26px 9px 28px 10px / 10px 28px 9px 26px;
+  box-shadow: none;
+}
+[data-style="croquis"] .email-head {
+  border-bottom: 2px dashed var(--border-control);
+}
+[data-style="croquis"] .email-head > .email-subject {
+  font-family: var(--cq-main);
+  font-size: 27px;
+  font-weight: 400;
+}
+[data-style="croquis"] .email-sig::before {
+  width: 110px;
+  height: 13px;
+  border-radius: 0;
+  background: linear-gradient(-2deg, transparent 30%, var(--accent) 33% 67%, transparent 70%);
+}
+[data-style="croquis"],
+[data-style="croquis"] :is([data-theme], .dark) {
+  --pg-line: 2px solid var(--text);
 }

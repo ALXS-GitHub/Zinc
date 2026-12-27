@@ -155,3 +155,134 @@
     box-shadow: 0 0 0 0.5px var(--zn-silent-hairline), var(--shadow-pop);
   }
 }
+/* Texte rédigé dans une app (@zinc/ui/ecrit.css). */
+[data-style="silent"],
+[data-style="silent"] :is([data-theme], .dark) {
+  --si-a: color-mix(in srgb, var(--text) 4%, var(--surface));
+  --si-b: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --si-f: color-mix(in srgb, var(--text) 10%, var(--surface));
+  --ze-mark: var(--text-muted);
+  --ze-kicker: var(--text-muted);
+  --ze-eyebrow: var(--text-muted);
+  --ze-thead: transparent;
+  --ze-thead-line: var(--si-f);
+  --ze-current: var(--si-a);
+  --ze-total: transparent;
+  --ze-rule: var(--si-f);
+  --ze-track: transparent;
+  --ze-box: var(--si-a);
+  --ze-boxline: transparent;
+  --ze-step-open: transparent;
+  --pg-line: 1px solid var(--border);
+}
+@layer components {
+  [data-style="silent"] .zn-kicker {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  [data-style="silent"] .zn-kicker b {
+    color: inherit;
+  }
+  [data-style="silent"] .zn-prose h1,
+  [data-style="silent"] .zn-title {
+    font-weight: 650;
+  }
+  [data-style="silent"] .zn-prose h2 .zn-num,
+  [data-style="silent"] .zn-prose h3 .zn-num {
+    top: 0;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-faint);
+    font: inherit;
+    font-weight: 500;
+  }
+  [data-style="silent"] .zn-prose h4 {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  [data-style="silent"] .zn-prose kbd {
+    border-color: transparent;
+    background: var(--si-b);
+  }
+  [data-style="silent"] .zn-prose .zn-callout {
+    border-color: transparent;
+  }
+  [data-style="silent"] .zn-prose .zn-callout-note {
+    background: var(--si-a);
+  }
+  [data-style="silent"] .zn-prose .zn-callout-note .zn-callout-title {
+    color: var(--text);
+  }
+  [data-style="silent"] .zn-table:not(.zn-table-rules) {
+    border: 0;
+    border-radius: 0;
+  }
+  [data-style="silent"] .zn-table :is(th, td) {
+    border-bottom-color: var(--si-f);
+  }
+  [data-style="silent"] .zn-table thead th {
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+  [data-style="silent"] .zn-table tr.is-current > td:first-child {
+    box-shadow: none;
+  }
+  [data-style="silent"] .zn-table tr.is-current > td {
+    font-weight: 600;
+  }
+  [data-style="silent"] .zn-prose .zn-code,
+  [data-style="silent"] .zn-codetabs {
+    border-color: transparent;
+    background: var(--si-a);
+  }
+  [data-style="silent"] .zn-prose .zn-code-bar {
+    border-bottom-color: transparent;
+    background: none;
+  }
+  [data-style="silent"] .zn-codetabs-list > button[aria-selected="true"] {
+    outline: 0;
+    background: var(--si-f);
+    box-shadow: none;
+  }
+  [data-style="silent"] .zn-steps {
+    border: 0;
+    border-radius: 0;
+  }
+  [data-style="silent"] .zn-step + .zn-step {
+    border-top-color: var(--si-f);
+  }
+  [data-style="silent"] .zn-step > summary {
+    padding-left: 0;
+  }
+  [data-style="silent"] .zn-step-num,
+  [data-style="silent"] .zn-step[open] .zn-step-num {
+    border-color: transparent;
+    background: var(--si-b);
+    color: var(--text-soft);
+  }
+  [data-style="silent"] .zn-flow-item,
+  [data-style="silent"] .zn-flow-target {
+    border-color: transparent;
+    background: var(--si-a);
+  }
+  [data-style="silent"] .zn-flow-item b::before {
+    content: none;
+  }
+  [data-style="silent"] .zn-flow-target {
+    background: var(--si-f);
+  }
+  [data-style="silent"] .zn-figures {
+    border-top: 0;
+  }
+  [data-style="silent"] .zn-figures b {
+    font-weight: 650;
+    color: var(--text);
+  }
+}

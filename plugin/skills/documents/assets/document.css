@@ -192,12 +192,12 @@ a.ref { white-space: nowrap; }
 @page {
   size: A4; margin: 25mm 18mm 19mm;
   @top-left {
-    vertical-align: bottom; margin-bottom: 6mm; padding: 0 0 6px 14px; border-bottom: 2px solid var(--accent);
-    background: linear-gradient(var(--accent), var(--accent)) 0 calc(100% - 9px) / 8px 8px no-repeat;
+    vertical-align: bottom; margin-bottom: 6mm; padding: 0 0 6px 14px; border-bottom: var(--pg-line, 2px solid var(--accent));
+    background: linear-gradient(var(--pg-mark, var(--accent)), var(--pg-mark, var(--accent))) 0 calc(100% - 9px) / 8px 8px no-repeat;
     font: 600 8pt var(--font-sans); color: var(--text);
   }
-  @top-center { content: ""; margin-bottom: 6mm; border-bottom: 2px solid var(--accent); }
-  @top-right { vertical-align: bottom; margin-bottom: 6mm; padding-bottom: 6px; border-bottom: 2px solid var(--accent); font: 600 8pt var(--font-sans); color: var(--text-faint); }
+  @top-center { content: ""; margin-bottom: 6mm; border-bottom: var(--pg-line, 2px solid var(--accent)); }
+  @top-right { vertical-align: bottom; margin-bottom: 6mm; padding-bottom: 6px; border-bottom: var(--pg-line, 2px solid var(--accent)); font: 600 8pt var(--font-sans); color: var(--text-faint); }
   @bottom-left { vertical-align: top; padding-top: 6px; border-top: 1px solid var(--border); font: 500 8pt var(--font-sans); color: var(--text-faint); }
   @bottom-center { content: ""; border-top: 1px solid var(--border); }
   @bottom-right {
@@ -218,6 +218,8 @@ a.ref { white-space: nowrap; }
   .annexes { break-before: page; margin-top: 0; }
   .document .zn-prose :where(h2, h3, h4) { break-after: avoid; }
   .document :where(.zn-callout, .zn-code, .zn-figure, .zn-formula-box, .zn-table, tr, .zn-step, .memo-cols > section) { break-inside: avoid; }
+  /* Un bloc renvoyé en haut de page laisserait sinon un liseré au bas de la précédente. */
+  .document .zn-prose :is(h2, .zn-callout, .zn-code, .zn-figure) { position: relative; top: 1px; }
   .document :where(figure img, table, pre) { max-width: 100%; }
   .document .zn-prose p { orphans: 3; widows: 3; }
   .document .zn-prose a { color: inherit; }

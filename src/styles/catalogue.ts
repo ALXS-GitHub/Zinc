@@ -19,7 +19,8 @@ export const STYLES = [
     "name": "Net",
     "family": "calme",
     "supports": [
-      "app"
+      "app",
+      "ecrit"
     ],
     "summary": "bordures fines, aucune ombre, pas de panneau.",
     "intensities": [],
@@ -30,7 +31,8 @@ export const STYLES = [
     "name": "Tempéré",
     "family": "calme",
     "supports": [
-      "app"
+      "app",
+      "ecrit"
     ],
     "summary": "coins plus doux, Plus Jakarta Sans et Outfit, ombres minimales.",
     "intensities": [],
@@ -41,7 +43,8 @@ export const STYLES = [
     "name": "Silent",
     "family": "calme",
     "supports": [
-      "app"
+      "app",
+      "ecrit"
     ],
     "summary": "Panneau sans traits : aplats au lieu de contours, tout un peu plus petit.",
     "intensities": [],

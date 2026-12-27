@@ -1,0 +1,323 @@
+/* Zinc · Écrit 1.4.0 — style « Tempéré ». Généré par scripts/build-ecrit.ts depuis styles/tempere/. Ne pas modifier. */
+[data-style="tempere"] {
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit Variable", "Outfit", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --type-display-family: var(--font-display);
+  --type-title-family: var(--font-sans);
+  --type-body-family: var(--font-sans);
+  --type-label-family: var(--font-sans);
+  --type-caption-family: var(--font-sans);
+  --type-eyebrow-family: var(--font-sans);
+  --type-code-family: var(--font-mono);
+  --type-doc-title-family: var(--font-display);
+  --type-doc-section-family: var(--font-sans);
+  --type-doc-subsection-family: var(--font-sans);
+  --type-doc-lead-family: var(--font-sans);
+  --type-doc-body-family: var(--font-sans);
+  --type-doc-small-family: var(--font-sans);
+  --type-doc-code-family: var(--font-mono);
+  --type-print-body-family: var(--font-sans);
+  --type-print-section-family: var(--font-sans);
+}
+[data-style="tempere"],
+[data-style="tempere"] :is([data-theme], .dark) {
+  --ze-mark: var(--accent-text);
+  --ze-thead: var(--surface-muted);
+  --ze-thead-line: transparent;
+  --ze-current: var(--accent-soft);
+  --ze-sublabel: var(--surface-muted);
+  --ze-subline: transparent;
+  --ze-on-sublabel: var(--text-soft);
+  --ze-box: var(--surface);
+  --ze-boxline: var(--border);
+  --pg-line: 1px solid var(--border-strong);
+}
+[data-style="tempere"] .zn-kicker {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+[data-style="tempere"] .zn-prose h1,
+[data-style="tempere"] .zn-title {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+[data-style="tempere"] .zn-prose h2,
+[data-style="tempere"] .zn-prose h3 {
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+[data-style="tempere"] .zn-prose h2 .zn-num {
+  top: 0;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+[data-style="tempere"] .zn-prose h3 .zn-num {
+  top: 0;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+[data-style="tempere"] .zn-prose h4 {
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+[data-style="tempere"] .zn-prose .zn-callout,
+[data-style="tempere"] .memo .zn-callout {
+  border-color: transparent;
+  border-radius: 14px;
+}
+[data-style="tempere"] .zn-prose .zn-callout-title,
+[data-style="tempere"] .memo .zn-callout-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+[data-style="tempere"] .zn-table:not(.zn-table-rules) {
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+[data-style="tempere"] .zn-table > caption {
+  padding: 4px 0 9px 9px;
+}
+[data-style="tempere"] .zn-prose .zn-code,
+[data-style="tempere"] .zn-codetabs,
+[data-style="tempere"] .zn-steps {
+  border-color: var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+[data-style="tempere"] .zn-codetabs-list {
+  border-radius: 10px;
+  background: var(--surface-muted);
+}
+[data-style="tempere"] .zn-step-num,
+[data-style="tempere"] .zn-step[open] .zn-step-num {
+  border-color: transparent;
+  border-radius: 8px;
+  font-family: var(--font-display);
+}
+[data-style="tempere"] .zn-step[open] {
+  background: none;
+}
+[data-style="tempere"] .zn-flow-item,
+[data-style="tempere"] .zn-flow-target {
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+[data-style="tempere"] .zn-flow-item b::before {
+  border-radius: var(--radius-full);
+}
+[data-style="tempere"] .zn-flow-target {
+  border-color: transparent;
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+[data-style="tempere"] .zn-figures b {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--text);
+}
+[data-style="tempere"] .zn-legend > *::before {
+  border-radius: var(--radius-full);
+}
+[data-style="tempere"] .zn-bar-rail {
+  height: 9px;
+}
+[data-style="tempere"] .zn-split {
+  height: 14px;
+}
+[data-style="tempere"] .zn-split > i {
+  border-radius: 7px;
+}
+[data-style="tempere"] .zn-chart rect {
+  rx: 6px;
+}
+[data-style="tempere"] .zn-formula-box {
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+[data-style="tempere"] .cover-title .zn-kicker {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+[data-style="tempere"] .cover-title h1 {
+  font-size: 48px;
+}
+[data-style="tempere"] .cover-title .zn-meta::before {
+  width: 44px;
+  height: 10px;
+  border-radius: 5px;
+}
+[data-style="tempere"] .cover-brand > i {
+  border-radius: 8px;
+}
+[data-style="tempere"] .cover-tag {
+  padding: 1px 11px;
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  background: var(--surface-muted);
+}
+[data-style="tempere"] .doc-run {
+  border-bottom: 1px solid var(--border);
+}
+[data-style="tempere"] .doc-run > b::before {
+  border-radius: var(--radius-full);
+}
+[data-style="tempere"] nav.toc > h2,
+[data-style="tempere"] nav.toc li.l2 > a {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+[data-style="tempere"] .letter-from > b {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+}
+[data-style="tempere"] .letter-obj {
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--surface-muted);
+}
+[data-style="tempere"] .letter-obj dt,
+[data-style="tempere"] .letter-pj > b {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+[data-style="tempere"] .letter-sig::before {
+  width: 34px;
+  height: 8px;
+  border-radius: 4px;
+}
+[data-style="tempere"] .memo-top {
+  border-bottom: 1px solid var(--border);
+}
+[data-style="tempere"] .memo-top h1 {
+  font-family: var(--font-display);
+  font-size: 29px;
+  font-weight: 600;
+}
+[data-style="tempere"] .memo-cols > section {
+  padding: 13px 15px 8px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+[data-style="tempere"] .memo-cols h3 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+}
+[data-style="tempere"] .memo-cols h3 > .zn-num {
+  min-width: 25px;
+  height: 25px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+[data-style="tempere"] .document.email {
+  border-radius: 18px;
+}
+[data-style="tempere"] .email-head > .email-subject {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+}
+[data-style="tempere"] .email-sig::before {
+  height: 8px;
+  border-radius: 4px;
+}
+[data-style="tempere"] .page-main {
+  border-radius: 20px;
+}
+[data-style="tempere"] .tabs,
+[data-style="tempere"] .accordion,
+[data-style="tempere"] .panel,
+[data-style="tempere"] .mock,
+[data-style="tempere"] .verdict {
+  border-radius: 14px;
+}
+[data-style="tempere"] .tab-list,
+[data-style="tempere"] .switch,
+[data-style="tempere"] .mode-fab {
+  border-radius: 11px;
+}
+[data-style="tempere"] .site-nav {
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+}
+[data-style="tempere"] .site-panel {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-style="tempere"] .site-brand > b {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+}
+[data-style="tempere"] .nav-item.active {
+  background: var(--accent-soft);
+  box-shadow: none;
+}
+[data-style="tempere"] .sl-panel {
+  border-radius: 44px;
+}
+[data-style="tempere"] .sl h2,
+[data-style="tempere"] .sl-cover h1,
+[data-style="tempere"] .sl-part h1,
+[data-style="tempere"] .sl-big {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+[data-style="tempere"] .sl-tag {
+  padding: 10px 18px;
+  border-radius: 18px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+[data-style="tempere"] .sl-eyebrow,
+[data-style="tempere"] .sl-kicker {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 27px;
+  font-weight: 600;
+}
+[data-style="tempere"] .sl-bar {
+  width: 88px;
+  height: 18px;
+  border-radius: 9px;
+}
+[data-style="tempere"] .sl-figures b,
+[data-style="tempere"] .sl-points > li::before,
+[data-style="tempere"] .sl-toc-num {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 600;
+}

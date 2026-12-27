@@ -29,6 +29,11 @@
   --ze-hl: light-dark(color-mix(in srgb, var(--accent) 52%, var(--surface)), color-mix(in srgb, var(--accent) 40%, var(--surface)));
   --ze-hl-soft: color-mix(in srgb, var(--accent) 22%, var(--surface));
 }
+[data-style="surligneur"],
+[data-style="surligneur"] :is([data-theme], .dark) {
+  --pg-line: 1px solid var(--border-strong);
+  --pg-mark: var(--ze-hl);
+}
 @layer components {
   [data-style="surligneur"] .zn-prose {
     font-size: 15.5px;

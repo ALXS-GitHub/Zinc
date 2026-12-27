@@ -1,0 +1,312 @@
+/* Zinc · Écrit 1.4.0 — style « Silent ». Généré par scripts/build-ecrit.ts depuis styles/silent/. Ne pas modifier. */
+[data-style="silent"] {
+  --radius-lg: 10px;
+  --control-sm: 24px;
+  --control-md: 28px;
+  --control-lg: 32px;
+  --sidebar-width: 208px;
+  --icon-md: 15px;
+  --type-display-size: 18px;
+  --type-display-line: 24px;
+  --type-body-size: 13px;
+  --type-eyebrow-size: 11.5px;
+  --type-eyebrow-weight: 500;
+  --type-eyebrow-tracking: 0;
+}
+[data-style="silent"],
+[data-style="silent"] :is([data-theme], .dark) {
+  --si-a: color-mix(in srgb, var(--text) 4%, var(--surface));
+  --si-b: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --si-f: color-mix(in srgb, var(--text) 10%, var(--surface));
+  --ze-mark: var(--text-muted);
+  --ze-kicker: var(--text-muted);
+  --ze-eyebrow: var(--text-muted);
+  --ze-thead: transparent;
+  --ze-thead-line: var(--si-f);
+  --ze-current: var(--si-a);
+  --ze-total: transparent;
+  --ze-rule: var(--si-f);
+  --ze-track: transparent;
+  --ze-box: var(--si-a);
+  --ze-boxline: transparent;
+  --ze-step-open: transparent;
+  --pg-line: 1px solid var(--border);
+}
+[data-style="silent"] .zn-kicker {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+[data-style="silent"] .zn-kicker b {
+  color: inherit;
+}
+[data-style="silent"] .zn-prose h1,
+[data-style="silent"] .zn-title {
+  font-weight: 650;
+}
+[data-style="silent"] .zn-prose h2 .zn-num,
+[data-style="silent"] .zn-prose h3 .zn-num {
+  top: 0;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-faint);
+  font: inherit;
+  font-weight: 500;
+}
+[data-style="silent"] .zn-prose h4 {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+[data-style="silent"] .zn-prose kbd,
+[data-style="silent"] .memo-row kbd {
+  border-color: transparent;
+  background: var(--si-b);
+}
+[data-style="silent"] .zn-prose .zn-callout,
+[data-style="silent"] .memo .zn-callout {
+  border-color: transparent;
+}
+[data-style="silent"] .zn-prose .zn-callout-note {
+  background: var(--si-a);
+}
+[data-style="silent"] .zn-prose .zn-callout-note .zn-callout-title {
+  color: var(--text);
+}
+[data-style="silent"] .zn-table:not(.zn-table-rules) {
+  border: 0;
+  border-radius: 0;
+}
+[data-style="silent"] .zn-table :is(th, td) {
+  border-bottom-color: var(--si-f);
+}
+[data-style="silent"] .zn-table thead th {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+[data-style="silent"] .zn-table tr.is-current > td:first-child {
+  box-shadow: none;
+}
+[data-style="silent"] .zn-table tr.is-current > td {
+  font-weight: 600;
+}
+[data-style="silent"] .zn-prose .zn-code,
+[data-style="silent"] .zn-codetabs {
+  border-color: transparent;
+  background: var(--si-a);
+}
+[data-style="silent"] .zn-prose .zn-code-bar {
+  border-bottom-color: transparent;
+  background: none;
+}
+[data-style="silent"] .zn-codetabs-list > button[aria-selected="true"] {
+  outline: 0;
+  background: var(--si-f);
+  box-shadow: none;
+}
+[data-style="silent"] .zn-steps {
+  border: 0;
+  border-radius: 0;
+}
+[data-style="silent"] .zn-step + .zn-step {
+  border-top-color: var(--si-f);
+}
+[data-style="silent"] .zn-step > summary {
+  padding-left: 0;
+}
+[data-style="silent"] .zn-step-num,
+[data-style="silent"] .zn-step[open] .zn-step-num {
+  border-color: transparent;
+  background: var(--si-b);
+  color: var(--text-soft);
+}
+[data-style="silent"] .zn-flow-item,
+[data-style="silent"] .zn-flow-target {
+  border-color: transparent;
+  background: var(--si-a);
+}
+[data-style="silent"] .zn-flow-item b::before {
+  content: none;
+}
+[data-style="silent"] .zn-flow-target {
+  background: var(--si-f);
+}
+[data-style="silent"] .zn-figures {
+  border-top: 0;
+}
+[data-style="silent"] .zn-figures b {
+  font-weight: 650;
+  color: var(--text);
+}
+[data-style="silent"] .zn-chart .grid {
+  stroke: var(--si-f);
+}
+[data-style="silent"] .zn-chart .axis {
+  stroke: var(--si-f);
+}
+[data-style="silent"] .cover-title .zn-kicker {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+[data-style="silent"] .cover-title h1 {
+  font-size: 40px;
+  font-weight: 650;
+}
+[data-style="silent"] .cover-title .zn-meta::before {
+  width: 9px;
+  height: 9px;
+  border-radius: 5px;
+}
+[data-style="silent"] .cover-brand > i {
+  background: var(--si-f);
+  color: var(--text);
+}
+[data-style="silent"] .cover-tag {
+  border-color: transparent;
+  background: var(--si-b);
+}
+[data-style="silent"] .cover-foot,
+[data-style="silent"] .doc-end {
+  border-top-color: transparent;
+}
+[data-style="silent"] .doc-run {
+  border-bottom: 0;
+}
+[data-style="silent"] .doc-run > b::before {
+  content: none;
+}
+[data-style="silent"] .letter-obj dt,
+[data-style="silent"] .letter-pj > b {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+[data-style="silent"] .letter-sig::before {
+  content: none;
+}
+[data-style="silent"] .letter-pj,
+[data-style="silent"] .memo-foot {
+  border-top-color: transparent;
+}
+[data-style="silent"] .memo-top {
+  border-bottom-color: transparent;
+}
+[data-style="silent"] .memo-cols > section {
+  padding: 12px 14px 8px;
+  border-radius: 10px;
+  background: var(--si-a);
+}
+[data-style="silent"] .memo-cols h3 > .zn-num {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 500;
+}
+[data-style="silent"] .memo-row {
+  border-bottom-color: var(--si-f);
+}
+[data-style="silent"] .document.email {
+  border-color: transparent;
+}
+[data-style="silent"] .email-head {
+  border-bottom-color: transparent;
+  padding-bottom: 0;
+}
+[data-style="silent"] .email-sig::before {
+  content: none;
+}
+[data-style="silent"] .page-main,
+[data-style="silent"] .site-panel {
+  border-color: transparent;
+  box-shadow: 0 0 0 0.5px var(--si-f), var(--shadow-sm);
+}
+[data-style="silent"] .tabs,
+[data-style="silent"] .accordion,
+[data-style="silent"] .panel,
+[data-style="silent"] .mock,
+[data-style="silent"] .verdict {
+  border-color: transparent;
+  background: var(--si-a);
+}
+[data-style="silent"] .tab-list,
+[data-style="silent"] .switch,
+[data-style="silent"] .mode-fab {
+  border-color: transparent;
+  background: var(--si-b);
+}
+[data-style="silent"] .tab-list button[aria-selected="true"],
+[data-style="silent"] :is(.switch, .mode-fab) button[aria-pressed="true"] {
+  outline: 0;
+}
+[data-style="silent"] ol.milestones > li::before {
+  border-color: var(--text-faint);
+}
+[data-style="silent"] ol.milestones > li.done::before {
+  background: var(--text-faint);
+}
+[data-style="silent"] .nav-item.active {
+  background: var(--si-f);
+  box-shadow: none;
+}
+[data-style="silent"] .site-search-field {
+  border-color: transparent;
+  background: var(--si-f);
+  color: var(--text-muted);
+}
+[data-style="silent"] .site-mark {
+  background: var(--si-f);
+  color: var(--text);
+}
+[data-style="silent"] .site-pager a {
+  border-color: transparent;
+}
+[data-style="silent"] .sl-panel {
+  border-color: transparent;
+}
+[data-style="silent"] .sl h2,
+[data-style="silent"] .sl-cover h1,
+[data-style="silent"] .sl-part h1,
+[data-style="silent"] .sl-big {
+  font-weight: 650;
+}
+[data-style="silent"] .sl-tag {
+  background: var(--si-f);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+[data-style="silent"] .sl-eyebrow,
+[data-style="silent"] .sl-kicker {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 27px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+[data-style="silent"] .sl-bar {
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+}
+[data-style="silent"] .sl-figures {
+  border-top-color: transparent;
+}
+[data-style="silent"] .sl-figures b,
+[data-style="silent"] .sl-points > li::before,
+[data-style="silent"] .sl-toc-num {
+  color: var(--text);
+  font-weight: 650;
+}
+[data-style="silent"] .sl-program {
+  border-top-color: transparent;
+}

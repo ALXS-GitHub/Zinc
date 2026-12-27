@@ -651,3 +651,122 @@ ol.milestones > li > .when {
   border-radius: 0;
   background: none;
 }
+
+/* Lettre, fiche mémo, email */
+.document.letter {
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+.letter-from {
+  padding-bottom: 12px;
+  border-bottom: var(--gz-double);
+  font-size: 14.5px;
+  font-style: italic;
+  text-align: center;
+}
+.letter-from > b {
+  font-size: 27px;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: -0.02em;
+}
+.letter-to {
+  margin-top: 8mm;
+}
+.letter-date {
+  font-style: italic;
+}
+.letter-obj dt,
+.letter-pj > b {
+  font-size: 14.5px;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-muted);
+}
+.letter-obj {
+  grid-template-columns: 16mm 1fr;
+}
+.letter-sig::before {
+  width: 40mm;
+  height: 4px;
+  border-radius: 0;
+  background: linear-gradient(var(--text), var(--text)) 0 0 / 100% 1px no-repeat, linear-gradient(var(--text), var(--text)) 0 100% / 100% 1px no-repeat;
+}
+.letter-pj {
+  border-top: var(--gz-filet);
+  font-size: 14px;
+}
+.document.memo {
+  font-size: 14px;
+}
+.memo-top .zn-kicker {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.memo-top h1 {
+  font-size: 33px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.memo-top .memo-version {
+  font-size: 13.5px;
+  font-style: italic;
+}
+.memo-cols {
+  column-rule: 1px solid var(--border-strong);
+}
+.memo-cols h3 {
+  padding-bottom: 5px;
+  border-bottom: var(--gz-filet);
+  font-size: 18px;
+  font-weight: 600;
+}
+.memo-cols h3 > .zn-num {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-style: italic;
+}
+.memo-cols .zn-callout {
+  padding: 8px 0 9px;
+  font-size: 13.5px;
+}
+.memo-foot {
+  border-top: var(--gz-filet);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-style: italic;
+}
+.document.email {
+  border: 0;
+  border-top: var(--gz-double);
+  border-bottom: var(--gz-double);
+  border-radius: 0;
+  box-shadow: none;
+}
+.email-head {
+  border-bottom: var(--gz-filet);
+}
+.email-head > .email-subject {
+  font-family: var(--font-display);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.email-sig::before {
+  width: 110px;
+  height: 4px;
+  border-radius: 0;
+  background: linear-gradient(var(--text), var(--text)) 0 0 / 100% 1px no-repeat, linear-gradient(var(--text), var(--text)) 0 100% / 100% 1px no-repeat;
+}
+.email-body li::marker {
+  color: var(--text);
+}
+:style {
+  --pg-line: 1px solid var(--text);
+}

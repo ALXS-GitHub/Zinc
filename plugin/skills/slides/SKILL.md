@@ -74,7 +74,7 @@ Le style est **Zinc · Écrit** à l'échelle d'une salle : on ne le redéfinit 
 - **Sur mesure, mais dans le thème** : `deck-custom` n'utilise que des tokens de Zinc (`var(--surface)`,
   `var(--accent-tint)`…). Une couleur écrite en dur est refusée par le contrôle.
 - **Options**, sur `<html>` : `data-accent="bleu"` (autre accent : `teal`, `bleu`, `violet`, `vert`, `rose`,
-  `graphite`), `data-tone="epure"` (touches d'accent au gris). Un autre **style** (`data-style="autocollant"`, `"trame"`, `"atelier"`, `"gazette"`, `"croquis"`), sur demande : si l'utilisateur veut quelque chose de
+  `graphite`), `data-tone="epure"` (touches d'accent au gris). Un autre **style** (`data-style="net"`, `"tempere"`, `"silent"`, `"autocollant"`, `"trame"`, `"atelier"`, `"gazette"`, `"croquis"`), sur demande : si l'utilisateur veut quelque chose de
   plus marqué sans le nommer, montre-lui `references/styles-ecrit.jpg` et laisse-le choisir (`references/styles.md`).
   Surligneur (`data-style="surligneur" data-neutral="chaud"`) seulement s'il le demande.
 - Tout en français, typographie française (espaces fines avant `: ; ! ?`, guillemets « »).

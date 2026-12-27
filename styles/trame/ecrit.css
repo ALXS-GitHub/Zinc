@@ -442,3 +442,96 @@ ol.milestones > li:not(:last-child)::after {
 .search-results {
   border: 2px solid var(--text);
 }
+
+/* Lettre, fiche mémo, email */
+.document.letter {
+  position: relative;
+}
+.document.letter::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 46%;
+  height: 26mm;
+  background: linear-gradient(75deg, var(--surface) 22%, transparent 105%), radial-gradient(color-mix(in oklab, var(--accent) 88%, var(--surface)) 30%, transparent 34%) 0 0 / 9px 9px;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.letter-from > b {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.letter-obj {
+  padding: 11px 16px;
+  border: var(--tr-e);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 -1px var(--accent);
+}
+.letter-obj dt,
+.letter-pj > b {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.letter-sig::before {
+  width: 86px;
+  height: 13px;
+  border-radius: 0;
+  background: var(--tr-bande);
+}
+.letter-pj {
+  border-top: 2.5px solid var(--text);
+}
+.memo-top h1 {
+  margin-top: 8px;
+  font-size: 31px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.memo-cols > section {
+  padding: 12px 14px 8px;
+  border: var(--tr-e);
+  border-radius: 4px;
+}
+.memo-cols h3 {
+  font-size: 16px;
+  font-weight: 800;
+}
+.memo-cols h3 > .zn-num {
+  min-width: 26px;
+  height: 24px;
+  border: 2px solid var(--text);
+  border-radius: var(--radius-full);
+}
+.memo-row {
+  border-bottom: 1.5px dotted var(--border-control);
+}
+.memo-foot {
+  border-top: 2.5px solid var(--text);
+  color: var(--text-muted);
+}
+.document.email {
+  border: var(--tr-e);
+  border-radius: 18px;
+  box-shadow: 8px 8px 0 -1px var(--accent);
+}
+.email-head {
+  border-bottom: 2.5px solid var(--text);
+}
+.email-head > .email-subject {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.email-sig::before {
+  width: 66px;
+  height: 10px;
+  border-radius: 0;
+  background: var(--tr-bande);
+}
+:style {
+  --pg-line: 2.5px solid var(--text);
+}

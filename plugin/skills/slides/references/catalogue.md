@@ -1,4 +1,4 @@
-<!-- Zinc · Écrit 1.3.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin -->
+<!-- Zinc · Écrit 1.4.0 — copie générée par scripts/build-plugin.ts du dépôt Zinc. NE PAS MODIFIER : changer le dépôt (tokens.json, src/, scripts/skills/), puis bun run ecrit && bun run plugin -->
 
 # Catalogue des classes — Zinc · Écrit
 
@@ -16,7 +16,7 @@ Sur `<html>` ou sur n'importe quel bloc :
 | `data-numbering="simple"` | numéros de titre sans étiquette : « 4. » |
 | `data-theme="dark"` / `"light"` | un bloc dans l'autre mode (écran seulement) |
 
-Sur `<html>` seulement : `data-style="autocollant|trame|atelier|gazette|croquis|surligneur"` (un autre style que Panneau, sur demande : voir `styles.md` ; Surligneur va avec `data-neutral="chaud"`), `data-mode="dark|light"` (forcer le mode), `data-accent="teal|bleu|violet|vert|rose|graphite"` (autre accent), `data-neutral="pur|chaud"` (autre neutre).
+Sur `<html>` seulement : `data-style="net|tempere|silent|autocollant|trame|atelier|gazette|croquis|surligneur"` (un autre style que Panneau, sur demande : voir `styles.md` ; Surligneur va avec `data-neutral="chaud"`), `data-mode="dark|light"` (forcer le mode), `data-accent="teal|bleu|violet|vert|rose|graphite"` (autre accent), `data-neutral="pur|chaud"` (autre neutre).
 
 ## En-tête
 

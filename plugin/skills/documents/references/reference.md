@@ -180,6 +180,12 @@ Pour une source, une précision, une nuance — jamais pour une information indi
 
 Une page : deux colonnes, sections numérotées à la main (`zn-num`), une ligne par commande.
 
+## Lettre, fiche mémo, email et styles
+
+Les trois formats suivent `data-style`, comme le reste. Une lettre formelle (administration, client, banque) reste en
+Panneau sauf demande. Pour un email, le style habille l'aperçu : le corps garde la police du lecteur, et ce qui se colle
+dans la messagerie est du texte.
+
 ## Email
 
 ```html

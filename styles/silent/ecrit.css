@@ -1,0 +1,309 @@
+/* Silent à l'écrit : la page se tait. Aucun contour, des aplats très légers, l'accent en un seul point par page. */
+:style {
+  --si-a: color-mix(in srgb, var(--text) 4%, var(--surface));
+  --si-b: color-mix(in srgb, var(--text) 7%, var(--surface));
+  --si-f: color-mix(in srgb, var(--text) 10%, var(--surface));
+  --ze-mark: var(--text-muted);
+  --ze-kicker: var(--text-muted);
+  --ze-eyebrow: var(--text-muted);
+  --ze-thead: transparent;
+  --ze-thead-line: var(--si-f);
+  --ze-current: var(--si-a);
+  --ze-total: transparent;
+  --ze-rule: var(--si-f);
+  --ze-track: transparent;
+  --ze-box: var(--si-a);
+  --ze-boxline: transparent;
+  --ze-step-open: transparent;
+  --pg-line: 1px solid var(--border);
+}
+
+/* Texte */
+.zn-kicker {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.zn-kicker b {
+  color: inherit;
+}
+.zn-prose h1,
+.zn-title {
+  font-weight: 650;
+}
+.zn-prose h2 .zn-num,
+.zn-prose h3 .zn-num {
+  top: 0;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-faint);
+  font: inherit;
+  font-weight: 500;
+}
+.zn-prose h4 {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.zn-prose kbd,
+.memo-row kbd {
+  border-color: transparent;
+  background: var(--si-b);
+}
+
+/* Blocs */
+.zn-prose .zn-callout,
+.memo .zn-callout {
+  border-color: transparent;
+}
+.zn-prose .zn-callout-note {
+  background: var(--si-a);
+}
+.zn-prose .zn-callout-note .zn-callout-title {
+  color: var(--text);
+}
+.zn-table:not(.zn-table-rules) {
+  border: 0;
+  border-radius: 0;
+}
+.zn-table :is(th, td) {
+  border-bottom-color: var(--si-f);
+}
+.zn-table thead th {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.zn-table tr.is-current > td:first-child {
+  box-shadow: none;
+}
+.zn-table tr.is-current > td {
+  font-weight: 600;
+}
+.zn-prose .zn-code,
+.zn-codetabs {
+  border-color: transparent;
+  background: var(--si-a);
+}
+.zn-prose .zn-code-bar {
+  border-bottom-color: transparent;
+  background: none;
+}
+.zn-codetabs-list > button[aria-selected="true"] {
+  outline: 0;
+  background: var(--si-f);
+  box-shadow: none;
+}
+.zn-steps {
+  border: 0;
+  border-radius: 0;
+}
+.zn-step + .zn-step {
+  border-top-color: var(--si-f);
+}
+.zn-step > summary {
+  padding-left: 0;
+}
+.zn-step-num,
+.zn-step[open] .zn-step-num {
+  border-color: transparent;
+  background: var(--si-b);
+  color: var(--text-soft);
+}
+.zn-flow-item,
+.zn-flow-target {
+  border-color: transparent;
+  background: var(--si-a);
+}
+.zn-flow-item b::before {
+  content: none;
+}
+.zn-flow-target {
+  background: var(--si-f);
+}
+.zn-figures {
+  border-top: 0;
+}
+.zn-figures b {
+  font-weight: 650;
+  color: var(--text);
+}
+.zn-chart .grid {
+  stroke: var(--si-f);
+}
+.zn-chart .axis {
+  stroke: var(--si-f);
+}
+
+/* Document A4 */
+.cover-title .zn-kicker {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.cover-title h1 {
+  font-size: 40px;
+  font-weight: 650;
+}
+.cover-title .zn-meta::before {
+  width: 9px;
+  height: 9px;
+  border-radius: 5px;
+}
+.cover-brand > i {
+  background: var(--si-f);
+  color: var(--text);
+}
+.cover-tag {
+  border-color: transparent;
+  background: var(--si-b);
+}
+.cover-foot,
+.doc-end {
+  border-top-color: transparent;
+}
+.doc-run {
+  border-bottom: 0;
+}
+.doc-run > b::before {
+  content: none;
+}
+
+/* Lettre, fiche mémo, email */
+.letter-obj dt,
+.letter-pj > b {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.letter-sig::before {
+  content: none;
+}
+.letter-pj,
+.memo-foot {
+  border-top-color: transparent;
+}
+.memo-top {
+  border-bottom-color: transparent;
+}
+.memo-cols > section {
+  padding: 12px 14px 8px;
+  border-radius: 10px;
+  background: var(--si-a);
+}
+.memo-cols h3 > .zn-num {
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 500;
+}
+.memo-row {
+  border-bottom-color: var(--si-f);
+}
+.document.email {
+  border-color: transparent;
+}
+.email-head {
+  border-bottom-color: transparent;
+  padding-bottom: 0;
+}
+.email-sig::before {
+  content: none;
+}
+
+/* Pages et doc-site */
+.page-main,
+.site-panel {
+  border-color: transparent;
+  box-shadow: 0 0 0 0.5px var(--si-f), var(--shadow-sm);
+}
+.tabs,
+.accordion,
+.panel,
+.mock,
+.verdict {
+  border-color: transparent;
+  background: var(--si-a);
+}
+.tab-list,
+.switch,
+.mode-fab {
+  border-color: transparent;
+  background: var(--si-b);
+}
+.tab-list button[aria-selected="true"],
+:is(.switch, .mode-fab) button[aria-pressed="true"] {
+  outline: 0;
+}
+ol.milestones > li::before {
+  border-color: var(--text-faint);
+}
+ol.milestones > li.done::before {
+  background: var(--text-faint);
+}
+.nav-item.active {
+  background: var(--si-f);
+  box-shadow: none;
+}
+.site-search-field {
+  border-color: transparent;
+  background: var(--si-f);
+  color: var(--text-muted);
+}
+.site-mark {
+  background: var(--si-f);
+  color: var(--text);
+}
+.site-pager a {
+  border-color: transparent;
+}
+
+/* Présentation */
+.sl-panel {
+  border-color: transparent;
+}
+.sl h2,
+.sl-cover h1,
+.sl-part h1,
+.sl-big {
+  font-weight: 650;
+}
+.sl-tag {
+  background: var(--si-f);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+.sl-eyebrow,
+.sl-kicker {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 27px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.sl-bar {
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+}
+.sl-figures {
+  border-top-color: transparent;
+}
+.sl-figures b,
+.sl-points > li::before,
+.sl-toc-num {
+  color: var(--text);
+  font-weight: 650;
+}
+.sl-program {
+  border-top-color: transparent;
+}

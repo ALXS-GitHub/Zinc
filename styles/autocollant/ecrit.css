@@ -459,3 +459,85 @@ ol.milestones > li:not(:last-child)::after {
 .search-results {
   border: 2px solid var(--text);
 }
+
+/* Lettre, fiche mémo, email */
+.document.letter {
+  border-top: 6px solid var(--text);
+}
+.letter-from > b {
+  width: fit-content;
+  margin-bottom: 9px;
+  padding: 4px 13px 5px;
+  border-radius: 9px;
+  background: var(--text);
+  color: var(--surface);
+  font-weight: 800;
+  box-shadow: 4px 4px 0 0 var(--accent);
+}
+.letter-obj {
+  padding: 11px 15px;
+  border: 2px solid var(--text);
+  border-radius: var(--radius-sm);
+}
+.letter-obj dt,
+.letter-pj > b {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.letter-sig::before {
+  width: 54px;
+  height: 9px;
+  margin-bottom: 14px;
+  border-radius: 5px;
+  background: var(--text);
+  box-shadow: 4px 4px 0 0 var(--accent);
+}
+.letter-pj {
+  border-top: 2px solid var(--text);
+}
+.memo-top h1 {
+  margin-top: 10px;
+  font-size: 30px;
+  font-weight: 850;
+}
+.memo-cols > section {
+  padding: 12px 14px 8px;
+  border: 2px solid var(--text);
+  border-radius: var(--radius-md);
+}
+.memo-cols h3 {
+  width: fit-content;
+  padding: 3px 12px 4px 4px;
+  border-radius: 9px;
+  background: var(--text);
+  color: var(--surface);
+  font-weight: 750;
+  box-shadow: 3px 3px 0 0 var(--accent);
+}
+.memo-foot {
+  border-top: 2px solid var(--text);
+  color: var(--text-muted);
+}
+.document.email {
+  border: 2px solid var(--text);
+  box-shadow: 7px 7px 0 0 var(--accent);
+}
+.email-head {
+  border-bottom: 2px solid var(--text);
+}
+.email-head > .email-subject {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.email-sig::before {
+  width: 40px;
+  height: 7px;
+  margin-bottom: 13px;
+  background: var(--text);
+  box-shadow: 3px 3px 0 0 var(--accent);
+}
+:style {
+  --pg-line: 2px solid var(--text);
+}

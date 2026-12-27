@@ -90,7 +90,7 @@ contrôle refuse une page avec moins de 80 mots de texte rédigé, ou plus de bl
 - **Français soigné** : espaces fines insécables avant `: ; ! ?` et dans les guillemets « ».
 - **Le style** : Zinc tel quel, accent jaune, par défaut. Options dans `site.json › options` : `"tone":
   "epure"` (repères au gris) ou un autre accent (`"accent": "bleu"`…) si l'utilisateur le demande.
-  Un autre **style** (`"style": "autocollant"`, `"trame"`, `"atelier"`, `"gazette"` ou `"croquis"`), sur demande : si l'utilisateur veut quelque chose de
+  Un autre **style** (`"style": "net"`, `"tempere"`, `"silent"`, `"autocollant"`, `"trame"`, `"atelier"`, `"gazette"` ou `"croquis"`), sur demande : si l'utilisateur veut quelque chose de
   plus marqué sans le nommer, montre-lui `references/styles-ecrit.jpg` et laisse-le choisir (`references/styles.md`).
   `"style": "surligneur"` **seulement sur demande explicite**.
 

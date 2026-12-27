@@ -3,9 +3,7 @@
   "name": "Tempéré",
   "order": 2,
   "family": "calme",
-  "supports": [
-    "app"
-  ],
+  "supports": ["app", "ecrit"],
   "summary": "coins plus doux, Plus Jakarta Sans et Outfit, ombres minimales.",
   "for": "une app plus douce, plus personnelle",
   "avoid": "un écran très dense",

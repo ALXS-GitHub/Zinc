@@ -60,19 +60,20 @@ for (const s of loadStyles()) {
       return join(dir, "dist", readdirSync(join(dir, "dist")).find((f) => f.endsWith(".html"))!);
     },
     slides: () => simple("slides", join(EX, "presentation.html")),
+    ...Object.fromEntries(["lettre", "fiche-memo", "email"].map((t) => [t, () => simple("documents", join(SK, `documents/templates/${t}.html`), t)])),
   };
   const supports: Record<string, () => string> = {
     ...(s.supports.includes("ecrit") ? ecrit : {}),
     schema: schema("schema-architecture"),
     "schema-process": schema("schema-process"),
   };
-  function source(skill: string, file: string) {
-    const f = join(tmp, `${s.id}-${skill}.html`);
+  function source(name: string, file: string) {
+    const f = join(tmp, `${s.id}-${name}.html`);
     writeFileSync(f, readFileSync(file, "utf8").replace(/<html\b/, `<html${attrs}`));
     return f;
   }
-  function simple(skill: string, file: string) {
-    const f = source(skill, file);
+  function simple(skill: string, file: string, name = skill) {
+    const f = source(name, file);
     if (/<img\b/.test(readFileSync(f, "utf8"))) figure(f, tmp);
     run(join(SK, `${skill}/scripts/render.py`), f);
     return f;

@@ -13,9 +13,9 @@ Le style par défaut est **Panneau**. Images pour choisir : `styles/apercus/app.
 | Style | `data-style` | Supports | Pour | À éviter |
 | --- | --- | --- | --- | --- |
 | **Panneau** — le Zinc classique : nav posée sur le fond, contenu dans un panneau surélevé. | aucun (défaut) | app et écrit | tout, par défaut : outils, tableaux de bord, documents, lettres | rien |
-| **Net** — bordures fines, aucune ombre, pas de panneau. | `net` | app | un outil très sobre, dense, où tout doit être rangé | une app qu'on veut chaleureuse |
-| **Tempéré** — coins plus doux, Plus Jakarta Sans et Outfit, ombres minimales. | `tempere` | app | une app plus douce, plus personnelle | un écran très dense |
-| **Silent** — Panneau sans traits : aplats au lieu de contours, tout un peu plus petit. | `silent` | app | une app de lecture ou d'écriture, qui doit se faire oublier | une app qui doit tenir 3:1 sur le contour des champs |
+| **Net** — bordures fines, aucune ombre, pas de panneau. | `net` | app et écrit | un outil très sobre, dense, où tout doit être rangé | une app qu'on veut chaleureuse |
+| **Tempéré** — coins plus doux, Plus Jakarta Sans et Outfit, ombres minimales. | `tempere` | app et écrit | une app plus douce, plus personnelle | un écran très dense |
+| **Silent** — Panneau sans traits : aplats au lieu de contours, tout un peu plus petit. | `silent` | app et écrit | une app de lecture ou d'écriture, qui doit se faire oublier | une app qui doit tenir 3:1 sur le contour des champs |
 
 **Expressifs** : l'interface a du caractère et se remarque.
 
@@ -47,15 +47,21 @@ Le Zinc classique, défini dans le socle : une app ou un document sans `data-sty
 
 Pas de panneau surélevé : la nav a son fond `surface` et un filet, le contenu est posé sur `bg`. Coins 6 / 8 / 10, item actif en `accent-soft`, onglets rectangulaires collés, cartes `surface` sans ombre.
 
+À l'écrit : filets d'un pixel partout, tableaux quadrillés, numéros sur un trait d'accent, slides plein cadre.
+
 ## Tempéré
 
 La coquille de Net, avec des coins 8 / 12 / 14, le texte en Plus Jakarta Sans et les titres en Outfit. Cartes et bouton secondaire portent `shadow-sm`.
+
+À l'écrit : titres en Outfit, numéros en pastilles douces, encadrés teintés sans contour, tableaux et code à coins de 14.
 
 ## Silent
 
 La coquille Panneau sans traits, inspirée du navigateur Dia : panneau tenu par un filet d'ombre de 0,5 px, titres de groupe en casse normale, nav de 208 px, contrôles de 28 (recherche 32), texte de 13. Recherche, bouton secondaire, onglets et cartes deviennent des aplats tirés de `text` à 3–10 %. Les statuts se réduisent à un point et un mot.
 
 Compromis assumé : le contour des champs est à 45 % de `border-control` et passe sous 3:1. Le focus, lui, est très visible (contour `focus-ring` et halo d'accent de 3 px).
+
+À l'écrit : numéros gris sans étiquette, tableaux sans cadre, aplats très légers. L'accent se réduit à un point sur la couverture.
 
 ## Autocollant
 

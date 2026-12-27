@@ -1,4 +1,4 @@
-/* Zinc · Écrit 1.3.0 — style « Autocollant ». Généré par scripts/build-ecrit.ts depuis styles/autocollant/. Ne pas modifier. */
+/* Zinc · Écrit 1.4.0 — style « Autocollant ». Généré par scripts/build-ecrit.ts depuis styles/autocollant/. Ne pas modifier. */
 [data-style="autocollant"] {
   --radius-xs: 7px;
   --radius-sm: 11px;
@@ -479,4 +479,85 @@
 [data-style="autocollant"] .site-pager a,
 [data-style="autocollant"] .search-results {
   border: 2px solid var(--text);
+}
+[data-style="autocollant"] .document.letter {
+  border-top: 6px solid var(--text);
+}
+[data-style="autocollant"] .letter-from > b {
+  width: fit-content;
+  margin-bottom: 9px;
+  padding: 4px 13px 5px;
+  border-radius: 9px;
+  background: var(--text);
+  color: var(--surface);
+  font-weight: 800;
+  box-shadow: 4px 4px 0 0 var(--accent);
+}
+[data-style="autocollant"] .letter-obj {
+  padding: 11px 15px;
+  border: 2px solid var(--text);
+  border-radius: var(--radius-sm);
+}
+[data-style="autocollant"] .letter-obj dt,
+[data-style="autocollant"] .letter-pj > b {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+[data-style="autocollant"] .letter-sig::before {
+  width: 54px;
+  height: 9px;
+  margin-bottom: 14px;
+  border-radius: 5px;
+  background: var(--text);
+  box-shadow: 4px 4px 0 0 var(--accent);
+}
+[data-style="autocollant"] .letter-pj {
+  border-top: 2px solid var(--text);
+}
+[data-style="autocollant"] .memo-top h1 {
+  margin-top: 10px;
+  font-size: 30px;
+  font-weight: 850;
+}
+[data-style="autocollant"] .memo-cols > section {
+  padding: 12px 14px 8px;
+  border: 2px solid var(--text);
+  border-radius: var(--radius-md);
+}
+[data-style="autocollant"] .memo-cols h3 {
+  width: fit-content;
+  padding: 3px 12px 4px 4px;
+  border-radius: 9px;
+  background: var(--text);
+  color: var(--surface);
+  font-weight: 750;
+  box-shadow: 3px 3px 0 0 var(--accent);
+}
+[data-style="autocollant"] .memo-foot {
+  border-top: 2px solid var(--text);
+  color: var(--text-muted);
+}
+[data-style="autocollant"] .document.email {
+  border: 2px solid var(--text);
+  box-shadow: 7px 7px 0 0 var(--accent);
+}
+[data-style="autocollant"] .email-head {
+  border-bottom: 2px solid var(--text);
+}
+[data-style="autocollant"] .email-head > .email-subject {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+[data-style="autocollant"] .email-sig::before {
+  width: 40px;
+  height: 7px;
+  margin-bottom: 13px;
+  background: var(--text);
+  box-shadow: 3px 3px 0 0 var(--accent);
+}
+[data-style="autocollant"],
+[data-style="autocollant"] :is([data-theme], .dark) {
+  --pg-line: 2px solid var(--text);
 }
